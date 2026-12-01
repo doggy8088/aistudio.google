@@ -2830,8 +2830,8 @@ Gemini Omni Flash 支援影片插值，可讓你生成一段在起始圖片（�
 
 *   **大型影片使用 URI 傳遞**：對於大於 4MB 的影片（可用時為 >720p），
     請使用 `delivery="uri"`（於 `response_format` 中），以避開
-    酬載大小限制。
-*   **最佳化效能**：設定 `background=false`、`store=false` 與
+    酬載大小限制。由服務代管的 URI 傳遞需要設定 `store=true`（除非寫入使用者自有的 `gcs_uri`）。
+*   **最佳化效能**：設定 `background=false`、`store=false`（未使用由服務代管的 `delivery="uri"` 時）與
     `stream=false`，可獲得更快、同步的單次生成。請注意，設定 `store=false`
     表示生成的影片無法在後續回合中以
     `previous_interaction_id` 編輯。

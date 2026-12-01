@@ -76,6 +76,11 @@ Java 等語言版本。您可以透過套件管理工具安裝各語言的程式
       * 安裝方式：`dotnet add package Google.GenAI`
 
 
+!!! note " "
+
+      對於不需要 SDK 相依性的 shell 指令碼、CI 管線與本機程式設計代理，請使用 [Gemini API CLI](/docs/cli/)（`gemini-api`）。
+
+
 ## 正式推出 {#new-libraries}
 
 截至 2025 年 5 月，Google GenAI SDK 已在所有支援平台達到正式推出（GA）

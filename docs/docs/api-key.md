@@ -55,6 +55,20 @@ Google AI Studio 預設不會顯示您所有的 Google Cloud 專案。您必須�
 
 匯入的專案可能需要先完成 [project verification](/docs/verification/)，才能使用 Gemini API 免費層級。您也可以 [set up billing](/docs/billing/#setup-billing)，改用付費層級。
 
+### 疑難排解專案建立權限 {#project-permission}
+
+如果您無法在 Google AI Studio 中建立專案，可能是您的 Google 帳號缺少權限，或是您的機構封鎖了 Google Cloud 專案建立。
+
+請向您的 Google Workspace 或 Google Cloud 管理員申請，請其為您的帳號開啟 Google Cloud 並授予下列權限：
+
+* `resourcemanager.projects.create`：可在您的 Google Cloud 機構下建立專案。**Project Creator** 角色（`roles/resourcemanager.projectCreator`）包含此權限。
+
+* `serviceusage.services.enable`：在新專案上啟用 Generative Language API。
+
+AI Studio 會在機構層級建立專案，且無法選取父資料夾。如果您的機構限制專案建立只能在資料夾內進行，或僅限管理員建立，請在 [Google Cloud 主控台](https://console.cloud.google.com/projectcreate)中建立專案，或請管理員提供既有專案。接著即可將其[匯入 AI Studio](/docs/api-key/#import-projects)。
+
+如果您達到 Google Cloud 專案配額或 AI Studio 上限（10 個建立的專案或 50 個匯入的專案），也無法建立專案。如需瞭解機構政策檢查與管理員步驟，請參閱 [Admin and Workspace troubleshooting](/docs/workspace/#admin-troubleshooting) 與 [Google Cloud IAM permissions for AI Studio](/docs/troubleshoot-ai-studio/#iam-permissions)。
+
 ### 疑難排解金鑰建立權限 {#key-permission}
 
 如果 **Create API key** 按鈕無法使用，並顯示以下訊息：*"You do not have permission to create a key in this project"*，表示您缺少必要的 IAM 權限。
@@ -89,6 +103,12 @@ Google AI Studio 只會顯示未受限制，或僅限於 Gemini API 的金鑰。
 ### 選項 1：使用環境變數（建議） {#set-api-env-var}
 
 設定環境變數 `GEMINI_API_KEY` 或 `GOOGLE_API_KEY`。Gemini API 用戶端程式庫會自動偵測並使用這些變數。如果兩者都已設定，則以 `GOOGLE_API_KEY` 優先。
+
+
+!!! note " "
+
+      就 API 金鑰環境變數而言，[Gemini API CLI](/docs/cli/#authentication)（`gemini-api`）會讀取 `GEMINI_API_KEY`，並忽略 `GOOGLE_API_KEY`。
+
 
 請選取您的作業系統來設定變數：
 
@@ -299,7 +319,12 @@ Google AI Studio 只會顯示未受限制，或僅限於 Gemini API 的金鑰。
 
 3. **停用或刪除遭外洩的金鑰**：確認新金鑰有效後，在 Cloud 主控台中停用外洩的金鑰。在新金鑰完全生效前，請勿刪除舊金鑰，以免應用程式停機。
 
-4. **稽核用量**：在 Google Cloud 主控台中檢查計費記錄與 API 用量，找出未授權的活動。
+4. **稽核用量**：在 Google AI Studio 與 Google Cloud 主控台中檢查計費報表與彙總 API 用量指標，找出未授權的活動。
+
+
+!!! note " "
+
+      Gemini Developer API（`generativelanguage.googleapis.com`）提供彙總的專案與金鑰用量指標，而非 Cloud Logging 中的逐一請求 Cloud Audit Data Access（`DATA_READ`）日誌、呼叫者 IP 位址（`callerIp`）或 user-agent 遙測資料。如果您的工作負載需要逐一請求的 Cloud Audit 日誌，或 IAM 與 VPC Service Controls 治理，請遷移至 [Gemini platform API](/docs/migrate-to-cloud/)（`aiplatform.googleapis.com`）。
 
 
 ## 限制與保護您的金鑰 {#restricting-keys}

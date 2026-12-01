@@ -94,7 +94,150 @@ Gemini 模型是第一批能原生理解音訊的多模態大型語言模型。�
 
 ## 長上下文最佳化 {#long-context-optimizations}
 
-使用長上下文與 Gemini 模型時，主要的最佳化方式是使用[上下文快取](/docs/caching/)。除了過去無法在單一請求中處理大量 token 之外，另一項主要限制就是成本。假設你有一個「與你的資料聊天」的應用程式，使用者上傳了 10 份 PDF、一部影片和一些工作文件，過去你必須使用較複雜的檢索增強生成（RAG）工具／框架來處理這些請求，並為移入上下文視窗的 token 支付可觀的費用。如今，你可以快取使用者上傳的檔案，並按小時付費儲存。以 Gemini Flash 為例，每次請求的輸入／輸出成本約為標準輸入／輸出成本的四分之一，因此若使用者經常與自己的資料對話，將為你這位開發人員節省大量成本。
+處理長上下文工作負載時，主要的最佳化方式是使用[上下文快取](/docs/caching/)。當應用程式反覆查詢大型 PDF、程式碼庫或影片時，每一輪都重新傳送這些 token 會提高輸入成本。
+
+在 Gemini 4 模型上，當共用的提示詞前綴達到 4,096 個 token 時，[隱式快取](/docs/caching/#implicit-caching)便會啟用。相符的前綴可獲得 95% 的輸入 token 折扣，且無儲存費用、無需撰寫快取生命週期程式碼。請使用 [Files API](/docs/files/) 將可重複使用的檔案上傳一次，放在多變的查詢文字之前，並在各輪之間保持順序固定。如需進一步了解如何快取上傳的媒體，請參閱[Files API 與多模態上下文](/docs/caching/#files-api)。
+
+以下範例會將兩份 PDF 上傳一次，並在每次提問前以固定順序放置。請在第二次呼叫時檢查 `usage.total_cached_tokens`，確認快取命中：
+
+
+=== "Python"
+
+      ```python
+      from google import genai
+
+      client = genai.Client()
+
+      # Upload reusable files once with the Files API.
+      manual = client.files.upload(file="manual.pdf")
+      appendix = client.files.upload(file="appendix.pdf")
+
+      # Keep the system instruction and file order fixed across turns.
+      system_instruction = "Answer questions concisely using only the uploaded documents."
+      shared_files = [
+          {"type": "document", "uri": manual.uri, "mime_type": manual.mime_type},
+          {"type": "document", "uri": appendix.uri, "mime_type": appendix.mime_type},
+      ]
+
+      for question in [
+          "Summarize the refund policy.",
+          "List the regional SLA terms in the appendix.",
+      ]:
+          interaction = client.interactions.create(
+              model="gemini-4-neon",
+              system_instruction=system_instruction,
+              input=[*shared_files, {"type": "text", "text": question}],
+          )
+          print("Answer:", interaction.output_text)
+          print("Cached tokens:", interaction.usage.total_cached_tokens or 0)
+      ```
+
+=== "JavaScript"
+
+      ```javascript
+      import { GoogleGenAI } from "@google/genai";
+
+      const ai = new GoogleGenAI({});
+
+      async function main() {
+        // Upload reusable files once with the Files API.
+        const manual = await ai.files.upload({
+          file: "manual.pdf",
+          config: { mimeType: "application/pdf" },
+        });
+        const appendix = await ai.files.upload({
+          file: "appendix.pdf",
+          config: { mimeType: "application/pdf" },
+        });
+
+        // Keep the system instruction and file order fixed across turns.
+        const systemInstruction =
+          "Answer questions concisely using only the uploaded documents.";
+        const sharedFiles = [
+          { type: "document", uri: manual.uri, mime_type: manual.mimeType },
+          { type: "document", uri: appendix.uri, mime_type: appendix.mimeType },
+        ];
+
+        const questions = [
+          "Summarize the refund policy.",
+          "List the regional SLA terms in the appendix.",
+        ];
+
+        for (const question of questions) {
+          const interaction = await ai.interactions.create({
+            model: "gemini-4-neon",
+            system_instruction: systemInstruction,
+            input: [...sharedFiles, { type: "text", text: question }],
+          });
+          console.log("Answer:", interaction.output_text);
+          console.log("Cached tokens:", interaction.usage?.total_cached_tokens ?? 0);
+        }
+      }
+
+      await main();
+      ```
+
+=== "REST"
+
+      ```bash
+      upload_pdf() {
+        local path="$1"
+        local num_bytes
+        num_bytes=$(wc -c < "$path" | tr -d ' ')
+
+        local upload_url
+        upload_url=$(jq -n --arg name "$path" '{file: {display_name: $name}}' \
+          | curl -s -D - -o /dev/null -X POST "https://generativelanguage.googleapis.com/upload/v1beta/files" \
+              -H "x-goog-api-key: $GEMINI_API_KEY" \
+              -H "X-Goog-Upload-Protocol: resumable" \
+              -H "X-Goog-Upload-Command: start" \
+              -H "X-Goog-Upload-Header-Content-Length: $num_bytes" \
+              -H "X-Goog-Upload-Header-Content-Type: application/pdf" \
+              -H "Content-Type: application/json" \
+              -d @- \
+          | grep -i '^x-goog-upload-url:' | awk '{print $2}' | tr -d '\r')
+
+        curl -s -X POST "$upload_url" \
+          -H "Content-Length: $num_bytes" \
+          -H "X-Goog-Upload-Offset: 0" \
+          -H "X-Goog-Upload-Command: upload, finalize" \
+          --data-binary "@$path" | jq -r '.file.uri'
+      }
+
+      # Upload reusable files once with the Files API.
+      MANUAL_URI=$(upload_pdf "manual.pdf")
+      APPENDIX_URI=$(upload_pdf "appendix.pdf")
+      SYSTEM_INSTRUCTION="Answer questions concisely using only the uploaded documents."
+
+      # Keep the system instruction and file order fixed before each variable query.
+      for QUESTION in \
+        "Summarize the refund policy." \
+        "List the regional SLA terms in the appendix."
+      do
+        jq -n \
+          --arg sys "$SYSTEM_INSTRUCTION" \
+          --arg manual "$MANUAL_URI" \
+          --arg appendix "$APPENDIX_URI" \
+          --arg q "$QUESTION" \
+          '{
+            model: "gemini-4-neon",
+            system_instruction: $sys,
+            input: [
+              { type: "document", uri: $manual, mime_type: "application/pdf" },
+              { type: "document", uri: $appendix, mime_type: "application/pdf" },
+              { type: "text", text: $q }
+            ]
+          }' \
+        | curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+            -H "x-goog-api-key: $GEMINI_API_KEY" \
+            -H "Content-Type: application/json" \
+            -d @- \
+        | jq '{cached_tokens: (.usage.total_cached_tokens // 0)}'
+      done
+      ```
+
+
+Gemini 3 與 Gemini 2.5 模型在 `generateContent` 上也支援[顯式快取](/docs/caching/?generate-content=true#explicit-caching)，若您需要自訂 TTL 並按比例計收儲存費用，可使用該功能。
 
 ## 長上下文的限制 {#long-context-limitations}
 

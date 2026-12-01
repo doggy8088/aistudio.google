@@ -5,8 +5,8 @@ Gemini API。你將在不到一分鐘內完成第一次 API 呼叫，並探索�
 多模態理解、圖片生成、結構化輸出、工具、函式呼叫、代理與背景執行。
 
 Interactions API 可透過 [Python](https://github.com/googleapis/python-genai)
-與 [JavaScript](https://github.com/googleapis/js-genai) SDK 使用，也可以
-透過 REST 呼叫。
+與 [JavaScript](https://github.com/googleapis/js-genai) SDK、REST，以及
+[Gemini API CLI](/docs/cli/) 使用。
 
 
 !!! info " "
@@ -146,7 +146,7 @@ export GEMINI_API_KEY="YOUR_API_KEY"
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
                   Model: interactions.Model("gemini-4-hydrogen"),
-                  Input: interactions.NewInteractionsInput("Explain how AI works in a few words."),
+                  Input: genai.Ptr(interactions.NewInteractionsInput("Explain how AI works in a few words.")),
               }),
           })
           if err != nil {
@@ -213,6 +213,9 @@ export GEMINI_API_KEY="YOUR_API_KEY"
       curl -fsSL https://raw.githubusercontent.com/google-gemini/gemini-api-cli/main/scripts/install.sh | bash
       gemini-api generate "Explain how AI works in a few words"
       ```
+
+      在 Windows 上安裝，或使用 Go 安裝，並依照 [Gemini API
+        CLI](/docs/cli/) 指南設定驗證。
 
 
 SDK 除了提供完整回應，也提供 `interaction.output_text` 與
@@ -317,16 +320,27 @@ SDK 除了提供完整回應，也提供 `interaction.output_text` 與
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
-                  Input: interactions.NewInteractionsInput("Write a haiku about coding."),
+                  Model:  interactions.Model("gemini-4-hydrogen"),
+                  Input:  genai.Ptr(interactions.NewInteractionsInput("Explain how AI works")),
+                  Stream: genai.Ptr(true),
               }),
           })
           if err != nil {
               log.Fatal(err)
           }
+          stream := res.InteractionSSEStreamEvent
+          defer stream.Close()
 
-          if res.Interaction.OutputText != nil {
-              fmt.Println(*res.Interaction.OutputText)
+          for stream.Next() {
+              event := stream.Value()
+              if stepDelta := event.GetDataStepDelta(); stepDelta != nil {
+                  if textDelta := stepDelta.GetDeltaText(); textDelta != nil {
+                      fmt.Print(textDelta.GetText())
+                  }
+              }
+          }
+          if err := stream.Err(); err != nil {
+              log.Fatal(err)
           }
       }
       ```
@@ -507,29 +521,33 @@ Interactions API 支援兩種多輪對話方式：
                   log.Fatal(err)
               }
 
-              res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+              // 1. First turn
+              res1, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
                   Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                      Model:  interactions.Model("gemini-4-hydrogen"),
-                      Input:  interactions.NewInteractionsInput("Explain quantum computing in simple terms."),
-                      Stream: genai.Ptr(true),
+                      Model: interactions.Model("gemini-4-hydrogen"),
+                      Input: genai.Ptr(interactions.NewInteractionsInput("I have 2 dogs in my house.")),
                   }),
               })
               if err != nil {
                   log.Fatal(err)
               }
-              stream := res.InteractionSSEStreamEvent
-              defer stream.Close()
-
-              for stream.Next() {
-                  event := stream.Value()
-                  if stepDelta := event.GetDataStepDelta(); stepDelta != nil {
-                      if textDelta := stepDelta.GetDeltaText(); textDelta != nil {
-                          fmt.Print(textDelta.GetText())
-                      }
-                  }
+              if res1.Interaction.OutputText != nil {
+                  fmt.Println("Response 1:", *res1.Interaction.OutputText)
               }
-              if err := stream.Err(); err != nil {
+
+              // 2. Second turn (passing PreviousInteractionID)
+              res2, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+                  Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+                      Model:                 interactions.Model("gemini-4-hydrogen"),
+                      Input:                 genai.Ptr(interactions.NewInteractionsInput("How many paws are in my house?")),
+                      PreviousInteractionID: res1.Interaction.ID,
+                  }),
+              })
+              if err != nil {
                   log.Fatal(err)
+              }
+              if res2.Interaction.OutputText != nil {
+                  fmt.Println("Response 2:", *res2.Interaction.OutputText)
               }
           }
           ```
@@ -723,33 +741,51 @@ Interactions API 支援兩種多輪對話方式：
                   log.Fatal(err)
               }
 
-              // 1. First turn
+              history := []interactions.Step{
+                  interactions.NewStep(interactions.UserInputStep{
+                      Content: []interactions.Content{
+                          interactions.NewContent(interactions.TextContent{
+                              Text: "I have 2 dogs in my house.",
+                          }),
+                      },
+                  }),
+              }
+
               res1, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
                   Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
                       Model: interactions.Model("gemini-4-hydrogen"),
-                      Input: interactions.NewInteractionsInput("Hi, my name is Alex."),
+                      Store: genai.Ptr(false),
+                      Input: genai.Ptr(interactions.NewInteractionsInput(history)),
                   }),
               })
               if err != nil {
                   log.Fatal(err)
               }
               if res1.Interaction.OutputText != nil {
-                  fmt.Println(*res1.Interaction.OutputText)
+                  fmt.Println("Response 1:", *res1.Interaction.OutputText)
               }
 
-              // 2. Second turn (passing PreviousInteractionID)
+              history = append(history, res1.Interaction.Steps...)
+              history = append(history, interactions.NewStep(interactions.UserInputStep{
+                  Content: []interactions.Content{
+                      interactions.NewContent(interactions.TextContent{
+                          Text: "How many paws are in my house?",
+                      }),
+                  },
+              }))
+
               res2, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
                   Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                      Model:                 interactions.Model("gemini-4-hydrogen"),
-                      Input:                 interactions.NewInteractionsInput("What's my name?"),
-                      PreviousInteractionID: res1.Interaction.ID,
+                      Model: interactions.Model("gemini-4-hydrogen"),
+                      Store: genai.Ptr(false),
+                      Input: genai.Ptr(interactions.NewInteractionsInput(history)),
                   }),
               })
               if err != nil {
                   log.Fatal(err)
               }
               if res2.Interaction.OutputText != nil {
-                  fmt.Println(*res2.Interaction.OutputText)
+                  fmt.Println("Response 2:", *res2.Interaction.OutputText)
               }
           }
           ```
@@ -969,7 +1005,7 @@ Gemini 模型原生理解圖片、音訊、影片與文件。在單一請求中�
               log.Fatal(err)
           }
 
-          imageBytes, err := os.ReadFile("path/to/organ.jpg")
+          imageBytes, err := os.ReadFile("sample.jpg")
           if err != nil {
               log.Fatal(err)
           }
@@ -978,15 +1014,19 @@ Gemini 模型原生理解圖片、音訊、影片與文件。在單一請求中�
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
                   Model: interactions.Model("gemini-4-hydrogen"),
-                  Input: interactions.NewInteractionsInput([]interactions.Content{
+                  Input: genai.Ptr(interactions.NewInteractionsInput([]interactions.Content{
                       interactions.NewContent(interactions.TextContent{
-                          Text: "What is in this image?",
+                          Text: "Compare this local image and this remote audio file.",
                       }),
                       interactions.NewContent(interactions.ImageContent{
                           Data:     genai.Ptr(base64Image),
                           MimeType: interactions.ImageContentMimeTypeImageJpeg.ToPointer(),
                       }),
-                  }),
+                      interactions.NewContent(interactions.AudioContent{
+                          URI:      genai.Ptr("https://storage.googleapis.com/generativeai-downloads/data/sample.mp3"),
+                          MimeType: interactions.AudioContentMimeTypeAudioMp3.ToPointer(),
+                      }),
+                  })),
               }),
           })
           if err != nil {
@@ -1173,8 +1213,9 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
 
       import (
           "context"
-          "fmt"
+          "encoding/base64"
           "log"
+          "os"
 
           "google.golang.org/genai"
           "google.golang.org/genai/interactions/models/interactions"
@@ -1188,60 +1229,23 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
               log.Fatal(err)
           }
 
-          weatherTool := interactions.NewTool(interactions.Function{
-              Name:        genai.Ptr("get_current_weather"),
-              Description: genai.Ptr("Gets the current weather for a given location."),
-              Parameters: map[string]any{
-                  "type": "object",
-                  "properties": map[string]any{
-                      "location": map[string]any{
-                          "type":        "string",
-                          "description": "The city and state, e.g. San Francisco, CA",
-                      },
-                  },
-                  "required": []string{"location"},
-              },
-          })
-
-          // 1. Send prompt with tool declaration
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
-                  Input: interactions.NewInteractionsInput("What is the weather like in Boston?"),
-                  Tools: []interactions.Tool{weatherTool},
+                  Model: interactions.Model("gemini-3.1-flash-image"),
+                  Input: genai.Ptr(interactions.NewInteractionsInput("Generate an image of a futuristic city skyline at sunset")),
               }),
           })
           if err != nil {
               log.Fatal(err)
           }
 
-          // 2. Check if the model requested a function call
-          for _, step := range res.Interaction.Steps {
-              if call := step.FunctionCallStep; call != nil {
-                  fmt.Printf("Function to call: %s\n", call.Name)
-                  fmt.Printf("Arguments: %v\n", call.Arguments)
-
-                  // 3. Execute your local function and send the result back
-                  finalRes, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-                      Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                          Model:                 interactions.Model("gemini-4-hydrogen"),
-                          PreviousInteractionID: res.Interaction.ID,
-                          Input: interactions.NewInteractionsInput([]interactions.Step{
-                              interactions.NewStep(interactions.FunctionResultStep{
-                                  Name:   genai.Ptr(call.Name),
-                                  CallID: call.ID,
-                                  Result: interactions.NewFunctionResultStepResultUnion(`{"temperature": "72F", "condition": "Sunny"}`),
-                              }),
-                          }),
-                      }),
-                  })
-                  if err != nil {
-                      log.Fatal(err)
-                  }
-
-                  if finalRes.Interaction.OutputText != nil {
-                      fmt.Println(*finalRes.Interaction.OutputText)
-                  }
+          if res.Interaction.OutputImage != nil && res.Interaction.OutputImage.Data != nil {
+              imageBytes, err := base64.StdEncoding.DecodeString(*res.Interaction.OutputImage.Data)
+              if err != nil {
+                  log.Fatal(err)
+              }
+              if err := os.WriteFile("generated_image.png", imageBytes, 0644); err != nil {
+                  log.Fatal(err)
               }
           }
       }
@@ -1476,13 +1480,36 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
               log.Fatal(err)
           }
 
+          recipeSchema := map[string]any{
+              "type": "object",
+              "properties": map[string]any{
+                  "recipe_name": map[string]any{
+                      "type":        "string",
+                      "description": "Name of the recipe.",
+                  },
+                  "ingredients": map[string]any{
+                      "type":        "array",
+                      "items":       map[string]any{"type": "string"},
+                      "description": "List of ingredients.",
+                  },
+                  "prep_time_minutes": map[string]any{
+                      "type":        "integer",
+                      "description": "Prep time in minutes.",
+                  },
+              },
+              "required": []string{"recipe_name", "ingredients"},
+          }
+
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
                   Model: interactions.Model("gemini-4-hydrogen"),
-                  Input: interactions.NewInteractionsInput("Who won the latest Super Bowl and what was the score?"),
-                  Tools: []interactions.Tool{
-                      interactions.NewTool(interactions.GoogleSearch{}),
-                  },
+                  Input: genai.Ptr(interactions.NewInteractionsInput("Give me a recipe for banana bread")),
+                  ResponseFormat: genai.Ptr(interactions.NewCreateModelInteractionResponseFormat(
+                      interactions.NewResponseFormat(interactions.TextResponseFormat{
+                          MimeType: interactions.TextResponseFormatMimeTypeApplicationJSON.ToPointer(),
+                          Schema:   recipeSchema,
+                      }),
+                  )),
               }),
           })
           if err != nil {
@@ -1491,30 +1518,6 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
 
           if res.Interaction.OutputText != nil {
               fmt.Println(*res.Interaction.OutputText)
-          }
-
-          // Optional: Inspect search queries and citations
-          for _, step := range res.Interaction.Steps {
-              if searchCall := step.GoogleSearchCallStep; searchCall != nil {
-                  fmt.Printf("Search queries: %v\n", searchCall.Arguments.Queries)
-              } else if modelOut := step.ModelOutputStep; modelOut != nil {
-                  for _, part := range modelOut.Content {
-                      if textPart := part.TextContent; textPart != nil {
-                          for _, annotation := range textPart.Annotations {
-                              if citation := annotation.URLCitation; citation != nil {
-                                  var title, url string
-                                  if citation.Title != nil {
-                                      title = *citation.Title
-                                  }
-                                  if citation.URL != nil {
-                                      url = *citation.URL
-                                  }
-                                  fmt.Printf("Source: %s (%s)\n", title, url)
-                              }
-                          }
-                      }
-                  }
-              }
           }
       }
       ```
@@ -1737,9 +1740,9 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
                   Model: interactions.Model("gemini-4-hydrogen"),
-                  Input: interactions.NewInteractionsInput("Calculate the 20th Fibonacci number and verify if it is prime."),
+                  Input: genai.Ptr(interactions.NewInteractionsInput("Who won the euro 2024?")),
                   Tools: []interactions.Tool{
-                      interactions.NewTool(interactions.CodeExecution{}),
+                      interactions.NewTool(interactions.GoogleSearch{}),
                   },
               }),
           })
@@ -1747,16 +1750,30 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
               log.Fatal(err)
           }
 
-          for _, step := range res.Interaction.Steps {
-              if codeCall := step.CodeExecutionCallStep; codeCall != nil {
-                  fmt.Printf("Generated Code:\n%s\n", codeCall.Arguments.Code)
-              } else if codeRes := step.CodeExecutionResultStep; codeRes != nil {
-                  fmt.Printf("Execution Output:\n%s\n", codeRes.Result)
-              }
-          }
-
           if res.Interaction.OutputText != nil {
               fmt.Println(*res.Interaction.OutputText)
+          }
+
+          // Print citations
+          for _, step := range res.Interaction.Steps {
+              if modelOut := step.ModelOutputStep; modelOut != nil {
+                  for _, part := range modelOut.Content {
+                      if textPart := part.TextContent; textPart != nil {
+                          for _, annotation := range textPart.Annotations {
+                              if citation := annotation.URLCitation; citation != nil {
+                                  var title, url string
+                                  if citation.Title != nil {
+                                      title = *citation.Title
+                                  }
+                                  if citation.URL != nil {
+                                      url = *citation.URL
+                                  }
+                                  fmt.Printf(" [%s](%s)\n", title, url)
+                              }
+                          }
+                      }
+                  }
+              }
           }
       }
       ```
@@ -1843,7 +1860,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
 
 **[程式碼執行](/docs/code-execution/)**
 
-在安全的沙箱 Borg 環境中執行 Python 程式碼。
+在安全的沙箱環境中執行 Python 程式碼。
 
 
   
@@ -2120,43 +2137,65 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
                   log.Fatal(err)
               }
 
-              // Turn 1: Create a CSV file in the sandbox
-              turn1, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+              weatherTool := interactions.NewTool(interactions.Function{
+                  Name:        genai.Ptr("get_current_temperature"),
+                  Description: genai.Ptr("Gets the current temperature for a given location."),
+                  Parameters: map[string]any{
+                      "type": "object",
+                      "properties": map[string]any{
+                          "location": map[string]any{
+                              "type":        "string",
+                              "description": "The city name, e.g. San Francisco",
+                          },
+                      },
+                      "required": []string{"location"},
+                  },
+              })
+
+              // 1. Send prompt with tool declaration
+              res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
                   Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
                       Model: interactions.Model("gemini-4-hydrogen"),
-                      Input: interactions.NewInteractionsInput("Write a Python script to save a CSV file 'sales.csv' with 5 rows of sample data."),
-                      Tools: []interactions.Tool{
-                          interactions.NewTool(interactions.CodeExecution{}),
-                      },
+                      Input: genai.Ptr(interactions.NewInteractionsInput("What is the temperature in London?")),
+                      Tools: []interactions.Tool{weatherTool},
                   }),
               })
               if err != nil {
                   log.Fatal(err)
               }
 
-              var env *interactions.CreateModelInteractionEnvironment
-              if turn1.Interaction.EnvironmentID != nil {
-                  env = genai.Ptr(interactions.NewCreateModelInteractionEnvironment(*turn1.Interaction.EnvironmentID))
-              }
+              // 2. Check if the model requested a function call
+              for _, step := range res.Interaction.Steps {
+                  if call := step.FunctionCallStep; call != nil {
+                      fmt.Printf("Called %s(%v)\n", call.Name, call.Arguments)
 
-              // Turn 2: Reuse the sandbox environment to analyze the file created in Turn 1
-              turn2, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-                  Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                      Model:                 interactions.Model("gemini-4-hydrogen"),
-                      PreviousInteractionID: turn1.Interaction.ID,
-                      Environment:           env,
-                      Input:                 interactions.NewInteractionsInput("Now read 'sales.csv' and compute the total revenue."),
-                      Tools: []interactions.Tool{
-                          interactions.NewTool(interactions.CodeExecution{}),
-                      },
-                  }),
-              })
-              if err != nil {
-                  log.Fatal(err)
-              }
+                      // 3. Execute your local function and send the result back
+                      finalRes, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+                          Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+                              Model:                 interactions.Model("gemini-4-hydrogen"),
+                              PreviousInteractionID: res.Interaction.ID,
+                              Tools:                 []interactions.Tool{weatherTool},
+                              Input: genai.Ptr(interactions.NewInteractionsInput([]interactions.Step{
+                                  interactions.NewStep(interactions.FunctionResultStep{
+                                      Name:   genai.Ptr(call.Name),
+                                      CallID: call.ID,
+                                      Result: interactions.NewFunctionResultStepResultUnion([]interactions.FunctionResultSubcontent{
+                                          interactions.NewFunctionResultSubcontent(interactions.TextContent{
+                                              Text: `{"location": "London", "temperature": "22", "unit": "celsius"}`,
+                                          }),
+                                      }),
+                                  }),
+                              })),
+                          }),
+                      })
+                      if err != nil {
+                          log.Fatal(err)
+                      }
 
-              if turn2.Interaction.OutputText != nil {
-                  fmt.Println(*turn2.Interaction.OutputText)
+                      if finalRes.Interaction.OutputText != nil {
+                          fmt.Println(*finalRes.Interaction.OutputText)
+                      }
+                  }
               }
           }
           ```
@@ -2482,37 +2521,72 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
                   log.Fatal(err)
               }
 
-              recipeSchema := map[string]any{
-                  "type": "object",
-                  "properties": map[string]any{
-                      "recipe_name":       map[string]any{"type": "string"},
-                      "prep_time_minutes": map[string]any{"type": "integer"},
-                      "ingredients": map[string]any{
-                          "type":  "array",
-                          "items": map[string]any{"type": "string"},
+              weatherTool := interactions.NewTool(interactions.Function{
+                  Name:        genai.Ptr("get_current_temperature"),
+                  Description: genai.Ptr("Gets the current temperature for a given location."),
+                  Parameters: map[string]any{
+                      "type": "object",
+                      "properties": map[string]any{
+                          "location": map[string]any{
+                              "type":        "string",
+                              "description": "The city name, e.g. San Francisco",
+                          },
                       },
+                      "required": []string{"location"},
                   },
-                  "required": []string{"recipe_name", "prep_time_minutes", "ingredients"},
+              })
+
+              history := []interactions.Step{
+                  interactions.NewStep(interactions.UserInputStep{
+                      Content: []interactions.Content{
+                          interactions.NewContent(interactions.TextContent{
+                              Text: "What is the temperature in London?",
+                          }),
+                      },
+                  }),
               }
 
               res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
                   Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
                       Model: interactions.Model("gemini-4-hydrogen"),
-                      Input: interactions.NewInteractionsInput("Give me a quick recipe for chocolate chip cookies."),
-                      ResponseFormat: genai.Ptr(interactions.NewCreateModelInteractionResponseFormat(
-                          interactions.NewResponseFormat(interactions.TextResponseFormat{
-                              MimeType: interactions.TextResponseFormatMimeTypeApplicationJSON.ToPointer(),
-                              Schema:   recipeSchema,
-                          }),
-                      )),
+                      Store: genai.Ptr(false),
+                      Input: genai.Ptr(interactions.NewInteractionsInput(history)),
+                      Tools: []interactions.Tool{weatherTool},
                   }),
               })
               if err != nil {
                   log.Fatal(err)
               }
 
-              if res.Interaction.OutputText != nil {
-                  fmt.Println(*res.Interaction.OutputText)
+              history = append(history, res.Interaction.Steps...)
+              for _, step := range res.Interaction.Steps {
+                  if call := step.FunctionCallStep; call != nil {
+                      fmt.Printf("Called %s(%v)\n", call.Name, call.Arguments)
+                      history = append(history, interactions.NewStep(interactions.FunctionResultStep{
+                          Name:   genai.Ptr(call.Name),
+                          CallID: call.ID,
+                          Result: interactions.NewFunctionResultStepResultUnion([]interactions.FunctionResultSubcontent{
+                              interactions.NewFunctionResultSubcontent(interactions.TextContent{
+                                  Text: `{"location": "London", "temperature": "22", "unit": "celsius"}`,
+                              }),
+                          }),
+                      }))
+
+                      finalRes, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+                          Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+                              Model: interactions.Model("gemini-4-hydrogen"),
+                              Store: genai.Ptr(false),
+                              Input: genai.Ptr(interactions.NewInteractionsInput(history)),
+                              Tools: []interactions.Tool{weatherTool},
+                          }),
+                      })
+                      if err != nil {
+                          log.Fatal(err)
+                      }
+                      if finalRes.Interaction.OutputText != nil {
+                          fmt.Println(*finalRes.Interaction.OutputText)
+                      }
+                  }
               }
           }
           ```
@@ -2730,38 +2804,27 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
 
       func main() {
           ctx := context.Background()
-          client, err := genai.NewClient(ctx, nil)
+          client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
           if err != nil {
               log.Fatal(err)
           }
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-              Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
-                  Input: interactions.NewInteractionsInput("Solve this logic puzzle: Three gods A, B, and C are called True, False, and Random..."),
-                  GenerationConfig: &interactions.GenerationConfig{
-                      ThinkingLevel:     interactions.ThinkingLevelHigh.ToPointer(),
-                      ThinkingSummaries: interactions.ThinkingSummariesAuto.ToPointer(),
-                  },
+              Body: operations.NewCreateInteractionRequestBody(interactions.CreateAgentInteraction{
+                  Agent:       interactions.AgentOption("antigravity-preview-09-2026"),
+                  Input:       genai.Ptr(interactions.NewInteractionsInput("Write a Python script that generates the first 20 Fibonacci numbers and saves them to fibonacci.txt. Then read the file and print its contents.")),
+                  Environment: genai.Ptr(interactions.NewCreateAgentInteractionEnvironment("remote")),
               }),
           })
           if err != nil {
               log.Fatal(err)
           }
 
-          // Print thought summaries if returned
-          for _, step := range res.Interaction.Steps {
-              if thought := step.ThoughtStep; thought != nil {
-                  for _, part := range thought.Summary {
-                      if part.TextContent != nil {
-                          fmt.Printf("Thought Summary: %s\n", part.TextContent.Text)
-                      }
-                  }
-              }
+          if res.Interaction.EnvironmentID != nil {
+              fmt.Printf("Environment: %s\n", *res.Interaction.EnvironmentID)
           }
-
           if res.Interaction.OutputText != nil {
-              fmt.Printf("Answer: %s\n", *res.Interaction.OutputText)
+              fmt.Println(*res.Interaction.OutputText)
           }
       }
       ```
@@ -2943,16 +3006,15 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
 
       func main() {
           ctx := context.Background()
-          client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
+          client, err := genai.NewClient(ctx, nil)
           if err != nil {
               log.Fatal(err)
           }
 
-          // Start a Deep Research agent in the background
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-              Body: operations.NewCreateInteractionRequestBody(interactions.CreateAgentInteraction{
-                  Agent:      interactions.AgentOption("deep-research-preview-04-2026"),
-                  Input:      interactions.NewInteractionsInput("Research the competitive landscape of solid-state EV batteries in 2026."),
+              Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+                  Model:      interactions.Model("gemini-4-hydrogen"),
+                  Input:      genai.Ptr(interactions.NewInteractionsInput("Write a detailed analysis of the impact of artificial intelligence on modern healthcare.")),
                   Background: genai.Ptr(true),
               }),
           })
@@ -2961,11 +3023,12 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
           }
 
           interaction := res.Interaction
-          fmt.Printf("Started research job: %s\n", *interaction.ID)
+          fmt.Printf("Started background task: %s\n", *interaction.ID)
+          fmt.Printf("Status: %s\n", interaction.Status)
 
           // Poll until completion
           for interaction.Status != interactions.InteractionStatusCompleted && interaction.Status != interactions.InteractionStatusFailed {
-              time.Sleep(10 * time.Second)
+              time.Sleep(5 * time.Second)
               getRes, err := client.Interactions.Get(ctx, operations.GetInteractionByIDRequest{
                   ID: *interaction.ID,
               })
@@ -2973,15 +3036,15 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
                   log.Fatal(err)
               }
               interaction = getRes.Interaction
-              fmt.Printf("Current status: %s\n", interaction.Status)
+              fmt.Printf("Status: %s\n", interaction.Status)
           }
 
           if interaction.Status == interactions.InteractionStatusCompleted {
               if interaction.OutputText != nil {
-                  fmt.Println(*interaction.OutputText)
+                  fmt.Printf("\nResult:\n%s\n", *interaction.OutputText)
               }
           } else {
-              fmt.Printf("Research failed: %v\n", interaction.Errors)
+              fmt.Printf("Failed: %v\n", interaction.Errors)
           }
       }
       ```
@@ -3084,3 +3147,5 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
     綜整。
 -   [結構化輸出](/docs/structured-output/)：JSON 結構定義、列舉與遞迴
     型別定義。
+-   [Gemini API CLI](/docs/cli/)：從 Shell 產生文字與媒體、分析檔案，以及執行受管代理，且不需要專案相依性。
+

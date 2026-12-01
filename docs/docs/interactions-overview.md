@@ -27,6 +27,8 @@ Interactions API 預設會儲存要求，讓你能使用 `previous_interaction_i
 
 *   **開始使用**：請參閱 [Interactions API 開始使用指南](/docs/get-started/)。
 
+*   **使用 CLI**：從你的終端機、shell 指令碼或程式設計代理的子行程執行 Interactions API，請使用 [Gemini API CLI](/docs/cli/)（`gemini-api`）。
+
 
 ### 功能指南 {#feature-guides}
 
@@ -420,3 +422,5 @@ Interaction 物件會依照[條款](/docs/terms/)處理。
 
 *   試試 [Interactions API 快速入門筆記本](https://colab.sandbox.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Get_started_interactions_api.ipynb)。
     *   進一步瞭解 [Gemini Deep Research 代理](/docs/deep-research/)。
+
+*   使用 [Gemini API CLI](/docs/cli/)，直接從你的 shell 呼叫 API。

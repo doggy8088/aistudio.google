@@ -362,7 +362,7 @@
           async def main():
               config = types.LiveConnectConfig(response_modalities=["AUDIO"])
               async with client.aio.live.connect(
-                  model="gemini-3.8-live-preview", config=config
+                  model="gemini-3.8-live", config=config
               ) as session:
                   await session.send_client_content(
                       turns={"parts": [{"text": "Hello! Tell me a quick fun fact."}]}
@@ -383,7 +383,7 @@
           const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
 
           const session = await ai.live.connect({
-            model: "gemini-3.8-live-preview",
+            model: "gemini-3.8-live",
             config: { responseModalities: [Modality.AUDIO] },
             callbacks: {
               onmessage: (message) => {
@@ -407,7 +407,7 @@
 
       *    **即時 WebSocket 串流**，適用於音訊與影片
       *    **自然的語音活動偵測**與打斷處理
-      *    **富有表現力的多語言語音**，具備情感化對話
+      *    **富有表現力的多語言語音**，具備主動式音訊
 
 
       [閱讀文件](/docs/live-api/)
@@ -756,7 +756,11 @@
           interaction = client.interactions.create(
               model="gemini-4-hydrogen",
               input=[
-                  {"type": "file", "file_uri": uploaded_file.uri},
+                  {
+                      "type": "document",
+                      "uri": uploaded_file.uri,
+                      "mime_type": uploaded_file.mime_type,
+                  },
                   {
                       "type": "text",
                       "text": "Trace how authentication tokens are refreshed across all services.",
@@ -776,12 +780,17 @@
 
           const uploadedFile = await ai.files.upload({
             file: "full_codebase_archive.txt",
+            config: { mimeType: "text/plain" },
           });
 
           const interaction = await ai.interactions.create({
             model: "gemini-4-hydrogen",
             input: [
-              { type: "file", fileUri: uploadedFile.uri },
+              {
+                type: "document",
+                uri: uploadedFile.uri,
+                mime_type: uploadedFile.mimeType,
+              },
               {
                 type: "text",
                 text: "Trace how authentication tokens are refreshed across all services.",

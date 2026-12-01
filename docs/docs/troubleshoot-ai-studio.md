@@ -82,6 +82,7 @@ Google Cloud 專案的成員需要特定的 Identity and Access Management（IAM
 
 | AI Studio 功能 | 所需 IAM 權限 | 其他要求 |
 | --- | --- | --- |
+| **Create project** | `resourcemanager.projects.create`（在組織層級，適用於 Google Workspace 與 Cloud Identity 帳號，包含於 `roles/resourcemanager.projectCreator`） `serviceusage.services.enable`（在新專案上，用於啟用 Generative Language API） | Google Workspace 與 Cloud Identity 帳號還須在管理主控台開啟 Google Cloud，並符合組織政策。請參閱[疑難排解專案建立權限](/docs/api-key/#project-permission)與[管理員與 Workspace 疑難排解](/docs/workspace/#admin-troubleshooting)。 |
 | **Search project**（匯入專案） | `resourcemanager.projects.get` |  |
 | **Rename project** | `resourcemanager.projects.update` |  |
 | **Verify project** | `resourcemanager.projects.get` `resourcemanager.projects.update` | 適用於免費層級專案。請參閱[專案與帳戶驗證](/docs/verification/#verify-project)。 |
@@ -94,6 +95,9 @@ Google Cloud 專案的成員需要特定的 Identity and Access Management（IAM
 | **Rate limit dashboard** | 需具備 **Usage dashboard** 權限，以及： `cloudquotas.quotas.get` |  |
 | **Spend (Billing cap)** | `billing.resourceCosts.get`（查看支出） `billing.resourcebudgets.read`（查看上限） `billing.resourcebudgets.write`（設定上限） |  |
 | **Billing dashboard** | `billing.accounts.get` |  |
+| **View logs and datasets** | `logging.buckets.list` `logging.buckets.get` `logging.logEntries.list` `logging.logs.list` `logging.views.get` `logging.views.list`（包含於 **Logs Viewer**，`roles/logging.viewer`） | 同時授予在 AI Studio 中建立與刪除資料集的權限。資料集沒有嚴格唯讀的權限組合。請參閱[日誌與資料集](/docs/logs-datasets/)。 |
+| **Export datasets** | 需具備 **View logs and datasets** 權限，以及： `logging.logEntries.download`（包含於 **Logs View Accessor**，`roles/logging.viewAccessor`） | 匯出 AI Studio 中儲存的資料集所需。 |
+| **Enable or disable logging** | `logging.logEntries.create`（包含於 **Logs Writer**，`roles/logging.logWriter`） | 在 AI Studio 中開啟或關閉 Gemini API 要求記錄所需。請參閱[資料記錄與分享](/docs/logs-policy/#shared-data)。 |
 | **Custom domains** | `roles/owner` 或 `roles/editor`，或以下全部： `roles/domains.admin` `roles/dns.admin` `roles/run.admin` `serviceusage.services.get` 與 `serviceusage.services.enable`（如果 Cloud Domains、Cloud DNS 與 Cloud Run API 尚未啟用） | 需要有效的 Cloud Billing 帳戶。請參閱 [Google AI Studio 中的自訂網域](/docs/aistudio-custom-domains/)。 |
 | **Custom domain quota increases** | `serviceusage.quotas.update` 或 `cloudquotas.quotas.update` | 需要有效的 Cloud Billing 帳戶。請參閱[申請額外網域](/docs/aistudio-custom-domains/#request-additional-domains)。 |
 
@@ -108,3 +112,4 @@ Google Cloud 專案的成員需要特定的 Identity and Access Management（IAM
 * **Supported region**：你必須位於[支援地區](/docs/available-regions/)內。
 * **Age requirements**：你的 Google 帳戶必須符合[年齡要求](/docs/troubleshoot-ai-studio/#age-requirements)（18 歲以上）。
 * **Trust & Safety**：Google Cloud 專案不得被標示為濫用。
+* **Workspace and organization policies**：對於 Google Workspace 與 Cloud Identity 帳號，管理員必須開啟 AI Studio 與 Google Cloud。組織政策也必須允許建立專案與使用 Generative Language API。請參閱[管理員與 Workspace 疑難排解](/docs/workspace/#admin-troubleshooting)。

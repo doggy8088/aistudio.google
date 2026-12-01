@@ -7,7 +7,8 @@ WebSocket 端點。新專案建議從
 
 用戶端程式庫與編輯器工具請參閱
 [SDK 參考文件](/api-reference/#sdk-references)、
-[Gemini API 程式庫](/docs/libraries/) 或
+[Gemini API 程式庫](/docs/libraries/)、
+[Gemini API CLI](/docs/cli/) 或
 [程式設計代理設定](/docs/coding-agents/)。
 
 !!! note " "

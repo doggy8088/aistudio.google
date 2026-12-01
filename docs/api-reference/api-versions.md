@@ -83,6 +83,13 @@ Interactions API 與 `generateContent`：
 優先於環境變數。
 
 
+!!! note " "
+
+      與最新版 Google GenAI SDK 不同，[Gemini API CLI](/docs/cli/)
+      （`gemini-api`）預設使用 **`v1beta`**。請以 `--api-version`
+      或 `GEMINI_API_VERSION` 覆寫。
+
+
 === "Python"
 
       ```python

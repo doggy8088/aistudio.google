@@ -33,6 +33,8 @@
 | **Tier 2** | $200 |
 | **Tier 3** | $200 |
 
+針對滾動式 10 分鐘支出限制，快取命中的輸入 token（`cached_content_token_count` 或 `total_cached_tokens`）按折扣後的快取 token 費率計入，未快取的輸入 token 與輸出 token 則按標準費率計入。相較之下，標準的每分鐘 token 數（TPM）限制會將快取輸入 token 以 1:1 的比例計入輸入 token 總數。
+
 若你觸及支出型速率限制，API 會傳回 `429 RESOURCE_EXHAUSTED` 錯誤。解決方式如下：
 
 * 稍候片刻後重試。

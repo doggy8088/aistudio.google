@@ -31,6 +31,8 @@ Gemini API 上的受管代理提供可設定的代理框架。只要一次 API �
 * **[Deep Research](/docs/deep-research/)**：自主研究代理，能規劃、執行並彙整多步驟研究任務，適用於市場分析、盡職調查與文獻回顧等情境。
 
 
+如要直接從 shell 或 CI 管線呼叫並管理 Gemini 受管代理，而不需加入 SDK 相依性，請使用 [Gemini API CLI](/docs/cli/)（`gemini-api`）。
+
 ## 安全性與最佳做法 {#security-best-practices}
 
 

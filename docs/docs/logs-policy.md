@@ -4,7 +4,7 @@
 
 ## 可分享的資料 {#shared-data}
 
-Interactions API 呼叫預設會開啟日誌記錄；對於在 2026 年 10 月 26 日當天或之後建立的專案，Generate Content API 呼叫也會預設開啟。身為專案擁有者，你可以隨時在 AI Studio 的 [Logs](https://aistudio.google.com/logs) 頁面中開啟或關閉日誌記錄。日誌是供你自行使用的，你也可以選擇將它們作為回饋分享給 Google，協助我們持續改進模型。
+Interactions API 呼叫預設會開啟日誌記錄；對於在 2026 年 10 月 26 日當天或之後建立的專案，Generate Content API 呼叫也會預設開啟。專案擁有者，或具備必要 [Cloud Logging IAM 權限](/docs/troubleshoot-ai-studio/#iam-permissions)的使用者，可以隨時在 AI Studio 的 [Logs](https://aistudio.google.com/logs) 頁面中開啟或關閉日誌記錄。日誌是供你自行使用的，你也可以選擇將它們作為回饋分享給 Google，協助我們持續改進模型。
 
 啟用日誌記錄後，你可以選擇提供下列資料用於產品改進與模型訓練，協助我們打造在各領域與使用案例中都能持續為開發者帶來價值的 AI 系統：
 

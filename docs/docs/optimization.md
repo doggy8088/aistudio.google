@@ -4,7 +4,7 @@ Gemini API 提供多種最佳化機制，協助你依工作負載的需求，在
 
 | 功能 | Standard | Flex | Priority | Batch | Caching |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **定價** | 全額價格 | 50% 折扣 | 較標準價格高 75% 至 100% | 50% 折扣 | 90% 折扣 + 按比例計算的 token 儲存費用 |
+| **定價** | 全額價格 | 50% 折扣 | 較標準價格高 75% 至 100% | 50% 折扣 | Gemini 4 享 95% 折扣，Gemini 3 與 2.5 享 90% 折扣（隱式快取無儲存費用，顯式快取按比例計算儲存費用） |
 | **延遲** | 數秒至數分鐘 | 數分鐘（目標 1–15 分鐘） | 數秒 | 最長 24 小時 | 更快的首 token 時間 |
 | **可靠性** | 高／中高 | 盡力而為（可卸載） | 高（不可卸載） | 高（以輸送量為主） | 不適用 |
 | **介面** | 同步 | 同步 | 同步 | 非同步 | 已儲存狀態 |
@@ -48,15 +48,15 @@ Gemini API 提供多種最佳化機制，協助你依工作負載的需求，在
 
 ## 上下文快取（節省輸入成本） {#caching}
 
-[上下文快取](/docs/caching/) 適用於較短的要求反覆參照大量初始上下文的情境。
+[上下文快取](/docs/caching/)可降低輸入 token 成本，適用於要求重複使用共用提示詞前綴的情境，例如工具、系統指令、文件或對話記錄。
 
-* **Implicit caching**：在 Gemini 2.5 與更新的模型上自動啟用。若你的要求命中既有快取（依據共同的提示詞前綴），系統會將節省的成本回饋給你。
+* **Implicit caching**：Gemini 2.5 與更新的模型預設啟用，無需設定呼叫，也無儲存費用。Gemini 4（`gemini-4-carbon`、`gemini-4-argon`、`gemini-4-neon` 與 `gemini-4-hydrogen`）上至少 4,096 個 token 的相符前綴可享 95% 的輸入折扣。Gemini 3（最低 4,096 個 token）與 Gemini 2.5（最低 2,048 個 token）可享 90% 折扣。請參閱[Gemini 4 的提示詞前綴工程](/docs/caching/#prompt-prefix-engineering)，瞭解前綴排序規則。
 
-* **Explicit Caching**：你可以手動建立具有特定存活時間（TTL）的快取物件。建立後，後續要求即可參照已快取的 token，避免反覆傳送相同的語料酬載。Gemini 4 模型（`gemini-4-carbon`、`gemini-4-argon`、`gemini-4-neon` 與 `gemini-4-hydrogen`）不支援明確快取。
+* **Explicit caching**：適用於 Gemini 3 與 Gemini 2.5 模型的 `generateContent`，當你需要手動建立具有自訂存活時間（TTL）的快取物件時使用。Gemini 4 模型與 Interactions API 不支援顯式快取。
 
-* **價格**：依快取 token 數量與儲存時間（TTL）計費。
+* **價格**：Gemini 4 的已快取輸入 token 享 95% 折扣，Gemini 3 與 2.5 享 90% 折扣。隱式快取無儲存費用，Gemini 3 與 2.5 的顯式快取則會依 TTL 按比例計算儲存費用。
 
-* **最適合**：具有大量系統指令的聊天機器人、對長篇影片檔案的重複分析，或針對大型文件集的查詢。
+* **最適合**：多輪代理迴圈、大型工具程式庫、靜態系統指令，以及針對長篇文件或影片的重複查詢。
 
 
 ## 透過代理處理降低影片輸入成本 {#agentic-video-processing}
