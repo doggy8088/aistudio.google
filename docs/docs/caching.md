@@ -142,10 +142,8 @@ AI 工作流程經常在每次要求中傳送相同的工具結構描述、指�
 | Gemini 3.8 Flash (`gemini-3.8-flash`) | 4,096 | 90%（所有層級） | 無 |
 | Gemini 3.6 Flash (`gemini-3.6-flash`) | 4,096 | 90%（所有層級） | 無 |
 | Gemini 3.1 Pro Preview (`gemini-3.1-pro-preview`) | 4,096 | 90%（Standard、Priority）、80%（Flex、Batch） | 無 |
-| Gemini 2.5 Flash (`gemini-2.5-flash`) | 2,048 | 90%（Standard、Priority）、80%（Flex、Batch） | 無 |
-| Gemini 2.5 Pro (`gemini-2.5-pro`) | 2,048 | 90%（Standard、Priority）、80%（Flex、Batch） | 無 |
 
-Gemini 4、Gemini 3.8 Flash 與 Gemini 3.6 Flash 在 Standard、Flex、Batch 與 Priority 層級都適用完整折扣。在 Gemini 3.1 Pro Preview、Gemini 2.5 Flash 與 Gemini 2.5 Pro 上，90% 折扣適用於 Standard 與 Priority 層級。在 Flex 與 Batch 層級上，這些模型會以 Standard 快取費率計費快取命中（Flex 與 Batch 輸入便宜 80%）。如需各層級的每百萬 token 費率，請參閱[定價](/docs/pricing/)。
+Gemini 4、Gemini 3.8 Flash 與 Gemini 3.6 Flash 在 Standard、Flex、Batch 與 Priority 層級都適用完整折扣。在 Gemini 3.1 Pro Preview 上，90% 折扣適用於 Standard 與 Priority 層級。在 Flex 與 Batch 層級上，Gemini 3.1 Pro Preview 會以 Standard 快取費率計費快取命中（Flex 與 Batch 輸入便宜 80%）。如需各層級的每百萬 token 費率，請參閱[定價](/docs/pricing/)。
 
 隱式快取是機會性的，不保證保留期間或節省成本。共用相同前綴的獨立無狀態要求（例如系統指令、工具定義與參考文件，後接不同的使用者訊息）可以在 Gemini 4 上共用同一個隱式快取項目，而無需延伸完整的先前要求。
 

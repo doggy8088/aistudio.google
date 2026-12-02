@@ -2,7 +2,7 @@
 
 請根據推理深度、回應速度與 token 價格，為您的任務挑選合適的 Gemini 模型。每個通用 Gemini 模型都能接受文字、圖片、音訊、影片與 PDF。
 
-![](https://www.gstatic.com/cloud-cms/ad47744272093d7db793ad58b8526755.png)
+![](https://www.gstatic.com/cloud-cms/6821a266ea67ae8725bd6984479b0625.png)
 
 比較 [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen/)、[Gemini 4 Neon](/docs/models/gemini-4-neon/)、[Gemini 4 Carbon](/docs/models/gemini-4-carbon/) 與 [Gemini 3.5 Flash-Lite](/docs/models/gemini-3.5-flash-lite/)，請參閱[通用模型與推理模型](/docs/choosing-a-model/#reasoning-models)。至於 [`gemini-decision-1`](/docs/decisions-api/)（路由與評分）、[Nano Banana](/docs/image-generation/)（圖片）、[Gemini Omni](/docs/omni/)（影片）與 [Gemini 3.8 Live](/docs/live-api/)（語音）等專用端點，請參閱[專用模型與媒體模型](/docs/choosing-a-model/#specialized-models)。
 
@@ -58,14 +58,13 @@ Gemini 4 Carbon、Neon 與 Hydrogen 共用一個 100 萬 tokens 的統一上下�
 
 | 模型 | 速度 | 思考層級 | 每 100 萬 tokens 價格（輸入／輸出） |
 | :--- | :--- | :--- | :--- |
-| [`gemini-4-carbon`](/docs/models/gemini-4-carbon/) | 深思熟慮 | `low`、`medium`（預設）、`high` | $2.00 / $10.00（推廣價至 11 月 30 日） |
+| [`gemini-4-carbon`](/docs/models/gemini-4-carbon/) | 深思熟慮 | `low`、`medium`（預設）、`high` | $4.00 / $20.00 |
 | [`gemini-4-neon`](/docs/models/gemini-4-neon/) | 適中 | `low`、`medium`、`high`（預設）、`xhigh` | $3.00 / $15.00 |
 | [`gemini-4-hydrogen`](/docs/models/gemini-4-hydrogen/) | 快速 | `low`、`medium`、`high`（預設）、`xhigh` | $1.50 / $7.50 |
 | [`gemini-3.5-flash-lite`](/docs/models/gemini-3.5-flash-lite/) | 最快 | `minimal`（預設）、`low`、`medium`、`high` | $0.30 / $2.50 |
 
 表格未提及的幾個細節：
 
-* **推廣定價**：Carbon 的推廣價為每 100 萬 tokens 輸入 $2.00、輸出 $10.00，有效期至 2026 年 11 月 30 日。自 2026 年 12 月 1 日起，Carbon 的價格為每 100 萬 tokens 輸入 $4.00、輸出 $20.00。Neon 沒有推廣價。
 * **AI Studio 與 API 存取權限**：Hydrogen 與 Flash-Lite 可在免費與付費 API 層級使用，在 Google AI Studio 的所有方案中皆為免費。Neon 與 Carbon 需要付費 API 層級。在 Google AI Studio 中，您也可以在 AI Pro 或 Ultra 方案上使用 Neon，在 AI Ultra 方案上使用 Carbon（參見 [Google AI 方案](/docs/google-ai-plans/)）。
 * **上下文與輸出**：Flash-Lite 擁有 100 萬 tokens 的輸入視窗與另外的 64K 輸出上限，而非統一的 100 萬視窗。
 

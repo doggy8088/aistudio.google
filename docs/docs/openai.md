@@ -97,7 +97,7 @@ Gemini 模型經過訓練，能思考複雜問題，推理能力因此大幅提�
 
 若未指定 `reasoning_effort`，Gemini 會使用模型的預設[等級或預算](/docs/thinking/#thinking-levels)。
 
-若要停用思考功能，可針對 2.5 模型將 `reasoning_effort` 設為 `"none"`。Gemini 2.5 Pro、Gemini 3 與 Gemini 4 模型無法關閉推理功能。
+若要停用思考功能，可針對 2.5 模型將 `reasoning_effort` 設為 `"none"`。Gemini 3 與 Gemini 4 模型無法關閉推理功能。
 
 
 === "Python"

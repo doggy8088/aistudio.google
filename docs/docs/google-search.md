@@ -468,8 +468,6 @@ API](/docs/google-search/?generate-content=true#counting-billed-search-queries) 
 | Gemini 3.1 Pro Preview | ✔️ |
 | Gemini 3 Pro Image Preview | ✔️ |
 | Gemini 3 Flash Preview | ✔️ |
-| Gemini 2.5 Pro | ✔️ |
-| Gemini 2.5 Flash | ✔️ |
 | Gemini 2.5 Flash-Lite | ✔️ |
 | Gemini 2.0 Flash | ✔️ |
 

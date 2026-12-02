@@ -72,7 +72,7 @@ DNS 與 SSL 設定需要 15 到 30 分鐘。DNS 變更的傳播可能需要更�
 你可以連接先前透過 Google AI Studio 在同一個 Google Cloud 專案中購買的任何網域，無論該網域是尚未指派、靜置於你的網域組合中，還是已連結到另一個 AI Studio 應用程式。
 
 1. 在目標應用程式上開啟 **Publish** 面板。
-2. 在 **Custom domains** 卡片上選取 **Use a domain I own**（若是已發布的應用程式，則在 **App URL** 旁點選 **+**，再選取 **Use a domain you own**）。
+2. 在 **Custom domains** 卡片上選取 **Use a domain bought in AI Studio**（若是已發布的應用程式，則在 **App URL** 旁點選 **+**，再選取 **Use a domain bought in AI Studio**）。
 3. 從清單中選取網域。若該網域已連結到另一個應用程式，請確認 **Move domain** 提示。
 4. 點選 **Continue**。接著點選 **Publish your app**（首次發布時）或 **Finish**（更換網域時）。
 
@@ -83,7 +83,7 @@ AI Studio 會將移轉的網域從先前的應用程式中解除連結，並將�
 如要管理已連接的自訂網域，請開啟已發布應用程式的 **Publish** 面板，點選 **App URL(s)** 下方網域旁三點圖示的 **Custom domain options** 選單：
 
 * **Manage subscription**：在 [Cloud Domains console](https://console.cloud.google.com/net-services/domains/registrations/list) 中開啟你的網域註冊資料。使用此頁面可編輯你的聯絡資訊、重新寄送驗證電子郵件、檢視 DNS 設定，或變更每年的自動續約設定。
-* **Change custom domain**：購買新網域（**Purchase a domain**）或從你的專案中選取另一個網域（**Use a domain I own**），以更換應用程式的自訂網域。AI Studio 會詢問，要保留還是取消被更換網域的訂閱。
+* **Change custom domain**：購買新網域（**Purchase a domain**）或從你的專案中選取另一個網域（**Use a domain bought in AI Studio**），以更換應用程式的自訂網域。AI Studio 會詢問，要保留還是取消被更換網域的訂閱。
 * **Remove custom domain**：解除自訂網域的連結，讓你的應用程式改用內建的 `ai.studio` 網址，接著提示你選擇網域計費的後續處理方式：
   * **Cancel domain subscription**：關閉每年的自動續約。網域在目前的 1 年期限結束前仍歸你所有，期滿後即失效且不再續約。取消訂閱不會刪除該網域的 [Cloud DNS managed zone](https://console.cloud.google.com/net-services/dns/zones)。若你不會再重複使用該網域，請在 Cloud DNS 中刪除該受管理區域，以停止每月 $0.20 的費用。
   * **Keep domain subscription**：讓每年的自動續約保持有效，並將網域保留在你的專案網域組合中，方便日後連結到另一個應用程式。
@@ -115,14 +115,14 @@ AI Studio 會將移轉的網域從先前的應用程式中解除連結，並將�
 
 | 症狀 | 原因與解決方法 |
 | :--- | :--- |
-| **Domain registration quota exceeded** | 你的專案已達到有效網域註冊上限。使用 **Use a domain I own** 重複使用現有網域，或[申請額外的網域配額](/docs/aistudio-custom-domains/#request-additional-domains)。 |
+| **Domain registration quota exceeded** | 你的專案已達到有效網域註冊上限。使用 **Use a domain bought in AI Studio** 重複使用現有網域，或[申請額外的網域配額](/docs/aistudio-custom-domains/#request-additional-domains)。 |
 | **Warning icon: email verification required** | 註冊人的電子郵件尚未驗證。開啟來自 `no-reply@squarespace.com` 的電子郵件，或點選 **Custom domain options > Manage subscription**，從 Google Cloud 控制台重新寄送。 |
 | **Failed status with `Retry` button** | 網域設定或 DNS 傳播逾時。點選網域列旁的 **Retry**。 |
 | **App asks to move to a new region** | Cloud Run 網域對應僅在支援的區域提供。確認後，你的應用程式會重新部署到支援的區域。你的 `ai.studio` 網址與自訂網域會繼續運作，但底層的 `run.app` 服務網址會變更。 |
 
 ## 限制 {#limitations}
 
-* **Domains registered outside AI Studio**：只有在同一個 Google Cloud 專案中、於 Google AI Studio 內購買的網域，才會出現在 **Use a domain I own** 之下。我們計畫在未來支援從外部註冊商轉入或連接網域。
+* **Domains registered outside AI Studio**：只有在同一個 Google Cloud 專案中、於 Google AI Studio 內購買的網域，才會出現在 **Use a domain bought in AI Studio** 之下。我們計畫在未來支援從外部註冊商轉入或連接網域。
 * **Web apps on paid projects only**：自訂網域適用於在付費 Google Cloud 專案上發布的網頁應用程式，不適用於 Android 應用程式或 Starter Tier 應用程式。
 * **Supported top-level domains and length**：搜尋結果只包含支援私人 WHOIS 保護的頂級網域。網域名稱長度上限為 63 個字元。
 * **One custom domain per app**：為應用程式連接新的自訂網域，會取代該應用程式已連結的任何自訂網域。

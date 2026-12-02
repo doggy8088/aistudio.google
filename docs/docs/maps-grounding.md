@@ -929,8 +929,6 @@
 | [Gemini 3.1 Pro Preview](/docs/models/gemini-3.1-pro-preview/) | ✔️ |
 | [Gemini 3.1 Flash-Lite](/docs/models/gemini-3.1-flash-lite/) | ✔️ |
 | [Gemini 3 Flash Preview](/docs/models/gemini-3-flash-preview/) | ✔️ |
-| [Gemini 2.5 Pro](/docs/models/gemini-2.5-pro/) | ✔️ |
-| [Gemini 2.5 Flash](/docs/models/gemini-2.5-flash/) | ✔️ |
 | [Gemini 2.5 Flash-Lite](/docs/models/gemini-2.5-flash-lite/) | ✔️ |
 
 ## 支援的工具組合 {#tool-combination}

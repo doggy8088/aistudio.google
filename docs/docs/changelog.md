@@ -2,6 +2,35 @@
 
 本頁記錄 Gemini API 的更新內容。
 
+## 2026 年 12 月 1 日 {#12-01-2026}
+
+*   **Gemini 2.5 Pro 已淘汰並自動轉向**：
+    [`gemini-2.5-pro`](/docs/models/gemini-2.5-pro/) 已
+    [淘汰](/docs/deprecations/#gemini-2.5-pro-models)。自 2026 年 12 月 1 日起，傳送至
+    `gemini-2.5-pro` 的 API 要求會自動轉向
+    [`gemini-3.8-flash`](/docs/models/gemini-3.8-flash/)，並依
+    [Gemini 3.8 Flash 費率](/docs/pricing/#gemini-3.8-flash)計費。請將模型字串更新為
+    `gemini-3.8-flash`，並查看
+    [Gemini 3.8 Flash 遷移指南](/docs/whats-new-gemini-3.8/#migrate-to-gemini-3-8-flash)，瞭解不相容的
+    API 變更。
+*   **Gemini 2.5 Flash 已淘汰並自動轉向**：
+    [`gemini-2.5-flash`](/docs/models/gemini-2.5-flash/) 已
+    [淘汰](/docs/deprecations/#gemini-2.5-flash-models)。自 2026 年 12 月 1 日起，傳送至
+    `gemini-2.5-flash` 的 API 要求會自動轉向
+    [`gemini-3.5-flash-lite`](/docs/models/gemini-3.5-flash-lite/)，並依
+    [Gemini 3.5 Flash-Lite 費率](/docs/pricing/#gemini-3.5-flash-lite)計費。請將模型字串更新為
+    `gemini-3.5-flash-lite`，並查看
+    [Gemini 3.5 Flash-Lite 遷移指南](/docs/whats-new-gemini-3.6/#migrate-to-gemini-3-5-flash-lite)，瞭解不相容的
+    API 變更。
+    [`gemini-2.5-flash-lite`](/docs/models/gemini-2.5-flash-lite/) 並未淘汰，仍可透過 API 使用。
+*   **Gemini 4 Carbon 與 Gemini 4 Argon 標準定價**：[Gemini 4 Carbon](/docs/models/gemini-4-carbon/)
+    （`gemini-4-carbon`）與 [Gemini 4 Argon](/docs/models/gemini-4-argon/)
+    （`gemini-4-argon`）的優惠定價期間已於 2026 年 11 月 30 日結束。標準付費層級費率現為每
+    100 萬個輸入 tokens $4.00、每 100 萬個輸出 tokens $20.00（含思考 token），以及每 100 萬個快取輸入
+    tokens $0.20，並有相應的批次、彈性與優先費率。請參閱
+    [Gemini 4 Carbon 定價](/docs/pricing/#gemini-4-carbon)與
+    [Gemini 4 Argon 定價](/docs/pricing/#gemini-4-argon)。
+
 ## 2026 年 11 月 19 日 {#11-19-2026}
 
 *   **Genie 4（`genie-4`）正式推出（GA）**：推出

@@ -376,8 +376,6 @@ Interaction 物件會依照[條款](/docs/terms/)處理。
 | Gemini 3.5 Flash-Lite | Model | `gemini-3.5-flash-lite` |
 | Gemini 3.1 Flash-Lite | Model | `gemini-3.1-flash-lite` |
 | Gemini 3 Flash Preview | Model | `gemini-3-flash-preview` |
-| Gemini 2.5 Pro | Model | `gemini-2.5-pro` |
-| Gemini 2.5 Flash | Model | `gemini-2.5-flash` |
 | Gemini 2.5 Flash-lite | Model | `gemini-2.5-flash-lite` |
 | Gemini 3 Pro Image | Model | `gemini-3-pro-image` |
 | Gemini 3.1 Flash Image | Model | `gemini-3.1-flash-image` |

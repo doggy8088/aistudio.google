@@ -62,12 +62,7 @@
 
 !!! note " "
 
-      `gemini-2.5-pro` 已淘汰，已無法在 Google AI Studio 中選用。透過 API 的存取僅限於過去曾實際使用過的既有使用者。自 2026 年 12 月 1 日起，所有傳送至 `gemini-2.5-pro` 的 API 要求將自動導向 [`gemini-3.8-flash`](/docs/models/gemini-3.8-flash/)，並依 [Gemini 3.8 Flash 費率](/docs/pricing/#gemini-3.8-flash) 計費。請在 2026 年 12 月 1 日之前，詳閱 [Gemini 3.8 Flash 遷移指南](/docs/whats-new-gemini-3.8/#migrate-to-gemini-3-8-flash) 中不相容的 API 變更。
-
-
-| 模型 | 發布日期 | 關閉日期 | 建議替代模型 |
-| --- | --- | --- | --- |
-| `gemini-2.5-pro` | 2025 年 6 月 17 日 | 2026 年 12 月 1 日 | `gemini-3.8-flash`（`gemini-2.5-pro` 已無法在 Google AI Studio 中選用；自 2026 年 12 月 1 日起，傳送至 `gemini-2.5-pro` 的 API 要求將自動導向 `gemini-3.8-flash`） |
+      `gemini-2.5-pro` 已淘汰，已無法在 Google AI Studio 中選用。傳送至 `gemini-2.5-pro` 的 API 要求會自動轉向替代模型 [`gemini-3.8-flash`](/docs/models/gemini-3.8-flash/)，並依 [Gemini 3.8 Flash 費率](/docs/pricing/#gemini-3.8-flash) 計費。請將模型字串更新為 `gemini-3.8-flash`，並詳閱 [Gemini 3.8 Flash 遷移指南](/docs/whats-new-gemini-3.8/#migrate-to-gemini-3-8-flash) 中不相容的 API 變更。
 
 
 ### 已淘汰模型 {#gemini-2.5-pro-deprecated-models}
@@ -75,6 +70,7 @@
 
 | 模型 | 發布日期 | 關閉日期 | 建議替代模型 |
 | --- | --- | --- | --- |
+| `gemini-2.5-pro` | 2025 年 6 月 17 日 | 2026 年 12 月 1 日 | `gemini-3.8-flash`（`gemini-2.5-pro` 已淘汰，無法再於 Google AI Studio 中選用。自 2026 年 12 月 1 日起，端點會自動將 API 要求轉向 `gemini-3.8-flash`。） |
 | `gemini-2.5-computer-use-preview-10-2025` | 2025 年 10 月 7 日 | 2026 年 7 月 28 日 | `gemini-3.8-flash` |
 | `gemini-2.5-pro-preview-03-25` | 2025 年 3 月 3 日 | 2025 年 12 月 2 日 | `gemini-3.8-flash` |
 | `gemini-2.5-pro-preview-05-06` | 2025 年 5 月 6 日 | 2025 年 12 月 2 日 | `gemini-3.8-flash` |
@@ -86,12 +82,11 @@
 
 !!! note " "
 
-      `gemini-2.5-flash` 已淘汰，已無法在 Google AI Studio 中選用。自 2026 年 12 月 1 日起，所有傳送至 `gemini-2.5-flash` 的 API 要求將自動導向 [`gemini-3.5-flash-lite`](/docs/models/gemini-3.5-flash-lite/)，並依 [Gemini 3.5 Flash-Lite 費率](/docs/pricing/#gemini-3.5-flash-lite) 計費。請在 2026 年 12 月 1 日之前，詳閱 [Gemini 3.5 Flash-Lite 遷移指南](/docs/whats-new-gemini-3.6/#migrate-to-gemini-3-5-flash-lite) 中不相容的 API 變更。2.5 系列模型的存取僅限於過去曾實際使用過的使用者。`gemini-2.5-flash-lite` 並未淘汰，在另行通知之前仍可透過 API 使用。
+      `gemini-2.5-flash` 已淘汰，已無法在 Google AI Studio 中選用。傳送至 `gemini-2.5-flash` 的 API 要求會自動轉向替代模型 [`gemini-3.5-flash-lite`](/docs/models/gemini-3.5-flash-lite/)，並依 [Gemini 3.5 Flash-Lite 費率](/docs/pricing/#gemini-3.5-flash-lite) 計費。請將模型字串更新為 `gemini-3.5-flash-lite`，並詳閱 [Gemini 3.5 Flash-Lite 遷移指南](/docs/whats-new-gemini-3.6/#migrate-to-gemini-3-5-flash-lite) 中不相容的 API 變更。存取 `gemini-2.5-flash-lite` 須先前曾使用 Gemini 2.5 模型。`gemini-2.5-flash-lite` 並未淘汰，在另行通知之前仍可透過 API 使用。
 
 
 | 模型 | 發布日期 | 關閉日期 | 建議替代模型 |
 | --- | --- | --- | --- |
-| `gemini-2.5-flash` | 2025 年 6 月 17 日 | 2026 年 12 月 1 日 | `gemini-3.5-flash-lite`（`gemini-2.5-flash` 已無法在 Google AI Studio 中選用；自 2026 年 12 月 1 日起，傳送至 `gemini-2.5-flash` 的 API 要求將自動導向 `gemini-3.5-flash-lite`） |
 | `gemini-2.5-flash-lite` | 2025 年 7 月 22 日 | 尚未公布關閉日期 |  |
 
 
@@ -100,9 +95,10 @@
 
 | 模型 | 發布日期 | 關閉日期 | 建議替代模型 |
 | --- | --- | --- | --- |
+| `gemini-2.5-flash` | 2025 年 6 月 17 日 | 2026 年 12 月 1 日 | `gemini-3.5-flash-lite`（`gemini-2.5-flash` 已淘汰，無法再於 Google AI Studio 中選用。自 2026 年 12 月 1 日起，端點會自動將 API 要求轉向 `gemini-3.5-flash-lite`。） |
 | `gemini-2.5-flash-lite-preview-09-2025` | 2025 年 9 月 25 日 | 2026 年 3 月 31 日 | `gemini-3.1-flash-lite` |
 | `gemini-2.5-flash-preview-05-20` | 2025 年 5 月 20 日 | 2025 年 11 月 18 日 | `gemini-3.6-flash` |
-| `gemini-2.5-flash-preview-09-2025` | 2025 年 9 月 25 日 | 2026 年 2 月 17 日 | `gemini-3.6-flash` |
+| `gemini-2.5-flash-preview-09-2025` | 2025 年 9 月 25 日 | 2026 年 2 月 17 日 | `gemini-3.5-flash-lite` |
 
 
 ## Gemini 2.0 模型 {#gemini-2.0-models}

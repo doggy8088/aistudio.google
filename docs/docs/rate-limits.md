@@ -140,10 +140,7 @@ Gemini Decision 1 不支援 [Batch API](/docs/batch-api/)。
     | Gemini 3.5 Flash-Lite | 10,000,000 |
     | Gemini 3.1 Flash Lite | 10,000,000 |
     | Gemini 3.1 Flash Lite Preview | 10,000,000 |
-    | Gemini 2.5 Pro | 5,000,000 |
     | Gemini 2.5 Pro TTS | 25,000 |
-    | Gemini 2.5 Flash | 3,000,000 |
-    | Gemini 2.5 Flash Preview | 3,000,000 |
     | Gemini 2.5 Flash Image Preview | 3,000,000 |
     | Gemini 2.5 Flash TTS | 100,000 |
     | Gemini 2.5 Flash Lite | 10,000,000 |
@@ -171,10 +168,7 @@ Gemini Decision 1 不支援 [Batch API](/docs/batch-api/)。
     | Gemini 3.1 Flash Lite Preview | 500,000,000 |
     | Gemini 3.8 Flash | 400,000,000 |
     | Gemini 3.6 Flash | 400,000,000 |
-    | Gemini 2.5 Pro | 500,000,000 |
     | Gemini 2.5 Pro TTS | 100,000 |
-    | Gemini 2.5 Flash | 400,000,000 |
-    | Gemini 2.5 Flash Preview | 400,000,000 |
     | Gemini 2.5 Flash Image Preview | 400,000,000 |
     | Gemini 2.5 Flash TTS | 100,000 |
     | Gemini 2.5 Flash Lite | 500,000,000 |
@@ -202,10 +196,7 @@ Gemini Decision 1 不支援 [Batch API](/docs/batch-api/)。
     | Gemini 3.1 Flash Lite Preview | 1,000,000,000 |
     | Gemini 3.8 Flash | 1,000,000,000 |
     | Gemini 3.6 Flash | 1,000,000,000 |
-    | Gemini 2.5 Pro | 1,000,000,000 |
     | Gemini 2.5 Pro TTS | 1,000,000 |
-    | Gemini 2.5 Flash | 1,000,000,000 |
-    | Gemini 2.5 Flash Preview | 1,000,000,000 |
     | Gemini 2.5 Flash Image Preview | 1,000,000,000 |
     | Gemini 2.5 Flash TTS | 4,000,000 |
     | Gemini 2.5 Flash Lite | 1,000,000,000 |

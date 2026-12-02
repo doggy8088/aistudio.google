@@ -252,12 +252,11 @@
 
 !!! note " "
 
-      `gemini-2.5-flash` 已[淘汰](/docs/deprecations/#gemini-2.5-flash-models)，且無法再於 Google AI Studio 中選取（2.5 模型的 API 存取僅限既有使用者）。自 2026 年 12 月 1 日起，所有發往 `gemini-2.5-flash` 的 API 要求都會自動路由至 [`gemini-3.5-flash-lite`](/docs/models/gemini-3.5-flash-lite/)。請在 2026 年 12 月 1 日前，將模型字串更新為 `gemini-3.5-flash-lite`，並參閱 [Gemini 3.5 Flash-Lite 移轉指南](/docs/whats-new-gemini-3.6/#migrate-to-gemini-3-5-flash-lite)。
+      `gemini-2.5-flash` 已[淘汰](/docs/deprecations/#gemini-2.5-flash-models)，且無法再於 Google AI Studio 中選取。發往 `gemini-2.5-flash` 的 API 要求會自動路由至其替代模型 [`gemini-3.5-flash-lite`](/docs/models/gemini-3.5-flash-lite/)。請將模型字串更新為 `gemini-3.5-flash-lite`，並參閱 [Gemini 3.5 Flash-Lite 移轉指南](/docs/whats-new-gemini-3.6/#migrate-to-gemini-3-5-flash-lite)。
 
 
 | 模型 | 說明 | 端點 |
 | --- | --- | --- |
-| [Gemini 2.5 Flash](/docs/models/gemini-2.5-flash/) | 我們性價比最佳的模型，適用於需要推理的低延遲、大量任務。 | `gemini-2.5-flash` |
 | [Nano Banana](/docs/models/gemini-2.5-flash-image/) | 頂尖的原生圖片生成與編輯，專為快速、創意的工作流程設計。 | `gemini-2.5-flash-image` |
 | [Gemini 2.5 Flash Live](/docs/models/gemini-2.5-flash-native-audio-preview-12-2025/) | 專為即時對話代理最佳化，具備低於一秒的原生音訊串流。 | `gemini-2.5-flash-native-audio-preview-12-2025` |
 | [Gemini 2.5 Flash TTS](/docs/models/gemini-2.5-flash-preview-tts/) | 可控制的文字轉語音音訊生成，能精細掌控風格與節奏。 | `gemini-2.5-flash-preview-tts` |
@@ -281,12 +280,11 @@
 
 !!! note " "
 
-      `gemini-2.5-pro` 已[淘汰](/docs/deprecations/#gemini-2.5-pro-models)，且無法再於 Google AI Studio 中選取（2.5 模型的 API 存取僅限既有使用者）。自 2026 年 12 月 1 日起，所有發往 `gemini-2.5-pro` 的 API 要求都會自動路由至 [`gemini-3.8-flash`](/docs/models/gemini-3.8-flash/)。請在 2026 年 12 月 1 日前，將模型字串更新為 `gemini-3.8-flash`，並參閱 [Gemini 3.8 Flash 移轉指南](/docs/whats-new-gemini-3.8/#migrate-to-gemini-3-8-flash)。
+      `gemini-2.5-pro` 已[淘汰](/docs/deprecations/#gemini-2.5-pro-models)，且無法再於 Google AI Studio 中選取。發往 `gemini-2.5-pro` 的 API 要求會自動路由至其替代模型 [`gemini-3.8-flash`](/docs/models/gemini-3.8-flash/)。請將模型字串更新為 `gemini-3.8-flash`，並參閱 [Gemini 3.8 Flash 移轉指南](/docs/whats-new-gemini-3.8/#migrate-to-gemini-3-8-flash)。
 
 
 | 模型 | 說明 | 端點 |
 | --- | --- | --- |
-| [Gemini 2.5 Pro](/docs/models/gemini-2.5-pro/) | 我們最先進的模型，適用於複雜任務，具備 2.5 系列的深度推理與程式設計能力。 | `gemini-2.5-pro` |
 | [Gemini 2.5 Pro TTS](/docs/models/gemini-2.5-pro-preview-tts/) | 高擬真語音合成，專為 Podcast 與有聲書等結構化工作流程的品質最佳化。 | `gemini-2.5-pro-preview-tts` |
 
 

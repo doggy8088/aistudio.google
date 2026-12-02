@@ -26,7 +26,7 @@
 
 ## 定價 {#pricing}
 
-文字輸入與輸出的定價與 [Gemini 2.5 Flash](/docs/pricing/#gemini-2.5-flash) 相同。
+文字輸出定價為每 100 萬 token $2.50（Batch 與 Flex 為每 100 萬 token $1.25，Priority 為每 100 萬 token $4.50）。
 
 
 === "標準"

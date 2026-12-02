@@ -112,8 +112,6 @@ Order: A burger and a drink.
 }
 ```
 
-*(gemini-2.5-flash)*
-
 模型雖然照著提示詞完成了任務，但用自然語言寫出指令有時並不容易，而且會留下許多讓模型自行解讀的空間。例如，餐廳的菜單可能包含很多品項。若想縮小 JSON 回應的體積，你大概會希望省略沒有被點到的品項。這時，你可以提供一個範例和一段回應前綴，讓模型接著補完：
 
 **提示詞**：
@@ -141,8 +139,6 @@ Output:
   "fries": 1
 }
 ```
-
-*(gemini-2.5-flash)*
 
 請注意，輸出中排除了「cheeseburger」，因為它不在這筆訂單裡。
 
@@ -172,8 +168,6 @@ computers are still largely experimental and impractical.
 Exploiting quantum mechanical phenomena, quantum computers can perform calculations exponentially faster than traditional computers for potential applications like cybersecurity and meteorology, although they are currently largely experimental and impractical.
 ```
 
-*(gemini-2.5-flash)*
-
 ### 回應格式 {#response-format}
 
 你可以透過指令指定回應的格式。例如，你可以要求回應採用表格、項目符號清單、電梯簡報、關鍵字、句子或段落等形式。以下系統指令要求模型以較口語、親切的方式回應：
@@ -189,8 +183,6 @@ All questions should be answered comprehensively with details, unless the user r
 ```none
 What is a smart way to make a business that sells DVD's in 2026?
 ```
-
-*(gemini-2.5-flash)*
 
 #### 運用補完策略設定回應格式 {#format-responses-with-the-completion-strategy}
 
@@ -216,8 +208,6 @@ II. Appearance and Identification
 .....
 ```
 
-*(gemini-2.5-flash)*
-
 這個提示詞並未指定大綱的格式，模型便自行選了一種格式。若想讓模型以特定格式回傳大綱，你可以加入代表大綱開頭的文字，讓模型依照你起頭的模式接著補完。
 
 **提示詞**：
@@ -241,8 +231,6 @@ I. Introduction
 * Thesis Statement: State the main point of the essay, focusing on the remarkable adaptations, behaviors, and ecological significance that make hummingbirds extraordinary.
 .....
 ```
-
-*(gemini-2.5-flash)*
 
 ## 零範例與少範例提示詞 {#few-shot}
 
@@ -272,8 +260,6 @@ Explanation1 is the better explanation because it provides more detail on the
 process, including how ice crystals combine and grow into snowflakes as they
 fall through the atmosphere.
 ```
-
-*(gemini-2.5-flash)*
 
 如果你的使用情境需要模型給出簡潔的回應，你可以在提示詞中加入偏好簡潔回應的範例。
 
@@ -314,8 +300,6 @@ Answer:
 Answer: Explanation2
 ```
 
-*(gemini-2.5-flash)*
-
 ### 範例的最佳數量 {#number-examples}
 
 像 Gemini 這類模型通常用少量範例就能掌握模式，不過你可能需要實驗在提示詞中提供多少範例，才能得到最佳結果。另一方面，如果範例太多，模型可能會開始[過度擬合](https://developers.google.com/machine-learning/glossary#overfitting)範例所對應的回應。
@@ -351,8 +335,6 @@ A yellow blinking light on your Google Wifi router usually indicates a problem
     - Plug your Google Wifi router back in and wait for it to fully boot up.
 .....
 ```
-
-*(gemini-2.5-flash)*
 
 這段回應看起來像是一般性的疑難排解資訊，並未針對這台路由器或 LED 指示燈的狀態。
 
@@ -391,8 +373,6 @@ Critical failure. Factory reset the router. If the light stays red, contact Wifi
 ```none
 Check that the Ethernet cable is connected to both your router and your modem and both devices are turned on. You might need to unplug and plug in each device again.
 ```
-
-*(gemini-2.5-flash)*
 
 ## 將提示詞拆解為組成部分 {#prompt-components}
 
@@ -482,8 +462,6 @@ The Odyssey belongs to the category of **mythology**.
     .....
 ```
 
-*(gemini-2.5-flash)*
-
 ```
 The response is correct, but the model didn't stay within the bounds of the
 options. You also want to model to just respond with one of the options instead
@@ -508,8 +486,6 @@ Multiple choice problem: Which of the following options describes the book The O
 ```none
 The correct answer is **mythology**.
 ```
-
-*(gemini-2.5-flash)*
 
 1.  **變更提示詞內容的順序**：提示詞中內容的順序有時會影響回應。試著調整內容順序，看看回應會如何變化。
 
@@ -602,7 +578,7 @@ Gemini 的[程式碼執行工具](/docs/code-execution/)讓模型能夠產生並
 
 ### 強化推理與規劃 {#enhancing-reasoning-and-planning}
 
-Gemini 2.5 與 3 系列模型會自動產生內部的「思考」文字，以提升推理效能。因此，一般而言，不需要讓模型在回傳的回應本身中列出大綱、規劃或詳述推理步驟。對於需要大量推理的問題，像「Think very hard before answering」這類簡單要求可以提升效能，不過代價是會多消耗思考 tokens。
+Gemini 3 與 4 系列模型會自動產生內部的「思考」文字，以提升推理效能。因此，一般而言，不需要讓模型在回傳的回應本身中列出大綱、規劃或詳述推理步驟。對於需要大量推理的問題，像「Think very hard before answering」這類簡單要求可以提升效能，不過代價是會多消耗思考 tokens。
 
 詳情請參閱 [Gemini 思考](/docs/thinking/)文件。
 

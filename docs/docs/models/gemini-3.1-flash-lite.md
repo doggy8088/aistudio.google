@@ -90,15 +90,13 @@ Gemini 3.1 Flash-Lite 最擅長大規模處理直接明瞭的任務。以下是�
   client = genai.Client()
   text = "Hey, are you down to grab some pizza later? I'm starving!"
 
-  response = client.models.generate_content(
+  interaction = client.interactions.create(
       model="gemini-3.1-flash-lite",
-      config={
-          "system_instruction": "Only output the translated text"
-      },
-      contents=f"Translate the following text to German: {text}"
+      system_instruction="Only output the translated text",
+      input=f"Translate the following text to German: {text}"
   )
 
-  print(response.text)
+  print(interaction.output_text)
   ```
 
 * **轉錄**：處理錄音、語音筆記或任何音訊內容，取得文字轉錄稿，無需另外架設語音轉文字管線。它支援多模態輸入，因此你可以直接傳入音訊檔案進行轉錄：
@@ -112,12 +110,19 @@ Gemini 3.1 Flash-Lite 最擅長大規模處理直接明瞭的任務。以下是�
 
   prompt = 'Generate a transcript of the audio.'
 
-  response = client.models.generate_content(
-    model="gemini-3.1-flash-lite",
-    contents=[prompt, uploaded_file]
+  interaction = client.interactions.create(
+      model="gemini-3.1-flash-lite",
+      input=[
+          {"type": "text", "text": prompt},
+          {
+              "type": "audio",
+              "uri": uploaded_file.uri,
+              "mime_type": uploaded_file.mime_type
+          }
+      ]
   )
 
-  print(response.text)
+  print(interaction.output_text)
   ```
 
 * **輕量代理任務與資料擷取**：實體擷取、分類與輕量資料處理管線，並支援
@@ -138,23 +143,24 @@ Gemini 3.1 Flash-Lite 最擅長大規模處理直接明瞭的任務。以下是�
       sentiment_score: int = Field(description="1 to 5 (1=worst, 5=best)")
       is_return_risk: bool = Field(description="True if the user mentions returning the item")
 
-  response = client.models.generate_content(
+  interaction = client.interactions.create(
       model="gemini-3.1-flash-lite",
-      contents=[prompt, input_text],
-      config={
-          "response_mime_type": "application/json",
-          "response_json_schema": ReviewAnalysis.model_json_schema(),
+      input=f"{prompt}\n\n{input_text}",
+      response_format={
+          "type": "text",
+          "mime_type": "application/json",
+          "schema": ReviewAnalysis.model_json_schema()
       },
   )
 
-  print(response.text)
+  print(interaction.output_text)
   ```
 
 * **文件處理與摘要**：解析 PDF 並回傳精簡摘要，例如用於建置文件處理管線，或快速分類處理傳入的檔案：
 
   ```python
   from google import genai
-  from google.genai import types
+  import base64
   import httpx
 
   client = genai.Client()
@@ -163,18 +169,19 @@ Gemini 3.1 Flash-Lite 最擅長大規模處理直接明瞭的任務。以下是�
   doc_data = httpx.get(doc_url).content
 
   prompt = "Summarize this document"
-  response = client.models.generate_content(
+  interaction = client.interactions.create(
       model="gemini-3.1-flash-lite",
-      contents=[
-          types.Part.from_bytes(
-              data=doc_data,
-              mime_type='application/pdf',
-          ),
-          prompt
+      input=[
+          {
+              "type": "document",
+              "data": base64.b64encode(doc_data).decode("utf-8"),
+              "mime_type": "application/pdf"
+          },
+          {"type": "text", "text": prompt}
       ]
   )
 
-  print(response.text)
+  print(interaction.output_text)
   ```
 
 * **模型路由**：使用低延遲、低成本的模型作為分類器，依任務複雜度將查詢路由至適當的模型。這是正式環境中真實存在的模式：開放原始碼的 [Gemini CLI](https://geminicli.com/docs/core/#model-fallback) 即使用 Flash-Lite 分類任務複雜度，並據此路由至 Flash 或 Pro。
@@ -220,34 +227,34 @@ Gemini 3.1 Flash-Lite 最擅長大規模處理直接明瞭的任務。以下是�
     "required": ["reasoning", "model_choice"]
   }
 
-  response = client.models.generate_content(
+  interaction = client.interactions.create(
       model="gemini-3.1-flash-lite",
-      contents=user_input,
-      config={
-          "system_instruction": CLASSIFIER_SYSTEM_PROMPT,
-          "response_mime_type": "application/json",
-          "response_json_schema": response_schema
+      system_instruction=CLASSIFIER_SYSTEM_PROMPT,
+      input=user_input,
+      response_format={
+          "type": "text",
+          "mime_type": "application/json",
+          "schema": response_schema
       },
   )
 
-  print(response.text)
+  print(interaction.output_text)
   ```
 
 * **思考**：對於能受惠於逐步推理的任務，可設定思考，讓模型在產生最終輸出之前投入額外運算進行內部推理，以獲得更好的準確度：
 
   ```python
   from google import genai
-  from google.genai import types
 
   client = genai.Client()
 
-  response = client.models.generate_content(
+  interaction = client.interactions.create(
       model="gemini-3.1-flash-lite",
-      contents="How does AI work?",
-      config=types.GenerateContentConfig(
-          thinking_config=types.ThinkingConfig(thinking_level="high")
-      ),
+      input="How does AI work?",
+      generation_config={
+          "thinking_level": "high"
+      },
   )
 
-  print(response.text)
+  print(interaction.output_text)
   ```

@@ -923,8 +923,8 @@ Gemini 3.x 模型是推理模型，這會改變您撰寫提示詞的方式。
 ## 限制 {#limitations}
 
 *   Gemini 3.x 不支援圖片分割。若有分割
-    工作負載，請繼續使用已關閉思考功能的 Gemini 2.5 Flash，或
-    [Gemini Robotics-ER 1.6](/docs/robotics-overview/)。
+    工作負載，請使用 [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen/) 或
+    [Gemini Robotics ER 2](/docs/robotics-overview/)。
 
 ## 常見問題 {#faq}
 
