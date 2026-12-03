@@ -68,7 +68,7 @@
   *   *價格（1M）* **$0.30 / $2.50**
   *   *速度* **Fastest**
   *   *上下文* **1M 輸入 tokens**
-  *   *最大輸出* **64Ktokens**
+  *   *最大輸出* **64K tokens**
   *   *思考* **`minimal`（預設）、`low`、`medium`、`high`**
 
   
@@ -133,7 +133,7 @@
 
   
 
-**圖片**
+**圖片（Nano Banana）**
 
 對話式圖片生成、多輪編輯、角色一致性，以及最高 4K 的精準文字渲染。
 
@@ -155,7 +155,7 @@
 
 *   *影片生成與編輯* **[`gemini-omni-1.2-flash`](/docs/models/gemini-omni-flash/)**
   *   *影片理解* **[`gemini-4-carbon`](/docs/models/gemini-4-carbon/)、[`gemini-4-neon`](/docs/models/gemini-4-neon/)、[`gemini-4-hydrogen`](/docs/models/gemini-4-hydrogen/)**
-  *   *即時影片串流* **[`gemini-3.8-live`](/docs/models/gemini-3.8-live/)**
+  *   *即時影片串流* **[`gemini-4-live`](/docs/models/gemini-4-live/)**
 
   
 
@@ -169,7 +169,8 @@
 
 次秒級的雙向語音代理、支援 130 種語言的生動文字轉語音，以及附說話者標記的轉錄。
 
-*   *即時語音代理* **[`gemini-3.8-live`](/docs/models/gemini-3.8-live/)**
+*   *即時語音代理* **[`gemini-4-live`](/docs/models/gemini-4-live/)**
+  *   *即時語音翻譯* **[`gemini-4-live-translate`](/docs/models/gemini-4-live-translate/)**
   *   *Studio 文字轉語音* **[`gemini-3.8-flash-tts`](/docs/models/gemini-3.8-flash-tts/)**
   *   *語音轉文字* **[`gemini-3.5-transcribe`](/docs/models/gemini-3.5-transcribe/)**
 

@@ -1,5 +1,13 @@
 # Gemini 3.5 Live translate
 
+
+!!! note " "
+
+      [Gemini 4 Live Translate](/docs/models/gemini-4-live-translate/)
+      (`gemini-4-live-translate`) 現已推出，初始等待時間約縮短一半、提供超過 2,000 種可選預設語音，並改善了回音處理。請參閱
+      [移轉指南](/docs/models/gemini-4-live-translate/#migrating).
+
+
 Gemini 3.5 Live Translate 是我們的低延遲音訊轉音訊模型，針對口語對話的即時翻譯最佳化。它能實現流暢的雙向翻譯，準確度高且語音輸出自然。
 
 [在 Google AI Studio 中試用](https://aistudio.google.com/live?model=gemini-3.5-live-translate-preview)

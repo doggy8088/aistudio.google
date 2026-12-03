@@ -89,8 +89,7 @@ RESPOND IN {OUTPUT_LANGUAGE}. YOU MUST RESPOND UNMISTAKABLY IN {OUTPUT_LANGUAGE}
 
 ## 重新取樣 {#resampling}
 
-請確保您的用戶端應用程式在傳輸前，將麥克風輸入（通常為 44.1kHz 或
-48kHz）重新取樣為 16kHz。
+請將寬頻麥克風輸入（通常為 44.1kHz 或 48kHz）重新取樣為 16kHz（`audio/pcm;rate=16000`）後再傳送。對於 8kHz 電話串流（`audio/pcm;rate=8000`），[`gemini-4-live`](/docs/models/gemini-4-live/) 採用升級版語音活動偵測（VAD），針對嘈雜的電話線路、「yes」和「no」這類簡短回覆，以及插話進行了調校。
 
 ## 工作階段管理 {#session-management}
 
@@ -298,6 +297,6 @@ Live API 本身即為多模態。它會以原始音訊 token 的形式保留對�
 
 啟用主動音訊模式時，Live API 聆聽的整個期間都會收取輸入 tokens 費用，而輸出 tokens 僅在 API 回應時才收費。
 
-*   **Gemini 3.8 與 3.1 注意事項**：`gemini-3.8-live` 與 `gemini-3.8-live-extended-thinking` 支援主動音訊模式。`gemini-3.1-flash-live-preview` 不支援；使用該模型時，僅在主動串流輸入時才會收取音訊費用。
+*   **Gemini 4、3.8 與 3.1 注意事項**：主動音訊模式支援 `gemini-4-live`、`gemini-3.8-live` 與 `gemini-3.8-live-extended-thinking`。`gemini-3.1-flash-live-preview` 不支援；使用該模型時，僅在主動串流輸入時才會收取音訊費用。
 
 詳細定價資訊請參閱 [Gemini API 定價頁面](/docs/pricing/)。

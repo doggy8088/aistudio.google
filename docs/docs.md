@@ -362,7 +362,7 @@
           async def main():
               config = types.LiveConnectConfig(response_modalities=["AUDIO"])
               async with client.aio.live.connect(
-                  model="gemini-3.8-live", config=config
+                  model="gemini-4-live", config=config
               ) as session:
                   await session.send_client_content(
                       turns={"parts": [{"text": "Hello! Tell me a quick fun fact."}]}
@@ -383,7 +383,7 @@
           const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
 
           const session = await ai.live.connect({
-            model: "gemini-3.8-live",
+            model: "gemini-4-live",
             config: { responseModalities: [Modality.AUDIO] },
             callbacks: {
               onmessage: (message) => {

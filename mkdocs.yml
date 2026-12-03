@@ -513,6 +513,8 @@ nav:
   - case-studies/wolffun-game.md
   - case-studies/wolfgames.md
   - Models:
+      - docs/models/gemini-4-live.md
+      - docs/models/gemini-4-live-translate.md
       - docs/models/gemini-4-neon.md
       - docs/models/genie-4.md
   - docs/choosing-a-model.md

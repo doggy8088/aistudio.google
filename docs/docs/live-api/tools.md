@@ -5,13 +5,13 @@
 ## 支援工具總覽 {#tools-overview}
 
 
-| 工具 | Gemini 3.8 Live | Gemini 3.8 Live Extended Thinking | Gemini 3.1 Flash Live Preview | Gemini 2.5 Flash Live Preview |
-| --- | --- | --- | --- | --- |
-| **搜尋** | 支援 | 支援 | 支援 | 支援 |
-| **函式呼叫** | 支援（同步與[非同步](/docs/live-api/tools/#async-function-calling)） | 支援（[僅非同步](/docs/live-api/tools/#async-function-calling)） | 支援（僅同步） | 支援（同步與[非同步](/docs/live-api/tools/#async-function-calling)） |
-| **Google Maps** | 不支援 | 不支援 | 不支援 | 不支援 |
-| **程式碼執行** | 不支援 | 不支援 | 不支援 | 不支援 |
-| **URL 上下文** | 不支援 | 不支援 | 不支援 | 不支援 |
+| 工具 | Gemini 4 Live | Gemini 3.8 Live | Gemini 3.8 Live Extended Thinking | Gemini 3.1 Flash Live Preview | Gemini 2.5 Flash Live Preview |
+| --- | --- | --- | --- | --- | --- |
+| **搜尋** | 支援 | 支援 | 支援 | 支援 | 支援 |
+| **函式呼叫** | 支援（在預設／MINIMAL 模式下為同步與[非同步](/docs/live-api/tools/#async-function-calling)；在 LOW／MEDIUM／HIGH 模式下[僅非同步](/docs/live-api/tools/#async-function-calling)） | 支援（同步與[非同步](/docs/live-api/tools/#async-function-calling)） | 支援（[僅非同步](/docs/live-api/tools/#async-function-calling)） | 支援（僅同步） | 支援（同步與[非同步](/docs/live-api/tools/#async-function-calling)） |
+| **Google Maps** | 不支援 | 不支援 | 不支援 | 不支援 | 不支援 |
+| **程式碼執行** | 不支援 | 不支援 | 不支援 | 不支援 | 不支援 |
+| **URL 上下文** | 不支援 | 不支援 | 不支援 | 不支援 | 不支援 |
 
 
 ## 函式呼叫 {#function-calling}
@@ -38,7 +38,7 @@ Live API 支援函式呼叫，與一般內容生成要求相同。函式呼叫�
 
       client = genai.Client(http_options={"api_version": "v1beta"})
 
-      model = "gemini-3.8-live"
+      model = "gemini-4-live"
 
       # Simple function definitions
       turn_on_the_lights = {"name": "turn_on_the_lights"}
@@ -88,7 +88,7 @@ Live API 支援函式呼叫，與一般內容生成要求相同。函式呼叫�
       const { WaveFile } = pkg;
 
       const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-      const model = 'gemini-3.8-live';
+      const model = 'gemini-4-live';
 
       // Simple function definitions
       const turn_on_the_lights = { name: "turn_on_the_lights" } // , description: '...', parameters: { ... }
@@ -209,23 +209,26 @@ Live API 支援函式呼叫，與一般內容生成要求相同。函式呼叫�
 
 ## 非同步函式呼叫 {#async-function-calling}
 
-函式呼叫預設會依序執行，也就是說，在每個函式呼叫的結果出爐前，執行都會暫停。這確保了循序處理，但也意味著在函式執行期間，你無法繼續與模型互動。
+在 [`gemini-4-live`](/docs/models/gemini-4-live/) 與 [`gemini-3.8-live`](/docs/models/gemini-3.8-live/) 上，函式呼叫預設會以非同步方式執行（`NON_BLOCKING`），讓你在函式執行期間仍可繼續與模型互動。若要在工具結果返回前暫停互動，請明確將 `behavior` 設為 `BLOCKING`（在 `gemini-4-live` 的預設／`MINIMAL` 思考模式，以及 `gemini-3.8-live` 上支援）。
 
 
 !!! note " "
 
-       `gemini-3.8-live` 支援非同步函式呼叫，`gemini-3.8-live-extended-thinking` 則要求使用非同步函式呼叫。`gemini-3.1-flash-live-preview` 不支援；在該模型上，執行會暫停，直到你送出工具回應為止。
+       當 `gemini-4-live` 的 `thinking_level` 為 `LOW`、`MEDIUM` 或 `HIGH` 時，僅允許 `NON_BLOCKING` 函式宣告，且不支援函式回應排程（`SILENT`、`WHEN_IDLE`、`INTERRUPT`）。`gemini-3.8-live-extended-thinking` 同樣要求使用非同步呼叫。舊版 `gemini-3.1-flash-live-preview` 不支援非同步呼叫，在你送出工具回應之前，執行一律會暫停。
 
 
-如果你不想阻斷對話，可以指示模型以非同步方式執行函式。為此，你必須先在函式定義中加入 `behavior`：
+你可以針對每個函式宣告明確設定 `behavior`：
 
 
 === "Python"
 
       ```python
-      # Non-blocking function definitions
-      turn_on_the_lights = {"name": "turn_on_the_lights", "behavior": "NON_BLOCKING"} # turn_on_the_lights will run asynchronously
-      turn_off_the_lights = {"name": "turn_off_the_lights"} # turn_off_the_lights will still pause all interactions with the model
+      # Non-blocking function definition (default on gemini-4-live and gemini-3.8-live)
+      turn_on_the_lights = {"name": "turn_on_the_lights", "behavior": "NON_BLOCKING"}
+
+      # Blocking function definition (pauses interaction until tool response;
+      # supported in default/MINIMAL mode on gemini-4-live and on gemini-3.8-live)
+      turn_off_the_lights = {"name": "turn_off_the_lights", "behavior": "BLOCKING"}
       ```
 
 === "JavaScript"
@@ -233,17 +236,18 @@ Live API 支援函式呼叫，與一般內容生成要求相同。函式呼叫�
       ```javascript
       import { GoogleGenAI, Modality, Behavior } from '@google/genai';
 
-      // Non-blocking function definitions
-      const turn_on_the_lights = {name: "turn_on_the_lights", behavior: Behavior.NON_BLOCKING}
+      // Non-blocking function definition (default on gemini-4-live and gemini-3.8-live)
+      const turn_on_the_lights = { name: "turn_on_the_lights", behavior: Behavior.NON_BLOCKING };
 
-      // Blocking function definitions
-      const turn_off_the_lights = {name: "turn_off_the_lights"}
+      // Blocking function definition (pauses interaction until tool response;
+      // supported in default/MINIMAL mode on gemini-4-live and on gemini-3.8-live)
+      const turn_off_the_lights = { name: "turn_off_the_lights", behavior: Behavior.BLOCKING };
 
-      const tools = [{ functionDeclarations: [turn_on_the_lights, turn_off_the_lights] }]
+      const tools = [{ functionDeclarations: [turn_on_the_lights, turn_off_the_lights] }];
       ```
 
 
-`NON-BLOCKING` 可確保函式以非同步方式執行，同時你能繼續與模型互動。
+`NON_BLOCKING` 可確保函式以非同步方式執行，同時你能繼續與模型互動。
 
 接著，你需要告訴模型在收到 `FunctionResponse` 時該如何應對，做法是透過 `scheduling` 參數。它可以：
 
@@ -300,7 +304,7 @@ Live API 支援函式呼叫，與一般內容生成要求相同。函式呼叫�
 
       client = genai.Client(http_options={"api_version": "v1beta"})
 
-      model = "gemini-3.8-live"
+      model = "gemini-4-live"
 
       tools = [{'google_search': {}}]
       config = {"response_modalities": ["AUDIO"], "tools": tools}
@@ -345,7 +349,7 @@ Live API 支援函式呼叫，與一般內容生成要求相同。函式呼叫�
       const { WaveFile } = pkg;
 
       const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-      const model = 'gemini-3.8-live';
+      const model = 'gemini-4-live';
 
       const tools = [{ googleSearch: {} }]
       const config = {

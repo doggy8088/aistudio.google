@@ -66,6 +66,34 @@ Tier 2 與 Tier 3 的資格，取決於與你專案連結的計費帳戶在 Goog
 
 所列速率限制不保證實際容量，實際容量可能有所差異。
 
+### Gemini 4 Live 速率限制 {#gemini-4-live}
+
+以下標準互動式速率限制適用於 [Gemini Live API](/docs/live-api/) 上的
+[`gemini-4-live`](/docs/models/gemini-4-live/)：
+
+
+| 使用層級 | 每分鐘要求數（RPM） | 每分鐘 token 數（TPM） | 每日要求數（RPD） |
+| --- | --- | --- | --- |
+| Free | Not set | 65,000 | Not set |
+| Tier 1 | Not set | 250,000 | Not set |
+| Tier 2 | Not set | 600,000 | Not set |
+| Tier 3 | Not set | 15,000,000 | Not set |
+
+
+### Gemini 4 Live Translate 速率限制 {#gemini-4-live-translate}
+
+以下標準互動式速率限制適用於 [Gemini Live API](/docs/live-api/live-translate/) 上的
+[`gemini-4-live-translate`](/docs/models/gemini-4-live-translate/)：
+
+
+| 使用層級 | 每分鐘要求數（RPM） | 每分鐘 token 數（TPM） | 每日要求數（RPD） |
+| --- | --- | --- | --- |
+| Free | Not set | 20,000 | Not set |
+| Tier 1 | Not set | 100,000 | Not set |
+| Tier 2 | Not set | 1,000,000 | Not set |
+| Tier 3 | Not set | 5,000,000 | Not set |
+
+
 ### Gemini Omni Flash 速率限制 {#gemini-omni-flash-rate-limits}
 
 以下標準互動式速率限制適用於 [`gemini-omni-1.2-flash`](/docs/models/gemini-omni-flash/)：

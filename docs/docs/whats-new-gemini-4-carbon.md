@@ -2,7 +2,7 @@
 
 Gemini 4 Carbon（`gemini-4-carbon`）是我們最強大的推理模型，專為在複雜軟體工程、多模態知識工作、科學推理與網路安全防禦等領域中，進行持續的代理式工作流程而打造。在困難問題上，Carbon 會花費更多思考 token 來探索假設、驗證其工作成果，並在回應前檢查邊界案例。
 
-Gemini 4 Carbon 可在 Gemini API 的付費層級與 Google AI Studio 中使用。與 [Gemini 4 Argon](/docs/whats-new-gemini-4-argon/) 相同，它支援統一的 1Mtokens上下文視窗、最長可達 1Mtokens的長解碼，以及可調整的思考層級（`low`、`medium`、`high`），且每 token 價格相同。
+Gemini 4 Carbon 可在 Gemini API 的付費層級與 Google AI Studio 中使用。它支援統一的 1Mtokens上下文視窗、最長可達 1Mtokens的長解碼，以及可調整的思考層級（`low`、`medium`、`high`）。
 
 
   
@@ -380,11 +380,11 @@ Gemini Managed Agents 中的 [Antigravity 代理](/docs/antigravity-agent/)支�
 
 ### 從 Gemini 4 Argon 遷移 {#migrate-from-gemini-4-argon}
 
-如果您已在執行 `gemini-4-argon`，升級至 `gemini-4-carbon` 不需要變更請求結構描述：
+Gemini 4 Argon（`gemini-4-argon`）已[淘汰](/docs/deprecations/#gemini-4-models)。自 2026 年 12 月 15 日起，傳送至 `gemini-4-argon` 的所有 API 要求將自動轉向 `gemini-4-carbon`。標準、批次、彈性與優先費率相同。升級不需要變更請求結構描述：
 
-* **更新模型 ID：** 將模型字串從 `gemini-4-argon` 改為 `gemini-4-carbon`。
-* **考量更長的思考時間：** 在複雜任務上，Carbon 每回合花費的思考 token 比 Argon 更多。請將 `thinking_level` 保留為 `medium`（預設），除非工作負載需要 `high`，並確保您的 `max_output_tokens` 與 HTTP 逾時能容納更長的推理過程。
-* **在重視速度的地方使用 Neon 或 Hydrogen：** 當您在複雜的軟體工程、知識工作與科學工作流程中，想要更快的端到端任務完成速度時，請使用 [`gemini-4-neon`](/docs/whats-new-gemini-4-neon/)；日常程式設計與互動式迴圈則使用 [`gemini-4-hydrogen`](/docs/whats-new-gemini-4-hydrogen/)。
+* **更新模型 ID：** 將模型字串從 `gemini-4-argon` 改為 `gemini-4-carbon`（包括 Managed Agents 中任何 `agent_config` 模型覆寫）。
+* **考量更長的思考時間：** 在複雜任務上，Carbon 每回合花費的思考 token 比 Argon 更多。請將 `thinking_level` 保留為 `medium`（預設），或設為 `low` 以降低延遲。請將 `max_output_tokens` 提高至至少 32,768，並增加 HTTP 逾時（或設定 `background=True`）。
+* **在重視速度的地方使用 Neon 或 Hydrogen：** 當您在複雜的軟體工程、知識工作與科學工作流程中，想要更快的端到端任務完成速度時，請使用 [`gemini-4-neon`](/docs/whats-new-gemini-4-neon/)（每 100 萬 tokens $3.00 / $15.00）；日常程式設計與互動式迴圈則使用 [`gemini-4-hydrogen`](/docs/whats-new-gemini-4-hydrogen/)。
 
 ### 從 Gemini 3 與更早版本遷移 {#migrate-to-gemini-4-carbon}
 

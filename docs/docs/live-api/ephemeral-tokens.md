@@ -1,11 +1,6 @@
 # Live API 中的短期 token
 
 
-!!! note " "
-
-      此功能目前為[預覽版](/docs/models/#preview)。
-
-
 短期 token 是短效期的驗證 token，可透過 [WebSockets](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API) 存取 Gemini API。這類 token 旨在提升直接從使用者裝置連線至 API（即[用戶端到伺服器](/docs/live-api/#implementation-approach)實作方式）時的安全性。與標準 API 金鑰相同，短期 token 也可能從網頁瀏覽器或行動應用程式等用戶端應用程式中被擷取出來。不過，由於短期 token 會快速到期，且可以加上限制，因此能大幅降低正式環境中的安全風險。當你直接從用戶端應用程式存取 Live API 時，應使用短期 token 來強化 API 金鑰的安全性。
 
 
@@ -102,7 +97,7 @@
           config = {
           'uses': 1,
           'live_connect_constraints': {
-              'model': 'gemini-3.8-live',
+              'model': 'gemini-4-live',
               'config': {
                   'session_resumption':{},
                   'response_modalities':['AUDIO']
@@ -127,7 +122,7 @@
               uses: 1, // The default
               expireTime: expireTime,
               liveConnectConstraints: {
-                  model: 'gemini-3.8-live',
+                  model: 'gemini-4-live',
                   config: {
                       sessionResumption: {},
                       responseModalities: ['AUDIO']
@@ -148,10 +143,10 @@
         -d '{
           "uses": 1,
           "expireTime": "YYYY-MM-DDTHH:MM:SSZ",
-          "liveConnectConstraints": {
-            "model": "models/gemini-3.8-live",
-            "config": {
-              "sessionResumption": {},
+          "bidiGenerateContentSetup": {
+            "model": "models/gemini-4-live",
+            "sessionResumption": {},
+            "generationConfig": {
               "responseModalities": ["AUDIO"]
             }
           }
@@ -178,7 +173,7 @@
         httpOptions: { apiVersion: "v1beta" },
         apiKey: token.name
       });
-      const model = 'gemini-3.8-live';
+      const model = 'gemini-4-live';
       const config = { responseModalities: [Modality.AUDIO] };
 
       async function main() {

@@ -2,7 +2,7 @@
 
 Gemini Live API 支援與 Gemini 模型進行即時、雙向互動，支援音訊、影片和文字輸入，以及原生音訊輸出。本指南說明如何使用 Google GenAI SDK 在你的伺服器上與 API 整合。
 
-[在 Google AI Studio 中試用 Live API](https://aistudio.google.com/live)
+[在 Google AI Studio 中試用 Live API](https://aistudio.google.com/live?model=gemini-4-live)
 
 [從 GitHub 複製範例應用程式](https://github.com/google-gemini/gemini-live-api-examples/tree/main/gemini-live-genai-python-sdk)
 
@@ -31,7 +31,7 @@ Gemini Live API 使用 WebSockets 進行即時通訊。`google-genai` SDK 提供
 
       client = genai.Client(api_key="YOUR_API_KEY", http_options={"api_version": "v1beta"})
 
-      model = "gemini-3.8-live"
+      model = "gemini-4-live"
       config = {"response_modalities": ["AUDIO"]}
 
       async def main():
@@ -49,7 +49,7 @@ Gemini Live API 使用 WebSockets 進行即時通訊。`google-genai` SDK 提供
       import { GoogleGenAI, Modality } from '@google/genai';
 
       const ai = new GoogleGenAI({ apiKey: "YOUR_API_KEY", httpOptions: { apiVersion: "v1beta" } });
-      const model = 'gemini-3.8-live';
+      const model = 'gemini-4-live';
       const config = { responseModalities: [Modality.AUDIO] };
 
       async function main() {

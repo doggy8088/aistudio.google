@@ -58,22 +58,44 @@
 
   
 
-**Gemini 4 Argon**
+**Gemini 4 Live**
 
-我們高效率的 Gemini 4 前沿推理模型，在複雜的程式設計、代理、數學與科學任務上，相較於 Gemini 4 Carbon 能以更快的回應速度與更低的每回合 token 花費完成任務。
+即時多模態音訊模型，具備快速預設回應、可選的可設定思考層級、超過 2,000 種富有表現力的語音，以及 Proactive Video。
 
-*   *Model code* **gemini-4-argon**
-  *   *Context* **1M tokens**
-  *   *Max output* **64K / 1M tokens**
-  *   *Modalities* **Text, Image, Audio, Video, PDF**
+*   *Model code* **gemini-4-live**
+  *   *Context* **128K tokens**
+  *   *Max output* **64K tokens**
+  *   *Modalities* **Audio, Video, Image, Text**
+
+  
+
+  
+  [在 AI Studio 中試用](https://aistudio.google.com/live?model=gemini-4-live) [查看模型](/docs/models/gemini-4-live/)
+
+
+  
+
+**Gemini 4 Live Translate**
+
+跨 70 多種語言的即時語音對語音翻譯，不到兩秒即可開始，並提供即時語音複製或超過 2,000 種預設語音。
+
+*   *Model code* **gemini-4-live-translate**
+  *   *Context* **16K tokens**
+  *   *Max output* **32K tokens**
+  *   *Modalities* **Audio (speech), Text (transcript)**
 
   
 
   
-  [在 AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-4-argon) [查看模型](/docs/models/gemini-4-argon/)
+  [在 AI Studio 中試用](https://aistudio.google.com/live?model=gemini-4-live-translate) [查看模型](/docs/models/gemini-4-live-translate/)
 
 
 ## 所有 Gemini 4 模型 {#all-gemini-4-models}
+
+
+!!! note " "
+
+      `gemini-4-argon` 已[淘汰](/docs/deprecations/#gemini-4-models)。自 2026 年 12 月 15 日起，將無法再於 Google AI Studio 中選取。發往 `gemini-4-argon` 的 API 要求將自動路由至 [`gemini-4-carbon`](/docs/models/gemini-4-carbon/)，並按 [Gemini 4 Carbon 計價](/docs/pricing/#gemini-4-carbon)收費。請將模型字串更新為 `gemini-4-carbon`，或使用 [`gemini-4-neon`](/docs/models/gemini-4-neon/) 以獲得更快的回應。請於 2026 年 12 月 15 日前參閱 [Gemini 4 Carbon 移轉指南](/docs/whats-new-gemini-4-carbon/#migrate-from-gemini-4-argon)或 [Gemini 4 Neon 移轉指南](/docs/whats-new-gemini-4-neon/#migrate-from-gemini-4)。
 
 
 | 模型 | 端點 |
@@ -81,7 +103,9 @@
 | [Gemini 4 Carbon](/docs/models/gemini-4-carbon/) | `gemini-4-carbon` |
 | [Gemini 4 Neon](/docs/models/gemini-4-neon/) | `gemini-4-neon` |
 | [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen/) | `gemini-4-hydrogen` |
-| [Gemini 4 Argon](/docs/models/gemini-4-argon/) | `gemini-4-argon` |
+| [Gemini 4 Argon](/docs/models/gemini-4-argon/)（已淘汰） | `gemini-4-argon` |
+| [Gemini 4 Live](/docs/models/gemini-4-live/) | `gemini-4-live` |
+| [Gemini 4 Live Translate](/docs/models/gemini-4-live-translate/) | `gemini-4-live-translate` |
 
 
 ## Gemini 3 {#gemini-3}
@@ -98,14 +122,14 @@
 
 **[Gemini 3.8 Live](/docs/models/gemini-3.8-live/)**
 
-多數低延遲語音代理體驗的預設 Live API 模型，不會因推理造成延遲。
+上一代 Live API 模型，適用於低延遲語音代理體驗。
 
 
   
 
 **[Gemini 3.8 Live Extended Thinking](/docs/models/gemini-3.8-live-extended-thinking/)**
 
-適用於語音互動的高推理 Live API 模型，建議在需要更強背景推理時使用。
+上一代 Live API 模型，具備語音互動的背景推理。
 
 
   
@@ -203,14 +227,14 @@
 
 **[Gemini 3.5 Live Translate](/docs/models/gemini-3.5-live-translate-preview/)**
 
-低延遲的即時語音對語音翻譯模型，支援 70 多種語言。
+上一代即時語音對語音翻譯模型。建議更新至 Gemini 4 Live Translate。
 
 
   
 
 **[Gemini 3.1 Flash Live](/docs/models/gemini-3.1-flash-live-preview/)**
 
-舊版 Live API 預覽模型。建議更新至 Gemini 3.8 Live。
+舊版 Live API 預覽模型。建議更新至 Gemini 4 Live。
 
 
   
@@ -295,11 +319,13 @@
 
 | 模型 | 說明 | 端點 |
 | --- | --- | --- |
-| [Gemini 3.8 Live](/docs/models/gemini-3.8-live/) | 多數低延遲語音代理體驗與即時對話的預設選項，不會因推理造成延遲。 | `gemini-3.8-live` |
-| [Gemini 3.8 Live Extended Thinking](/docs/models/gemini-3.8-live-extended-thinking/) | 我們的高推理音訊對音訊模型，建議在即時互動中需要更強背景推理時使用。 | `gemini-3.8-live-extended-thinking` |
+| [Gemini 4 Live](/docs/models/gemini-4-live/) | 統一的即時多模態音訊模型，具備快速預設回應、可設定的思考層級、超過 2,000 種富有表現力的語音，以及 Proactive Video。 | `gemini-4-live` |
+| [Gemini 4 Live Translate](/docs/models/gemini-4-live-translate/) | 跨 70 多種語言的即時語音對語音翻譯，不到兩秒即可開始，並提供即時語音複製或超過 2,000 種預設語音。 | `gemini-4-live-translate` |
+| [Gemini 3.8 Live](/docs/models/gemini-3.8-live/) | 上一代 Live API 模型，適用於低延遲語音代理體驗。建議更新至 Gemini 4 Live。 | `gemini-3.8-live` |
+| [Gemini 3.8 Live Extended Thinking](/docs/models/gemini-3.8-live-extended-thinking/) | 上一代 Live API 模型，具備語音互動的背景推理。建議更新至 Gemini 4 Live。 | `gemini-3.8-live-extended-thinking` |
 | [Gemini 3.8 Flash TTS](/docs/models/gemini-3.8-flash-tts/) | 旗艦級創意文字轉語音模型，具備錄音室等級的語音擬真度、富有表現力的演繹，以及涵蓋 130 種語言的地區方言。 | `gemini-3.8-flash-tts` |
 | [Gemini 3.8 Flash-Lite TTS](/docs/models/gemini-3.8-flash-lite-tts/) | 快速且具成本效益的文字轉語音模型，專為涵蓋 101 種語言的高輸送量正式環境工作負載打造。 | `gemini-3.8-flash-lite-tts` |
-| [Gemini 3.1 Flash Live](/docs/models/gemini-3.1-flash-live-preview/) | 舊版音訊對音訊預覽模型。建議更新至 Gemini 3.8 Live。 | `gemini-3.1-flash-live-preview` |
+| [Gemini 3.1 Flash Live](/docs/models/gemini-3.1-flash-live-preview/) | 舊版音訊對音訊預覽模型。建議更新至 Gemini 4 Live。 | `gemini-3.1-flash-live-preview` |
 | [Gemini 3.1 Flash TTS](/docs/models/gemini-3.1-flash-tts-preview/) | 舊版文字轉語音預覽模型。建議更新至 Gemini 3.8 Flash TTS 或 Gemini 3.8 Flash-Lite TTS。 | `gemini-3.1-flash-tts-preview` |
 | [Gemini 2.5 Flash Live](/docs/models/gemini-2.5-flash-native-audio-preview-12-2025/) | 我們的旗艦 Live API 模型，適用於具備原生音訊推理的低延遲雙向語音與影片代理。 | `gemini-2.5-flash-native-audio-preview-12-2025` |
 | [Gemini 2.5 Flash TTS](/docs/models/gemini-2.5-flash-preview-tts/) | 快速且可控制的文字轉語音，適用於低延遲、具成本效益的應用與即時助理。 | `gemini-2.5-flash-preview-tts` |

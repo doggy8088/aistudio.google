@@ -2,8 +2,30 @@
 
 本頁記錄 Gemini API 的更新內容。
 
+## 2026 年 12 月 2 日 {#12-02-2026}
+
+*   **Gemini 4 Live（`gemini-4-live`）**：已於 [Gemini Live API](/docs/live-api/) 推出
+    [Gemini 4 Live](/docs/models/gemini-4-live/)（`gemini-4-live`）。它在單一端點上統一快速的預設對話與更深入的背景推理。省略 `thinking_level`（或設為 `MINIMAL`）可獲得比 Gemini 3.8 Live 快 3 倍以上的首段音訊時間。將 `thinking_level` 設為 `LOW`、`MEDIUM` 或 `HIGH`，可進行多步驟推理與非同步工具使用。
+
+    新功能包括擴充語音程式庫（超過 2,000 種預設語音）、Tier 3 專案適用的自訂[語音複製](/docs/voice-replication/)（不支援設計語音）、[主動式影片](/docs/live-api/capabilities/#proactive-video)、透過 [`send_context_update`](/docs/live-api/session-management/#context-updates) 在工作階段中更新指令與工具，以及升級的電話語音活動偵測。Token [定價](/docs/pricing/#gemini-4-live)與 Gemini 3.8 Live 相同，付費層級的[速率限制](/docs/rate-limits/#gemini-4-live)更高。請參閱 [Live API 功能](/docs/live-api/capabilities/)與 [Live API 中的思考](/docs/live-api/thinking/)。
+
+*   **Gemini 4 Live Translate（`gemini-4-live-translate`）**：已於 [Gemini Live API](/docs/live-api/) 推出
+    [Gemini 4 Live Translate](/docs/models/gemini-4-live-translate/)（`gemini-4-live-translate`），支援超過 70 種語言（4,900 多種語言配對）的即時語音對語音翻譯。相較於 Gemini 3.5 Live Translate，初始等待時間大約減半，不到兩秒即可開始。
+
+    此版本提升了複雜語言配對的準確度與日常用語，改善了說話者回音處理，並透過 `speechConfig` 選擇性支援擴充語音程式庫（超過 2,000 種預設語音），同時保留即時語音複製（說話者語音配對）作為預設。透過 Voices API 建立的語音不受支援。Token [定價](/docs/pricing/#gemini-4-live-translate)與 Gemini 3.5 Live Translate 相同，Tier 2 與 Tier 3 的[速率限制](/docs/rate-limits/#gemini-4-live-translate)更高。請參閱 [即時翻譯指南](/docs/live-api/live-translate/)。
+
+
 ## 2026 年 12 月 1 日 {#12-01-2026}
 
+*   **Gemini 4 Argon 已淘汰**：
+    [`gemini-4-argon`](/docs/models/gemini-4-argon/) 已
+    [淘汰](/docs/deprecations/#gemini-4-models)。自 2026 年 12 月 15 日起，Gemini 4 Argon 將不再開放於 Google AI Studio 中選取。傳送至 `gemini-4-argon` 的所有 API 要求將自動轉向
+    [`gemini-4-carbon`](/docs/models/gemini-4-carbon/)，並依
+    [Gemini 4 Carbon 費率](/docs/pricing/#gemini-4-carbon)計費。兩個模型共用相同的 API 結構描述與速率限制，因此現有整合可繼續運作。標準、批次、彈性與優先費率也相同（標準層級為每 100 萬個輸入 tokens $4.00、每 100 萬個輸出 tokens $20.00）。`gemini-4-carbon` 在複雜任務上可能花費更多思考 token，提高每次請求的輸出 token 花費與延遲。請在 2026 年 12 月 15 日前檢查您的 `thinking_level`、`max_output_tokens` 與用戶端逾時設定。請參閱
+    [Gemini 4 Carbon 遷移指南](/docs/whats-new-gemini-4-carbon/#migrate-from-gemini-4-argon)。
+    如需更快的回應速度與更低的每輪 token 花費，請參閱
+    [Gemini 4 Neon 遷移指南](/docs/whats-new-gemini-4-neon/#migrate-from-gemini-4)
+    （`gemini-4-neon`）。
 *   **Gemini 2.5 Pro 已淘汰並自動轉向**：
     [`gemini-2.5-pro`](/docs/models/gemini-2.5-pro/) 已
     [淘汰](/docs/deprecations/#gemini-2.5-pro-models)。自 2026 年 12 月 1 日起，傳送至

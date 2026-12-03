@@ -58,7 +58,7 @@
       from google.genai import types
 
       client = genai.Client(http_options={"api_version": "v1beta"})
-      model = "gemini-3.8-live"
+      model = "gemini-4-live"
 
       async def main():
           print(f"Connecting to the service with handle {previous_session_handle}...")
@@ -104,7 +104,7 @@
       import { GoogleGenAI, Modality } from '@google/genai';
 
       const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-      const model = 'gemini-3.8-live';
+      const model = 'gemini-4-live';
 
       async function live() {
         const responseQueue = [];
@@ -232,6 +232,74 @@
       for (const turn of turns) {
         if (turn.serverContent && turn.serverContent.generationComplete) {
           // The generation is complete
+        }
+      }
+      ```
+
+
+## 工作階段中更新指令與工具 {#context-updates}
+
+使用 [`gemini-4-live`](/docs/models/gemini-4-live/)，你可以在工作階段開啟期間更新 `system_instruction` 或更換使用中的 `tools`，無需重新連線。只有你提供的欄位會更新，而且更新會依照你其他訊息的順序依序執行。
+
+*   **更新系統指令（`system_instruction`）：**覆寫工作階段設定中的初始 `system_instruction`。
+*   **更換或清除工具（`tools`）：**更換使用中的工具宣告。傳入空清單（Python 為 `[]`，JavaScript 與 WebSockets 為 `{ tools: [] }`）即可清除所有工具。
+
+
+!!! note " "
+
+      `system_instruction` 與 `tools` 屬於模型前言的一部分，因此請只在必要時更新。若要在不修改前言或觸發輪次的情況下附加背景上下文，請呼叫 `send_client_content` 並傳入 `turn_complete=False`。
+
+
+=== "Python"
+
+      ```python
+      # Update system instructions
+      await session.send_context_update(
+          system_instruction="You are a concise VIP concierge."
+      )
+
+      # Replace active tools (pass tools=[] to clear all tools)
+      await session.send_context_update(tools=[booking_tools])
+      ```
+
+=== "JavaScript"
+
+      ```javascript
+      // Update system instructions
+      session.sendContextUpdate({
+        systemInstruction: 'You are a concise VIP concierge.',
+      });
+
+      // Replace active tools (pass { tools: [] } to clear all tools)
+      session.sendContextUpdate({
+        tools: { tools: [bookingTools] },
+      });
+      ```
+
+=== "WebSockets"
+
+      ```json
+      {
+        "contextUpdate": {
+          "systemInstruction": {
+            "parts": [
+              {
+                "text": "You are a concise VIP concierge."
+              }
+            ]
+          },
+          "tools": {
+            "tools": [
+              {
+                "functionDeclarations": [
+                  {
+                    "name": "confirm_booking",
+                    "description": "Confirms the customer reservation time."
+                  }
+                ]
+              }
+            ]
+          }
         }
       }
       ```

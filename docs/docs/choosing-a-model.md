@@ -4,7 +4,7 @@
 
 ![](https://www.gstatic.com/cloud-cms/6821a266ea67ae8725bd6984479b0625.png)
 
-比較 [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen/)、[Gemini 4 Neon](/docs/models/gemini-4-neon/)、[Gemini 4 Carbon](/docs/models/gemini-4-carbon/) 與 [Gemini 3.5 Flash-Lite](/docs/models/gemini-3.5-flash-lite/)，請參閱[通用模型與推理模型](/docs/choosing-a-model/#reasoning-models)。至於 [`gemini-decision-1`](/docs/decisions-api/)（路由與評分）、[Nano Banana](/docs/image-generation/)（圖片）、[Gemini Omni](/docs/omni/)（影片）與 [Gemini 3.8 Live](/docs/live-api/)（語音）等專用端點，請參閱[專用模型與媒體模型](/docs/choosing-a-model/#specialized-models)。
+比較 [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen/)、[Gemini 4 Neon](/docs/models/gemini-4-neon/)、[Gemini 4 Carbon](/docs/models/gemini-4-carbon/) 與 [Gemini 3.5 Flash-Lite](/docs/models/gemini-3.5-flash-lite/)，請參閱[通用模型與推理模型](/docs/choosing-a-model/#reasoning-models)。至於 [`gemini-decision-1`](/docs/decisions-api/)（路由與評分）、[Nano Banana](/docs/image-generation/)（圖片）、[Gemini Omni](/docs/omni/)（影片）與 [Gemini 4 Live](/docs/live-api/)（語音）等專用端點，請參閱[專用模型與媒體模型](/docs/choosing-a-model/#specialized-models)。
 
 請使用 [Interactions API](/docs/interactions-overview/) 傳送要求，並切換 `model`，在您的提示詞上測試任何層級：
 
@@ -192,7 +192,8 @@ Gemini 4 Carbon、Neon 與 Hydrogen 共用一個 100 萬 tokens 的統一上下�
 | 分類、路由與評分 | [`gemini-decision-1`](/docs/decisions-api/) |
 | 圖片生成與編輯 | [`gemini-nano-banana-2.1`](/docs/image-generation/) |
 | 影片生成與編輯 | [`gemini-omni-1.2-flash`](/docs/omni/) |
-| 即時語音與影片代理 | [`gemini-3.8-live`](/docs/live-api/) |
+| 即時語音與影片代理 | [`gemini-4-live`](/docs/live-api/) |
+| 即時語音對語音翻譯 | [`gemini-4-live-translate`](/docs/live-api/live-translate/) |
 | 文字轉語音 | [`gemini-3.8-flash-tts`](/docs/speech-generation/) |
 | 語音轉文字 | [`gemini-3.5-transcribe`](/docs/transcribe/) |
 | 多模態嵌入 | [`gemini-embedding-2`](/docs/embeddings/) |
@@ -204,10 +205,11 @@ Gemini 4 Carbon、Neon 與 Hydrogen 共用一個 100 萬 tokens 的統一上下�
 
 ## 從較早的 Gemini 模型升級 {#upgrade-paths}
 
-從較早的 Gemini 3 或 Gemini 2.5 模型升級時，請使用下列目標。關閉與自動路由日期請參閱[淘汰](/docs/deprecations/)。
+從已淘汰或較早的 Gemini 模型升級時，請使用下列目標。關閉與自動路由日期請參閱[淘汰](/docs/deprecations/)。
 
 | 目前的模型 | 建議升級目標 | 遷移指南 |
 | :--- | :--- | :--- |
+| `gemini-4-argon` | `gemini-4-carbon`（或 `gemini-4-neon`，若要更快的回應） | [從 Gemini 4 Argon 遷移](/docs/whats-new-gemini-4-carbon/#migrate-from-gemini-4-argon) |
 | `gemini-3.8-flash`、`gemini-3.6-flash`、`gemini-3-flash-preview` | `gemini-4-hydrogen` | [從 Gemini 3.8 Flash 與更早版本遷移](/docs/whats-new-gemini-4-hydrogen/#migrate-from-gemini-3-8-flash) |
 | `gemini-3.1-pro-preview` | `gemini-4-neon`（或 `gemini-4-carbon`，適用於最困難的問題） | [Gemini 4 Neon 遷移檢查清單](/docs/whats-new-gemini-4-neon/#migration-checklist) |
 | `gemini-3.1-flash-lite` | `gemini-3.5-flash-lite` | [遷移至 Gemini 3.5 Flash-Lite](/docs/whats-new-gemini-3.6/#migrate-to-gemini-3-5-flash-lite) |

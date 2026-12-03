@@ -2,7 +2,7 @@
 
 Gemini Live API 支援以 [`gemini-3.5-transcribe-live`](/docs/models/gemini-3.5-transcribe/) 模型進行低延遲的即時語音轉文字轉錄。你可以透過 WebSockets 連線至 Live API，或使用 Google Gen AI SDK，串流連續的音訊輸入，並在語音發生的同時即時收到逐步更新的文字轉錄結果。
 
-[在 Google AI Studio 中試用 Live Transcription](https://aistudio.google.com/live?model=gemini-3.5-transcribe-live)
+[在 AI Studio 中試用](https://aistudio.google.com/live?model=gemini-3.5-transcribe-live)
 
 [開啟 Colab cookbook](https://github.com/google-gemini/cookbook)
 

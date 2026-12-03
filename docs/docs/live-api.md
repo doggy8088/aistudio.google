@@ -4,7 +4,7 @@ Live API 讓使用者能以低延遲、即時的方式，透過語音與視覺�
 
 ![](https://www.gstatic.com/cloud-cms/995b16822e9fa0e87694e97e1da60e42.png)
 
-[在 Google AI Studio 中試用 Live API](https://aistudio.google.com/live)
+[在 Google AI Studio 中試用 Live API](https://aistudio.google.com/live?model=gemini-4-live)
 
 [從 GitHub 複製範例應用程式](https://github.com/google-gemini/gemini-live-api-examples)
 

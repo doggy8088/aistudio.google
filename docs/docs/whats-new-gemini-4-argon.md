@@ -1,38 +1,20 @@
 # Gemini 4 Argon 的新功能
 
-Gemini 4 Argon（`gemini-4-argon`）是我們高效能的 Gemini 4 前沿推理模型。與 [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon/) 相比，它在複雜的程式設計、代理、數學與科學任務上，能以更快的回應速度和更低的每回合 token 消耗，提供 Gemini 4 等級的智慧。Gemini 4 Argon 可透過 Gemini API 使用，也可在 Google AI Studio 中使用。
 
-Gemini 4 Argon 支援統一的 1Mtokens上下文視窗、最長可達 1Mtokens的長解碼，以及可調整的思考層級（`low`、`medium`、`high`）。
+!!! note " "
 
-
-  
-
-**[在 AI Studio 中試用](https://aistudio.google.com/apps?model=gemini-4-argon)**
-
-使用 Gemini 4 Argon 與 AI Studio，從零開始打造應用程式。
+      Gemini 4 Argon（`gemini-4-argon`）已[淘汰](/docs/deprecations/#gemini-4-models)。自 2026 年 12 月 15 日起，Google AI Studio 中將不再提供選取。傳送至 `gemini-4-argon` 的 API 要求將自動轉向 [Gemini 4 Carbon（`gemini-4-carbon`）](/docs/whats-new-gemini-4-carbon/)，並依 [Gemini 4 Carbon 費率](/docs/pricing/#gemini-4-carbon)計費。請將模型字串更新為 `gemini-4-carbon`，或使用 [Gemini 4 Neon（`gemini-4-neon`）](/docs/whats-new-gemini-4-neon/) 以獲得更快的回應速度。請在 2026 年 12 月 15 日前查看 [Gemini 4 Carbon 遷移指南](/docs/whats-new-gemini-4-carbon/#migrate-from-gemini-4-argon)或 [Gemini 4 Neon 遷移指南](/docs/whats-new-gemini-4-neon/#migrate-from-gemini-4)。
 
 
-  
+Gemini 4 Argon（`gemini-4-argon`）是已淘汰的 Gemini 4 前沿推理模型。自 2026 年 12 月 15 日起，API 要求會自動轉向 [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon/)。它支援統一的 1Mtokens上下文視窗、最長可達 1Mtokens的長解碼，以及可調整的思考層級（`low`、`medium`、`high`）。
 
-**[應用程式圖庫](/learn/gemini-4-argon-showcase/)**
-
-遊玩並混搭使用 Gemini 4 Argon 打造的應用程式。
-
-
-  
-
-**[開始使用](/learn/gemini-4-argon/)**
-
-透過入門提示詞開始使用 Gemini 4 Argon。
-
-
-本指南說明 Gemini 4 Argon 的新功能、如何在 Argon 與 Carbon 之間做選擇、API 變更、程式碼範例，以及遷移指南。
+本指南僅供參考，說明 Gemini 4 Argon 的功能、API 變更、程式碼範例，以及遷移詳情。
 
 ## 新模型 {#new-model}
 
 | 模型 | 模型 ID | 預設思考層級 | 定價 | 說明 |
 | :--- | :--- | :---: | :--- | :--- |
-| Gemini 4 Argon | `gemini-4-argon` | `medium` | 請參閱下方的[定價](/docs/whats-new-gemini-4-argon/#pricing)。 | 我們高效能的 Gemini 4 前沿推理模型。與 [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon/) 相比，它在複雜的程式設計、代理、數學與科學任務上，能以更快的回應速度和更低的每回合 token 消耗提供服務。 |
+| Gemini 4 Argon（已淘汰） | `gemini-4-argon` | `medium` | 請參閱下方的[定價](/docs/whats-new-gemini-4-argon/#pricing)。 | 已淘汰的 Gemini 4 前沿推理模型。自 2026 年 12 月 15 日起，API 要求會自動轉向 [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon/)。 |
 
 如需完整詳情，請參閱 [Gemini 4 Argon 模型頁面](/docs/models/gemini-4-argon/)與[最新 Gemini 模型](/docs/latest-model/)。如需完整定價詳情，請參閱本頁的[定價章節](/docs/whats-new-gemini-4-argon/#pricing)或[定價頁面](/docs/pricing/#gemini-4-argon)。
 
@@ -375,24 +357,19 @@ Gemini Managed Agents 中的 [Antigravity 代理](/docs/antigravity-agent/)支�
 
 !!! note " "
 
-      使用程式設計代理自動化這項遷移。如果您使用支援技能的程式設計代理（例如 Antigravity），請安裝 [gemini-api-dev 技能](/docs/coding-agents/#gemini-api-dev)並執行：
+      Gemini 4 Argon 已淘汰，自 2026 年 12 月 15 日起會轉向 `gemini-4-carbon`。升級步驟請參閱[從 Gemini 4 Argon 遷移](/docs/whats-new-gemini-4-carbon/#migrate-from-gemini-4-argon)。您也可以安裝 [gemini-api-dev 技能](/docs/coding-agents/#gemini-api-dev)，並透過程式設計代理自動化這項更新，執行：
 
       ```none
-      /gemini-api-dev migrate my app to Gemini 4 Argon
+      /gemini-api-dev migrate my app from gemini-4-argon to gemini-4-carbon
       ```
 
 
 ### 遷移至 gemini-4-argon {#migrate-to-gemini-4-argon}
 
-* **更新模型 ID：** 將目標模型字串改為 `gemini-4-argon`。
-* **檢視 `max_output_tokens`：** 如果您目前有明確設定，請考慮提高。我們建議至少 32,768，因為 Gemini 4 Argon 可能會將更多的上限花在思考上。
-* **設定思考層級：** 選擇 `low`、`medium`（預設）或 `high`，並在三個層級都測試您的工作負載。
-* **停止使用明確上下文快取：** Gemini 4 Argon 不支援明確快取（`cachedContents` / `caches.create`）。請從您的請求中移除建立或參照 `cached_content` 的呼叫。[隱含快取](/docs/caching/)預設為至少 4,096 tokens 的提示詞啟用，並在快取命中時為快取的輸入 tokens 提供 95% 折扣。
-* **移除取樣參數：** 請從您的請求中移除 `temperature`、`top_p` 與 `top_k`。如果提供，這些參數會被忽略。
-* **對長輸出使用背景執行：** 對於需要超過 64K tokens 的任務，請將 `background` 設為 true，並將 `max_output_tokens` 設為大於 65,536。
-* **增加用戶端逾時：** 困難的提示詞可能需要數分鐘。請使用背景執行，或將 HTTP 用戶端逾時設為至少 15 分鐘。
-* **將對話狀態保留在伺服器上：** 使用 `previous_interaction_id` 進行多回合與函式呼叫對話。
-* **檢視您的成本估算：** 模型處理的每個 token 都會計費，包括使用接地時的內部工具系統指令與函式宣告（請參閱[定價](/docs/whats-new-gemini-4-argon/#pricing)）。
+Gemini 4 Argon 已淘汰，因此本頁不再列出遷移至該模型的步驟。請改為參考以下其中一篇指南：
+
+* [從 Gemini 4 Argon 遷移至 Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon/#migrate-from-gemini-4-argon)
+* [遷移至 Gemini 4 Neon](/docs/whats-new-gemini-4-neon/#migrate-from-gemini-4)
 
 ## 定價 {#pricing}
 
@@ -483,4 +460,4 @@ Gemini Managed Agents 中的 [Antigravity 代理](/docs/antigravity-agent/)支�
 * 閱讀[長解碼指南](/docs/long-decode/)，了解串流、重新連線與 token 計算。
 * 在[思考指南](/docs/thinking/)中了解思考層級與思考摘要的運作方式。
 * 在[背景執行指南](/docs/background-execution/)中了解長時間執行的工作。
-* 在 [Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-4-argon) 中測試並調整提示詞。
+* 使用 Gemini 4 Carbon 在 [Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-4-carbon) 中測試並調整提示詞。

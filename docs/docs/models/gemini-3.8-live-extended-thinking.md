@@ -1,5 +1,13 @@
 # Gemini 3.8 Live Extended Thinking
 
+
+!!! note " "
+
+      [Gemini 4 Live](/docs/models/gemini-4-live/) (`gemini-4-live`) 現已推出，
+      在單一端點上統一了快速預設模式與可設定的推理層級（`LOW`、`MEDIUM`、`HIGH`）。請參閱
+      [移轉指南](/docs/models/gemini-4-live/#migrating).
+
+
 Gemini 3.8 Live Extended Thinking（`gemini-3.8-live-extended-thinking`）是我們
 具備高度推理能力的音訊對音訊 Live API 模型，專為即時語音互動中複雜的多步驟問題
 求解而設計。它能在串流連續音訊回應的同時，處理可設定的

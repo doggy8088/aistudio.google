@@ -1,10 +1,10 @@
 # 使用 Gemini Live API 即時翻譯
 
 Gemini Live API 支援以
-[`gemini-3.5-live-translate-preview`](/docs/models/gemini-3.5-live-translate-preview/)
+[`gemini-4-live-translate`](/docs/models/gemini-4-live-translate/)
 模型，在 70 多種語言之間進行低延遲的即時語音對語音翻譯。只要為 Live API 設定翻譯參數，你就能串流輸入一種語言的音訊，並收到另一種語言的翻譯音訊輸出，實現流暢的即時語音對語音翻譯。
 
-[在 Google AI Studio 中試用 Live Translate](https://aistudio.google.com/live?model=gemini-3.5-live-translate-preview)
+[在 AI Studio 中試用](https://aistudio.google.com/live?model=gemini-4-live-translate)
 
 [從 GitHub 複製範例應用程式](https://github.com/google-gemini/gemini-live-api-examples)
 
@@ -20,7 +20,7 @@ Gemini Live API 支援以
 | **採用輪流互動。** 仰賴停頓、意圖偵測，並處理插話。 | **採用連續串流處理。** 說話者講話時即同步翻譯，不等待輪次。 |
 | **支援工具與代理。** 原生支援函式呼叫、Google 搜尋與指令。 | **僅支援翻譯。** 純粹的低延遲翻譯；支援以系統指令引導翻譯，但不支援工具。 |
 | **完整多模態。** 支援文字、音訊、影片與圖片輸入。 | **音訊受限。** 輸入僅限音訊，以確保嚴格的即時延遲門檻。 |
-| **細緻的設定。** 使用生成、語音、工具與系統指令等設定。 | **簡化的設定。** 設定 `target_language_code`、如 `echo_target_language` 等開關，以及選用的 `system_instruction`。 |
+| **細緻的設定。** 使用生成、語音、工具與系統指令等設定。 | **簡化的設定。** 設定 `target_language_code`、`echo_target_language`、選用的 `speech_config`（預設語音），以及選用的 `system_instruction`。 |
 
 ## 開始使用 {#get-started}
 
@@ -36,7 +36,7 @@ Gemini Live API 支援以
 
       client = genai.Client(http_options={"api_version": "v1beta"})
 
-      model = "gemini-3.5-live-translate-preview"
+      model = "gemini-4-live-translate"
       config = types.LiveConnectConfig(
           response_modalities=["AUDIO"],
           input_audio_transcription=types.AudioTranscriptionConfig(),
@@ -74,7 +74,7 @@ Gemini Live API 支援以
       import { GoogleGenAI, Modality } from '@google/genai';
 
       const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-      const model = 'gemini-3.5-live-translate-preview';
+      const model = 'gemini-4-live-translate';
       const config = {
           responseModalities: [Modality.AUDIO],
           inputAudioTranscription: {},
@@ -124,7 +124,7 @@ Gemini Live API 支援以
 
       ```javascript
       const API_KEY = "YOUR_API_KEY";
-      const MODEL_NAME = "gemini-3.5-live-translate-preview";
+      const MODEL_NAME = "gemini-4-live-translate";
       const WS_URL = `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=${API_KEY}`;
 
       const websocket = new WebSocket(WS_URL);
@@ -252,12 +252,16 @@ Gemini Live API 支援以
 * **`targetLanguageCode`**：你希望模型翻譯成的語言的 [BCP-47 語言代碼](/docs/live-api/live-translate/#supported-languages)（例如波蘭語為 `"pl"`、西班牙語為 `"es"`）。預設為 `"en"`。
 * **`echoTargetLanguage`**：一個布林值，指出輸入音訊本身已是目標語言時應如何處理。設為 `true` 時，模型會回放（鸚鵡式重述）已是目標語言的輸入音訊；設為 `false` 時，當輸入語音已是目標語言，模型會保持靜默。預設為 `false`。
 
+在 `generationConfig` 中，作為 `translationConfig` 的同層欄位，你也可以設定 `speechConfig`：
+
+* **`speechConfig.voiceConfig.prebuiltVoiceConfig.voiceName`**（選用）：擴充語音庫（超過 2,000 種預設語音）中某個預設語音的名稱，將用於工作階段中所有的翻譯音訊。省略時，模型預設會使用即時聲音複製，還原每位說話者的語氣、節奏與音調。透過 Voices API（`POST /v1beta/voices`）建立的語音不受支援。
+
 以下是 setup 訊息結構的範例：
 
 ```json
 {
   "setup": {
-    "model": "models/gemini-3.5-live-translate-preview",
+    "model": "models/gemini-4-live-translate",
     "systemInstruction": {
       "parts": [
         {
@@ -279,6 +283,115 @@ Gemini Live API 支援以
   }
 }
 ```
+
+### 為翻譯音訊選擇語音 {#choosing-a-voice}
+
+預設情況下，Gemini 4 Live Translate 會使用即時聲音複製，還原每位說話者的語氣、節奏與音調。若要在長時間的工作階段中使用一致的語音，請在設定時於 `speech_config`（`speechConfig`）中，從擴充語音庫（超過 2,000 種預設語音）挑選一個預設語音。在 [Google AI Studio](https://aistudio.google.com/live?model=gemini-4-live-translate) 中瀏覽預設語音，或以程式列出：`client.voices.list(type_=["prebuilt"])`（`ai.voices.list({ type: ["prebuilt"] })`／`GET /v1beta/voices?type=prebuilt`）。必須以 `prebuilt` 篩選，因為未篩選的 `voices.list()` 也會回傳透過 Voices API（`POST /v1beta/voices`）建立的自訂語音，而 `gemini-4-live-translate` 不支援這類語音（在工作階段設定時傳入 `voice_...` ID 或 `voicekey_...` 會以 `400 INVALID_ARGUMENT` 失敗）。
+
+設定預設語音後，模型會在整個工作階段中對每位說話者使用該語音。串流中途無法變更語音。若需要以聲音區分多位說話者，請保留預設的即時聲音複製。轉錄、`echo_target_language` 與定價皆維持不變。
+
+
+=== "Python"
+
+      ```python
+      import asyncio
+      from google import genai
+      from google.genai import types
+
+      client = genai.Client(http_options={"api_version": "v1beta"})
+
+      model = "gemini-4-live-translate"
+      config = types.LiveConnectConfig(
+          response_modalities=["AUDIO"],
+          input_audio_transcription=types.AudioTranscriptionConfig(),
+          output_audio_transcription=types.AudioTranscriptionConfig(),
+          translation_config=types.TranslationConfig(
+              target_language_code="es",
+              echo_target_language=False,
+          ),
+          speech_config=types.SpeechConfig(
+              voice_config=types.VoiceConfig(
+                  prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name="Kore")
+              )
+          ),
+      )
+
+      async def main():
+          async with client.aio.live.connect(model=model, config=config) as session:
+              async for response in session.receive():
+                  if response.server_content and response.server_content.model_turn:
+                      for part in response.server_content.model_turn.parts:
+                          if part.inline_data:
+                              audio_data = part.inline_data.data  # 24 kHz PCM in the selected voice
+
+      if __name__ == "__main__":
+          asyncio.run(main())
+      ```
+
+=== "JavaScript"
+
+      ```javascript
+      import { GoogleGenAI, Modality } from '@google/genai';
+
+      const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+      const model = 'gemini-4-live-translate';
+      const config = {
+        responseModalities: [Modality.AUDIO],
+        inputAudioTranscription: {},
+        outputAudioTranscription: {},
+        translationConfig: {
+          targetLanguageCode: 'es',
+          echoTargetLanguage: false,
+        },
+        speechConfig: {
+          voiceConfig: {
+            prebuiltVoiceConfig: { voiceName: 'Kore' },
+          },
+        },
+      };
+
+      const session = await ai.live.connect({
+        model,
+        config,
+        callbacks: {
+          onmessage: (message) => {
+            const parts = message.serverContent?.modelTurn?.parts ?? [];
+            for (const part of parts) {
+              if (part.inlineData) {
+                // 24 kHz PCM translated audio in the selected voice
+              }
+            }
+          },
+        },
+      });
+      ```
+
+=== "WebSockets"
+
+      ```json
+      {
+        "setup": {
+          "model": "models/gemini-4-live-translate",
+          "inputAudioTranscription": {},
+          "outputAudioTranscription": {},
+          "generationConfig": {
+            "responseModalities": ["AUDIO"],
+            "speechConfig": {
+              "voiceConfig": {
+                "prebuiltVoiceConfig": {
+                  "voiceName": "Kore"
+                }
+              }
+            },
+            "translationConfig": {
+              "targetLanguageCode": "es",
+              "echoTargetLanguage": false
+            }
+          }
+        }
+      }
+      ```
+
 
 ### 系統指令 {#system-instructions}
 
@@ -399,7 +512,7 @@ Gemini Live API 支援以
               'uses': 1,
               'expire_time': now + datetime.timedelta(minutes=30),
               'live_connect_constraints': {
-                  'model': 'gemini-3.5-live-translate-preview',
+                  'model': 'gemini-4-live-translate',
                   'config': {
                       'translation_config': {
                           'target_language_code': 'pl',
@@ -424,7 +537,7 @@ Gemini Live API 支援以
               uses: 1,
               expireTime: expireTime,
               liveConnectConstraints: {
-                  model: 'gemini-3.5-live-translate-preview',
+                  model: 'gemini-4-live-translate',
                   config: {
                       responseModalities: ['AUDIO'],
                       inputAudioTranscription: {},
@@ -449,7 +562,7 @@ Gemini Live API 支援以
           "uses": 1,
           "expireTime": "YYYY-MM-DDTHH:MM:SSZ",
           "bidiGenerateContentSetup": {
-            "model": "models/gemini-3.5-live-translate-preview",
+            "model": "models/gemini-4-live-translate",
             "inputAudioTranscription": {},
             "outputAudioTranscription": {},
             "generationConfig": {
@@ -475,8 +588,7 @@ Gemini Live API 支援以
   `target_language_code` 衝突、改變輸出格式，或要求
   非翻譯工作的指令不受支援，可能被忽略或降低
   翻譯輸出品質。
-* **聲音複製**：聲音複製的結果可能不一致。聲音可能
-  在長時間停頓後偏移、依語音開頭的方式指派錯誤的性別，或在多人快速對話時卡在單一聲音上。
+* **即時聲音複製**：即時比對說話者聲音的結果可能在長時間停頓後，或多人快速輪流說話時有所變化。若需要在整個工作階段中使用一致的語音，請在 [`speechConfig`](/docs/live-api/live-translate/#choosing-a-voice) 中設定擴充語音庫的預設語音。
 
 
 !!! note " "

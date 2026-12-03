@@ -1,11 +1,5 @@
 # Live API 功能指南
 
-
-!!! note " "
-
-      Live API 目前為預覽版。
-
-
 本指南完整說明 Live API 提供的各項功能與設定。
 如需總覽與常見使用情境的範例程式碼，請參閱[開始使用 Live API](/docs/live-api/) 頁面。
 
@@ -20,29 +14,31 @@
 ## 模型比較 {#model-comparison}
 
 下表彙整了
+[Gemini 4 Live](/docs/models/gemini-4-live/)、
 [Gemini 3.8 Live](/docs/models/gemini-3.8-live/)、
 [Gemini 3.8 Live Extended Thinking](/docs/models/gemini-3.8-live-extended-thinking/)、
 [Gemini 3.1 Flash Live Preview](/docs/models/gemini-3.1-flash-live-preview/) 與
 [Gemini 2.5 Flash Live Preview](/docs/models/gemini-2.5-flash-native-audio-preview-12-2025/) 之間的主要差異：
 
 
-| 功能 | Gemini 3.8 Live | Gemini 3.8 Live Extended Thinking | Gemini 3.1 Flash Live Preview | Gemini 2.5 Flash Live Preview |
-| --- | --- | --- | --- | --- |
-| **[Thinking](/docs/live-api/thinking/)** | 支援（交錯推理）。不支援 `thinkingLevel`；請勿在設定中加入。 | 支援（可設定的背景推理：`low`、`medium`、`high`；不支援 `minimal`）。支援思考摘要（`includeThoughts`）。 | 使用 `thinkingLevel`（`minimal`、`low`、`medium`、`high`）。預設為 `minimal`，以達到最低延遲。 | 使用 `thinkingBudget` 設定思考 token 預算。 |
-| **[接收回應](/api-reference/live/#BidiGenerateContentServerContent)** | 單一伺服器事件可同時包含多個內容部分（例如 `inlineData` 與轉錄文字）。請確保你的程式碼會處理每個事件中的所有部分，以免遺漏內容。 | 單一伺服器事件可同時包含多個內容部分。當非同步推理進行中時，`turnComplete: true` 並不表示工作階段處於閒置狀態；請檢查 `interaction_status`（`IN_PROGRESS` 與 `IDLE`）。 | 單一伺服器事件可同時包含多個內容部分（例如 `inlineData` 與轉錄文字）。請確保你的程式碼會處理每個事件中的所有部分，以免遺漏內容。 | 每個伺服器事件只包含一個內容部分。各部分會以個別事件傳遞。 |
-| **[用戶端內容](/docs/live-api/capabilities/#incremental-updates)** | 在整個工作階段生命週期內都支援 `send_client_content`，並可使用明確的角色（`user` 或 `model`）。`turn_complete=true` 會無條件中斷生成。 | 在整個工作階段生命週期內都支援 `send_client_content`，並可使用明確的角色（`user` 或 `model`）。`turn_complete=true` 會無條件中斷生成。 | 在整個工作階段生命週期內都支援 `send_client_content`，並可使用明確的角色（`user` 或 `model`）。`turn_complete=true` 會無條件中斷生成。 | 在整個對話過程中都支援 `send_client_content`，可用於傳送漸進式內容更新並建立上下文。 |
-| **[輪次涵蓋範圍](/api-reference/live/#RealtimeInputConfig.TurnCoverage)** | 預設為 `TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO`。模型的輪次包含偵測到的音訊活動與所有影片影格。 | 預設為 `TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO`。模型的輪次包含偵測到的音訊活動與所有影片影格。 | 預設為 `TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO`。模型的輪次包含偵測到的音訊活動與所有影片影格。 | 預設為 `TURN_INCLUDES_ONLY_ACTIVITY`。模型的輪次只包含偵測到的活動。 |
-| **[自訂 VAD](/docs/live-api/capabilities/#disable-automatic-vad)** (`activity_start`/`activity_end`) | 支援。停用自動 VAD，並手動傳送 `activityStart` 與 `activityEnd` 訊息來控制輪次邊界。 | 支援。停用自動 VAD，並手動傳送 `activityStart` 與 `activityEnd` 訊息來控制輪次邊界。 | 支援。停用自動 VAD，並手動傳送 `activityStart` 與 `activityEnd` 訊息來控制輪次邊界。 | 支援。停用自動 VAD，並手動傳送 `activityStart` 與 `activityEnd` 訊息來控制輪次邊界。 |
-| **[自動 VAD 設定](/docs/live-api/capabilities/#configure-automatic-vad)** | 支援。可設定 `start_of_speech_sensitivity`、`end_of_speech_sensitivity`、`prefix_padding_ms` 與 `silence_duration_ms` 等參數。 | 支援。可設定 `start_of_speech_sensitivity`、`end_of_speech_sensitivity`、`prefix_padding_ms` 與 `silence_duration_ms` 等參數。 | 支援。可設定 `start_of_speech_sensitivity`、`end_of_speech_sensitivity`、`prefix_padding_ms` 與 `silence_duration_ms` 等參數。 | 支援。可設定 `start_of_speech_sensitivity`、`end_of_speech_sensitivity`、`prefix_padding_ms` 與 `silence_duration_ms` 等參數。 |
-| **[非同步函式呼叫](/docs/live-api/tools/#async-function-calling)** (`behavior: NON_BLOCKING`) | 支援（預設）。設定 `behavior: NON_BLOCKING`，或使用回溯相容的阻塞模式（`behavior: BLOCKING`）。支援函式排程（`SILENT`、`WHEN_IDLE`、`INTERRUPTED`）。 | 支援（僅非同步）。僅支援 `NON_BLOCKING` 執行。不支援阻塞模式與函式排程。 | 不支援。函式呼叫僅為同步模式。模型會等待工具回應後才做出回應。 | 支援（同步與非同步皆可）。 |
-| **[主動式音訊](/docs/live-api/capabilities/#proactive-audio)** | 永久啟用（`proactive_audio: false` 會傳回錯誤）。 | 永久啟用（`proactive_audio: false` 會傳回錯誤）。 | 不支援 | 支援（可設定）。將 `proactive_audio` 設為 `true`（於 `proactivity` 設定中）。 |
-| **[情感對話](/docs/live-api/capabilities/#affective-dialog)** | 不支援（已移除；請勿加入 `enable_affective_dialog`）。 | 不支援（已移除；請勿加入 `enable_affective_dialog`）。 | 不支援 | 支援。在工作階段設定中將 `enable_affective_dialog` 設為 `true`。 |
+| 功能 | Gemini 4 Live | Gemini 3.8 Live | Gemini 3.8 Live Extended Thinking | Gemini 3.1 Flash Live Preview | Gemini 2.5 Flash Live Preview |
+| --- | --- | --- | --- | --- | --- |
+| **[Thinking](/docs/live-api/thinking/)** | 由 `thinkingLevel` 控制的統一端點。省略或設為 `MINIMAL` 可獲得快速的預設回應；設為 `LOW`、`MEDIUM` 或 `HIGH` 可啟用背景推理與思考摘要（`includeThoughts`）。不支援 `thinkingBudget` 與 `XHIGH`。 | 支援（交錯推理）。不支援 `thinkingLevel`；請勿在設定中加入。 | 支援（可設定的背景推理：`low`、`medium`、`high`；不支援 `minimal`）。支援思考摘要（`includeThoughts`）。 | 使用 `thinkingLevel`（`minimal`、`low`、`medium`、`high`）。預設為 `minimal`，以達到最低延遲。 | 使用 `thinkingBudget` 設定思考 token 預算。 |
+| **[接收回應](/api-reference/live/#BidiGenerateContentServerContent)** | 單一伺服器事件可包含多個內容部分。當 `thinkingLevel` 為 `LOW`、`MEDIUM` 或 `HIGH` 時，請檢查 `server_content.interaction_status`（`IN_PROGRESS` 與 `IDLE`），而不要只依賴 `turnComplete: true`。 | 單一伺服器事件可同時包含多個內容部分（例如 `inlineData` 與轉錄文字）。請確保你的程式碼會處理每個事件中的所有部分，以免遺漏內容。 | 單一伺服器事件可同時包含多個內容部分。當非同步推理進行中時，`turnComplete: true` 並不表示工作階段處於閒置狀態；請檢查 `interaction_status`（`IN_PROGRESS` 與 `IDLE`）。 | 單一伺服器事件可同時包含多個內容部分（例如 `inlineData` 與轉錄文字）。請確保你的程式碼會處理每個事件中的所有部分，以免遺漏內容。 | 每個伺服器事件只包含一個內容部分。各部分會以個別事件傳遞。 |
+| **[用戶端內容](/docs/live-api/capabilities/#incremental-updates)** | 在整個工作階段生命週期內都支援 `send_client_content`，並可使用明確的角色（`user` 或 `model`）。同時支援工作階段進行中的 [`send_context_update`](/docs/live-api/session-management/#context-updates)，可更新 `system_instruction` 與 `tools`。 | 在整個工作階段生命週期內都支援 `send_client_content`，並可使用明確的角色（`user` 或 `model`）。`turn_complete=true` 會無條件中斷生成。 | 在整個工作階段生命週期內都支援 `send_client_content`，並可使用明確的角色（`user` 或 `model`）。`turn_complete=true` 會無條件中斷生成。 | 在整個工作階段生命週期內都支援 `send_client_content`，並可使用明確的角色（`user` 或 `model`）。`turn_complete=true` 會無條件中斷生成。 | 在整個對話過程中都支援 `send_client_content`，可用於傳送漸進式內容更新並建立上下文。 |
+| **[輪次涵蓋範圍](/api-reference/live/#RealtimeInputConfig.TurnCoverage)** | 預設為 `TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO`。模型的輪次包含偵測到的音訊活動與所有影片影格。 | 預設為 `TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO`。模型的輪次包含偵測到的音訊活動與所有影片影格。 | 預設為 `TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO`。模型的輪次包含偵測到的音訊活動與所有影片影格。 | 預設為 `TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO`。模型的輪次包含偵測到的音訊活動與所有影片影格。 | 預設為 `TURN_INCLUDES_ONLY_ACTIVITY`。模型的輪次只包含偵測到的活動。 |
+| **[自訂 VAD](/docs/live-api/capabilities/#disable-automatic-vad)** (`activity_start`/`activity_end`) | 支援。停用自動 VAD，並手動傳送 `activityStart` 與 `activityEnd` 訊息來控制輪次邊界。 | 支援。停用自動 VAD，並手動傳送 `activityStart` 與 `activityEnd` 訊息來控制輪次邊界。 | 支援。停用自動 VAD，並手動傳送 `activityStart` 與 `activityEnd` 訊息來控制輪次邊界。 | 支援。停用自動 VAD，並手動傳送 `activityStart` 與 `activityEnd` 訊息來控制輪次邊界。 | 支援。停用自動 VAD，並手動傳送 `activityStart` 與 `activityEnd` 訊息來控制輪次邊界。 |
+| **[自動 VAD 設定](/docs/live-api/capabilities/#configure-automatic-vad)** | 支援（針對嘈雜的 8kHz 音訊，採用升級版電話 VAD）。可設定 `start_of_speech_sensitivity`、`end_of_speech_sensitivity`、`prefix_padding_ms` 與 `silence_duration_ms`。 | 支援。可設定 `start_of_speech_sensitivity`、`end_of_speech_sensitivity`、`prefix_padding_ms` 與 `silence_duration_ms` 等參數。 | 支援。可設定 `start_of_speech_sensitivity`、`end_of_speech_sensitivity`、`prefix_padding_ms` 與 `silence_duration_ms` 等參數。 | 支援。可設定 `start_of_speech_sensitivity`、`end_of_speech_sensitivity`、`prefix_padding_ms` 與 `silence_duration_ms` 等參數。 | 支援。可設定 `start_of_speech_sensitivity`、`end_of_speech_sensitivity`、`prefix_padding_ms` 與 `silence_duration_ms` 等參數。 |
+| **[非同步函式呼叫](/docs/live-api/tools/#async-function-calling)** (`behavior: NON_BLOCKING`) | 在預設／`MINIMAL` 模式下：同時支援 `NON_BLOCKING`（預設）與 `BLOCKING` 工具，以及函式回應排程。在 `LOW`／`MEDIUM`／`HIGH` 模式下：僅支援 `NON_BLOCKING`；不支援排程。 | 支援（預設）。設定 `behavior: NON_BLOCKING`，或使用回溯相容的阻塞模式（`behavior: BLOCKING`）。支援函式排程（`SILENT`、`WHEN_IDLE`、`INTERRUPTED`）。 | 支援（僅非同步）。僅支援 `NON_BLOCKING` 執行。不支援阻塞模式與函式排程。 | 不支援。函式呼叫僅為同步模式。模型會等待工具回應後才做出回應。 | 支援（同步與非同步皆可）。 |
+| **[主動式音訊](/docs/live-api/capabilities/#proactive-audio) 與 [主動式影片](/docs/live-api/capabilities/#proactive-video)** | 主動式音訊永久啟用。支援主動式影片（`proactive_video: true`）。 | 永久啟用（`proactive_audio: false` 會傳回錯誤）。不支援主動式影片。 | 永久啟用（`proactive_audio: false` 會傳回錯誤）。不支援主動式影片。 | 不支援 | 主動式音訊可設定（`proactive_audio: true`）。不支援主動式影片。 |
+| **[語音](/docs/live-api/capabilities/#change-voice-and-language)** | 擴充語音庫（超過 2,000 個預設語音）與自訂[語音複製](/docs/voice-replication/)（Tier 3 專案）。不支援設計語音。 | 30 個預設語音。 | 30 個預設語音。 | 30 個預設語音。 | 30 個預設語音。 |
+| **[情感對話](/docs/live-api/capabilities/#affective-dialog)** | 不支援（已移除；請勿加入 `enable_affective_dialog`）。 | 不支援（已移除；請勿加入 `enable_affective_dialog`）。 | 不支援（已移除；請勿加入 `enable_affective_dialog`）。 | 不支援 | 支援。在工作階段設定中將 `enable_affective_dialog` 設為 `true`。 |
 
 
-如要從 Gemini 3.1 Flash Live Preview 遷移至 Gemini 3.8 Live，請參閱
-[遷移指南](/docs/models/gemini-3.8-live/#migrating)。如要進一步了解
-Thinking，請參閱 [Live API 中的 Thinking](/docs/live-api/thinking/) 與
-[升級至 Gemini 3.8 Live Extended Thinking](/docs/models/gemini-3.8-live-extended-thinking/#upgrading)。
+如要從 Gemini 3.8 Live 或 Gemini 3.8 Live Extended Thinking 遷移至 Gemini 4
+Live，請參閱[遷移指南](/docs/models/gemini-4-live/#migrating)。如要進一步了解
+可設定的思考層級，請參閱
+[Live API 中的 Thinking](/docs/live-api/thinking/)。
 
 ## 建立連線 {#establish-connection}
 
@@ -57,7 +53,7 @@ Thinking，請參閱 [Live API 中的 Thinking](/docs/live-api/thinking/) 與
 
       client = genai.Client(http_options={"api_version": "v1beta"})
 
-      model = "gemini-3.8-live"
+      model = "gemini-4-live"
       config = {"response_modalities": ["AUDIO"]}
 
       async def main():
@@ -75,7 +71,7 @@ Thinking，請參閱 [Live API 中的 Thinking](/docs/live-api/thinking/) 與
       import { GoogleGenAI, Modality } from '@google/genai';
 
       const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-      const model = 'gemini-3.8-live';
+      const model = 'gemini-4-live';
       const config = { responseModalities: [Modality.AUDIO] };
 
       async function main() {
@@ -301,7 +297,7 @@ Multimodal Live API 中的音訊資料一律為原始、小端序的
       from google.genai import types
 
       client = genai.Client(http_options={"api_version": "v1beta"})
-      model = "gemini-3.8-live"
+      model = "gemini-4-live"
 
       config = {
           "response_modalities": ["AUDIO"],
@@ -332,7 +328,7 @@ Multimodal Live API 中的音訊資料一律為原始、小端序的
       import { GoogleGenAI, Modality } from '@google/genai';
 
       const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-      const model = 'gemini-3.8-live';
+      const model = 'gemini-4-live';
 
       const config = {
         responseModalities: [Modality.AUDIO],
@@ -423,7 +419,7 @@ Multimodal Live API 中的音訊資料一律為原始、小端序的
       from google.genai import types
 
       client = genai.Client(http_options={"api_version": "v1beta"})
-      model = "gemini-3.8-live"
+      model = "gemini-4-live"
 
       config = {
           "response_modalities": ["AUDIO"],
@@ -455,7 +451,7 @@ Multimodal Live API 中的音訊資料一律為原始、小端序的
       const { WaveFile } = pkg;
 
       const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-      const model = 'gemini-3.8-live';
+      const model = 'gemini-4-live';
 
       const config = {
         responseModalities: [Modality.AUDIO],
@@ -589,10 +585,17 @@ Multimodal Live API 中的音訊資料一律為原始、小端序的
 
 ### 變更語音與語言 {#change-voice-and-language}
 
-[原生音訊輸出](/docs/live-api/capabilities/#native-audio-output) 模型支援我們 [文字轉語音（TTS）](/docs/speech-generation/#voices)
-模型提供的所有語音。你可以在 [AI Studio](https://aistudio.google.com/app/live-api) 試聽所有語音。
+[Gemini 4 Live](/docs/models/gemini-4-live/) 支援擴充語音庫（超過 2,000 個預設語音）。你可以在
+[Google AI Studio](https://aistudio.google.com/live?model=gemini-4-live) 中瀏覽並試聽預設語音，或
+以程式方式列出：使用 `client.voices.list(type_=["prebuilt"])`
+（`ai.voices.list({ type: ["prebuilt"] })`／`GET /v1beta/voices?type=prebuilt`）。
+對於 [Tier 3 專案](/docs/rate-limits/#usage-tiers)，`gemini-4-live` 也支援以
+[語音複製](/docs/voice-replication/)建立的自訂複製語音。不支援設計語音
+（[語音設計](/docs/voice-design/)）。
 
-如要指定語音，請在工作階段設定中，將語音名稱設定於 `speechConfig` 物件內：
+請將預設語音名稱傳入 `speech_config.voice_config.prebuilt_voice_config`
+（或將預設名稱、複製語音的 `voice_...` ID，或無狀態的 `voicekey_...` 傳入
+`speech_config.voice_config.voice`）：
 
 
 === "Python"
@@ -616,38 +619,40 @@ Multimodal Live API 中的音訊資料一律為原始、小端序的
       ```
 
 
-    !!! note " "
+!!! note " "
 
-          如果你使用的是 `generateContent` API，可用的語音集合
+      如果你使用的是 `generateContent` API，可用的語音集合略有不同。`generateContent`
+      音訊生成的可用語音，請參閱[語音生成指南](/docs/speech-generation/#voices)。
 
 
-      略有不同。`generateContent` 音訊生成的可用語音，請參閱[語音生成指南](/docs/speech-generation/#voices)。
-
-      Multimodal Live API 支援[多種語言](/docs/live-api/capabilities/#supported-languages)。
-        [原生音訊輸出](/docs/live-api/capabilities/#native-audio-output) 模型會自動選擇
-        合適的語言，不支援明確設定語言
-        代碼。
+Multimodal Live API 支援[多種語言](/docs/live-api/capabilities/#supported-languages)。
+在 `gemini-4-live` 與 `gemini-3.8-live` 上，將 `speech_config.language_code` 與語音一併設定，
+即可選擇語言或地區口音（舊版 Gemini 2.5 原生音訊模型會自動選擇語言，不支援設定
+`language_code`）。
 
 
 ## 原生音訊功能 {#native-audio-output}
 
-我們最新的模型具備[原生音訊輸出](/docs/models/gemini-3.8-live/)，
+我們最新的模型 [Gemini 4 Live](/docs/models/gemini-4-live/) 具備原生音訊輸出，
 能提供自然、逼真的語音，以及更佳的多語言表現。
 
 ### Thinking {#native-audio-output-thinking}
 
-Gemini 3.8 Live Extended Thinking 與 Gemini 3.1 模型使用 `thinkingLevel` 來
-控制思考深度。對於 `gemini-3.8-live`，不支援 `thinkingLevel`，
-且在設定時必須省略。Gemini 3.8 Live Extended Thinking 支援 `low`、
-`medium` 與 `high`（不支援 `minimal`）。Gemini 3.1 模型支援
-`minimal`、`low`、`medium` 與 `high`。完整詳情與程式碼範例，
+[Gemini 4 Live](/docs/models/gemini-4-live/)（`gemini-4-live`）使用 `thinkingLevel`，
+在單一端點上控制推理深度：
+
+*   省略 `thinkingLevel` 或設為 `MINIMAL`，可獲得快速的預設回應，延遲最低。
+*   設為 `LOW`、`MEDIUM` 或 `HIGH`，可為複雜的多步驟代理任務啟用背景推理。
+
+對於舊版 Gemini 3.8 模型，`gemini-3.8-live` 不支援 `thinkingLevel`，須使用
+`gemini-3.8-live-extended-thinking`（`low`、`medium`、`high`）。完整詳情與程式碼範例，
 請參閱 [Live API 中的 Thinking](/docs/live-api/thinking/)。
 
 
 === "Python"
 
       ```python
-      model = "gemini-3.8-live-extended-thinking"
+      model = "gemini-4-live"
 
       config = types.LiveConnectConfig(
           response_modalities=["AUDIO"],
@@ -663,7 +668,7 @@ Gemini 3.8 Live Extended Thinking 與 Gemini 3.1 模型使用 `thinkingLevel` �
 === "JavaScript"
 
       ```javascript
-      const model = 'gemini-3.8-live-extended-thinking';
+      const model = 'gemini-4-live';
       const config = {
         responseModalities: [Modality.AUDIO],
         thinkingConfig: {
@@ -696,7 +701,7 @@ Gemini 3.8 Live Extended Thinking 與 Gemini 3.1 模型使用 `thinkingLevel` �
 === "Python"
 
       ```python
-      model = "gemini-3.8-live-extended-thinking"
+      model = "gemini-4-live"
 
       config = types.LiveConnectConfig(
           response_modalities=["AUDIO"],
@@ -710,7 +715,7 @@ Gemini 3.8 Live Extended Thinking 與 Gemini 3.1 模型使用 `thinkingLevel` �
 === "JavaScript"
 
       ```javascript
-      const model = 'gemini-3.8-live-extended-thinking';
+      const model = 'gemini-4-live';
       const config = {
         responseModalities: [Modality.AUDIO],
         thinkingConfig: {
@@ -728,7 +733,7 @@ Gemini 3.8 Live Extended Thinking 與 Gemini 3.1 模型使用 `thinkingLevel` �
 
 !!! note " "
 
-      僅 Gemini 2.5 Flash Live 支援。已在 Gemini 3.8 Live 與 Gemini
+      僅 Gemini 2.5 Flash Live 支援。已在 Gemini 4 Live、Gemini 3.8 Live 與 Gemini
       3.8 Live Extended Thinking 中移除（請勿加入 `enable_affective_dialog`），且 Gemini 3.1 Flash Live Preview 不支援。
 
 
@@ -766,7 +771,7 @@ Gemini 3.8 Live Extended Thinking 與 Gemini 3.1 模型使用 `thinkingLevel` �
 
 !!! note " "
 
-      在 Gemini 3.8 Live 與 Gemini 3.8 Live Extended Thinking 上永久啟用
+      在 Gemini 4 Live、Gemini 3.8 Live 與 Gemini 3.8 Live Extended Thinking 上永久啟用
       （將 `proactive_audio: false` 會傳回錯誤）。在 Gemini 2.5
       Flash Live 上可設定，Gemini 3.1 Flash Live Preview 則不支援。
 
@@ -795,6 +800,50 @@ Gemini 3.8 Live Extended Thinking 與 Gemini 3.1 模型使用 `thinkingLevel` �
         responseModalities: [Modality.AUDIO],
         proactivity: { proactiveAudio: true }
       }
+      ```
+
+
+### 主動式影片 {#proactive-video}
+
+
+!!! note " "
+
+      主動式影片僅支援 [Gemini 4 Live](/docs/models/gemini-4-live/)
+      （`gemini-4-live`），預設為關閉。須啟用 `proactive_audio`
+      （在 `gemini-4-live` 上預設為啟用），並將 `turn_coverage` 設為
+      `TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO`（預設值）或
+      `TURN_INCLUDES_ALL_INPUT`。生成頻率會隨影片影格率提高，並增加 token 用量。
+
+
+當你透過 `send_realtime_input` 串流相機畫面或螢幕擷取畫面，並啟用 `proactivity.proactive_video` 後，Gemini 4 Live 會觀看影片串流，並在你工作時保持安靜。只有在場景變化、且視覺協助有用時（例如發現遺漏的步驟，或描述進入畫面的新物件），它才會主動說話。
+
+
+=== "Python"
+
+      ```python
+      client = genai.Client(http_options={"api_version": "v1beta"})
+
+      config = types.LiveConnectConfig(
+          response_modalities=["AUDIO"],
+          proactivity=types.ProactivityConfig(
+              proactive_audio=True,
+              proactive_video=True,
+          ),
+      )
+      ```
+
+=== "JavaScript"
+
+      ```javascript
+      const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+      const config = {
+        responseModalities: [Modality.AUDIO],
+        proactivity: {
+          proactiveAudio: true,
+          proactiveVideo: true,
+        },
+      };
       ```
 
 
@@ -872,7 +921,7 @@ Gemini 伺服器接著會捨棄所有待處理的函式呼叫，並傳送一則
       from google.genai import types
 
       client = genai.Client(http_options={"api_version": "v1beta"})
-      model = "gemini-3.8-live"
+      model = "gemini-4-live"
 
       config = {"response_modalities": ["AUDIO"]}
 
@@ -905,7 +954,7 @@ Gemini 伺服器接著會捨棄所有待處理的函式呼叫，並傳送一則
       import * as fs from "node:fs";
 
       const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-      const model = 'gemini-3.8-live';
+      const model = 'gemini-4-live';
       const config = { responseModalities: [Modality.AUDIO] };
 
       async function live() {
@@ -1384,8 +1433,8 @@ Multimodal Live API 支援以下 99 種語言。
     重要資訊。
 - 在 [Google AI Studio](https://aistudio.google.com/app/live) 中試用 Multimodal Live API。
 -   如要進一步了解 Live API 模型，請參閱 Models 頁面上的
-    [Gemini 3.8 Live](/docs/models/gemini-3.8-live/) 與
-    [Gemini 3.8 Live Extended Thinking](/docs/models/gemini-3.8-live-extended-thinking/)。
+    [Gemini 4 Live](/docs/models/gemini-4-live/) 與
+    [Gemini 4 Live Translate](/docs/models/gemini-4-live-translate/)。
 - 在 [Live API cookbook](https://colab.research.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Get_started_LiveAPI.ipynb)、
   [Live API Tools cookbook](https://colab.research.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Get_started_LiveAPI_tools.ipynb)
   與 [Live API Get Started 指令碼](https://github.com/google-gemini/cookbook/blob/main/quickstarts/Get_started_LiveAPI.py) 中試用更多範例。

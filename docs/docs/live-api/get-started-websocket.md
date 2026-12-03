@@ -2,7 +2,7 @@
 
 Gemini Live API 支援與 Gemini 模型進行即時、雙向互動，支援音訊、影片和文字輸入，以及原生音訊輸出。本指南說明如何使用原始 WebSockets 直接與 API 整合。
 
-[在 Google AI Studio 中試用 Live API](https://aistudio.google.com/live)
+[在 Google AI Studio 中試用 Live API](https://aistudio.google.com/live?model=gemini-4-live)
 
 [從 GitHub 複製範例應用程式](https://github.com/google-gemini/gemini-live-api-examples/tree/main/gemini-live-ephemeral-tokens-websocket)
 
@@ -55,7 +55,7 @@ wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.G
       import json
 
       API_KEY = "YOUR_API_KEY"
-      MODEL_NAME = "gemini-3.8-live"
+      MODEL_NAME = "gemini-4-live"
       WS_URL = f"wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key={API_KEY}"
 
       async def connect_and_configure():
@@ -66,7 +66,9 @@ wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.G
               setup_message = {
                   "setup": {
                       "model": f"models/{MODEL_NAME}",
-                      "responseModalities": ["AUDIO"],
+                      "generationConfig": {
+                          "responseModalities": ["AUDIO"]
+                      },
                       "systemInstruction": {
                           "parts": [{"text": "You are a helpful assistant."}]
                       }
@@ -89,7 +91,7 @@ wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.G
 
       ```javascript
       const API_KEY = "YOUR_API_KEY";
-      const MODEL_NAME = "gemini-3.8-live";
+      const MODEL_NAME = "gemini-4-live";
       const WS_URL = `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=${API_KEY}`;
 
       const websocket = new WebSocket(WS_URL);
@@ -101,7 +103,9 @@ wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.G
         const setupMessage = {
           setup: {
             model: `models/${MODEL_NAME}`,
-            responseModalities: ['AUDIO'],
+            generationConfig: {
+              responseModalities: ['AUDIO']
+            },
             systemInstruction: {
               parts: [{ text: 'You are a helpful assistant.' }]
             }

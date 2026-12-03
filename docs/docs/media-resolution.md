@@ -74,6 +74,7 @@ Gemini 4 與 Gemini 3 模型可讓你為請求中的個別媒體物件設定媒�
       import com.google.genai.gaos.models.interactions.ImageContentMimeType;
       import com.google.genai.gaos.models.interactions.Interaction;
       import com.google.genai.gaos.models.interactions.InteractionsInput;
+      import com.google.genai.gaos.models.interactions.MediaResolution;
       import com.google.genai.gaos.models.interactions.Model;
       import com.google.genai.gaos.models.interactions.TextContent;
       import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
@@ -87,6 +88,7 @@ Gemini 4 與 Gemini 3 模型可讓你為請求中的個別媒體物件設定媒�
           ImageContent.builder()
               .uri("gs://cloud-samples-data/generative-ai/image/scones.jpg")
               .mimeType(ImageContentMimeType.IMAGE_JPEG)
+              .resolution(MediaResolution.HIGH)
               .build();
 
       List<Content> contents = Arrays.asList(textContent, imageContent);

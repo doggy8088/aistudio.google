@@ -652,7 +652,7 @@ Content = TextContent | ImageContent | AudioContent | VideoContent | DocumentCon
 | `image` | `data` 或 `uri`、`mime_type`、選填的 `resolution` | `image/png`, `image/jpeg`, `image/webp`, `image/heic`, `image/heif`, `image/gif`, `image/bmp`, `image/tiff` |
 | `audio` | `data` or `uri`, `mime_type` | `audio/wav`, `audio/mp3`, `audio/mpeg`, `audio/aiff`, `audio/aac`, `audio/ogg`, `audio/flac`, `audio/m4a`, `audio/opus`, `audio/webm`, `audio/l16`, `audio/alaw`, `audio/mulaw` |
 | `video` | `data` 或 `uri`、`mime_type`、選填的 `resolution` | `video/mp4`, `video/mpeg`, `video/mov`, `video/avi`, `video/webm`, `video/wmv`, `video/x-flv`, `video/3gpp` |
-| `document` | `data` or `uri`, `mime_type` | `application/pdf` |
+| `document` | `data` or `uri`, `mime_type`, 選填的 `resolution`、選填的 `processing` | `application/pdf` |
 
 *   行內資料接受 base64 編碼的位元組（每個要求上限 100 MB，PDF 為 50 MB）。
 *   URI 輸入接受 [Files API](/docs/files/) URI（`file.uri`）以及公開或已簽署的 HTTPS URL（每個外部 URL 上限 15 MB）。
@@ -789,6 +789,8 @@ state = json.dumps({"customer": {"tier": "Gold"}, "order": {"id": "8821", "age_d
         }'
       ```
 
+
+預設情況下，PDF 會同時傳送算繪後的頁面圖像與擷取的內嵌文字，兩者都會計入 262,144 個 tokens 的上限與計費。如要減少大型 PDF 的 token 用量，請將 `resolution` 設為 `"low"`（每頁約 266 個圖像 tokens，而非預設 `"medium"` 的約 520 個）。您也可以使用 `processing.page_options` 選取 `content_layers`（`["page_image"]` 或 `["page_text"]`）與頁面範圍（[文件處理](/docs/document-processing/#page-options)）。
 
 ### Images {#media}
 
@@ -1098,7 +1100,7 @@ audio_block = {"type": "audio", "uri": uploaded.uri, "mime_type": uploaded.mime_
 
 ### Media resolution {#media-resolution}
 
-在圖片與影片區塊上設定[媒體解析度](/docs/media-resolution/)（low、medium、high 或 ultra_high），以控制 token 成本與視覺細節。超高解析度僅適用於圖片；音訊與文件區塊不使用解析度設定。
+在圖片、影片與文件區塊上設定[媒體解析度](/docs/media-resolution/)（`low`、`medium`、`high` 或 `ultra_high`），以控制 token 成本與視覺細節。超高解析度僅適用於圖片；音訊區塊不使用解析度設定。
 
 ## Best practices {#best-practices}
 
