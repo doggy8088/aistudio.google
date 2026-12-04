@@ -2,6 +2,16 @@
 
 Gemini 4 Carbon（`gemini-4-carbon`）是我們最強大的推理模型，專為在複雜軟體工程、多模態知識工作、科學推理與網路安全防禦等領域中，進行持續的代理式工作流程而打造。在困難問題上，Carbon 會花費更多思考 token 來探索假設、驗證其工作成果，並在回應前檢查邊界案例。
 
+
+!!! info " "
+
+      使用你的程式設計代理遷移至 Gemini 4 Carbon：
+
+      ```prompt
+      Migrate this project to gemini-4-carbon using https://aistudio.google.com/docs/models/gemini-4-carbon.md and https://raw.githubusercontent.com/google-gemini/gemini-skills/main/skills/gemini-api-dev/SKILL.md. Ask me to confirm which files or directories to edit first.
+      ```
+
+
 Gemini 4 Carbon 可在 Gemini API 的付費層級與 Google AI Studio 中使用。它支援統一的 1Mtokens上下文視窗、最長可達 1Mtokens的長解碼，以及可調整的思考層級（`low`、`medium`、`high`）。
 
 

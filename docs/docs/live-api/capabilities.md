@@ -26,7 +26,7 @@
 | **[Thinking](/docs/live-api/thinking/)** | 由 `thinkingLevel` 控制的統一端點。省略或設為 `MINIMAL` 可獲得快速的預設回應；設為 `LOW`、`MEDIUM` 或 `HIGH` 可啟用背景推理與思考摘要（`includeThoughts`）。不支援 `thinkingBudget` 與 `XHIGH`。 | 支援（交錯推理）。不支援 `thinkingLevel`；請勿在設定中加入。 | 支援（可設定的背景推理：`low`、`medium`、`high`；不支援 `minimal`）。支援思考摘要（`includeThoughts`）。 | 使用 `thinkingLevel`（`minimal`、`low`、`medium`、`high`）。預設為 `minimal`，以達到最低延遲。 | 使用 `thinkingBudget` 設定思考 token 預算。 |
 | **[接收回應](/api-reference/live/#BidiGenerateContentServerContent)** | 單一伺服器事件可包含多個內容部分。當 `thinkingLevel` 為 `LOW`、`MEDIUM` 或 `HIGH` 時，請檢查 `server_content.interaction_status`（`IN_PROGRESS` 與 `IDLE`），而不要只依賴 `turnComplete: true`。 | 單一伺服器事件可同時包含多個內容部分（例如 `inlineData` 與轉錄文字）。請確保你的程式碼會處理每個事件中的所有部分，以免遺漏內容。 | 單一伺服器事件可同時包含多個內容部分。當非同步推理進行中時，`turnComplete: true` 並不表示工作階段處於閒置狀態；請檢查 `interaction_status`（`IN_PROGRESS` 與 `IDLE`）。 | 單一伺服器事件可同時包含多個內容部分（例如 `inlineData` 與轉錄文字）。請確保你的程式碼會處理每個事件中的所有部分，以免遺漏內容。 | 每個伺服器事件只包含一個內容部分。各部分會以個別事件傳遞。 |
 | **[用戶端內容](/docs/live-api/capabilities/#incremental-updates)** | 在整個工作階段生命週期內都支援 `send_client_content`，並可使用明確的角色（`user` 或 `model`）。同時支援工作階段進行中的 [`send_context_update`](/docs/live-api/session-management/#context-updates)，可更新 `system_instruction` 與 `tools`。 | 在整個工作階段生命週期內都支援 `send_client_content`，並可使用明確的角色（`user` 或 `model`）。`turn_complete=true` 會無條件中斷生成。 | 在整個工作階段生命週期內都支援 `send_client_content`，並可使用明確的角色（`user` 或 `model`）。`turn_complete=true` 會無條件中斷生成。 | 在整個工作階段生命週期內都支援 `send_client_content`，並可使用明確的角色（`user` 或 `model`）。`turn_complete=true` 會無條件中斷生成。 | 在整個對話過程中都支援 `send_client_content`，可用於傳送漸進式內容更新並建立上下文。 |
-| **[輪次涵蓋範圍](/api-reference/live/#RealtimeInputConfig.TurnCoverage)** | 預設為 `TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO`。模型的輪次包含偵測到的音訊活動與所有影片影格。 | 預設為 `TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO`。模型的輪次包含偵測到的音訊活動與所有影片影格。 | 預設為 `TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO`。模型的輪次包含偵測到的音訊活動與所有影片影格。 | 預設為 `TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO`。模型的輪次包含偵測到的音訊活動與所有影片影格。 | 預設為 `TURN_INCLUDES_ONLY_ACTIVITY`。模型的輪次只包含偵測到的活動。 |
+| **[輪次涵蓋範圍](/api-reference/live/#RealtimeInputConfig)** | 預設為 `TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO`。模型的輪次包含偵測到的音訊活動與所有影片影格。 | 預設為 `TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO`。模型的輪次包含偵測到的音訊活動與所有影片影格。 | 預設為 `TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO`。模型的輪次包含偵測到的音訊活動與所有影片影格。 | 預設為 `TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO`。模型的輪次包含偵測到的音訊活動與所有影片影格。 | 預設為 `TURN_INCLUDES_ONLY_ACTIVITY`。模型的輪次只包含偵測到的活動。 |
 | **[自訂 VAD](/docs/live-api/capabilities/#disable-automatic-vad)** (`activity_start`/`activity_end`) | 支援。停用自動 VAD，並手動傳送 `activityStart` 與 `activityEnd` 訊息來控制輪次邊界。 | 支援。停用自動 VAD，並手動傳送 `activityStart` 與 `activityEnd` 訊息來控制輪次邊界。 | 支援。停用自動 VAD，並手動傳送 `activityStart` 與 `activityEnd` 訊息來控制輪次邊界。 | 支援。停用自動 VAD，並手動傳送 `activityStart` 與 `activityEnd` 訊息來控制輪次邊界。 | 支援。停用自動 VAD，並手動傳送 `activityStart` 與 `activityEnd` 訊息來控制輪次邊界。 |
 | **[自動 VAD 設定](/docs/live-api/capabilities/#configure-automatic-vad)** | 支援（針對嘈雜的 8kHz 音訊，採用升級版電話 VAD）。可設定 `start_of_speech_sensitivity`、`end_of_speech_sensitivity`、`prefix_padding_ms` 與 `silence_duration_ms`。 | 支援。可設定 `start_of_speech_sensitivity`、`end_of_speech_sensitivity`、`prefix_padding_ms` 與 `silence_duration_ms` 等參數。 | 支援。可設定 `start_of_speech_sensitivity`、`end_of_speech_sensitivity`、`prefix_padding_ms` 與 `silence_duration_ms` 等參數。 | 支援。可設定 `start_of_speech_sensitivity`、`end_of_speech_sensitivity`、`prefix_padding_ms` 與 `silence_duration_ms` 等參數。 | 支援。可設定 `start_of_speech_sensitivity`、`end_of_speech_sensitivity`、`prefix_padding_ms` 與 `silence_duration_ms` 等參數。 |
 | **[非同步函式呼叫](/docs/live-api/tools/#async-function-calling)** (`behavior: NON_BLOCKING`) | 在預設／`MINIMAL` 模式下：同時支援 `NON_BLOCKING`（預設）與 `BLOCKING` 工具，以及函式回應排程。在 `LOW`／`MEDIUM`／`HIGH` 模式下：僅支援 `NON_BLOCKING`；不支援排程。 | 支援（預設）。設定 `behavior: NON_BLOCKING`，或使用回溯相容的阻塞模式（`behavior: BLOCKING`）。支援函式排程（`SILENT`、`WHEN_IDLE`、`INTERRUPTED`）。 | 支援（僅非同步）。僅支援 `NON_BLOCKING` 執行。不支援阻塞模式與函式排程。 | 不支援。函式呼叫僅為同步模式。模型會等待工具回應後才做出回應。 | 支援（同步與非同步皆可）。 |
@@ -595,7 +595,10 @@ Multimodal Live API 中的音訊資料一律為原始、小端序的
 
 請將預設語音名稱傳入 `speech_config.voice_config.prebuilt_voice_config`
 （或將預設名稱、複製語音的 `voice_...` ID，或無狀態的 `voicekey_...` 傳入
-`speech_config.voice_config.voice`）：
+`speech_config.voice_config.voice`）。在 `gemini-4-live`、`gemini-3.8-live` 與
+`gemini-3.8-live-extended-thinking` 上，你也可以將 `language_code` 設為 BCP-47
+地區設定（包括 `en-US`、`en-GB`、`en-AU`、`en-IN`、`en-NG` 與 `en-SG` 等地區英文），
+以控制語音的語言與口音條件設定：
 
 
 === "Python"
@@ -604,7 +607,8 @@ Multimodal Live API 中的音訊資料一律為原始、小端序的
       config = {
           "response_modalities": ["AUDIO"],
           "speech_config": {
-              "voice_config": {"prebuilt_voice_config": {"voice_name": "Kore"}}
+              "voice_config": {"prebuilt_voice_config": {"voice_name": "Kore"}},
+              "language_code": "en-GB",
           },
       }
       ```
@@ -614,9 +618,15 @@ Multimodal Live API 中的音訊資料一律為原始、小端序的
       ```javascript
       const config = {
         responseModalities: [Modality.AUDIO],
-        speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Kore" } } }
+        speechConfig: {
+          voiceConfig: { prebuiltVoiceConfig: { voiceName: "Kore" } },
+          languageCode: "en-GB",
+        },
       };
       ```
+
+
+如果你設定了 `language_code` 但未指定 `voice_config`，API 會使用預設語音（Zephyr）搭配你選擇的地區設定。如果你省略 `language_code`，預設語音會預設採用 `en-US` 條件設定，這可能會覆寫你提示詞中的口音指示。舊版 Gemini 2.5 原生音訊模型會自動選擇語言，不支援設定 `language_code`。
 
 
 !!! note " "
@@ -626,9 +636,6 @@ Multimodal Live API 中的音訊資料一律為原始、小端序的
 
 
 Multimodal Live API 支援[多種語言](/docs/live-api/capabilities/#supported-languages)。
-在 `gemini-4-live` 與 `gemini-3.8-live` 上，將 `speech_config.language_code` 與語音一併設定，
-即可選擇語言或地區口音（舊版 Gemini 2.5 原生音訊模型會自動選擇語言，不支援設定
-`language_code`）。
 
 
 ## 原生音訊功能 {#native-audio-output}
@@ -899,7 +906,7 @@ Gemini 伺服器接著會捨棄所有待處理的函式呼叫，並傳送一則
 
 依預設，模型會對連續的音訊輸入串流自動執行 VAD。VAD 可以透過
 [設定組態](/api-reference/live/#BidiGenerateContentSetup) 的
-[`realtimeInputConfig.automaticActivityDetection`](/api-reference/live/#RealtimeInputConfig.AutomaticActivityDetection)
+[`realtimeInputConfig.automaticActivityDetection`](/api-reference/live/#AutomaticActivityDetection)
 欄位來設定。
 
 當音訊串流暫停超過一秒時（例如
@@ -1051,7 +1058,7 @@ Gemini 伺服器接著會捨棄所有待處理的函式呼叫，並傳送一則
 ### 自動 VAD 設定 {#configure-automatic-vad}
 
 如要更精細地控制 VAD 活動，你可以設定以下
-參數。詳情請參閱 [API 參考文件](/api-reference/live/#RealtimeInputConfig.AutomaticActivityDetection)。
+參數。詳情請參閱 [API 參考文件](/api-reference/live/#AutomaticActivityDetection)。
 
 
 === "Python"
@@ -1262,7 +1269,7 @@ Gemini 伺服器接著會捨棄所有待處理的函式呼叫，並傳送一則
 ## token 數量 {#token-count}
 
 你可以在傳回的伺服器訊息的
-[usageMetadata](/api-reference/live/#UsageMetadata) 欄位中找到已消耗的 token 總數。
+[usageMetadata](/api-reference/live/#LiveUsageMetadata) 欄位中找到已消耗的 token 總數。
 
 
 === "Python"
@@ -1396,7 +1403,7 @@ Multimodal Live API 支援以下 99 種語言。
 | 捷克語 | `cs` | 克丘亞語 | `qu` |
 | 丹麥語 | `da` | 羅馬尼亞語 | `ro` |
 | 荷蘭語 | `nl` | 羅曼什語 | `rm` |
-| 英語 | `en` | 俄語 | `ru` |
+| 英語 | `en`, `en-US`, `en-GB`, `en-AU`, `en-IN`, `en-NG`, `en-SG` | 俄語 | `ru` |
 | 愛沙尼亞語 | `et` | 塞爾維亞語 | `sr` |
 | 法羅語 | `fo` | 信德語 | `sd` |
 | 菲律賓語 | `fil` | 僧伽羅語 | `si` |

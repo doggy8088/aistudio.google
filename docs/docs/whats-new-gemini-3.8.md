@@ -2,6 +2,16 @@
 
 Gemini 3.8 Flash (`gemini-3.8-flash`) 是我們最聰明的 Flash 模型，專為長時間軟體工程、自主代理與複雜的企業工作流程打造。
 
+
+!!! info " "
+
+      使用你的程式設計代理遷移至 Gemini 3.8 Flash：
+
+      ```prompt
+      Migrate this project to gemini-3.8-flash using https://aistudio.google.com/docs/models/gemini-3.8-flash.md and https://raw.githubusercontent.com/google-gemini/gemini-skills/main/skills/gemini-api-dev/SKILL.md. Ask me to confirm which files or directories to edit first.
+      ```
+
+
 本指南說明 Gemini 3.8 Flash 的新功能、API 變更、程式碼範例與遷移指引。
 
 ## 新模型 {#new-model}

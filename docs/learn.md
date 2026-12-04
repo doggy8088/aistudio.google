@@ -16,22 +16,6 @@
 
 ### Gemini 4 Carbon：開發者指南
 
-## Gemini 4 Argon
-
-起始提示詞、API 架構、3D 世界，以及可混搭的發表應用程式。
-
-### 使用 Gemini 4 Argon 建置
-
-![來自 Gemini 4 Argon 展示的 Pocket World Terrarium 3D 應用程式](https://www.gstatic.com/aistudio-static/applets/pocket-world-terrarium/image.png)
-
-### Gemini 4 Argon 建置者展示
-
-![Desk Racer 3D 微縮場景，含攝影機與光影著色器控制](https://www.gstatic.com/aistudio-static/editorial/building-3d-games-and-worlds-with-gemini-4-argon/57248b7e.webp)
-
-### 以 Gemini 4 Argon 建置 3D 遊戲與程序化世界
-
-### Gemini 4 Argon：開發者指南
-
 ## 實作應用程式專案與範本
 
 快速把提示詞、草圖與起始範本變成能運作的應用程式。

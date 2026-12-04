@@ -2,6 +2,16 @@
 
 Gemini 4 Hydrogen（`gemini-4-hydrogen`）將尖端智慧帶給所有人，同時兼顧速度與效率，適用於日常程式設計與代理工作流程。
 
+
+!!! info " "
+
+      使用你的程式設計代理遷移至 Gemini 4 Hydrogen：
+
+      ```prompt
+      Migrate this project to gemini-4-hydrogen using https://aistudio.google.com/docs/models/gemini-4-hydrogen.md and https://raw.githubusercontent.com/google-gemini/gemini-skills/main/skills/gemini-api-dev/SKILL.md. Ask me to confirm which files or directories to edit first.
+      ```
+
+
 Gemini 4 Hydrogen 在 Google AI Studio 與 Gemini API 的免費層級與付費層級皆可使用（同時支援 GenerateContent 與 Interactions API）。與其他 Gemini 4 模型（[Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon/) 與 [Gemini 4 Neon](/docs/whats-new-gemini-4-neon/)）相同，它具備統一的 100 萬 tokens 上下文視窗，並支援最長 100 萬 tokens 的長解碼。此外，它還新增了第四個思考層級 [`xhigh`](/docs/thinking/#understanding-thinking-levels)，與 `low`、`medium` 以及預設的 `high` 並列。
 
 

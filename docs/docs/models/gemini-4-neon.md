@@ -4,6 +4,16 @@ Gemini 4 Neon（`gemini-4-neon`）帶來前沿級智慧，端到端任務完成�
 
 [Try in Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-4-neon)
 
+
+!!! info " "
+
+      使用您的程式設計代理遷移至 Gemini 4 Neon：
+
+      ```prompt
+      Migrate this project to gemini-4-neon using https://aistudio.google.com/docs/models/gemini-4-neon.md and https://raw.githubusercontent.com/google-gemini/gemini-skills/main/skills/gemini-api-dev/SKILL.md. Ask me to confirm which files or directories to edit first.
+      ```
+
+
 ## 文件 {#documentation}
 
 如需功能、定價與遷移指南的完整說明，請參閱 [What's new in Gemini 4 Neon](/docs/whats-new-gemini-4-neon/) 頁面，或閱讀[選擇模型](/docs/choosing-a-model/)，比較 Neon 與 Carbon、Hydrogen 及 Flash-Lite 的差異。

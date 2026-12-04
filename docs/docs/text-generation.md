@@ -386,6 +386,11 @@ Gemini 模型通常預設啟用[「思考」](/docs/thinking/)，讓模型在回
       ```
 
 
+!!! note " "
+
+      若要在對話中途變更指令，請傳送 `system_input` 步驟，而非新的 `system_instruction`。在對話中途變更 `system_instruction` 會使提示詞快取失效。請參閱[對話中途的系統指令](/docs/mid-conversation-instructions/)。
+
+
 你也可以覆寫 `max_output_tokens` 或 `thinking_level` 等預設生成參數，方法是使用 `generation_config` 參數。
 
 

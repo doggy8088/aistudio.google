@@ -93,6 +93,7 @@ Gemini 3.8 Live Extended Thinking 在即時
     會傳回錯誤。
 *   **情感對話**：已從 API 中移除。請從你的設定中移除所有
     `enable_affective_dialog` 設定。
+*   **語音語言與地區口音**：設定 `speech_config.language_code`（例如 `en-GB` 或 `en-AU`），以保留非美國英語口音。若未設定，語音條件設定預設為美國英語。若未指定語音，則使用預設語音（Zephyr）搭配你選擇的地區設定。請參閱[變更語音與語言](/docs/live-api/capabilities/#change-voice-and-language)。
 
 所有 Live API 模型的功能比較，請參閱
 功能指南中的[模型比較](/docs/live-api/capabilities/#model-comparison)表格。

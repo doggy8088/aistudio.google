@@ -4,6 +4,16 @@ Gemini 3.8 Flash 是我們最聰明的 Flash 模型，專為長時間的軟體�
 
 [在 Google AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-3.8-flash)
 
+
+!!! info " "
+
+      使用您的程式設計代理遷移至 Gemini 3.8 Flash：
+
+      ```prompt
+      Migrate this project to gemini-3.8-flash using https://aistudio.google.com/docs/models/gemini-3.8-flash.md and https://raw.githubusercontent.com/google-gemini/gemini-skills/main/skills/gemini-api-dev/SKILL.md. Ask me to confirm which files or directories to edit first.
+      ```
+
+
 ## 文件 {#documentation}
 
 功能與能力的完整說明請參閱

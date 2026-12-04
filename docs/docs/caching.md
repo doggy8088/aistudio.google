@@ -147,9 +147,17 @@ Gemini 4、Gemini 3.8 Flash 與 Gemini 3.6 Flash 在 Standard、Flex、Batch 與
 
 隱式快取是機會性的，不保證保留期間或節省成本。共用相同前綴的獨立無狀態要求（例如系統指令、工具定義與參考文件，後接不同的使用者訊息）可以在 Gemini 4 上共用同一個隱式快取項目，而無需延伸完整的先前要求。
 
-隱式快取項目保留在記憶體（RAM）中，而非磁碟上，且僅限於你的專案使用。每個項目都有盡力而為的存活時間（TTL），最長 24 小時，伺服器會根據容量與要求路由動態淘汰項目。由於淘汰無法預測，傳送預熱或定期 keep-alive 要求並不能保證前綴持續留在快取中。請在短時間內連續傳送共用前綴的要求。
+隱式快取項目僅限於你的專案使用，盡力而為的存活時間（TTL）最長為記憶體（RAM）內的 24 小時。伺服器會根據容量與要求路由淘汰項目，因此預熱或定期 keep-alive 要求並不能保證前綴持續留在快取中。請在短時間內連續傳送共用前綴的要求。
 
-記憶體內快取可搭配[零資料保留 (ZDR)](/docs/zdr/)使用，因為快取前綴永遠不會靜態儲存。在 Interactions API 上，設定 `store=False` 可選擇退出伺服器端對話儲存，同時仍使用隱式快取。
+在 Gemini 3 與更早的模型上，快取前綴僅保留在記憶體（RAM）中。為提高快取命中率，Gemini 4 模型可能會將被淘汰的前綴存放在加密的持久性儲存空間（SSD）中，最長 12 小時。持久性儲存空間不收取儲存費用，來自 SSD 的快取命中可享有與記憶體命中相同的 95% [快取輸入折扣](/docs/pricing/)。
+
+持久性快取資料使用 Google 預設加密，僅限於你的專案使用（絕不會提供給其他專案），且絕不會用於在付費服務上訓練模型。持久性儲存空間不適用於已核准零資料保留（ZDR）例外的專案，這類專案仍使用記憶體內（僅 RAM）快取。詳情請參閱[零資料保留](/docs/zdr/#customer-data-retention-and-achieving-zero-data-retention)。
+
+
+!!! note " "
+
+      在 Interactions API 上，設定 `store=False` 可選擇退出伺服器端對話儲存，同時仍使用隱式快取，包括 Gemini 4 模型上的持久性儲存空間。
+
 
 ## Gemini 4 的提示詞前綴設計 {#prompt-prefix-engineering}
 
@@ -412,7 +420,7 @@ Request prefix (top to bottom - first change breaks everything below it)
 
 隱式快取在[有狀態](/docs/text-generation/#multi-turn-conversations)（`previous_interaction_id`）與[無狀態](/docs/text-generation/#stateless-conversations)（`store=False`）模式下都能運作。當伺服器端儲存符合你的隱私要求時，請使用 `previous_interaction_id`，因為伺服器端管理的狀態可避免用戶端序列化漂移。
 
-`previous_interaction_id` 參數只會保存對話輪次，不會保存 `tools`、`system_instruction` 或 `generation_config`。你必須在每個後續輪次重新傳送相同的 `tools`、`system_instruction` 與 `generation_config` 值，否則提示詞前綴會改變並破壞快取。
+`previous_interaction_id` 參數只會儲存對話輪次，不會儲存 `tools`、`system_instruction` 或 `generation_config`。你必須在每個後續輪次重新傳送相同的 `tools`、`system_instruction` 與 `generation_config` 值，否則提示詞前綴會改變並破壞快取。
 
 
 === "Python"
@@ -945,7 +953,7 @@ Gemini 4 模型與 Interactions API 以 95% 輸入折扣、零儲存成本的隱
 
 ## 限制 {#limitations}
 
-* 盡力而為的保留：隱式快取保留在記憶體中，最長 TTL 為 24 小時，且不保證節省成本。項目可能因容量與要求路由而提前淘汰，預熱或定期 keep-alive 要求並不能保證保留。
+* 盡力而為的保留：隱式快取在記憶體中的盡力而為 TTL 最長為 24 小時，且不保證節省成本。在 Gemini 4 模型上，從記憶體淘汰的前綴可能會保留在加密的 SSD 持久性儲存空間中，自建立起算，盡力而為的 TTL 最長為 12 小時。項目可能因容量與要求路由而從任一層提前淘汰，預熱或定期 keep-alive 要求並不能保證保留。
 * 最低 token 下限：Gemini 4 與 Gemini 3 模型的要求需要至少 4,096 個輸入 token，Gemini 2.5 模型則需要 2,048 個 token。
 * Gemini 4 的尾端 2,050 token 視窗：每次要求都會以標準輸入費率重新計算至少尾端 2,050 token 的視窗。當多輪後續輪次新增少於 2,050 個 token 時，Gemini 會以標準輸入費率重新處理先前輪次的最後 2,050 個 token。
 * Gemini 4 或 Interactions API 不支援顯式快取：若要建立具有自訂 TTL 的顯式快取物件，請在 `generateContent` 上使用 Gemini 3 或 Gemini 2.5 模型。

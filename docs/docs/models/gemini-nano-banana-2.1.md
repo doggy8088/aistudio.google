@@ -13,6 +13,16 @@
 
 [Try in Google AI Studio](https://aistudio.google.com?model=gemini-nano-banana-2.1)
 
+
+!!! info " "
+
+      使用您的程式設計代理遷移至 Gemini Nano Banana 2.1：
+
+      ```prompt
+      Migrate this project's image generation code to gemini-nano-banana-2.1 using https://aistudio.google.com/docs/models/gemini-nano-banana-2.1.md and https://raw.githubusercontent.com/google-gemini/gemini-skills/main/skills/gemini-api-dev/SKILL.md. Ask me to confirm which files or directories to edit first.
+      ```
+
+
 ## 文件 {#documentation}
 
 如需功能與能力的完整說明，請參閱 [Image generation](/docs/image-generation/) 頁面。

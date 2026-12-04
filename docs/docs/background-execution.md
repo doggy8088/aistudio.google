@@ -166,6 +166,17 @@
 
 若要提早移除背景互動，請在取得結果後[刪除該互動](/docs/background-execution/#cancellation-and-deletion)。
 
+### 錯誤處理與速率限制 {#error-handling-and-rate-limits}
+
+建立背景互動（`background=True`）會立即回傳 `status: "in_progress"`。由於執行是在伺服器端進行，API 會以**非同步**方式呈現下游模型錯誤與[速率限制](/docs/rate-limits/)，而不會在 `create` 時立即回傳 HTTP `429` 或 `5xx` 錯誤：
+
+*   **非同步 `429` 與配額強制執行**：模型配額檢查（包括每分鐘 RPM/TPM 上限與免費方案每日 RPD 上限）會在背景執行期間進行。當專案超出配額時，`create` 仍可能回傳 HTTP `200`（`in_progress`）。該互動接著會轉為 `status: "failed"`，並在 `interaction.errors` 中帶有 `RESOURCE_EXHAUSTED`（在 SSE 串流上則為 `rate_limit_exceeded`、`quota_exceeded` 或 `too_many_requests`）。
+*   **輪詢時檢查 `status` 與 `errors`**：透過 `GET /interactions/{id}` 輪詢失敗的背景互動時，會回傳 HTTP `200`，其中 `status: "failed"`，並在 `errors` 中帶有診斷項目。請檢查 `interaction.status` 與 `interaction.errors`，不要只依賴 HTTP 狀態碼。
+*   **重試策略**：
+    *   若是暫時性後端錯誤（`interaction.errors` 中的 `UNAVAILABLE`、`DEADLINE_EXCEEDED` 或 `INTERNAL`，或 SSE 串流上的 `service_unavailable`、`deadline_exceeded` 或 `api_error`），請使用具抖動的指數退避建立新的背景互動。請參閱[重試策略](/docs/troubleshooting/#retry-strategy)與 [API 錯誤](/docs/api-errors/)指南。
+    *   若是配額錯誤（`RESOURCE_EXHAUSTED`，或 SSE 串流上的 `rate_limit_exceeded`、`quota_exceeded` 或 `too_many_requests`），請至[速率限制](/docs/rate-limits/)頁面確認是否觸及每分鐘或每日上限。觸及每分鐘上限時以退避方式重試；每日（RPD）上限會在太平洋時間午夜重設，在重設或升級計費方案之前會持續以非同步方式失敗。
+
+
 ## 取得結果 {#retrieve-results}
 
 你可以使用**輪詢**或**串流**取得背景互動的結果。

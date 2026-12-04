@@ -4,6 +4,16 @@ Gemini 4 Hydrogen（`gemini-4-hydrogen`）讓每個人都能使用尖端智慧�
 
 [Try in Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-4-hydrogen)
 
+
+!!! info " "
+
+      使用您的程式設計代理遷移至 Gemini 4 Hydrogen：
+
+      ```prompt
+      Migrate this project to gemini-4-hydrogen using https://aistudio.google.com/docs/models/gemini-4-hydrogen.md and https://raw.githubusercontent.com/google-gemini/gemini-skills/main/skills/gemini-api-dev/SKILL.md. Ask me to confirm which files or directories to edit first.
+      ```
+
+
 ## 文件 {#documentation}
 
 如需功能、相較於 Gemini 3.8 Flash 的 API 變更與遷移指南的完整說明，請參閱 [What's new in Gemini 4 Hydrogen](/docs/whats-new-gemini-4-hydrogen/) 頁面；如需比較 Hydrogen 與 Carbon、Neon 及 Flash-Lite，請參閱[選擇模型](/docs/choosing-a-model/)。

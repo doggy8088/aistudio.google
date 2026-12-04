@@ -517,8 +517,10 @@ nav:
       - docs/models/gemini-4-live-translate.md
       - docs/models/gemini-4-neon.md
       - docs/models/genie-4.md
+  - docs/agent-setup-prompt.md
   - docs/choosing-a-model.md
   - docs/genie.md
   - docs/genie-prompting.md
+  - docs/mid-conversation-instructions.md
   - docs/tool-retrieval.md
   - docs/whats-new-gemini-4-neon.md

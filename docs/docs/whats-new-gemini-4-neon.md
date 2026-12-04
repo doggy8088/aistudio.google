@@ -2,6 +2,16 @@
 
 Gemini 4 Neon（`gemini-4-neon`）帶來前沿級智慧，端到端任務完成速度快，適用於複雜的軟體工程、知識工作與科學工作流程。它介於 [Gemini 4 Hydrogen](/docs/whats-new-gemini-4-hydrogen/) 與 [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon/) 之間，適用於高頻率的複雜任務。
 
+
+!!! info " "
+
+      使用你的程式設計代理遷移至 Gemini 4 Neon：
+
+      ```prompt
+      Migrate this project to gemini-4-neon using https://aistudio.google.com/docs/models/gemini-4-neon.md and https://raw.githubusercontent.com/google-gemini/gemini-skills/main/skills/gemini-api-dev/SKILL.md. Ask me to confirm which files or directories to edit first.
+      ```
+
+
 Gemini 4 Neon 可在 Gemini API 的付費層級使用（同時支援 `generateContent` 與 Interactions API），以及在 Google AI Studio 中搭配 Google AI Pro 與 Ultra 方案使用。與其他 Gemini 4 模型相同，它具備統一的 100 萬 tokens 上下文視窗，並支援最長 100 萬 tokens 的長解碼。它支援四種思考層級：`low`、`medium`、`high`（預設）與 [`xhigh`](/docs/thinking/#understanding-thinking-levels)。
 
 

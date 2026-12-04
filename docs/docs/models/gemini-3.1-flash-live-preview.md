@@ -76,7 +76,7 @@ Gemini 3.1 Flash Live Preview 針對低延遲、即時對話最佳化。從 `gem
     [增量內容更新](/docs/live-api/capabilities/#incremental-updates)。
 
 - **回合涵蓋範圍**：預設為
-  [`TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO`](/api-reference/live/#RealtimeInputConfig.TurnCoverage)，
+  [`TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO`](/api-reference/live/#RealtimeInputConfig)，
   而非 `TURN_INCLUDES_ONLY_ACTIVITY`。模型的回合現在包含偵測到的
   音訊活動與所有影片影格。如果你的應用程式目前持續傳送影片影格串流，建議改為僅在有音訊活動時傳送影片影格，以避免產生額外費用。
 

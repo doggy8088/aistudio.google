@@ -4,6 +4,16 @@ Gemini 3.8 Flash-Lite TTS（`gemini-3.8-flash-lite-tts`）是 Google 快速且�
 
 [在 Google AI Studio 中試用](https://aistudio.google.com?model=gemini-3.8-flash-lite-tts)
 
+
+!!! info " "
+
+      使用您的程式設計代理遷移至 Gemini 3.8 Flash-Lite TTS：
+
+      ```prompt
+      Migrate this project's speech generation code to gemini-3.8-flash-lite-tts using https://aistudio.google.com/docs/models/gemini-3.8-flash-lite-tts.md and https://raw.githubusercontent.com/google-gemini/gemini-skills/main/skills/gemini-api-dev/SKILL.md. Ask me to confirm which files or directories to edit first.
+      ```
+
+
 ## 總覽與功能 {#overview-and-capabilities}
 
 Gemini 3.8 Flash-Lite TTS 結合了低延遲與生動自然的語音表現：

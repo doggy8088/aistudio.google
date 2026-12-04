@@ -1756,6 +1756,11 @@ arguments={'color_temp': 'warm', 'brightness': 25}
   *   `required`（array）：必填參數的名稱。
 
 
+!!! note " "
+
+      若要在對話中途新增或移除函式，請在每個回合傳送相同的 `tools` 清單，並在 `system_input` 步驟中使用 `added_tools` 與 `removed_tools`。在回合之間變更 `tools` 清單會使提示詞快取失效。請參閱[在對話中新增或移除工具](/docs/mid-conversation-instructions/#tools)。
+
+
 ## 搭配思考模型使用函式呼叫 {#thinking}
 
 Gemini 3 系列模型會運用內部的[「thinking」](/docs/thinking/)流程來提升函式呼叫的效果。各 SDK 會自動為你處理[思考簽章](/docs/thought-signatures/)。

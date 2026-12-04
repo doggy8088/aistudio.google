@@ -6,6 +6,16 @@ Gemini 3.8 Flash TTS（`gemini-3.8-flash-tts`）是 Google 的旗艦創意
 
 [在 Google AI Studio 中試用](https://aistudio.google.com?model=gemini-3.8-flash-tts)
 
+
+!!! info " "
+
+      使用您的程式設計代理遷移至 Gemini 3.8 Flash TTS：
+
+      ```prompt
+      Migrate this project's speech generation code to gemini-3.8-flash-tts using https://aistudio.google.com/docs/models/gemini-3.8-flash-tts.md and https://raw.githubusercontent.com/google-gemini/gemini-skills/main/skills/gemini-api-dev/SKILL.md. Ask me to confirm which files or directories to edit first.
+      ```
+
+
 ## 總覽與功能 {#overview-and-capabilities}
 
 Gemini 3.8 Flash TTS 為富有表現力的音訊生成樹立了新標竿：

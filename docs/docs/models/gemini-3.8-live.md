@@ -15,6 +15,16 @@ Gemini 3.8 Live（`gemini-3.8-live`）是低延遲、音訊對音訊語音代理
 
 [在 Google AI Studio 中試用](https://aistudio.google.com/live?model=gemini-3.8-live)
 
+
+!!! info " "
+
+      使用您的程式設計代理遷移至 Gemini 3.8 Live：
+
+      ```prompt
+      Migrate this project's Live API code to gemini-3.8-live using https://aistudio.google.com/docs/models/gemini-3.8-live.md and https://raw.githubusercontent.com/google-gemini/gemini-skills/main/skills/gemini-live-api-dev/SKILL.md. Ask me to confirm which files or directories to edit first.
+      ```
+
+
 ## 文件 {#documentation}
 
 請造訪 [Live API](/docs/live-api/) 指南，瞭解功能、串流設定與工具整合的完整說明。
@@ -77,8 +87,9 @@ Gemini 3.8 Live 提供超低延遲的音訊對音訊互動，並擴大對非同�
     `proactive_audio: false` 會傳回錯誤，因此若移轉的程式碼有停用此功能，請省略 `proactive_audio`。
 *   **情感對話**：情感對話已從 API 移除。請從設定中移除所有 `enable_affective_dialog` 設定。
 *   **輪次涵蓋範圍**：預設為
-    [`TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO`](/api-reference/live/#RealtimeInputConfig.TurnCoverage)。
+    [`TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO`](/api-reference/live/#RealtimeInputConfig)。
     影片影格會預設傳送給模型，因此請只在需要時傳送影格，以管理上下文與成本。
+*   **語音語言與地區口音**：設定 `speech_config.language_code`（例如 `en-GB` 或 `en-AU`），以保留非美國英語口音。若未設定，語音條件設定預設為美國英語。若未指定語音，則使用預設語音（Zephyr）搭配你選擇的地區設定。請參閱[變更語音與語言](/docs/live-api/capabilities/#change-voice-and-language)。
 *   **回應模態**：音訊是唯一支援的回應模態
     （`response_modalities=["AUDIO"]`）。若應用程式需要文字轉錄稿，請啟用 `output_audio_transcription`。請參閱
     [音訊轉錄](/docs/live-api/capabilities/#audio-transcription)。

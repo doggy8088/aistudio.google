@@ -87,4 +87,4 @@ async with client.aio.live.connect(model='...', config=config) as session:
         print(message)
 ```
 
-伺服器訊息可能包含 [`usageMetadata`](/api-reference/live/#UsageMetadata) 欄位，除此之外則包含 [`BidiGenerateContentServerMessage`](/api-reference/live/#BidiGenerateContentServerMessage) 訊息中其他欄位的**恰好一個**。（`messageType` 聯集在 JSON 中不以欄位形式呈現，因此該欄位會出現在訊息的最上層。）
+伺服器訊息可能包含 [`usageMetadata`](/api-reference/live/#LiveUsageMetadata) 欄位，除此之外則包含 [`BidiGenerateContentServerMessage`](/api-reference/live/#BidiGenerateContentServerMessage) 訊息中其他欄位的**恰好一個**。（`messageType` 聯集在 JSON 中不以欄位形式呈現，因此該欄位會出現在訊息的最上層。）

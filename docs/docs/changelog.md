@@ -2,6 +2,12 @@
 
 本頁記錄 Gemini API 的更新內容。
 
+## 2026 年 12 月 3 日 {#12-03-2026}
+
+*   **對話中的系統指令（公開預覽）**：Interactions API 現在支援 `system_input` 步驟（`v1beta`）。你可以在對話中途傳送新的系統指令，或更新函式工具（`added_tools` 與 `removed_tools`），且不會使提示詞快取失效。
+
+    對話中的系統指令適用於 Interactions API 中的 Gemini 4 模型（`gemini-4-carbon`、`gemini-4-neon` 與 `gemini-4-hydrogen`）。詳情請參閱[對話中的系統指令](/docs/mid-conversation-instructions/)指南。
+
 ## 2026 年 12 月 2 日 {#12-02-2026}
 
 *   **Gemini 4 Live（`gemini-4-live`）**：已於 [Gemini Live API](/docs/live-api/) 推出

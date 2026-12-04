@@ -4,6 +4,16 @@ Gemini Omni Flash 是高效能模型，專為快速、對話式的影片生成�
 
 [Try in Google AI Studio](https://aistudio.google.com?model=gemini-omni-1.2-flash)
 
+
+!!! info " "
+
+      使用您的程式設計代理遷移至 Gemini Omni 1.2 Flash：
+
+      ```prompt
+      Migrate this project's video generation code to gemini-omni-1.2-flash using https://aistudio.google.com/docs/models/gemini-omni-flash.md and https://raw.githubusercontent.com/google-gemini/gemini-skills/main/skills/gemini-omni-flash-api/SKILL.md. Ask me to confirm which files or directories to edit first.
+      ```
+
+
 ## 文件 {#documentation}
 
 如需功能與能力的完整說明，請參閱 [Gemini Omni Flash](/docs/omni/) 頁面。
