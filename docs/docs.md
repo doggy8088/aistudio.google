@@ -158,7 +158,7 @@
 *   *模型代碼* **gemini-4-carbon**
   *   *上下文* **1Mtokens**
   *   *輸出上限* **64K / 1Mtokens**
-  *   *模態* **文字、圖片、音訊、影片、PDF**
+  *   *模態* **文字、圖片、音訊、影片、文件（PDF、Office、OpenDocument）**
 
   
 
@@ -175,7 +175,7 @@
 *   *模型代碼* **gemini-4-neon**
   *   *上下文* **1Mtokens**
   *   *輸出上限* **64K / 1Mtokens**
-  *   *模態* **文字、圖片、音訊、影片、PDF**
+  *   *模態* **文字、圖片、音訊、影片、文件（PDF、Office、OpenDocument）**
 
   
 
@@ -192,7 +192,7 @@
 *   *模型代碼* **gemini-4-hydrogen**
   *   *上下文* **1Mtokens**
   *   *輸出上限* **64K / 1Mtokens**
-  *   *模態* **文字、圖片、音訊、影片、PDF**
+  *   *模態* **文字、圖片、音訊、影片、文件（PDF、Office、OpenDocument）**
 
   
 

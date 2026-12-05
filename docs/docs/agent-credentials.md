@@ -1635,6 +1635,8 @@ OAuth2 憑證需要 `client_id`、`client_secret`、`refresh_token` 與
 
 ## 後續步驟 {#whats-next}
 
+*   [快速入門](/docs/managed-agents-quickstart/)：進行第一次代理呼叫、串流回應並下載檔案。
 *   [環境](/docs/agent-environment/)：了解代理如何執行程式碼並保存檔案。
+*   [Hooks](/docs/agent-hooks/)：以確定性指令與 HTTP hook 攔截工具呼叫。
 *   [代理總覽](/docs/agents/)：了解受管理代理的核心概念。
 *   [建立自訂代理](/docs/custom-agents/)：使用 `AGENTS.md` 與 `SKILL.md` 定義您自己的代理。

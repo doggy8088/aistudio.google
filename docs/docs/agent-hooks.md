@@ -1234,6 +1234,8 @@ HTTP hook 會直接從沙箱網路內，將事件 JSON 以 POST 要求的形式�
 
 ## 後續步驟 {#whats-next}
 
+- 從[受管代理快速入門](/docs/managed-agents-quickstart/)開始建構。
+- 將 API 金鑰與 OAuth2 token 以伺服器管理的[憑證](/docs/agent-credentials/)形式儲存。
 - 瞭解如何設定常駐的[遠端沙箱與環境](/docs/agent-environment/)。
 - 探索 [Antigravity agent](/docs/antigravity-agent/) 的功能與內建工具。
 - 查閱 [Interactions API 總覽](/docs/interactions-overview/)，瞭解多回合工作階段與串流。

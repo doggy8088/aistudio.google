@@ -420,90 +420,90 @@ API 會追蹤兩個彼此獨立的狀態面向：
 
 ## 從環境下載檔案 {#download-files}
 
-當代理在沙箱內建立檔案時，可透過 Files API 以直接 HTTP 要求下載這些檔案（目前尚無 SDK 方法）：
+當代理在沙箱內建立檔案（例如先前步驟中的 `fibonacci.txt` 與 `chart.png`）時，請使用 `client.environments.files` 列出並下載這些檔案：
 
 
 === "Python"
 
       ```py
-      import os
-      import requests
-      import tarfile
+      # List files in the workspace directory
+      files = client.environments.files.list(
+          environment=interaction.environment_id,
+          path="workspace",
+      )
+      for file in files.files:
+          print(f"{file.name} ({file.type}) - {file.path}")
 
-      env_id = interaction.environment_id
-      api_key = os.environ["GEMINI_API_KEY"]
-
-      response = requests.get(
-          f"https://generativelanguage.googleapis.com/v1beta/files/environment-{env_id}:download",
-          params={"alt": "media"},
-          headers={"x-goog-api-key": api_key},
-          allow_redirects=True,
+      # Download chart.png created in the previous step
+      content = client.environments.files.download(
+          environment=interaction.environment_id,
+          path="workspace/chart.png",
       )
 
-      with open("snapshot.tar", "wb") as f:
-          f.write(response.content)
-
-      with tarfile.open("snapshot.tar") as tar:
-          tar.extractall(path="extracted_snapshot")
+      with open("chart.png", "wb") as f:
+          f.write(content)
       ```
 
 === "JavaScript"
 
       ```javascript
-      import fs from "fs";
-      import { execSync } from "child_process";
+      import * as fs from "fs";
 
-      const envId = interaction.environment_id;
-      const apiKey = process.env.GEMINI_API_KEY || "";
+      // List files in the workspace directory
+      const files = await client.environments.files.list({
+          environment: interaction.environment_id,
+          path: "workspace",
+      });
+      for (const file of files.files || []) {
+          console.log(`${file.name} (${file.type}) - ${file.path}`);
+      }
 
-      const url = `https://generativelanguage.googleapis.com/v1beta/files/environment-${envId}:download?alt=media`;
-      const response = await fetch(url, {
-          headers: {
-              "x-goog-api-key": apiKey,
-          },
+      // Download chart.png created in the previous step
+      const bytes = await client.environments.files.download({
+          environment: interaction.environment_id,
+          path: "workspace/chart.png",
       });
 
-      if (!response.ok) {
-          throw new Error(`Failed to download file: ${response.statusText}`);
-      }
-
-      const buffer = Buffer.from(await response.arrayBuffer());
-      fs.writeFileSync("snapshot.tar", buffer);
-
-      if (!fs.existsSync("extracted_snapshot")) {
-          fs.mkdirSync("extracted_snapshot");
-      }
-      execSync("tar -xf snapshot.tar -C extracted_snapshot");
-
-      console.log(fs.readdirSync("extracted_snapshot"));
+      fs.writeFileSync("chart.png", Buffer.from(bytes));
       ```
 
 === "Java"
 
       ```java
-      import java.net.URI;
-      import java.net.http.HttpClient;
-      import java.net.http.HttpRequest;
-      import java.net.http.HttpResponse;
+      import com.google.genai.Client;
+      import com.google.genai.types.HttpOptions;
+      import com.google.genai.gaos.models.environments.EnvironmentFile;
+      import com.google.genai.gaos.models.environments.GetEnvironmentFilesResponse;
+      import com.google.genai.gaos.models.operations.GetEnvironmentFilesRequest;
       import java.nio.file.Files;
       import java.nio.file.Paths;
+      import java.util.List;
 
+      Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
       String envId = "ENVIRONMENT_ID";
-      String apiKey = System.getenv("GEMINI_API_KEY");
 
-      HttpClient httpClient = HttpClient.newBuilder()
-          .followRedirects(HttpClient.Redirect.NORMAL)
-          .build();
+      // List files in the workspace directory
+      GetEnvironmentFilesResponse files =
+          client.environments.files()
+              .list(
+                  GetEnvironmentFilesRequest.builder()
+                      .environment(envId)
+                      .path("workspace")
+                      .build())
+              .getEnvironmentFilesResponse()
+              .orElseThrow();
+      for (EnvironmentFile file : files.files().orElse(List.of())) {
+          System.out.println(
+              file.name().orElse("")
+                  + " ("
+                  + file.type().map(t -> t.value()).orElse("")
+                  + ") - "
+                  + file.path().orElse(""));
+      }
 
-      HttpRequest request = HttpRequest.newBuilder()
-          .uri(URI.create("https://generativelanguage.googleapis.com/v1beta/files/environment-" + envId + ":download?alt=media"))
-          .header("x-goog-api-key", apiKey)
-          .GET()
-          .build();
-
-      HttpResponse<byte[]> response = httpClient.send(request, HttpResponse.BodyHandlers.ofByteArray());
-      Files.write(Paths.get("snapshot.tar"), response.body());
-      System.out.println("Saved snapshot to snapshot.tar");
+      // Download chart.png created in the previous step
+      byte[] content = client.environments.files().download(envId, "workspace/chart.png");
+      Files.write(Paths.get("chart.png"), content);
       ```
 
 === "Go"
@@ -514,38 +514,44 @@ API 會追蹤兩個彼此獨立的狀態面向：
       import (
           "context"
           "fmt"
-          "io"
           "log"
-          "net/http"
           "os"
+
+          "google.golang.org/genai"
+          "google.golang.org/genai/interactions/models/operations"
       )
 
       func main() {
           ctx := context.Background()
+          client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
+          if err != nil {
+              log.Fatal(err)
+          }
+
           envID := "ENVIRONMENT_ID"
-          apiKey := os.Getenv("GEMINI_API_KEY")
 
-          url := fmt.Sprintf("https://generativelanguage.googleapis.com/v1beta/files/environment-%s:download?alt=media", envID)
-          req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
+          // List files in the workspace directory
+          filesRes, err := client.Environments.Files.List(ctx, operations.GetEnvironmentFilesRequest{
+              Environment: envID,
+              Path:        "workspace",
+          })
           if err != nil {
               log.Fatal(err)
           }
-          req.Header.Set("x-goog-api-key", apiKey)
+          if filesRes.GetEnvironmentFilesResponse != nil {
+              for _, file := range filesRes.GetEnvironmentFilesResponse.Files {
+                  fmt.Printf("%s (%s) - %s\n", *file.Name, *file.Type, *file.Path)
+              }
+          }
 
-          resp, err := http.DefaultClient.Do(req)
+          // Download chart.png created in the previous step
+          content, err := client.Environments.Files.Download(ctx, envID, "workspace/chart.png")
           if err != nil {
               log.Fatal(err)
           }
-          defer resp.Body.Close()
-
-          data, err := io.ReadAll(resp.Body)
-          if err != nil {
+          if err := os.WriteFile("chart.png", content, 0644); err != nil {
               log.Fatal(err)
           }
-          if err := os.WriteFile("snapshot.tar", data, 0644); err != nil {
-              log.Fatal(err)
-          }
-          fmt.Println("Saved snapshot to snapshot.tar")
       }
       ```
 
@@ -554,21 +560,25 @@ API 會追蹤兩個彼此獨立的狀態面向：
       ```shell
       ENV_ID="your_environment_id_here"
 
-      curl -L -X GET "https://generativelanguage.googleapis.com/v1beta/files/environment-$ENV_ID:download?alt=media" \
-      -H "x-goog-api-key: $GEMINI_API_KEY" \
-      -o snapshot.tar
+      # List files in the workspace directory
+      curl -X GET "https://generativelanguage.googleapis.com/v1beta/environments/$ENV_ID/files/workspace" \
+        -H "x-goog-api-key: $GEMINI_API_KEY"
 
-      mkdir -p extracted_snapshot
-      tar -xf snapshot.tar -C extracted_snapshot
+      # Download chart.png created in the previous step
+      curl -L -X GET "https://generativelanguage.googleapis.com/v1beta/environments/$ENV_ID/files/workspace/chart.png?alt=media" \
+        -H "x-goog-api-key: $GEMINI_API_KEY" \
+        -o chart.png
       ```
 
+
+你也可以將整個目錄下載為 tar 壓縮檔，或使用 `client.environments.files.upload()` 將檔案與壓縮檔上傳至沙箱。詳情請參閱[管理環境中的檔案](/docs/agent-environment/#download-files-from-the-environment)。
 
 ## 儲存受管代理 {#save-managed-agent}
 
 在前面的步驟中，我們使用預設的 Antigravity 代理，並以內嵌方式自訂設定。當你反覆調整好設定（指令、技能、模型選擇與環境）後，就可以將其儲存為可重複使用的受管代理。如此一來，你便能以 ID 呼叫代理，無須每次重複設定。
 
 儲存代理時，請留意其架構與內嵌互動的對稱性：你會指定 `base_agent: "antigravity-preview-09-2026"`，並可傳入 `agent_config`，其中包含你所選的 `model`，做法與在
-`interactions.create` 上相同。你還需要定義 `base_environment`（可從來源建立，或從既有環境分岔）。代理在每次新的互動中，都會使用這個環境與模型設定。
+`interactions.create` 上相同。你還需要定義 `base_environment`（可從來源建立，或從既有環境分岔）。除了指令（`.agents/AGENTS.md`）與技能（`.agents/skills`）之外，你的 `base_environment` 還可以掛載確定性的 [hooks](/docs/agent-hooks/)（`.agents/hooks.json`），並附加伺服器管理的 [credentials](/docs/agent-credentials/)，讓密鑰絕不會以明文進入沙箱。代理在每次新的互動中，都會使用這個環境與模型設定。
 
 **從來源建立**：以內嵌方式定義來源，或使用 GitHub、Cloud Storage 等其他來源。
 
@@ -871,7 +881,6 @@ API 會追蹤兩個彼此獨立的狀態面向：
       curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
       -H "Content-Type: application/json" \
       -H "x-goog-api-key: $GEMINI_API_KEY" \
-      -H "Api-Revision: 2026-05-20" \
       -d '{
           "agent": "fibonacci-analyst",
           "environment": "remote",
@@ -882,8 +891,10 @@ API 會追蹤兩個彼此獨立的狀態面向：
 
 ## 後續步驟 {#whats-next}
 
-- [Antigravity Agent](/docs/antigravity-agent/)：功能、支援的工具、多模態輸入、定價與限制。
-- [建構 Managed Agents](/docs/custom-agents/)：以你自己的指令、技能與資料擴充 Antigravity。
-- [Environments](/docs/agent-environment/)：來源、網路、生命週期、資源限制。
+- [Antigravity Agent](/docs/antigravity-agent/)：功能、模型選擇、預算控制、背景執行、排程觸發與定價。
+- [建構 Managed Agents](/docs/custom-agents/)：以你自己的指令（`AGENTS.md`）、技能（`SKILL.md`）與自訂工具擴充 Antigravity。
+- [Environments](/docs/agent-environment/)：檔案上傳與下載、環境變數、網路，以及環境生命週期 API。
+- [Credentials](/docs/agent-credentials/)：將 API 金鑰與 OAuth2 token 儲存為伺服器管理的機密，由 egress proxy 注入。
+- [Hooks](/docs/agent-hooks/)：執行確定性的 `pre_tool_execution` 與 `post_tool_execution` 防護機制與稽核指令碼。
 - [Interactions API](/docs/interactions-overview/)：模型與代理背後的基礎 API。
 

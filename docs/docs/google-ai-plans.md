@@ -31,7 +31,7 @@ Google AI Pro 與 Ultra 訂閱者可以透過 AI Studio 內的引導流程領取
 
 如要領取並開始使用點數，請依下列步驟操作：
 
-1. 在 [Google AI Studio](https://aistudio.google.com/) 中，點選左側選單中的 **Claim free API credits**（若你已有開發人員設定檔與帳單帳戶，則點選 **Redeem** 點數卡片）。
+1. 在 [Google AI Studio](https://aistudio.google.com/) 中，點選左側選單中的 **Claim monthly credits**（若你已有開發人員設定檔與帳單帳戶，則點選 **Redeem** 點數卡片）。
 2. 選擇現有的 Google Cloud 專案與 API 金鑰，或保留自動建立的 **Default Gemini Project** 與金鑰。
 3. 點選 **Set up billing**，連結或建立 Cloud Billing 帳戶。採用 Prepay 帳戶時，請至少購買 $5 的點數，以啟用你的已付餘額。
 4. 詳閱 Google Developer Program 服務條款，然後點選 **Redeem and Continue**（或 **Redeem**／**Redeem all**）。保持勾選 **Auto-apply future Google Developer Program credits to this billing account**，讓日後的每月補助自動套用至此帳單帳戶。

@@ -7024,6 +7024,62 @@ Interaction 資源。
 
 
 
+??? note "**SystemInputStep**"
+
+
+      代表對話中開發人員指令的步驟。
+
+
+
+      **type**: required `object`
+
+      Value: `system_input`
+
+
+    ---
+
+
+      **content**: [`Content`](/api-reference/interactions-api/#Resource:Content) `array`
+
+      系統輸入步驟的內容。
+
+
+    ---
+
+
+      **added_tools**: [`Tool`](/api-reference/interactions-api/#Resource:Tool) `array`
+
+      選用。在對話的這個時間點動態新增的工具。
+
+
+    ---
+
+
+      **removed_tools**: [`Tool`](/api-reference/interactions-api/#Resource:Tool) `array`
+
+      選用。在對話的這個時間點動態移除的工具。
+
+      **範例**
+
+      **SystemInputStep**
+
+      **Example**
+
+      **SystemInputStep**
+
+      ```json
+      {
+        "type": "system_input",
+        "content": [
+          {
+            "type": "text",
+            "text": "Respond in French."
+          }
+        ]
+      }
+      ```
+
+
 ??? note "**ThoughtStep**"
 
       思考步驟。

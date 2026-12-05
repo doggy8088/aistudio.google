@@ -3820,6 +3820,174 @@ Interactions API 支援連接遠端 MCP 伺服器，讓模型能存取外部工�
       ```
 
 
+### 串流函式呼叫引數（預覽） {#stream-function-call-arguments}
+
+預設情況下，API 會先將函式呼叫引數緩衝起來，直到整個呼叫完成為止。在 `v1beta` 上使用 Gemini 3 及後續模型時，請在 `generation_config` 中將 `stream_function_call_arguments` 設為 `true`，即可在模型生成引數的過程中，透過 `arguments_delta` 事件接收部分的 JSON 區塊。這可讓連線在大型工具呼叫（例如寫入檔案）期間保持活躍。
+
+
+=== "Python"
+
+      ```python
+      import json
+      from google import genai
+
+      client = genai.Client()
+
+      write_file_tool = {
+          "type": "function",
+          "name": "write_file",
+          "description": "Writes text content to a file.",
+          "parameters": {
+              "type": "object",
+              "properties": {
+                  "path": {"type": "string"},
+                  "content": {"type": "string"},
+              },
+              "required": ["path", "content"],
+          },
+      }
+
+      stream = client.interactions.create(
+          model="gemini-4-hydrogen",
+          input="Write a haiku about rain to rain.txt.",
+          tools=[write_file_tool],
+          generation_config={
+              "stream_function_call_arguments": True,
+              "tool_choice": "validated",
+          },
+          stream=True,
+      )
+
+      buffers = {}
+      for event in stream:
+          if event.event_type == "step.start" and event.step.type == "function_call":
+              buffers[event.index] = {"name": event.step.name, "arguments": ""}
+          elif event.event_type == "step.delta" and event.delta.type == "arguments_delta":
+              chunk = event.delta.arguments or ""
+              buffers[event.index]["arguments"] += chunk
+              print(chunk, end="", flush=True)
+          elif event.event_type == "step.stop" and event.index in buffers:
+              call = buffers[event.index]
+              print(f"\n{call['name']}: {json.loads(call['arguments'])}")
+      ```
+
+=== "JavaScript"
+
+      ```javascript
+      import { GoogleGenAI } from '@google/genai';
+
+      const client = new GoogleGenAI({});
+
+      const stream = await client.interactions.create({
+        model: 'gemini-4-hydrogen',
+        input: 'Write a haiku about rain to rain.txt.',
+        tools: [
+          {
+            type: 'function',
+            name: 'write_file',
+            description: 'Writes text content to a file.',
+            parameters: {
+              type: 'object',
+              properties: {
+                path: { type: 'string' },
+                content: { type: 'string' },
+              },
+              required: ['path', 'content'],
+            },
+          },
+        ],
+        generation_config: {
+          stream_function_call_arguments: true,
+          tool_choice: 'validated',
+        },
+        stream: true,
+      });
+
+      const buffers = {};
+      for await (const event of stream) {
+        if (event.event_type === 'step.start' && event.step.type === 'function_call') {
+          buffers[event.index] = { name: event.step.name, arguments: '' };
+        } else if (event.event_type === 'step.delta' && event.delta.type === 'arguments_delta') {
+          const chunk = event.delta.arguments ?? '';
+          buffers[event.index].arguments += chunk;
+          process.stdout.write(chunk);
+        } else if (event.event_type === 'step.stop' && buffers[event.index]) {
+          const call = buffers[event.index];
+          console.log(`\n${call.name}:`, JSON.parse(call.arguments));
+        }
+      }
+      ```
+
+=== "REST"
+
+      ```shell
+      curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions?alt=sse" \
+        -H "Content-Type: application/json" \
+        -H "x-goog-api-key: $GEMINI_API_KEY" \
+        -d '{
+          "model": "gemini-4-hydrogen",
+          "input": "Write a haiku about rain to rain.txt.",
+          "generation_config": {
+            "stream_function_call_arguments": true,
+            "tool_choice": "validated"
+          },
+          "tools": [{
+            "type": "function",
+            "name": "write_file",
+            "description": "Writes text content to a file.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "path": {"type": "string"},
+                "content": {"type": "string"}
+              },
+              "required": ["path", "content"]
+            }
+          }],
+          "stream": true
+        }'
+      ```
+
+
+函式呼叫步驟的 SSE 回應範例：
+
+```none
+event: step.start
+data: {"index":1,"step":{"id":"WjGHtKV3","signature":"...","type":"function_call","name":"write_file","arguments":{}},"event_type":"step.start"}
+
+event: step.delta
+data: {"index":1,"delta":{"arguments":"{\"content\":\"Soft rain taps the pane,\\nCool","type":"arguments_delta"},"event_type":"step.delta"}
+
+event: step.delta
+data: {"index":1,"delta":{"arguments":" drops wake the quiet earth.\\n","type":"arguments_delta"},"event_type":"step.delta"}
+
+event: step.delta
+data: {"index":1,"delta":{"arguments":"\"","type":"arguments_delta"},"event_type":"step.delta"}
+
+event: step.delta
+data: {"index":1,"delta":{"arguments":",\"path\":\"rain.txt","type":"arguments_delta"},"event_type":"step.delta"}
+
+event: step.delta
+data: {"index":1,"delta":{"arguments":"\"","type":"arguments_delta"},"event_type":"step.delta"}
+
+event: step.delta
+data: {"index":1,"delta":{"arguments":"}","type":"arguments_delta"},"event_type":"step.delta"}
+
+event: step.stop
+data: {"index":1,"event_type":"step.stop"}
+```
+
+需求與取捨：
+
+* 盡可能搭配 `tool_choice: "validated"` 使用。串流會停用伺服器端針對格式錯誤呼叫的自動重試，因此[驗證模式](/docs/function-calling/#function_calling_modes)可在解碼時強制遵守結構定義。
+* 請依每個步驟的 `index` 彙總 `arguments_delta` 字串，並只在 `step.stop` 時才解析 JSON。
+* 在下列任何一種情況下，API 會回傳 HTTP `400`：
+  *   `stream` 不是 `true`。
+  *   `tool_choice` 是 `none`。
+  *   任何工具不是用戶端 `function`（包括內建工具與遠端 MCP 伺服器）。
+  *   某個函式宣告了 `file_reference` 參數。
+
+
 ## 最佳做法 {#best-practices}
 
 * **函式與參數說明**：清楚且具體。

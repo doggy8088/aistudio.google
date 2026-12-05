@@ -1946,4 +1946,6 @@ Antigravity 執行階段會掃描 `.agents/`（以及環境的根目錄）來尋
 * [快速入門](/docs/managed-agents-quickstart/)：開始建構多輪對話與串流功能。
 * [Antigravity Agent](/docs/antigravity-agent/)：探索預設代理的功能、工具與定價。
 * [代理環境](/docs/agent-environment/)：設定沙箱、來源與網路。
+* [憑證](/docs/agent-credentials/)：儲存密鑰，並透過 egress proxy 注入驗證標頭。
+* [Hooks](/docs/agent-hooks/)：以確定性指令與 HTTP hook 攔截工具呼叫。
 * [Agent Platform 上的受管代理 API](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/managed-agents)：建立具備內建組織治理功能的代理。

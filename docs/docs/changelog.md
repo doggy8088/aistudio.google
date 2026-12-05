@@ -2,6 +2,10 @@
 
 本頁記錄 Gemini API 的更新內容。
 
+## 2026 年 12 月 4 日 {#12-04-2026}
+
+*   **Gemini 4 模型的持久性隱式快取（SSD）**：Gemini 4 模型現在可將被逐出的隱式快取前綴存放在加密的持久性儲存空間（SSD）中，最長 12 小時，以提高快取命中率，且不收取額外儲存費用。已獲核准零資料保留（ZDR）例外的專案仍使用記憶體內快取。詳情請參閱[隱式快取](/docs/caching/#implicit-caching)與[零資料保留](/docs/zdr/#customer-data-retention-and-achieving-zero-data-retention)。
+
 ## 2026 年 12 月 3 日 {#12-03-2026}
 
 *   **對話中的系統指令（公開預覽）**：Interactions API 現在支援 `system_input` 步驟（`v1beta`）。你可以在對話中途傳送新的系統指令，或更新函式工具（`added_tools` 與 `removed_tools`），且不會使提示詞快取失效。
