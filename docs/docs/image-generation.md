@@ -8,11 +8,13 @@
 
 Nano Banana 指的是 Gemini API 中提供的下列模型：
 
-* **Nano Banana 2.1**：[Gemini Nano Banana 2.1](/docs/models/gemini-nano-banana-2.1/) 模型（`gemini-nano-banana-2.1`）。這是 Nano Banana 2 的更新版，是圖像生成與對話式編輯的主力高效模型。它維持 Flash 等級的速度與成本效率，同時在 1K、2K 與 4K 解析度下提供更佳的視覺品質、文字算繪、多輪一致性，以及 Google 搜尋接地。
+* **Nano Banana 3**：[Gemini Nano Banana 3](/docs/models/gemini-nano-banana-3/) 模型（`gemini-nano-banana-3`）。這是最新一代的高效圖像生成與編輯模型，新增原生 alpha 透明度、圖層分解、物件分割與可提示的密集視覺感知，並支援可設定的視覺思考與 Google 搜尋接地，解析度涵蓋 1K、2K、4K 與 8K。
+
+* **Nano Banana 2.1**：[Gemini Nano Banana 2.1](/docs/models/gemini-nano-banana-2.1/) 模型（`gemini-nano-banana-2.1`）。這是 Nano Banana 2 的更新版，適用於高效圖像生成與對話式編輯。它持續提供 Flash 等級的速度與成本效率，以及優異的視覺品質、文字算繪、多輪一致性與 Google 搜尋接地，解析度涵蓋 1K、2K 與 4K。
 
 * **Nano Banana 2 Lite**：[Gemini 3.1 Flash Lite Image](/docs/models/gemini-3.1-flash-lite-image/) 模型（`gemini-3.1-flash-lite-image`）。這是最快、最便宜的 Gemini 圖像模型，專為速度與規模而設計，適用於速度與成本為首要考量的情境。它並未針對多張參考輸入或多輪連續編輯最佳化。
 
-* **Nano Banana 2**：[Gemini 3.1 Flash Image](/docs/models/gemini-3.1-flash-image/) 模型（`gemini-3.1-flash-image`）。這是上一代的高效主力模型，針對速度、4K 生成與多張參考圖像的一致性最佳化。所有新專案建議改用 Nano Banana 2.1。
+* **Nano Banana 2**：[Gemini 3.1 Flash Image](/docs/models/gemini-3.1-flash-image/) 模型（`gemini-3.1-flash-image`）。這是上一代的高效主力模型，針對速度、4K 生成與多張參考圖像的一致性最佳化。新專案請使用 Nano Banana 3。
 
 * **Nano Banana Pro**：[Gemini 3 Pro Image](/docs/models/gemini-3-pro-image/) 模型（`gemini-3-pro-image`）。這是處理複雜視覺任務的頂級選擇，運用進階推理（「Thinking」）來遵循複雜指令、維持品牌一致性，並算繪高擬真文字。
 
@@ -34,7 +36,7 @@ Nano Banana 指的是 Gemini API 中提供的下列模型：
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-nano-banana-2.1",
+          model="gemini-nano-banana-3",
           input="Create a picture of a nano banana dish in a fancy restaurant with a Gemini theme",
       )
 
@@ -56,7 +58,7 @@ Nano Banana 指的是 Gemini API 中提供的下列模型：
           "Create a picture of a nano banana dish in a fancy restaurant with a Gemini theme";
 
         const interaction = await ai.interactions.create({
-          model: "gemini-nano-banana-2.1",
+          model: "gemini-nano-banana-3",
           input: prompt,
         });
         const generatedImage = interaction.output_image;
@@ -89,7 +91,7 @@ Nano Banana 指的是 Gemini API 中提供的下列模型：
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-nano-banana-2.1"))
+              .model(Model.of("gemini-nano-banana-3"))
               .input(
                   InteractionsInput.of(
                       "Create a picture of a nano banana dish in a fancy restaurant with a Gemini theme"))
@@ -131,7 +133,7 @@ Nano Banana 指的是 Gemini API 中提供的下列模型：
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-nano-banana-2.1"),
+                  Model: interactions.Model("gemini-nano-banana-3"),
                   Input: interactions.NewInteractionsInput("Create a picture of a nano banana dish in a fancy restaurant with a Gemini theme"),
               }),
           })
@@ -160,7 +162,7 @@ Nano Banana 指的是 Gemini API 中提供的下列模型：
         -H "Content-Type: application/json" \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-          "model": "gemini-nano-banana-2.1",
+          "model": "gemini-nano-banana-3",
           "input": [
             {"type": "text", "text": "Create a picture of a nano banana dish in a fancy restaurant with a Gemini theme"}
           ]
@@ -205,7 +207,7 @@ Nano Banana 指的是 Gemini API 中提供的下列模型：
           image_bytes = f.read()
 
       interaction = client.interactions.create(
-          model="gemini-nano-banana-2.1",
+          model="gemini-nano-banana-3",
           input=[
               {
                 "type": "text",
@@ -238,7 +240,7 @@ Nano Banana 指的是 Gemini API 中提供的下列模型：
         const base64Image = imageData.toString("base64");
 
         const interaction = await ai.interactions.create({
-          model: "gemini-nano-banana-2.1",
+          model: "gemini-nano-banana-3",
           input: [
             { type: "text", text: "Create a picture of my cat eating a nano-banana in a" +
                     "fancy restaurant under the Gemini constellation" },
@@ -300,7 +302,7 @@ Nano Banana 指的是 Gemini API 中提供的下列模型：
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-nano-banana-2.1"))
+              .model(Model.of("gemini-nano-banana-3"))
               .input(InteractionsInput.ofContent(contents))
               .build();
 
@@ -346,7 +348,7 @@ Nano Banana 指的是 Gemini API 中提供的下列模型：
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-nano-banana-2.1"),
+                  Model: interactions.Model("gemini-nano-banana-3"),
                   Input: interactions.NewInteractionsInput([]interactions.Content{
                       interactions.NewContent(interactions.TextContent{
                           Text: "Create a picture of a nano banana dish in a fancy restaurant with a Gemini theme",
@@ -383,7 +385,7 @@ Nano Banana 指的是 Gemini API 中提供的下列模型：
           -H 'Content-Type: application/json' \
           -H "Api-Revision: 2026-05-20" \
           -d "{
-            \"model\": \"gemini-nano-banana-2.1\",
+            \"model\": \"gemini-nano-banana-3\",
             \"input\": [
               {\"type\": \"text\", \"text\": \"Create a picture of my cat eating a nano-banana in a fancy restaurant under the Gemini constellation\"},
               {
@@ -418,7 +420,7 @@ Nano Banana 指的是 Gemini API 中提供的下列模型：
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-nano-banana-2.1",
+          model="gemini-nano-banana-3",
           input="Create a vibrant infographic that explains photosynthesis as if it were a recipe for a plant's favorite food. Show the \"ingredients\" (sunlight, water, CO2) and the \"finished dish\" (sugar/energy). The style should be like a page from a colorful kids' cookbook, suitable for a 4th grader.",
           tools=[{"type": "google_search"}],
       )
@@ -437,7 +439,7 @@ Nano Banana 指的是 Gemini API 中提供的下列模型：
 
       async function main() {
         const interaction = await ai.interactions.create({
-          model: "gemini-nano-banana-2.1",
+          model: "gemini-nano-banana-3",
           input: "Create a vibrant infographic that explains photosynthesis as if it were a recipe for a plant's favorite food. Show the \"ingredients\" (sunlight, water, CO2) and the \"finished dish\" (sugar/energy). The style should be like a page from a colorful kids' cookbook, suitable for a 4th grader.",
           tools: [{"type": "google_search"}],
         });
@@ -474,7 +476,7 @@ Nano Banana 指的是 Gemini API 中提供的下列模型：
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-nano-banana-2.1"))
+              .model(Model.of("gemini-nano-banana-3"))
               .input(
                   InteractionsInput.of(
                       "Create a vibrant infographic that explains photosynthesis as if it were a recipe for a plant's favorite food. Show the \"ingredients\" (sunlight, water, CO2) and the \"finished dish\" (sugar/energy). The style should be like a page from a colorful kids' cookbook, suitable for a 4th grader."))
@@ -517,7 +519,7 @@ Nano Banana 指的是 Gemini API 中提供的下列模型：
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-nano-banana-2.1"),
+                  Model: interactions.Model("gemini-nano-banana-3"),
                   Input: interactions.NewInteractionsInput(`Create a vibrant infographic that explains photosynthesis as if it were a recipe for a plant's favorite food. Show the "ingredients" (sunlight, water, CO2) and the "finished dish" (sugar/energy). The style should be like a page from a colorful kids' cookbook, suitable for a 4th grader.`),
                   Tools: []interactions.Tool{
                       interactions.NewTool(interactions.GoogleSearch{}),
@@ -549,7 +551,7 @@ Nano Banana 指的是 Gemini API 中提供的下列模型：
         -H "Content-Type: application/json" \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-          "model": "gemini-nano-banana-2.1",
+          "model": "gemini-nano-banana-3",
           "input": [
             {"type": "text", "text": "Create a vibrant infographic that explains photosynthesis as if it were a recipe for a plants favorite food. Show the \"ingredients\" (sunlight, water, CO2) and the \"finished dish\" (sugar/energy). The style should be like a page from a colorful kids cookbook, suitable for a 4th grader."}
           ],
@@ -574,7 +576,7 @@ Nano Banana 指的是 Gemini API 中提供的下列模型：
 
       ```python
       interaction_2 = client.interactions.create(
-          model="gemini-nano-banana-2.1",
+          model="gemini-nano-banana-3",
           input="Update this infographic to be in Spanish. Do not change any other elements of the image.",
           previous_interaction_id=interaction.id,
           response_format={
@@ -595,7 +597,7 @@ Nano Banana 指的是 Gemini API 中提供的下列模型：
 
       ```javascript
       const interaction2 = await ai.interactions.create({
-        model: "gemini-nano-banana-2.1",
+        model: "gemini-nano-banana-3",
         input: "Update this infographic to be in Spanish. Do not change any other elements of the image.",
         previous_interaction_id: interaction.id,
         response_format: {
@@ -640,7 +642,7 @@ Nano Banana 指的是 Gemini API 中提供的下列模型：
 
       CreateModelInteraction turn1Params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-nano-banana-2.1"))
+              .model(Model.of("gemini-nano-banana-3"))
               .input(
                   InteractionsInput.of(
                       "Create a vibrant infographic that explains photosynthesis as if it were a recipe for a plant's favorite food."))
@@ -661,7 +663,7 @@ Nano Banana 指的是 Gemini API 中提供的下列模型：
 
       CreateModelInteraction turn2Params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-nano-banana-2.1"))
+              .model(Model.of("gemini-nano-banana-3"))
               .input(
                   InteractionsInput.of(
                       "Update this infographic to be in Spanish. Do not change any other elements of the image."))
@@ -705,7 +707,7 @@ Nano Banana 指的是 Gemini API 中提供的下列模型：
 
           res1, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-nano-banana-2.1"),
+                  Model: interactions.Model("gemini-nano-banana-3"),
                   Input: interactions.NewInteractionsInput("Create a vibrant infographic that explains photosynthesis as if it were a recipe for a plant's favorite food."),
                   Tools: []interactions.Tool{
                       interactions.NewTool(interactions.GoogleSearch{}),
@@ -726,7 +728,7 @@ Nano Banana 指的是 Gemini API 中提供的下列模型：
 
           res2, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model:                 interactions.Model("gemini-nano-banana-2.1"),
+                  Model:                 interactions.Model("gemini-nano-banana-3"),
                   Input:                 interactions.NewInteractionsInput("Update this infographic to be in Spanish. Do not change any other elements of the image."),
                   PreviousInteractionID: res1.Interaction.ID,
                   ResponseFormat:        genai.Ptr(format),
@@ -757,7 +759,7 @@ Nano Banana 指的是 Gemini API 中提供的下列模型：
         -H 'Content-Type: application/json' \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-          "model": "gemini-nano-banana-2.1",
+          "model": "gemini-nano-banana-3",
           "input": "Update this infographic to be in Spanish. Do not change any other elements of the image.",
           "previous_interaction_id": "[PREVIOUS_INTERACTION_ID]",
           "response_format": {
@@ -783,30 +785,1859 @@ Nano Banana 指的是 Gemini API 中提供的下列模型：
 
 ![AI 生成的西班牙文光合作用資訊圖表](https://www.gstatic.com/cloud-cms/b435b5da9f72aebf268a1d821a46bd3a.png)## Nano Banana 的功能
 
-Nano Banana 模型提供最先進的圖像生成與編輯能力。Gemini Nano Banana 2.1 與 Gemini 3.1 Flash Image 針對速度與高用量情境最佳化，Gemini 3 Pro Image 則針對專業素材製作最佳化。這些模型運用進階推理來處理最具挑戰性的工作流程，特別擅長複雜的多輪建立與修改任務。
+Nano Banana 模型提供原生圖像生成與編輯功能。Gemini Nano Banana 3、Gemini Nano Banana 2.1 與 Gemini 3.1 Flash Image 針對速度與高用量情境最佳化，Gemini 3 Pro Image 則針對專業素材製作最佳化。這些模型專為多輪建立與修改任務而設計，結合視覺推理與對輸出格式及構圖的細緻控制。
 
-- **高解析度輸出**：內建 1K、2K 與 4K 視覺內容的生成能力。
+- **原生 alpha 透明度**：在 Gemini Nano Banana 3 上生成真正的 RGBA PNG 素材，並在保留 alpha 通道的情況下編輯既有的透明 PNG。請參閱[原生 alpha 透明度](/docs/image-generation/#native-alpha-transparency)。
 
-  - **Gemini 3.1 Flash Image** 新增較小的 512px（0.5K）解析度（Gemini Nano Banana 2.1 不支援）。
+- **圖層分解**：在 Gemini Nano Banana 3 上以單一請求將圖像拆分為 3 到 6 個全畫布點陣 PNG 圖層，將局部重繪的背景與透明前景元素分離。請參閱[圖層分解](/docs/image-generation/#layer-decomposition)。
 
-- **進階文字算繪**：能為資訊圖表、菜單、圖解與行銷素材生成清晰易讀、風格化的文字。
+- **物件分割**：在 Gemini Nano Banana 3 上將一個或多個物件分離到透明 RGBA PNG 上，擁擠場景可選用視覺標記輔助。請參閱[物件分割](/docs/image-generation/#object-segmentation)。
 
-- **使用 Google 搜尋接地**：模型可將 Google 搜尋作為工具，查核事實並根據即時資料生成圖像（例如目前的天氣圖、股價圖表、近期事件）。
+- **可提示的密集視覺感知**：在 Gemini Nano Banana 3 上以自然語言引導，生成像素對齊的 RGB 圖，用於分割、單目度量深度與 3D 表面法線。請參閱[可提示的密集視覺感知](/docs/image-generation/#promptable-dense-visual-perception)。
 
-  - **Gemini Nano Banana 2.1 與 Gemini 3.1 Flash Image** 除了網路搜尋外，還整合了 Google 圖片搜尋接地。
+- **直接升採樣**：在 Gemini Nano Banana 3 上將 1 到 14 張圖像（或前一輪的圖像）升採樣至 2K、4K 或 8K，同時保留構圖與長寬比。請參閱[直接升採樣](/docs/image-generation/#direct-upsampling)。
 
-- **思考模式**：模型運用「思考」流程來推理複雜的提示詞。它會生成中間的「思考圖像」（在後端可見，但不計費），在產出最終高品質成品前先完善構圖。
+- **分層 SVG 生成**：在 Gemini Nano Banana 3 上生成自包含、可編輯的分層 SVG（`image/svg+xml`），並附上扁平化的 PNG 預覽。請參閱[分層 SVG 生成](/docs/image-generation/#svg-layering)。
+
+- **硬遮罩編輯**：在 Gemini Nano Banana 3 上將編輯範圍限制在二值 PNG 遮罩的白色像素內，同時保留未遮罩的像素。請參閱[硬遮罩編輯](/docs/image-generation/#hard-mask-editing)。
+
+- **高解析度輸出**：Nano Banana 模型內建 1K、2K 與 4K 視覺內容的生成能力。
+
+  - **Gemini Nano Banana 3** 新增 8K 解析度輸出。
+  - **Gemini 3.1 Flash Image** 新增較小的 512px（0.5K）解析度（Gemini Nano Banana 3 與 Gemini Nano Banana 2.1 不支援）。
+
+- **進階文字算繪**：為資訊圖表、菜單、圖解與行銷素材生成清晰易讀、風格化的文字。
+
+- **使用 Google 搜尋接地**：將 Google 搜尋作為工具，查核事實並根據即時資料生成圖像（例如目前的天氣圖、股價圖表或近期事件）。
+
+  - **Gemini Nano Banana 3、Gemini Nano Banana 2.1 與 Gemini 3.1 Flash Image** 除了網路搜尋外，還新增 Google 圖片搜尋接地。
+
+- **思考模式**：運用推理流程（「Thinking」）處理複雜的提示詞。模型會生成中間的「思考圖像」（在後端可見且不計費），在產出最終成品前先完善構圖。
 
 - **最多 14 張參考圖像**：混合最多 14 張參考圖像來產出最終圖像。
 
-- **新的長寬比**：Gemini Nano Banana 2.1 與 Gemini 3.1 Flash Image 新增 1:4、4:1、1:8 與 8:1 [長寬比](/docs/image-generation/#aspect-ratios-and-image-size)。
+- **新的長寬比**：Gemini Nano Banana 3、Gemini Nano Banana 2.1 與 Gemini 3.1 Flash Image 新增 1:4、4:1、1:8 與 8:1 [長寬比](/docs/image-generation/#aspect-ratios-and-image-size)。
+
+
+### 原生 alpha 透明度 {#native-alpha-transparency}
+
+此功能僅適用於使用 `v1beta` API 版本的 Gemini Nano Banana 3（`gemini-nano-banana-3`）（Python 中為 `http_options={"api_version": "v1beta"}`，JavaScript 中為 `{ httpOptions: { apiVersion: "v1beta" } }`）。使用 `response_format.background`（搭配 `"type": "image"`）即可生成帶有 alpha 通道的真正 RGBA PNG 圖像、強制使用不透明背景，或讓模型根據你的提示詞與輸入圖像自行決定。
+
+下表說明 `response_format.background` 與 `response_format.mime_type` 的互動方式：
+
+| `response_format.background` | 行為 | 預設 MIME 類型（未設定 `mime_type` 時） | 允許的 `response_format.mime_type` |
+| :--- | :--- | :--- | :--- |
+| `"auto"`（預設） | 根據提示詞與輸入的 alpha 通道選擇透明或不透明背景 | `image/png`（透明）或 `image/jpeg`（不透明） | `"image/png"`、`"image/jpeg"` 或未設定 |
+| `"transparent"` | 強制使用透明 RGBA PNG 背景 | `image/png` | `"image/png"` 或未設定（`"image/jpeg"` 會傳回 `400 INVALID_ARGUMENT`） |
+| `"opaque"` | 強制使用不透明背景，即使編輯的是 RGBA 輸入也一樣 | `image/jpeg` | `"image/png"`、`"image/jpeg"` 或未設定 |
+
+#### 生成透明 RGBA 素材 {#generate-transparent-asset}
+
+在 `response_format` 中傳入 `"type": "image"` 與 `"background": "transparent"`。將 `mime_type` 設定為 `"image/png"` 為選用；當 `background` 為 `"transparent"` 且你省略 `mime_type` 時，API 預設使用 `image/png`。
+
+
+=== "Python"
+
+      ```python
+      from google import genai
+      import base64
+
+      client = genai.Client(http_options={"api_version": "v1beta"})
+
+      interaction = client.interactions.create(
+          model="gemini-nano-banana-3",
+          input="A brass steampunk compass game icon with crisp silhouette edges, zero white outline, zero outer glow, and zero drop shadow.",
+          response_format={
+              "type": "image",
+              "background": "transparent",
+              "mime_type": "image/png",
+              "aspect_ratio": "1:1",
+              "image_size": "2K",
+          },
+      )
+
+      with open("compass_icon.png", "wb") as f:
+          f.write(base64.b64decode(interaction.output_image.data))
+      ```
+
+=== "JavaScript"
+
+      ```javascript
+      import { GoogleGenAI } from "@google/genai";
+      import * as fs from "node:fs";
+
+      async function main() {
+        const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+        const interaction = await ai.interactions.create({
+          model: "gemini-nano-banana-3",
+          input: "A brass steampunk compass game icon with crisp silhouette edges, zero white outline, zero outer glow, and zero drop shadow.",
+          response_format: {
+            type: "image",
+            background: "transparent",
+            mime_type: "image/png",
+            aspect_ratio: "1:1",
+            image_size: "2K",
+          },
+        });
+
+        if (interaction.output_image && interaction.output_image.data) {
+          const buffer = Buffer.from(interaction.output_image.data, "base64");
+          fs.writeFileSync("compass_icon.png", buffer);
+        }
+      }
+
+      await main();
+      ```
+
+=== "REST"
+
+      ```bash
+      curl -sS --max-time 300 -X POST \
+        "https://generativelanguage.googleapis.com/v1beta/interactions" \
+        -H "x-goog-api-key: $GEMINI_API_KEY" \
+        -H "Content-Type: application/json" \
+        -H "Api-Revision: 2026-05-20" \
+        -d '{
+          "model": "gemini-nano-banana-3",
+          "input": [{
+            "type": "text",
+            "text": "A brass steampunk compass game icon with crisp silhouette edges, zero white outline, zero outer glow, and zero drop shadow."
+          }],
+          "response_format": {
+            "type": "image",
+            "background": "transparent",
+            "mime_type": "image/png",
+            "aspect_ratio": "1:1",
+            "image_size": "2K"
+          }
+        }' -o compass_resp.json
+
+      jq -r '[.steps[] | select(.type == "model_output") | .content[] | select(.type == "image")][0].data' \
+        compass_resp.json | base64 -d > compass_icon.png
+      ```
+
+
+#### 編輯既有的透明 PNG {#edit-transparent-png}
+
+當你在 `input` 中傳入 RGBA PNG 時，Gemini Nano Banana 3 會在材質、色彩、光線與風格編輯過程中保留 alpha 通道。如要保持透明輸出，請設定 `"background": "transparent"`；如要將素材放到新的場景背景上，請設定 `"background": "opaque"`。
+
+如要反覆調整先前互動產出的素材而不重新上傳圖像，請在 `previous_interaction_id` 中傳入先前的互動 ID。
+
+
+=== "Python"
+
+      ```python
+      from google import genai
+      import base64
+
+      client = genai.Client(http_options={"api_version": "v1beta"})
+
+      with open("compass_icon.png", "rb") as f:
+          image_b64 = base64.b64encode(f.read()).decode("utf-8")
+
+      interaction = client.interactions.create(
+          model="gemini-nano-banana-3",
+          input=[
+              {"type": "image", "mime_type": "image/png", "data": image_b64},
+              {
+                  "type": "text",
+                  "text": "Turn the brass into weathered verdigris copper. Keep the original silhouette and transparency intact.",
+              },
+          ],
+          response_format={
+              "type": "image",
+              "background": "transparent",
+              "mime_type": "image/png",
+              "image_size": "2K",
+          },
+      )
+
+      with open("compass_verdigris.png", "wb") as f:
+          f.write(base64.b64decode(interaction.output_image.data))
+
+      # For stateful follow-up edits, pass previous_interaction_id instead of re-uploading bytes:
+      # followup = client.interactions.create(
+      #     model="gemini-nano-banana-3",
+      #     previous_interaction_id=interaction.id,
+      #     input="Add subtle gold rivets around the bezel while keeping the transparent background.",
+      #     response_format={"type": "image", "background": "transparent", "mime_type": "image/png", "image_size": "2K"},
+      # )
+      ```
+
+=== "JavaScript"
+
+      ```javascript
+      import { GoogleGenAI } from "@google/genai";
+      import * as fs from "node:fs";
+
+      async function main() {
+        const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+        const imageB64 = fs.readFileSync("compass_icon.png", { encoding: "base64" });
+
+        const interaction = await ai.interactions.create({
+          model: "gemini-nano-banana-3",
+          input: [
+            { type: "image", mime_type: "image/png", data: imageB64 },
+            {
+              type: "text",
+              text: "Turn the brass into weathered verdigris copper. Keep the original silhouette and transparency intact.",
+            },
+          ],
+          response_format: {
+            type: "image",
+            background: "transparent",
+            mime_type: "image/png",
+            image_size: "2K",
+          },
+        });
+
+        if (interaction.output_image && interaction.output_image.data) {
+          const buffer = Buffer.from(interaction.output_image.data, "base64");
+          fs.writeFileSync("compass_verdigris.png", buffer);
+        }
+
+        // For stateful follow-up edits, pass previous_interaction_id instead of re-uploading bytes:
+        // const followup = await ai.interactions.create({
+        //   model: "gemini-nano-banana-3",
+        //   previous_interaction_id: interaction.id,
+        //   input: "Add subtle gold rivets around the bezel while keeping the transparent background.",
+        //   response_format: { type: "image", background: "transparent", mime_type: "image/png", image_size: "2K" },
+        // });
+      }
+
+      await main();
+      ```
+
+=== "REST"
+
+      ```bash
+      base64 < compass_icon.png | tr -d '\n' > compass.b64
+
+      jq -n --rawfile img compass.b64 '{
+        model: "gemini-nano-banana-3",
+        input: [
+          {type: "image", mime_type: "image/png", data: $img},
+          {type: "text", text: "Turn the brass into weathered verdigris copper. Keep the original silhouette and transparency intact."}
+        ],
+        response_format: {
+          type: "image",
+          background: "transparent",
+          mime_type: "image/png",
+          image_size: "2K"
+        }
+      }' > edit_transparent_req.json
+
+      curl -sS --max-time 300 -X POST \
+        "https://generativelanguage.googleapis.com/v1beta/interactions" \
+        -H "x-goog-api-key: $GEMINI_API_KEY" \
+        -H "Content-Type: application/json" \
+        -H "Api-Revision: 2026-05-20" \
+        -d @edit_transparent_req.json \
+        -o edit_transparent_resp.json
+
+      jq -r '[.steps[] | select(.type == "model_output") | .content[] | select(.type == "image")][0].data' \
+        edit_transparent_resp.json | base64 -d > compass_verdigris.png
+      ```
+
+
+![左側為在棋盤格背景上生成的透明 RGBA 蒸汽龐克指南針圖示，右側為編輯成風化銅綠銅材質、保留輪廓與 alpha 通道的版本](https://www.gstatic.com/cloud-cms/904b8b223cfa08cd127ebe4f23b1f97f.png)#### alpha 透明度的提示詞技巧  
+
+即使你設定了 `"background": "transparent"`，提示詞中互相衝突的背景線索仍可能降低邊緣品質：
+
+* **避免提及 `"checkerboard"`**：模型可能會把灰白格子畫進 RGB 像素中。
+* **避免 `"white background"`、`"black background"` 或 `"solid background"`**：混合的指令可能在輪廓邊緣留下淺色或深色鑲邊，即使主體是淺色也一樣。請只描述主體本身、省略背景描述（或在設定中指定 `"background": "transparent"` 的同時寫上 `"isolated on a transparent background"`）。
+* **為玻璃、煙霧與柔和陰影描述部分 alpha**：同時指定材質及其 alpha 行為（例如 `"a crystal goblet, semi-transparent in the alpha channel"`）。Alpha 儲存的是覆蓋率而非折射，因此請將半透明素材合成到光線相符的背景上。
+* **以 `alpha < 16` 為門檻判定空像素**：空白區域可能含有 alpha 值介於 `1` 到 `5` 之間的微量像素。計算緊密邊界框或切割精靈圖表時，請將 `alpha < 16` 視為空白。
+* **檢查 alpha 的最小值與最大值**：不透明 PNG 仍可能使用 RGBA 模式，且每個 alpha 像素都是 `255`。請檢查 alpha 的最小與最大範圍，不要只看 PNG 的色彩模式。
+
+### 圖層分解 {#layer-decomposition}
+
+此功能僅適用於 `v1beta` 上的 Gemini Nano Banana 3（`gemini-nano-banana-3`）。圖層分解可在單一請求中將輸入圖像拆分為 3 到 6 個全畫布點陣 PNG 圖層：
+
+* **圖層 0（第一張傳回的圖像）**：局部重繪後的背景，前景主體已被移除並填補。
+* **圖層 1 到 N**：每個前景主體、道具或圖形元素各自獨立成一張全畫布透明 RGBA PNG，位於其原始畫布位置與比例。
+
+將圖層 0 放在最底層、圖層 1 到 N 疊在其上，即可重建場景、製作視差圖層動畫，或編輯個別元素而不影響圖像的其餘部分。
+
+
+!!! note " "
+
+      使用圖層分解時，請省略 `response_format.background` 或將其設定為 `"auto"`。設定 `"background": "transparent"` 會強制所有傳回的圖像都變成透明，包括基底背景圖層。請將 `response_format.mime_type` 設定為 `"image/png"`，讓圖層 0 也以 PNG 而非 JPEG 傳回。複雜的多圖層拆分可能需要數分鐘，因此請將用戶端逾時設定為 300 秒或以上。
+
+
+#### 分解海報或圖形版面 {#decompose-poster-layers}
+
+在 `input` 中傳入來源圖像，在 `response_format` 中對應其 `aspect_ratio`，明確命名每個圖層，並使用 `"high"` 思考以獲得緊密的空間對齊。回應會在 `model_output` 步驟中傳回多個 `"type": "image"` 區塊，因此請逐一走訪 `steps`，依 z 順序儲存 `layer_0.png` 到 `layer_3.png`。
+
+
+=== "Python"
+
+      ```python
+      from google import genai
+      import base64
+
+      client = genai.Client(http_options={"api_version": "v1beta"})
+
+      with open("poster.png", "rb") as f:
+          image_b64 = base64.b64encode(f.read()).decode("utf-8")
+
+      interaction = client.interactions.create(
+          model="gemini-nano-banana-3",
+          input=[
+              {"type": "image", "mime_type": "image/png", "data": image_b64},
+              {
+                  "type": "text",
+                  "text": (
+                      "Decompose this image into 4 separate full-canvas registered layers, "
+                      "keeping every element at its EXACT original pixel coordinates and scale "
+                      "(do not re-center, enlarge, or crop any layer): "
+                      "(1) the clean, fully inpainted background with all foreground subjects and text removed, "
+                      "(2) the vermilion torii gate isolated at its exact original position and size on a transparent background, "
+                      "(3) the calico cat and stone lantern isolated at their exact original position and size on a transparent background, and "
+                      "(4) the 'KYOTO' title lettering isolated at its exact original position and size on a transparent background."
+                  ),
+              },
+          ],
+          generation_config={"thinking_level": "high"},
+          response_format={
+              "type": "image",
+              "aspect_ratio": "3:4",
+              "mime_type": "image/png",
+              "image_size": "2K",
+          },
+      )
+
+      layer_index = 0
+      for step in interaction.steps:
+          if step.type == "model_output":
+              for content_block in step.content:
+                  if content_block.type == "image":
+                      with open(f"layer_{layer_index}.png", "wb") as f:
+                          f.write(base64.b64decode(content_block.data))
+                      layer_index += 1
+      ```
+
+=== "JavaScript"
+
+      ```javascript
+      import { GoogleGenAI } from "@google/genai";
+      import * as fs from "node:fs";
+
+      async function main() {
+        const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+        const imageB64 = fs.readFileSync("poster.png", { encoding: "base64" });
+
+        const interaction = await ai.interactions.create({
+          model: "gemini-nano-banana-3",
+          input: [
+            { type: "image", mime_type: "image/png", data: imageB64 },
+            {
+              type: "text",
+              text:
+                "Decompose this image into 4 separate full-canvas registered layers, " +
+                "keeping every element at its EXACT original pixel coordinates and scale " +
+                "(do not re-center, enlarge, or crop any layer): " +
+                "(1) the clean, fully inpainted background with all foreground subjects and text removed, " +
+                "(2) the vermilion torii gate isolated at its exact original position and size on a transparent background, " +
+                "(3) the calico cat and stone lantern isolated at their exact original position and size on a transparent background, and " +
+                "(4) the 'KYOTO' title lettering isolated at its exact original position and size on a transparent background.",
+            },
+          ],
+          generation_config: { thinking_level: "high" },
+          response_format: {
+            type: "image",
+            aspect_ratio: "3:4",
+            mime_type: "image/png",
+            image_size: "2K",
+          },
+        });
+
+        let layerIndex = 0;
+        for (const step of interaction.steps) {
+          if (step.type === "model_output") {
+            for (const contentBlock of step.content || []) {
+              if (contentBlock.type === "image" && contentBlock.data) {
+                const buffer = Buffer.from(contentBlock.data, "base64");
+                fs.writeFileSync(`layer_${layerIndex}.png`, buffer);
+                layerIndex++;
+              }
+            }
+          }
+        }
+      }
+
+      await main();
+      ```
+
+=== "REST"
+
+      ```bash
+      base64 < poster.png | tr -d '\n' > poster.b64
+
+      jq -n --rawfile img poster.b64 '{
+        model: "gemini-nano-banana-3",
+        input: [
+          {type: "image", mime_type: "image/png", data: $img},
+          {type: "text", text: "Decompose this image into 4 separate full-canvas registered layers, keeping every element at its EXACT original pixel coordinates and scale (do not re-center, enlarge, or crop any layer): (1) the clean, fully inpainted background with all foreground subjects and text removed, (2) the vermilion torii gate isolated at its exact original position and size on a transparent background, (3) the calico cat and stone lantern isolated at their exact original position and size on a transparent background, and (4) the '\''KYOTO'\'' title lettering isolated at its exact original position and size on a transparent background."}
+        ],
+        generation_config: {
+          thinking_level: "high"
+        },
+        response_format: {
+          type: "image",
+          aspect_ratio: "3:4",
+          mime_type: "image/png",
+          image_size: "2K"
+        }
+      }' > decompose_req.json
+
+      curl -sS --max-time 300 -X POST \
+        "https://generativelanguage.googleapis.com/v1beta/interactions" \
+        -H "x-goog-api-key: $GEMINI_API_KEY" \
+        -H "Content-Type: application/json" \
+        -H "Api-Revision: 2026-05-20" \
+        -d @decompose_req.json \
+        -o decompose_resp.json
+
+      # Save each layer in z-order (layer_0.png = opaque background)
+      i=0
+      jq -r '.steps[] | select(.type == "model_output") | .content[] | select(.type == "image") | .data' \
+        decompose_resp.json | while read -r b64; do
+        printf '%s' "$b64" | base64 -d > "layer_${i}.png"
+        i=$((i + 1))
+      done
+      ```
+
+
+![京都旅遊海報分解為 4 個全畫布 PNG 圖層：圖層 0 為局部重繪的不透明 RGB 背景、圖層 1 為透明 RGBA 鳥居中景、圖層 2 為透明 RGBA 坐姿貓咪前景、圖層 3 為透明 RGBA 標題字與邊框](https://www.gstatic.com/cloud-cms/80f33f80eeab4e7f540b0c0d1b141a59.png)#### 分解產品或攝影棚場景  
+
+對於產品攝影或電子商務場景，可將主打產品與道具拆分到各自的透明 RGBA 圖層上，如此便能更換背景或製作視差效果，而無需重新算繪產品。較簡單的 3 圖層攝影棚場景可使用 `"medium"` 思考搭配 `"2K"`，以加快處理速度。
+
+
+=== "Python"
+
+      ```python
+      from google import genai
+      import base64
+
+      client = genai.Client(http_options={"api_version": "v1beta"})
+
+      with open("product_scene.png", "rb") as f:
+          image_b64 = base64.b64encode(f.read()).decode("utf-8")
+
+      interaction = client.interactions.create(
+          model="gemini-nano-banana-3",
+          input=[
+              {"type": "image", "mime_type": "image/png", "data": image_b64},
+              {
+                  "type": "text",
+                  "text": (
+                      "Decompose this studio photo into 3 separate full-canvas registered layers, "
+                      "keeping every element at its exact original pixel coordinates and scale "
+                      "(do not re-center, enlarge, or crop any layer): "
+                      "(1) the clean, fully inpainted studio tabletop and backdrop with the mug and eucalyptus removed, "
+                      "(2) the ceramic coffee mug with its soft contact shadow isolated on a transparent background, and "
+                      "(3) the foreground eucalyptus sprig prop isolated on a transparent background."
+                  ),
+              },
+          ],
+          generation_config={"thinking_level": "medium"},
+          response_format={
+              "type": "image",
+              "aspect_ratio": "1:1",
+              "mime_type": "image/png",
+              "image_size": "2K",
+          },
+      )
+
+      layer_index = 0
+      for step in interaction.steps:
+          if step.type == "model_output":
+              for content_block in step.content:
+                  if content_block.type == "image":
+                      with open(f"layer_{layer_index}.png", "wb") as f:
+                          f.write(base64.b64decode(content_block.data))
+                      layer_index += 1
+      ```
+
+=== "JavaScript"
+
+      ```javascript
+      import { GoogleGenAI } from "@google/genai";
+      import * as fs from "node:fs";
+
+      async function main() {
+        const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+        const imageB64 = fs.readFileSync("product_scene.png", { encoding: "base64" });
+
+        const interaction = await ai.interactions.create({
+          model: "gemini-nano-banana-3",
+          input: [
+            { type: "image", mime_type: "image/png", data: imageB64 },
+            {
+              type: "text",
+              text:
+                "Decompose this studio photo into 3 separate full-canvas registered layers, " +
+                "keeping every element at its exact original pixel coordinates and scale " +
+                "(do not re-center, enlarge, or crop any layer): " +
+                "(1) the clean, fully inpainted studio tabletop and backdrop with the mug and eucalyptus removed, " +
+                "(2) the ceramic coffee mug with its soft contact shadow isolated on a transparent background, and " +
+                "(3) the foreground eucalyptus sprig prop isolated on a transparent background.",
+            },
+          ],
+          generation_config: { thinking_level: "medium" },
+          response_format: {
+            type: "image",
+            aspect_ratio: "1:1",
+            mime_type: "image/png",
+            image_size: "2K",
+          },
+        });
+
+        let layerIndex = 0;
+        for (const step of interaction.steps) {
+          if (step.type === "model_output") {
+            for (const contentBlock of step.content || []) {
+              if (contentBlock.type === "image" && contentBlock.data) {
+                const buffer = Buffer.from(contentBlock.data, "base64");
+                fs.writeFileSync(`layer_${layerIndex}.png`, buffer);
+                layerIndex++;
+              }
+            }
+          }
+        }
+      }
+
+      await main();
+      ```
+
+=== "REST"
+
+      ```bash
+      base64 < product_scene.png | tr -d '\n' > product_scene.b64
+
+      jq -n --rawfile img product_scene.b64 '{
+        model: "gemini-nano-banana-3",
+        input: [
+          {type: "image", mime_type: "image/png", data: $img},
+          {type: "text", text: "Decompose this studio photo into 3 separate full-canvas registered layers, keeping every element at its exact original pixel coordinates and scale (do not re-center, enlarge, or crop any layer): (1) the clean, fully inpainted studio tabletop and backdrop with the mug and eucalyptus removed, (2) the ceramic coffee mug with its soft contact shadow isolated on a transparent background, and (3) the foreground eucalyptus sprig prop isolated on a transparent background."}
+        ],
+        generation_config: {
+          thinking_level: "medium"
+        },
+        response_format: {
+          type: "image",
+          aspect_ratio: "1:1",
+          mime_type: "image/png",
+          image_size: "2K"
+        }
+      }' > decompose_scene_req.json
+
+      curl -sS --max-time 300 -X POST \
+        "https://generativelanguage.googleapis.com/v1beta/interactions" \
+        -H "x-goog-api-key: $GEMINI_API_KEY" \
+        -H "Content-Type: application/json" \
+        -H "Api-Revision: 2026-05-20" \
+        -d @decompose_scene_req.json \
+        -o decompose_scene_resp.json
+
+      # Save each layer in z-order (layer_0.png = opaque studio backdrop)
+      i=0
+      jq -r '.steps[] | select(.type == "model_output") | .content[] | select(.type == "image") | .data' \
+        decompose_scene_resp.json | while read -r b64; do
+        printf '%s' "$b64" | base64 -d > "layer_${i}.png"
+        i=$((i + 1))
+      done
+      ```
+
+
+#### 重新合成並更換單一圖層 {#recomposite-layers}
+
+將場景分解為圖層後，只編輯 `layer_0.png`（背景），保持前景產品與道具圖層不變，然後依 z 順序將圖層以 alpha 合成回去。
+
+
+=== "Python"
+
+      ```python
+      import base64
+      from google import genai
+      from PIL import Image
+
+      client = genai.Client(http_options={"api_version": "v1beta"})
+
+      with open("layer_0.png", "rb") as f:
+          bg_b64 = base64.b64encode(f.read()).decode("utf-8")
+
+      # Edit only the background layer while keeping the camera angle and horizon line
+      interaction = client.interactions.create(
+          model="gemini-nano-banana-3",
+          input=[
+              {"type": "image", "mime_type": "image/png", "data": bg_b64},
+              {
+                  "type": "text",
+                  "text": (
+                      "Replace the studio tabletop and backdrop with a warm sunlit travertine "
+                      "marble counter and soft morning window light. Keep the camera angle "
+                      "and tabletop horizon line identical."
+                  ),
+              },
+          ],
+          response_format={
+              "type": "image",
+              "background": "opaque",
+              "mime_type": "image/png",
+              "aspect_ratio": "1:1",
+              "image_size": "2K",
+          },
+      )
+
+      with open("layer_0_marble.png", "wb") as f:
+          f.write(base64.b64decode(interaction.output_image.data))
+
+      # Re-composite the untouched foreground RGBA layers over the new background in z-order
+      canvas = Image.open("layer_0_marble.png").convert("RGBA")
+      for layer_path in ["layer_1.png", "layer_2.png"]:
+          layer = Image.open(layer_path).convert("RGBA")
+          if layer.size != canvas.size:
+              layer = layer.resize(canvas.size, Image.Resampling.LANCZOS)
+          canvas = Image.alpha_composite(canvas, layer)
+
+      canvas.save("recomposited_scene.png")
+      ```
+
+=== "JavaScript"
+
+      ```javascript
+      import { GoogleGenAI } from "@google/genai";
+      import * as fs from "node:fs";
+      import sharp from "sharp";
+
+      async function main() {
+        const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+        const bgB64 = fs.readFileSync("layer_0.png", { encoding: "base64" });
+
+        // Edit only the background layer while keeping the camera angle and horizon line
+        const interaction = await ai.interactions.create({
+          model: "gemini-nano-banana-3",
+          input: [
+            { type: "image", mime_type: "image/png", data: bgB64 },
+            {
+              type: "text",
+              text: "Replace the studio tabletop and backdrop with a warm sunlit travertine marble counter and soft morning window light. Keep the camera angle and tabletop horizon line identical.",
+            },
+          ],
+          response_format: {
+            type: "image",
+            background: "opaque",
+            mime_type: "image/png",
+            aspect_ratio: "1:1",
+            image_size: "2K",
+          },
+        });
+
+        if (interaction.output_image && interaction.output_image.data) {
+          const bgBuffer = Buffer.from(interaction.output_image.data, "base64");
+          fs.writeFileSync("layer_0_marble.png", bgBuffer);
+
+          // Re-composite the untouched foreground RGBA layers over the new background in z-order
+          const base = sharp(bgBuffer);
+          const { width, height } = await base.metadata();
+          const overlays = await Promise.all(
+            ["layer_1.png", "layer_2.png"].map(async (layerPath) => ({
+              input: await sharp(layerPath).resize(width, height).toBuffer(),
+            }))
+          );
+
+          await base.composite(overlays).png().toFile("recomposited_scene.png");
+        }
+      }
+
+      await main();
+      ```
+
+=== "REST"
+
+      ```bash
+      base64 < layer_0.png | tr -d '\n' > layer_0.b64
+
+      jq -n --rawfile img layer_0.b64 '{
+        model: "gemini-nano-banana-3",
+        input: [
+          {type: "image", mime_type: "image/png", data: $img},
+          {type: "text", text: "Replace the studio tabletop and backdrop with a warm sunlit travertine marble counter and soft morning window light. Keep the camera angle and tabletop horizon line identical."}
+        ],
+        response_format: {
+          type: "image",
+          background: "opaque",
+          mime_type: "image/png",
+          aspect_ratio: "1:1",
+          image_size: "2K"
+        }
+      }' > edit_bg_req.json
+
+      curl -sS --max-time 300 -X POST \
+        "https://generativelanguage.googleapis.com/v1beta/interactions" \
+        -H "x-goog-api-key: $GEMINI_API_KEY" \
+        -H "Content-Type: application/json" \
+        -H "Api-Revision: 2026-05-20" \
+        -d @edit_bg_req.json \
+        -o edit_bg_resp.json
+
+      jq -r '[.steps[] | select(.type == "model_output") | .content[] | select(.type == "image")][0].data' \
+        edit_bg_resp.json | base64 -d > layer_0_marble.png
+
+      # Composite untouched foreground RGBA layers over the edited background (requires ImageMagick)
+      magick layer_0_marble.png layer_1.png -composite layer_2.png -composite recomposited_scene.png
+      ```
+
+
+#### 圖層合成技巧 {#layer-compositing-tips}
+
+* **對應來源 `aspect_ratio` 以防漂移**：傳入輸入圖像確切的 `aspect_ratio`，密集版面使用 `"high"` 思考，並明確指示模型不要重新置中、放大或裁切前景圖層。
+* **明確命名前景群組**：列出要分離的元素（例如背景、主角、中景道具與標題字），比要求模型 `"split into layers"` 能得到更乾淨的邊界。
+* **保留未更動的背景像素**：模型會在整個畫面範圍重新生成圖層 0，因此被移除物件之外的未更動像素可能偏移。如果未更動區域必須逐位元組保持原樣，請保留原始圖像，只在前景圖層的膨脹遮罩內混合圖層 0。
+* **另外算繪可編輯文字**：圖層分解輸出的是點陣 PNG 圖像，而非可編輯的向量圖形。如需可編輯的排版文字，請要求模型從前景圖層中省略文字，並在圖層之間算繪 HTML 或向量文字。
+* **以 `thinking_level` 調整延遲**：先以 `"2K"` 搭配 `"minimal"` 或 `"medium"` 做原型，待密集版面或複雜遮擋需要更深入的空間規劃時，再將 `thinking_level` 提高到 `"high"`。
+
+### 物件分割 {#object-segmentation}
+
+此功能僅適用於 `v1beta` 上的 Gemini Nano Banana 3（`gemini-nano-banana-3`）。物件分割可將場景中的一個或多個主體擷取到乾淨的透明 RGBA PNG 上，同時保留頭髮、毛皮、枝葉與玻璃等細緻邊緣。
+
+#### 擷取單一物件 {#segment-single-object}
+
+將具體的目標描述與 `"background": "transparent"` 搭配，即可輸出透明 RGBA PNG 去背圖。請指定你要的是畫布對齊的放置方式（用於合成回原始圖像），還是置中的獨立去背圖（用於產品型錄、貼圖或 UI 圖示）。
+
+
+=== "Python"
+
+      ```python
+      from google import genai
+      import base64
+
+      client = genai.Client(http_options={"api_version": "v1beta"})
+
+      with open("scene.jpg", "rb") as f:
+          image_b64 = base64.b64encode(f.read()).decode("utf-8")
+
+      interaction = client.interactions.create(
+          model="gemini-nano-banana-3",
+          input=[
+              {"type": "image", "mime_type": "image/jpeg", "data": image_b64},
+              {
+                  "type": "text",
+                  "text": (
+                      "Segment and extract only the red espresso machine onto a transparent background. "
+                      "Keep the object at its original canvas position, scale, lighting, and edge detail. "
+                      "Remove all other objects, shadows on the counter, and background."
+                  ),
+              },
+          ],
+          response_format={
+              "type": "image",
+              "background": "transparent",
+              "mime_type": "image/png",
+              "image_size": "2K",
+          },
+      )
+
+      with open("espresso_machine.png", "wb") as f:
+          f.write(base64.b64decode(interaction.output_image.data))
+      ```
+
+=== "JavaScript"
+
+      ```javascript
+      import { GoogleGenAI } from "@google/genai";
+      import * as fs from "node:fs";
+
+      async function main() {
+        const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+        const imageB64 = fs.readFileSync("scene.jpg", { encoding: "base64" });
+
+        const interaction = await ai.interactions.create({
+          model: "gemini-nano-banana-3",
+          input: [
+            { type: "image", mime_type: "image/jpeg", data: imageB64 },
+            {
+              type: "text",
+              text: "Segment and extract only the red espresso machine onto a transparent background. Keep the object at its original canvas position, scale, lighting, and edge detail. Remove all other objects, shadows on the counter, and background.",
+            },
+          ],
+          response_format: {
+            type: "image",
+            background: "transparent",
+            mime_type: "image/png",
+            image_size: "2K",
+          },
+        });
+
+        if (interaction.output_image && interaction.output_image.data) {
+          const buffer = Buffer.from(interaction.output_image.data, "base64");
+          fs.writeFileSync("espresso_machine.png", buffer);
+        }
+      }
+
+      await main();
+      ```
+
+=== "REST"
+
+      ```bash
+      base64 < scene.jpg | tr -d '\n' > scene.b64
+
+      jq -n --rawfile img scene.b64 '{
+        model: "gemini-nano-banana-3",
+        input: [
+          {type: "image", mime_type: "image/jpeg", data: $img},
+          {type: "text", text: "Segment and extract only the red espresso machine onto a transparent background. Keep the object at its original canvas position, scale, lighting, and edge detail. Remove all other objects, shadows on the counter, and background."}
+        ],
+        response_format: {
+          type: "image",
+          background: "transparent",
+          mime_type: "image/png",
+          image_size: "2K"
+        }
+      }' > segment_single_req.json
+
+      curl -sS --max-time 300 -X POST \
+        "https://generativelanguage.googleapis.com/v1beta/interactions" \
+        -H "x-goog-api-key: $GEMINI_API_KEY" \
+        -H "Content-Type: application/json" \
+        -H "Api-Revision: 2026-05-20" \
+        -d @segment_single_req.json \
+        -o segment_single_resp.json
+
+      jq -r '[.steps[] | select(.type == "model_output") | .content[] | select(.type == "image")][0].data' \
+        segment_single_resp.json | base64 -d > espresso_machine.png
+      ```
+
+
+![左側為廚房檯面照片，右側為擷取出的紅色濃縮咖啡機，獨立置於原始畫布位置的透明棋盤格 RGBA PNG 上](https://www.gstatic.com/cloud-cms/5f904590ec338c0a7b97d4628a474557.png)如要製作獨立的型錄或圖示去背圖，而非原地合成，請將放置指令改為 `"Center the isolated object on the canvas with even transparent margins and preserve all fine details."`
+
+#### 在單次呼叫中擷取多個物件 {#segment-multiple-objects}
+
+在單次呼叫中為每個目標物件各要求一張透明去背圖。設定 `"background": "transparent"` 會套用到該回應中傳回的每一張圖像。
+
+
+=== "Python"
+
+      ```python
+      from google import genai
+      import base64
+
+      client = genai.Client(http_options={"api_version": "v1beta"})
+
+      with open("living_room.jpg", "rb") as f:
+          image_b64 = base64.b64encode(f.read()).decode("utf-8")
+
+      interaction = client.interactions.create(
+          model="gemini-nano-banana-3",
+          input=[
+              {"type": "image", "mime_type": "image/jpeg", "data": image_b64},
+              {
+                  "type": "text",
+                  "text": (
+                      "Extract 3 separate full-canvas transparent cutouts from this image, returning "
+                      "one image per object in order: (1) the mustard velvet armchair, (2) the ceramic "
+                      "floor lamp on the right, and (3) the potted monstera plant. Keep each object at "
+                      "its original position and scale on a transparent background."
+                  ),
+              },
+          ],
+          generation_config={"thinking_level": "high"},
+          response_format={
+              "type": "image",
+              "background": "transparent",
+              "mime_type": "image/png",
+              "image_size": "2K",
+          },
+      )
+
+      object_index = 0
+      for step in interaction.steps:
+          if step.type == "model_output":
+              for content_block in step.content:
+                  if content_block.type == "image":
+                      with open(f"object_{object_index}.png", "wb") as f:
+                          f.write(base64.b64decode(content_block.data))
+                      object_index += 1
+      ```
+
+=== "JavaScript"
+
+      ```javascript
+      import { GoogleGenAI } from "@google/genai";
+      import * as fs from "node:fs";
+
+      async function main() {
+        const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+        const imageB64 = fs.readFileSync("living_room.jpg", { encoding: "base64" });
+
+        const interaction = await ai.interactions.create({
+          model: "gemini-nano-banana-3",
+          input: [
+            { type: "image", mime_type: "image/jpeg", data: imageB64 },
+            {
+              type: "text",
+              text: "Extract 3 separate full-canvas transparent cutouts from this image, returning one image per object in order: (1) the mustard velvet armchair, (2) the ceramic floor lamp on the right, and (3) the potted monstera plant. Keep each object at its original position and scale on a transparent background.",
+            },
+          ],
+          generation_config: { thinking_level: "high" },
+          response_format: {
+            type: "image",
+            background: "transparent",
+            mime_type: "image/png",
+            image_size: "2K",
+          },
+        });
+
+        let objectIndex = 0;
+        for (const step of interaction.steps) {
+          if (step.type === "model_output") {
+            for (const contentBlock of step.content || []) {
+              if (contentBlock.type === "image" && contentBlock.data) {
+                const buffer = Buffer.from(contentBlock.data, "base64");
+                fs.writeFileSync(`object_${objectIndex}.png`, buffer);
+                objectIndex++;
+              }
+            }
+          }
+        }
+      }
+
+      await main();
+      ```
+
+=== "REST"
+
+      ```bash
+      base64 < living_room.jpg | tr -d '\n' > room.b64
+
+      jq -n --rawfile img room.b64 '{
+        model: "gemini-nano-banana-3",
+        input: [
+          {type: "image", mime_type: "image/jpeg", data: $img},
+          {type: "text", text: "Extract 3 separate full-canvas transparent cutouts from this image, returning one image per object in order: (1) the mustard velvet armchair, (2) the ceramic floor lamp on the right, and (3) the potted monstera plant. Keep each object at its original position and scale on a transparent background."}
+        ],
+        generation_config: {
+          thinking_level: "high"
+        },
+        response_format: {
+          type: "image",
+          background: "transparent",
+          mime_type: "image/png",
+          image_size: "2K"
+        }
+      }' > segment_multi_req.json
+
+      curl -sS --max-time 300 -X POST \
+        "https://generativelanguage.googleapis.com/v1beta/interactions" \
+        -H "x-goog-api-key: $GEMINI_API_KEY" \
+        -H "Content-Type: application/json" \
+        -H "Api-Revision: 2026-05-20" \
+        -d @segment_multi_req.json \
+        -o segment_multi_resp.json
+
+      i=0
+      jq -r '.steps[] | select(.type == "model_output") | .content[] | select(.type == "image") | .data' \
+        segment_multi_resp.json | while read -r b64; do
+        printf '%s' "$b64" | base64 -d > "object_${i}.png"
+        i=$((i + 1))
+      done
+      ```
+
+
+![左側為客廳場景，右側為單次 API 呼叫傳回的 3 張全畫布透明 RGBA 去背圖：芥末色天鵝絨扶手椅、陶瓷落地燈與盆栽龜背芋](https://www.gstatic.com/cloud-cms/3e02f68c1251cb7a32708fa8c00549ec.png)#### 以視覺標記區分擁擠場景  
+
+當場景中有相似的物件（例如一排排瓶子或一列椅子）時，僅靠文字描述可能會選錯項目。如要分離特定物件：
+
+1. 在圖像的副本上，用粗紅框、圓圈或箭頭標出目標。
+2. 同時傳送乾淨的原圖（圖像 1）與標記過的副本（圖像 2）。
+3. 要求模型從圖像 1 中擷取被標記的物件，且不帶標記。
+
+
+=== "Python"
+
+      ```python
+      from google import genai
+      import base64
+
+      client = genai.Client(http_options={"api_version": "v1beta"})
+
+      with open("shelf_clean.png", "rb") as f:
+          clean_b64 = base64.b64encode(f.read()).decode("utf-8")
+      with open("shelf_marked.png", "rb") as f:
+          marked_b64 = base64.b64encode(f.read()).decode("utf-8")
+
+      interaction = client.interactions.create(
+          model="gemini-nano-banana-3",
+          input=[
+              {"type": "image", "mime_type": "image/png", "data": clean_b64},
+              {"type": "image", "mime_type": "image/png", "data": marked_b64},
+              {
+                  "type": "text",
+                  "text": (
+                      "Image 1 is the clean original photo. Image 2 has a red box around one specific "
+                      "bottle. Extract ONLY the bottle indicated by the red box from Image 1 onto a "
+                      "transparent background, keeping its original canvas position, scale, and glass "
+                      "highlights. Do not include the red box or any neighboring objects."
+                  ),
+              },
+          ],
+          response_format={
+              "type": "image",
+              "background": "transparent",
+              "mime_type": "image/png",
+              "image_size": "2K",
+          },
+      )
+
+      with open("selected_bottle.png", "wb") as f:
+          f.write(base64.b64decode(interaction.output_image.data))
+      ```
+
+=== "JavaScript"
+
+      ```javascript
+      import { GoogleGenAI } from "@google/genai";
+      import * as fs from "node:fs";
+
+      async function main() {
+        const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+        const cleanB64 = fs.readFileSync("shelf_clean.png", { encoding: "base64" });
+        const markedB64 = fs.readFileSync("shelf_marked.png", { encoding: "base64" });
+
+        const interaction = await ai.interactions.create({
+          model: "gemini-nano-banana-3",
+          input: [
+            { type: "image", mime_type: "image/png", data: cleanB64 },
+            { type: "image", mime_type: "image/png", data: markedB64 },
+            {
+              type: "text",
+              text: "Image 1 is the clean original photo. Image 2 has a red box around one specific bottle. Extract ONLY the bottle indicated by the red box from Image 1 onto a transparent background, keeping its original canvas position, scale, and glass highlights. Do not include the red box or any neighboring objects.",
+            },
+          ],
+          response_format: {
+            type: "image",
+            background: "transparent",
+            mime_type: "image/png",
+            image_size: "2K",
+          },
+        });
+
+        if (interaction.output_image && interaction.output_image.data) {
+          const buffer = Buffer.from(interaction.output_image.data, "base64");
+          fs.writeFileSync("selected_bottle.png", buffer);
+        }
+      }
+
+      await main();
+      ```
+
+=== "REST"
+
+      ```bash
+      base64 < shelf_clean.png | tr -d '\n' > shelf_clean.b64
+      base64 < shelf_marked.png | tr -d '\n' > shelf_marked.b64
+
+      jq -n \
+        --rawfile clean shelf_clean.b64 \
+        --rawfile marked shelf_marked.b64 '{
+        model: "gemini-nano-banana-3",
+        input: [
+          {type: "image", mime_type: "image/png", data: $clean},
+          {type: "image", mime_type: "image/png", data: $marked},
+          {type: "text", text: "Image 1 is the clean original photo. Image 2 has a red box around one specific bottle. Extract ONLY the bottle indicated by the red box from Image 1 onto a transparent background, keeping its original canvas position, scale, and glass highlights. Do not include the red box or any neighboring objects."}
+        ],
+        response_format: {
+          type: "image",
+          background: "transparent",
+          mime_type: "image/png",
+          image_size: "2K"
+        }
+      }' > segment_markup_req.json
+
+      curl -sS --max-time 300 -X POST \
+        "https://generativelanguage.googleapis.com/v1beta/interactions" \
+        -H "x-goog-api-key: $GEMINI_API_KEY" \
+        -H "Content-Type: application/json" \
+        -H "Api-Revision: 2026-05-20" \
+        -d @segment_markup_req.json \
+        -o segment_markup_resp.json
+
+      jq -r '[.steps[] | select(.type == "model_output") | .content[] | select(.type == "image")][0].data' \
+        segment_markup_resp.json | base64 -d > selected_bottle.png
+      ```
+
+
+![乾淨的層架照片，架上有五個瓶子，另附一張在中央透明玻璃瓶周圍畫上紅框的副本，產出僅含所選瓶子、不帶任何紅色標記的透明 RGBA 去背圖](https://www.gstatic.com/cloud-cms/3a26a3b88d5d8ea3c2b0beb7fe5026c0.png)將乾淨原圖作為圖像 1 傳入，可避免紅色像素滲到擷取物件的邊緣上。
+
+### 可提示的密集視覺感知 {#promptable-dense-visual-perception}
+
+此功能僅適用於 `v1beta` 上的 Gemini Nano Banana 3（`gemini-nano-banana-3`）。可提示的密集視覺感知可從一張輸入圖像生成像素對齊的 RGB 圖，用於密集實例分割、單目度量深度與相機空間 3D 表面法線。請要求無損 PNG 輸出（`"mime_type": "image/png"`），以避免 JPEG 壓縮產生的偽影。每項輸出都能以確定性方式解碼為二值遮罩、以公尺為單位的實際距離，或單位 3D 法線向量。與固定式視覺模型不同，自然語言提示詞可引導模型如何解讀模糊的 3D 幾何。
+
+#### 實例分割 {#instance-segmentation}
+
+在單次呼叫中以銳利的平塗色彩邊界分割數百個密集排列、重複出現的物件。擁擠場景請使用 `"high"` 思考。
+
+
+=== "Python"
+
+      ```python
+      import base64
+      from google import genai
+
+      client = genai.Client(http_options={"api_version": "v1beta"})
+
+      with open("corn_kernels.png", "rb") as f:
+          image_b64 = base64.b64encode(f.read()).decode("utf-8")
+
+      interaction = client.interactions.create(
+          model="gemini-nano-banana-3",
+          input=[
+              {"type": "image", "mime_type": "image/png", "data": image_b64},
+              {
+                  "type": "text",
+                  "text": (
+                      "Segment each corn kernel in a distinct solid color, the other "
+                      "pixels will be solid black. No gradients, no borders, just solid colors."
+                  ),
+              },
+          ],
+          generation_config={"thinking_level": "high"},
+          response_format={
+              "type": "image",
+              "mime_type": "image/png",
+              "image_size": "2K",
+          },
+      )
+
+      with open("corn_masks.png", "wb") as f:
+          f.write(base64.b64decode(interaction.output_image.data))
+      ```
+
+=== "JavaScript"
+
+      ```javascript
+      import { GoogleGenAI } from "@google/genai";
+      import * as fs from "node:fs";
+
+      async function main() {
+        const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+        const imageB64 = fs.readFileSync("corn_kernels.png", { encoding: "base64" });
+
+        const interaction = await ai.interactions.create({
+          model: "gemini-nano-banana-3",
+          input: [
+            { type: "image", mime_type: "image/png", data: imageB64 },
+            {
+              type: "text",
+              text: "Segment each corn kernel in a distinct solid color, the other pixels will be solid black. No gradients, no borders, just solid colors.",
+            },
+          ],
+          generation_config: { thinking_level: "high" },
+          response_format: {
+            type: "image",
+            mime_type: "image/png",
+            image_size: "2K",
+          },
+        });
+
+        if (interaction.output_image && interaction.output_image.data) {
+          const buffer = Buffer.from(interaction.output_image.data, "base64");
+          fs.writeFileSync("corn_masks.png", buffer);
+        }
+      }
+
+      await main();
+      ```
+
+=== "REST"
+
+      ```bash
+      base64 < corn_kernels.png | tr -d '\n' > corn_kernels.b64
+
+      jq -n --rawfile img corn_kernels.b64 '{
+        model: "gemini-nano-banana-3",
+        input: [
+          {type: "image", mime_type: "image/png", data: $img},
+          {type: "text", text: "Segment each corn kernel in a distinct solid color, the other pixels will be solid black. No gradients, no borders, just solid colors."}
+        ],
+        generation_config: {
+          thinking_level: "high"
+        },
+        response_format: {
+          type: "image",
+          mime_type: "image/png",
+          image_size: "2K"
+        }
+      }' > seg_scale_req.json
+
+      curl -sS --max-time 300 -X POST \
+        "https://generativelanguage.googleapis.com/v1beta/interactions" \
+        -H "x-goog-api-key: $GEMINI_API_KEY" \
+        -H "Content-Type: application/json" \
+        -H "Api-Revision: 2026-05-20" \
+        -d @seg_scale_req.json \
+        -o seg_scale_resp.json
+
+      jq -r '[.steps[] | select(.type == "model_output") | .content[] | select(.type == "image")][0].data' \
+        seg_scale_resp.json | base64 -d > corn_masks.png
+      ```
+
+
+![左側為黃色甜玉米穗的俯視照片，右側為數百顆玉米粒在黑色背景上分割成各異的平塗實色](https://www.gstatic.com/cloud-cms/bdf33d3080045c44237fc6077191c8b2.png)#### 單目度量深度估計  
+
+沿著從黑色（0 m）到白色（無限遠）的連續彩虹漸層，編碼以公尺為單位的實際距離。
+
+
+=== "Python"
+
+      ```python
+      import base64
+      from google import genai
+
+      client = genai.Client(http_options={"api_version": "v1beta"})
+
+      with open("window_glass.png", "rb") as f:
+          image_b64 = base64.b64encode(f.read()).decode("utf-8")
+
+      prompt = (
+          "Produce a metric depth map of this image using a continuous rainbow "
+          "gradient: black at 0m, dark red at 0.38m, red at 0.80m, orange at 1.28m, "
+          "yellow at 1.83m, yellow-green at 2.47m, green at 3.23m, aquamarine at "
+          "4.14m, cyan at 5.28m, sky blue at 6.73m, blue at 8.71m, violet at 11.6m, "
+          "magenta at 16.5m, pink at 27.4m, pale pink at 50m, and white at infinity. "
+          "Blend depth smoothly without original colors, textures, or shadows. "
+          "For transparent surfaces like glass, ignore them and predict the depth "
+          "of the scene behind them."
+      )
+
+      interaction = client.interactions.create(
+          model="gemini-nano-banana-3",
+          input=[
+              {"type": "image", "mime_type": "image/png", "data": image_b64},
+              {"type": "text", "text": prompt},
+          ],
+          generation_config={"thinking_level": "high"},
+          response_format={
+              "type": "image",
+              "mime_type": "image/png",
+              "image_size": "2K",
+          },
+      )
+
+      with open("depth_through_glass.png", "wb") as f:
+          f.write(base64.b64decode(interaction.output_image.data))
+      ```
+
+=== "JavaScript"
+
+      ```javascript
+      import { GoogleGenAI } from "@google/genai";
+      import * as fs from "node:fs";
+
+      async function main() {
+        const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+        const imageB64 = fs.readFileSync("window_glass.png", { encoding: "base64" });
+
+        const prompt =
+          "Produce a metric depth map of this image using a continuous rainbow gradient: black at 0m, dark red at 0.38m, red at 0.80m, orange at 1.28m, yellow at 1.83m, yellow-green at 2.47m, green at 3.23m, aquamarine at 4.14m, cyan at 5.28m, sky blue at 6.73m, blue at 8.71m, violet at 11.6m, magenta at 16.5m, pink at 27.4m, pale pink at 50m, and white at infinity. Blend depth smoothly without original colors, textures, or shadows. For transparent surfaces like glass, ignore them and predict the depth of the scene behind them.";
+
+        const interaction = await ai.interactions.create({
+          model: "gemini-nano-banana-3",
+          input: [
+            { type: "image", mime_type: "image/png", data: imageB64 },
+            { type: "text", text: prompt },
+          ],
+          generation_config: { thinking_level: "high" },
+          response_format: {
+            type: "image",
+            mime_type: "image/png",
+            image_size: "2K",
+          },
+        });
+
+        if (interaction.output_image && interaction.output_image.data) {
+          const buffer = Buffer.from(interaction.output_image.data, "base64");
+          fs.writeFileSync("depth_through_glass.png", buffer);
+        }
+      }
+
+      await main();
+      ```
+
+=== "REST"
+
+      ```bash
+      base64 < window_glass.png | tr -d '\n' > window_glass.b64
+
+      jq -n --rawfile img window_glass.b64 '{
+        model: "gemini-nano-banana-3",
+        input: [
+          {type: "image", mime_type: "image/png", data: $img},
+          {type: "text", text: "Produce a metric depth map of this image using a continuous rainbow gradient: black at 0m, dark red at 0.38m, red at 0.80m, orange at 1.28m, yellow at 1.83m, yellow-green at 2.47m, green at 3.23m, aquamarine at 4.14m, cyan at 5.28m, sky blue at 6.73m, blue at 8.71m, violet at 11.6m, magenta at 16.5m, pink at 27.4m, pale pink at 50m, and white at infinity. Blend depth smoothly without original colors, textures, or shadows. For transparent surfaces like glass, ignore them and predict the depth of the scene behind them."}
+        ],
+        generation_config: {
+          thinking_level: "high"
+        },
+        response_format: {
+          type: "image",
+          mime_type: "image/png",
+          image_size: "2K"
+        }
+      }' > depth_req.json
+
+      curl -sS --max-time 300 -X POST \
+        "https://generativelanguage.googleapis.com/v1beta/interactions" \
+        -H "x-goog-api-key: $GEMINI_API_KEY" \
+        -H "Content-Type: application/json" \
+        -H "Api-Revision: 2026-05-20" \
+        -d @depth_req.json \
+        -o depth_resp.json
+
+      jq -r '[.steps[] | select(.type == "model_output") | .content[] | select(.type == "image")][0].data' \
+        depth_resp.json | base64 -d > depth_through_glass.png
+      ```
+
+
+![左側為飯店房間的落地玻璃窗輸入圖像，中間為穿透玻璃、顯示戶外露台與河流的度量深度，右側為止於玻璃平面的第一表面度量深度](https://www.gstatic.com/cloud-cms/be397233dcb21ae5c73856e73cf17a67.png)如要量測玻璃表面本身的深度，而非其後方的場景（右側所示），請將最後一句改為 `"For transparent surfaces like glass, treat the glass as opaque and predict the depth of the glass surface itself, ignoring what is behind it."`
+
+#### 相機空間 3D 表面法線 {#surface-normals}
+
+預測對應到 RGB 通道的像素對齊 3D 表面法線。
+
+
+=== "Python"
+
+      ```python
+      import base64
+      from google import genai
+
+      client = genai.Client(http_options={"api_version": "v1beta"})
+
+      with open("damaged_photo.png", "rb") as f:
+          image_b64 = base64.b64encode(f.read()).decode("utf-8")
+
+      prompt = (
+          "Generate a camera-space 3D surface normal map aligned 1:1 with every "
+          "pixel of this image (+x right, +y up, +z toward viewer; "
+          "R = (1 - nx)/2 * 255, G = (1 + ny)/2 * 255, B = (1 + nz)/2 * 255): "
+          "camera-facing (+Z) is light blue (128, 128, 255), left-facing (-X) is "
+          "pinkish red (255, 128, 128), right-facing (+X) is teal (0, 128, 128), "
+          "upward-facing (+Y) is light green (128, 255, 128), downward-facing (-Y) "
+          "is purple (128, 0, 128), tilted up+camera is pale cyan (128, 218, 218), "
+          "tilted left+camera is orchid pink (218, 128, 218), and tilted "
+          "right+camera is medium blue (37, 128, 218), blending smoothly across "
+          "curves while stripping away all lighting, shadows, and textures. "
+          "Ignore the paper cracks and creases, and predict the 3D surface normals "
+          "of the person depicted in the photograph."
+      )
+
+      interaction = client.interactions.create(
+          model="gemini-nano-banana-3",
+          input=[
+              {"type": "image", "mime_type": "image/png", "data": image_b64},
+              {"type": "text", "text": prompt},
+          ],
+          generation_config={"thinking_level": "high"},
+          response_format={
+              "type": "image",
+              "mime_type": "image/png",
+              "image_size": "2K",
+          },
+      )
+
+      with open("normals_portrait.png", "wb") as f:
+          f.write(base64.b64decode(interaction.output_image.data))
+      ```
+
+=== "JavaScript"
+
+      ```javascript
+      import { GoogleGenAI } from "@google/genai";
+      import * as fs from "node:fs";
+
+      async function main() {
+        const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+        const imageB64 = fs.readFileSync("damaged_photo.png", { encoding: "base64" });
+
+        const prompt =
+          "Generate a camera-space 3D surface normal map aligned 1:1 with every pixel of this image (+x right, +y up, +z toward viewer; R = (1 - nx)/2 * 255, G = (1 + ny)/2 * 255, B = (1 + nz)/2 * 255): camera-facing (+Z) is light blue (128, 128, 255), left-facing (-X) is pinkish red (255, 128, 128), right-facing (+X) is teal (0, 128, 128), upward-facing (+Y) is light green (128, 255, 128), downward-facing (-Y) is purple (128, 0, 128), tilted up+camera is pale cyan (128, 218, 218), tilted left+camera is orchid pink (218, 128, 218), and tilted right+camera is medium blue (37, 128, 218), blending smoothly across curves while stripping away all lighting, shadows, and textures. Ignore the paper cracks and creases, and predict the 3D surface normals of the person depicted in the photograph.";
+
+        const interaction = await ai.interactions.create({
+          model: "gemini-nano-banana-3",
+          input: [
+            { type: "image", mime_type: "image/png", data: imageB64 },
+            { type: "text", text: prompt },
+          ],
+          generation_config: { thinking_level: "high" },
+          response_format: {
+            type: "image",
+            mime_type: "image/png",
+            image_size: "2K",
+          },
+        });
+
+        if (interaction.output_image && interaction.output_image.data) {
+          const buffer = Buffer.from(interaction.output_image.data, "base64");
+          fs.writeFileSync("normals_portrait.png", buffer);
+        }
+      }
+
+      await main();
+      ```
+
+=== "REST"
+
+      ```bash
+      base64 < damaged_photo.png | tr -d '\n' > damaged_photo.b64
+
+      jq -n --rawfile img damaged_photo.b64 '{
+        model: "gemini-nano-banana-3",
+        input: [
+          {type: "image", mime_type: "image/png", data: $img},
+          {type: "text", text: "Generate a camera-space 3D surface normal map aligned 1:1 with every pixel of this image (+x right, +y up, +z toward viewer; R = (1 - nx)/2 * 255, G = (1 + ny)/2 * 255, B = (1 + nz)/2 * 255): camera-facing (+Z) is light blue (128, 128, 255), left-facing (-X) is pinkish red (255, 128, 128), right-facing (+X) is teal (0, 128, 128), upward-facing (+Y) is light green (128, 255, 128), downward-facing (-Y) is purple (128, 0, 128), tilted up+camera is pale cyan (128, 218, 218), tilted left+camera is orchid pink (218, 128, 218), and tilted right+camera is medium blue (37, 128, 218), blending smoothly across curves while stripping away all lighting, shadows, and textures. Ignore the paper cracks and creases, and predict the 3D surface normals of the person depicted in the photograph."}
+        ],
+        generation_config: {
+          thinking_level: "high"
+        },
+        response_format: {
+          type: "image",
+          mime_type: "image/png",
+          image_size: "2K"
+        }
+      }' > normals_req.json
+
+      curl -sS --max-time 300 -X POST \
+        "https://generativelanguage.googleapis.com/v1beta/interactions" \
+        -H "x-goog-api-key: $GEMINI_API_KEY" \
+        -H "Content-Type: application/json" \
+        -H "Api-Revision: 2026-05-20" \
+        -d @normals_req.json \
+        -o normals_resp.json
+
+      jq -r '[.steps[] | select(.type == "model_output") | .content[] | select(.type == "image")][0].data' \
+        normals_resp.json | base64 -d > normals_portrait.png
+      ```
+
+
+![左側為揉皺破裂的復古肖像照片，中間為所描繪人物的平滑 3D 表面法線，右側為僅有皺褶紙張的平坦淺藍色法線](https://www.gstatic.com/cloud-cms/4d16745b741e160f6c48be0eee6fc8c1.png)如要只預測實際破裂紙張表面的法線，而非所描繪的肖像（右側所示），請將最後一句改為 `"Predict only the surface normals of the crumpled blank paper sheet (flat light blue with only physical cracks and creases), completely erasing all printed portrait, face, hair, and clothing details."`
+
+#### 後處理與延伸閱讀 {#visual-perception-resources}
+
+* **RGB 解碼程式碼**：使用 [Gemini API Cookbook](https://github.com/google-gemini/cookbook) 中的 Python 程式碼，將 RGB 圖解碼為二值遮罩、度量深度值與單位 3D 表面法線向量。
+* **完整提示詞範本與基準測試**：閱讀 [Promptable visual perception with Nano Banana 3](/learn/visual-perception-with-nano-banana-3/)，取得更多提示詞範本、基準測試結果與可引導的範例。
+
+### 直接升採樣 {#direct-upsampling}
+
+此功能僅適用於 `v1beta` 上的 Gemini Nano Banana 3（`gemini-nano-banana-3`）。將 `generation_config.image_config.task` 設定為 `"upscale"`，即可在保留構圖的情況下升採樣 1 到 14 張既有圖像。使用 `response_format.image_size` 選擇目標解析度（`"2K"`、`"4K"` 或 `"8K"`）；省略 `image_size` 時，API 預設使用 `"2K"`。
+
+在 `input` 中傳入僅含圖像的輸入，或傳入 `previous_interaction_id` 以升採樣前一輪生成的圖像。API 會依輸入順序，為每張輸入圖像傳回一張升採樣後的圖像。
+
+
+=== "Python"
+
+      ```python
+      import base64
+      from google import genai
+
+      client = genai.Client(http_options={"api_version": "v1beta"})
+
+      with open("input_1k.jpg", "rb") as f:
+          image_b64 = base64.b64encode(f.read()).decode("utf-8")
+
+      interaction = client.interactions.create(
+          model="gemini-nano-banana-3",
+          input=[
+              {"type": "image", "mime_type": "image/jpeg", "data": image_b64},
+          ],
+          generation_config={
+              "image_config": {
+                  "task": "upscale",
+              },
+          },
+          response_format={
+              "type": "image",
+              "image_size": "4K",
+              "mime_type": "image/png",
+          },
+      )
+
+      with open("upscaled_4k.png", "wb") as f:
+          f.write(base64.b64decode(interaction.output_image.data))
+      ```
+
+=== "JavaScript"
+
+      ```javascript
+      import { GoogleGenAI } from "@google/genai";
+      import * as fs from "node:fs";
+
+      async function main() {
+        const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+        const imageB64 = fs.readFileSync("input_1k.jpg", { encoding: "base64" });
+
+        const interaction = await ai.interactions.create({
+          model: "gemini-nano-banana-3",
+          input: [
+            { type: "image", mime_type: "image/jpeg", data: imageB64 },
+          ],
+          generation_config: {
+            image_config: {
+              task: "upscale",
+            },
+          },
+          response_format: {
+            type: "image",
+            image_size: "4K",
+            mime_type: "image/png",
+          },
+        });
+
+        if (interaction.output_image && interaction.output_image.data) {
+          const buffer = Buffer.from(interaction.output_image.data, "base64");
+          fs.writeFileSync("upscaled_4k.png", buffer);
+        }
+      }
+
+      await main();
+      ```
+
+=== "REST"
+
+      ```bash
+      base64 < input_1k.jpg | tr -d '\n' > input_1k.b64
+
+      jq -n --rawfile img input_1k.b64 '{
+        model: "gemini-nano-banana-3",
+        input: [
+          {type: "image", mime_type: "image/jpeg", data: $img}
+        ],
+        generation_config: {
+          image_config: {
+            task: "upscale"
+          }
+        },
+        response_format: {
+          type: "image",
+          image_size: "4K",
+          mime_type: "image/png"
+        }
+      }' > upscale_req.json
+
+      curl -sS --max-time 300 -X POST \
+        "https://generativelanguage.googleapis.com/v1beta/interactions" \
+        -H "x-goog-api-key: $GEMINI_API_KEY" \
+        -H "Content-Type: application/json" \
+        -H "Api-Revision: 2026-05-20" \
+        -d @upscale_req.json \
+        -o upscale_resp.json
+
+      jq -r '[.steps[] | select(.type == "model_output") | .content[] | select(.type == "image")][0].data' \
+        upscale_resp.json | base64 -d > upscaled_4k.png
+      ```
+
+
+#### 直接升採樣的規則與計費 {#direct-upsampling-rules}
+
+* **僅含圖像的輸入（1 到 14 張圖像，不含文字提示詞）**：在 `input` 中傳入 1 到 14 張圖像且不附文字提示詞，或傳入 `previous_interaction_id` 以升採樣前一輪的圖像。加入使用者文字會傳回 `400 INVALID_ARGUMENT` 錯誤。升採樣器會自行撰寫細節強化提示詞，或在多輪工作階段中重用前一輪的生成提示詞。
+* **省略 `aspect_ratio`**：直接升採樣會保留每張輸入圖像的長寬比。在 `response_format` 或 `image_config` 中設定 `aspect_ratio` 會傳回 `400 INVALID_ARGUMENT` 錯誤。
+* **輸入尺寸限制**：每一邊必須介於 16 px 到 16,384 px 之間，總像素至多為 `8192x8192`（約 67.1 MP），且長寬比必須介於 `1:8` 與 `8:1` 之間。
+* **`8K` 的最小輸入大小**：`8K` 直接升採樣至少需要 `2K` 等級的輸入（超過 2,048 個 32x32 px 的圖塊，或長邊至少 4,096 px）。標準的方形 `2K` 輸入為 `2048x2048`（約 4 MP）。較小的輸入（例如 `1K`）會傳回 `400 INVALID_ARGUMENT` 錯誤，因為不存在 `1K` 到 `8K` 的升採樣器。如要從較小的圖像達到 `8K`，請先升採樣到 `2K`，再將 `2K` 輸出升採樣到 `8K`。
+* **`2K` 與 `4K` 對小於 1K 輸入的直通與縮放**：`2K` 與 `4K` 接受小至 16 px、未滿 `1K` 的輸入，無需預先放大。要求 `"4K"` 時，至多 2,048 個 32x32 px 圖塊的輸入會套用 4 倍縮放（例如 `512x512` 輸出 `2048x2048`），超過 2,048 個圖塊的輸入則套用 2 倍縮放（例如 `2048x2048` 輸出 `4096x4096`）。
+* **Token 計費**：每張升採樣的輸入圖像消耗 `1,120` 個輸入圖像 token。輸出計費依實際解碼的輸出解析度等級計算，上限為所要求的等級（`1K`：`1,120` 個 token、`2K`：`1,680` 個 token、`4K`：`3,780` 個 token、`8K`：`11,340` 個 token）。例如，以 `"4K"` 升採樣 `512x512` 圖像會產出 `2048x2048` 圖像，並以 `2K` 輸出等級計費（`1,680` 個 token），而非 `4K`。
+* **工具、思考與逾時**：直接升採樣期間不支援工具（例如 Google 搜尋接地），且 `thinking_level` 不起作用。`4K` 與 `8K` 升採樣請將用戶端逾時設定為 300 秒或以上。
+
+### 分層 SVG 生成 {#svg-layering}
+
+此功能僅適用於 `v1beta` 上的 Gemini Nano Banana 3（`gemini-nano-banana-3`）。將 `generation_config.image_config.task` 設定為 `"svg_layering"`，即可生成自包含的分層 SVG（`image/svg+xml`），其中包含可編輯的 `<text>` 元素與 `<g>` 群組，並在 `steps[]` 中附上扁平化的 PNG 預覽。
+
+
+=== "Python"
+
+      ```python
+      import base64
+      from google import genai
+
+      client = genai.Client(http_options={"api_version": "v1beta", "timeout": 300_000})
+
+      interaction = client.interactions.create(
+          model="gemini-nano-banana-3",
+          input=(
+              "A minimalist mid-century modern poster for a jazz festival in Paris, "
+              "bold geometric saxophone silhouette, warm terracotta, navy, and cream palette, "
+              "clean title 'PARIS JAZZ 2026'."
+          ),
+          response_modalities=["text", "image"],
+          generation_config={
+              "image_config": {"task": "svg_layering"},
+              "thinking_level": "medium",
+          },
+          response_format={
+              "type": "image",
+              "aspect_ratio": "3:4",
+              "image_size": "2K",
+          },
+      )
+
+      for step in interaction.steps or []:
+          if step.type != "model_output":
+              continue
+          for item in step.content or []:
+              if item.type == "image" and item.data:
+                  out = (
+                      "layered_poster.svg"
+                      if "svg" in str(item.mime_type or "")
+                      else "layered_poster_preview.png"
+                  )
+                  with open(out, "wb") as f:
+                      f.write(base64.b64decode(item.data))
+      ```
+
+=== "JavaScript"
+
+      ```javascript
+      import { GoogleGenAI } from "@google/genai";
+      import * as fs from "node:fs";
+
+      async function main() {
+        const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta", timeout: 300_000 } });
+
+        const interaction = await ai.interactions.create({
+          model: "gemini-nano-banana-3",
+          input:
+            "A minimalist mid-century modern poster for a jazz festival in Paris, " +
+            "bold geometric saxophone silhouette, warm terracotta, navy, and cream palette, " +
+            "clean title 'PARIS JAZZ 2026'.",
+          response_modalities: ["text", "image"],
+          generation_config: {
+            image_config: { task: "svg_layering" },
+            thinking_level: "medium",
+          },
+          response_format: {
+            type: "image",
+            aspect_ratio: "3:4",
+            image_size: "2K",
+          },
+        });
+
+        for (const step of interaction.steps ?? []) {
+          if (step.type !== "model_output") {
+            continue;
+          }
+          for (const item of step.content ?? []) {
+            if (item.type !== "image" || !item.data) {
+              continue;
+            }
+            const out = String(item.mime_type ?? "").includes("svg")
+              ? "layered_poster.svg"
+              : "layered_poster_preview.png";
+            fs.writeFileSync(out, Buffer.from(item.data, "base64"));
+          }
+        }
+      }
+
+      await main();
+      ```
+
+=== "REST"
+
+      ```bash
+      curl -sS --max-time 300 -X POST \
+        "https://generativelanguage.googleapis.com/v1beta/interactions" \
+        -H "x-goog-api-key: $GEMINI_API_KEY" \
+        -H "Content-Type: application/json" \
+        -H "Api-Revision: 2026-05-20" \
+        -d '{
+          "model": "gemini-nano-banana-3",
+          "input": "A minimalist mid-century modern poster for a jazz festival in Paris, bold geometric saxophone silhouette, warm terracotta, navy, and cream palette, clean title '\''PARIS JAZZ 2026'\''.",
+          "response_modalities": ["text", "image"],
+          "generation_config": {
+            "image_config": {"task": "svg_layering"},
+            "thinking_level": "medium"
+          },
+          "response_format": {
+            "type": "image",
+            "aspect_ratio": "3:4",
+            "image_size": "2K"
+          }
+        }' -o svg_resp.json
+
+      jq -r '[.steps[] | select(.type == "model_output") | .content[] | select(.type == "image" and ((.mime_type // "") | contains("svg")))][0].data' \
+        svg_resp.json | base64 -d > layered_poster.svg
+
+      jq -r '[.steps[] | select(.type == "model_output") | .content[] | select(.type == "image" and ((.mime_type // "") | contains("svg") | not))][0].data' \
+        svg_resp.json | base64 -d > layered_poster_preview.png
+      ```
+
+
+![以 svg_layering 任務生成的分層 SVG 海報，呈現陶土色、深藍色與奶油色的中世紀現代幾何薩克斯風，並帶有可編輯的 PARIS JAZZ 2026 向量排版文字](https://www.gstatic.com/cloud-cms/864a5b92ba8d9bfcde718c708473e423.png)**分層 SVG 的規則與計費：**
+
+* **僅限單輪**：當 `image_config.task` 為 `"svg_layering"` 時，不支援多輪串接（`previous_interaction_id`）。
+* **工具與逾時**：SVG 分層期間不支援工具（例如 Google 搜尋、圖片搜尋與程式碼執行）。請將用戶端逾時設定為 300 秒或以上。
+* **Token 計費**：分層 SVG 輸出在 `gemini-nano-banana-3` 上共用標準的文字與圖像輸出 token 費率，而非另設價格等級。
+
+### 硬遮罩編輯 {#hard-mask-editing}
+
+此功能僅適用於 `v1beta` 上的 Gemini Nano Banana 3（`gemini-nano-banana-3`）。硬遮罩編輯將編輯範圍限制在二值 PNG 遮罩的白色區域內，同時保留未遮罩的黑色像素。請以 `annotations: [{"type": "image_metadata", "reference_type": "base_image"}]` 標記一張輸入圖像，並以 `reference_type: "mask"` 標記一張同尺寸的二值 PNG。
+
+
+=== "Python"
+
+      ```python
+      import base64
+      from google import genai
+
+      client = genai.Client(http_options={"api_version": "v1beta", "timeout": 300_000})
+
+      with open("base_photo.png", "rb") as f:
+          base_b64 = base64.b64encode(f.read()).decode("utf-8")
+      with open("binary_mask.png", "rb") as f:
+          mask_b64 = base64.b64encode(f.read()).decode("utf-8")
+
+      interaction = client.interactions.create(
+          model="gemini-nano-banana-3",
+          input=[
+              {
+                  "type": "image",
+                  "mime_type": "image/png",
+                  "data": base_b64,
+                  "annotations": [
+                      {"type": "image_metadata", "reference_type": "base_image"}
+                  ],
+              },
+              {
+                  "type": "image",
+                  "mime_type": "image/png",
+                  "data": mask_b64,
+                  "annotations": [
+                      {"type": "image_metadata", "reference_type": "mask"}
+                  ],
+              },
+              {
+                  "type": "text",
+                  "text": (
+                      "Replace the cracked blue mug inside the masked area with a matte "
+                      "terracotta ceramic mug with a carved leaf pattern, matching the "
+                      "soft workshop lighting."
+                  ),
+              },
+          ],
+          response_modalities=["text", "image"],
+          response_format={"type": "image", "mime_type": "image/png", "image_size": "2K"},
+          generation_config={"thinking_level": "medium"},
+      )
+
+      if interaction.output_image and interaction.output_image.data:
+          with open("edited_mug.png", "wb") as f:
+              f.write(base64.b64decode(interaction.output_image.data))
+      ```
+
+=== "JavaScript"
+
+      ```javascript
+      import { GoogleGenAI } from "@google/genai";
+      import * as fs from "node:fs";
+
+      async function main() {
+        const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta", timeout: 300_000 } });
+        const baseB64 = fs.readFileSync("base_photo.png", { encoding: "base64" });
+        const maskB64 = fs.readFileSync("binary_mask.png", { encoding: "base64" });
+
+        const interaction = await ai.interactions.create({
+          model: "gemini-nano-banana-3",
+          input: [
+            {
+              type: "image",
+              mime_type: "image/png",
+              data: baseB64,
+              annotations: [{ type: "image_metadata", reference_type: "base_image" }],
+            },
+            {
+              type: "image",
+              mime_type: "image/png",
+              data: maskB64,
+              annotations: [{ type: "image_metadata", reference_type: "mask" }],
+            },
+            {
+              type: "text",
+              text: "Replace the cracked blue mug inside the masked area with a matte terracotta ceramic mug with a carved leaf pattern, matching the soft workshop lighting.",
+            },
+          ],
+          response_modalities: ["text", "image"],
+          generation_config: { thinking_level: "medium" },
+          response_format: { type: "image", mime_type: "image/png", image_size: "2K" },
+        });
+
+        if (interaction.output_image && interaction.output_image.data) {
+          fs.writeFileSync(
+            "edited_mug.png",
+            Buffer.from(interaction.output_image.data, "base64")
+          );
+        }
+      }
+
+      await main();
+      ```
+
+=== "REST"
+
+      ```bash
+      base64 < base_photo.png | tr -d '\n' > base.b64
+      base64 < binary_mask.png | tr -d '\n' > mask.b64
+
+      jq -n --rawfile base base.b64 --rawfile mask mask.b64 '{
+        model: "gemini-nano-banana-3",
+        input: [
+          {
+            type: "image",
+            mime_type: "image/png",
+            data: $base,
+            annotations: [{type: "image_metadata", reference_type: "base_image"}]
+          },
+          {
+            type: "image",
+            mime_type: "image/png",
+            data: $mask,
+            annotations: [{type: "image_metadata", reference_type: "mask"}]
+          },
+          {
+            type: "text",
+            text: "Replace the cracked blue mug inside the masked area with a matte terracotta ceramic mug with a carved leaf pattern, matching the soft workshop lighting."
+          }
+        ],
+        response_modalities: ["text", "image"],
+        generation_config: {thinking_level: "medium"},
+        response_format: {type: "image", mime_type: "image/png", image_size: "2K"}
+      }' > hard_mask_req.json
+
+      curl -sS --max-time 300 -X POST \
+        "https://generativelanguage.googleapis.com/v1beta/interactions" \
+        -H "x-goog-api-key: $GEMINI_API_KEY" \
+        -H "Content-Type: application/json" \
+        -H "Api-Revision: 2026-05-20" \
+        -d @hard_mask_req.json \
+        -o hard_mask_resp.json
+
+      jq -r '[.steps[] | select(.type == "model_output") | .content[] | select(.type == "image")][0].data' \
+        hard_mask_resp.json | base64 -d > edited_mug.png
+      ```
+
+
+![硬遮罩編輯範例：左側為原始的破裂藍色馬克杯，中間為黑底白色的二值 PNG 遮罩，右側為編輯後的霧面陶土色陶瓷馬克杯，未遮罩的像素均保留原樣](https://www.gstatic.com/cloud-cms/72c9611eef878942b98e8dd901462bd0.png)**硬遮罩需求：**
+
+* **尺寸精確的無損 PNG 遮罩**：`mask` 圖像必須是 `image/png`（`image/jpeg` 會傳回 `400 INVALID_ARGUMENT` 錯誤），且須與 `base_image` 經 EXIF 校正方向後的像素寬高相符。如果基底圖像是相機 JPEG，請在生成遮罩前先套用 EXIF 轉置。
+* **遮罩極性**：白色像素（`> 127`）可編輯；黑色像素（`<= 127`）保持原樣。至少需要一個白色像素。
+* **基底圖像解析度限制**：`base_image` 必須介於 `512x512` 與 `2K` 圖塊預算之間，且長寬比至多為 `8:1`。
 
 
 ### 最多使用 14 張參考圖像 {#use-14-images}
 
 Nano Banana 模型可讓你混合最多 14 張參考圖像。這 14 張圖像可包括下列內容：
 
-| Gemini Nano Banana 2.1 與 Gemini 3.1 Flash Image | Gemini 3 Pro Image |
+| Gemini Nano Banana 3、Gemini Nano Banana 2.1 與 Gemini 3.1 Flash Image | Gemini 3 Pro Image |
 | :--- | :--- |
 | 最多 10 張高擬真物件圖像，納入最終圖像 | 最多 6 張高擬真物件圖像，納入最終圖像 |
 | 最多 4 張角色圖像，以維持角色一致性 | 最多 5 張角色圖像，以維持角色一致性 |
@@ -826,7 +2657,7 @@ Nano Banana 模型可讓你混合最多 14 張參考圖像。這 14 張圖像可
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-nano-banana-2.1",
+          model="gemini-nano-banana-3",
           input=[
               {
                   "type": "text",
@@ -879,7 +2710,7 @@ Nano Banana 模型可讓你混合最多 14 張參考圖像。這 14 張圖像可
       const ai = new GoogleGenAI({});
 
       const interaction = await ai.interactions.create({
-        model: "gemini-nano-banana-2.1",
+        model: "gemini-nano-banana-3",
         input: [
           {
             type: "text",
@@ -964,7 +2795,7 @@ Nano Banana 模型可讓你混合最多 14 張參考圖像。這 14 張圖像可
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-nano-banana-2.1"))
+              .model(Model.of("gemini-nano-banana-3"))
               .input(InteractionsInput.ofContent(contents))
               .responseFormat(format)
               .build();
@@ -1037,7 +2868,7 @@ Nano Banana 模型可讓你混合最多 14 張參考圖像。這 14 張圖像可
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model:          interactions.Model("gemini-nano-banana-2.1"),
+                  Model:          interactions.Model("gemini-nano-banana-3"),
                   Input:          interactions.NewInteractionsInput(contents),
                   ResponseFormat: genai.Ptr(format),
               }),
@@ -1067,7 +2898,7 @@ Nano Banana 模型可讓你混合最多 14 張參考圖像。這 14 張圖像可
         -H 'Content-Type: application/json' \
         -H "Api-Revision: 2026-05-20" \
         -d "{
-          \"model\": \"gemini-nano-banana-2.1\",
+          \"model\": \"gemini-nano-banana-3\",
           \"input\": [
             {\"type\": \"text\", \"text\": \"An office group photo of these people, they are making funny faces.\"},
             {\"type\": \"image\", \"mime_type\": \"image/png\", \"data\": \"[BASE64_DATA_IMG_1]\"},
@@ -1119,7 +2950,7 @@ Nano Banana 模型可讓你混合最多 14 張參考圖像。這 14 張圖像可
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-nano-banana-2.1",
+          model="gemini-nano-banana-3",
           input=prompt,
           tools=[{"type": "google_search"}],
           response_format={
@@ -1143,7 +2974,7 @@ Nano Banana 模型可讓你混合最多 14 張參考圖像。這 14 張圖像可
         const ai = new GoogleGenAI({});
 
         const interaction = await ai.interactions.create({
-          model: "gemini-nano-banana-2.1",
+          model: "gemini-nano-banana-3",
           input: "Visualize the current weather forecast for the next 5 days in San Francisco as a clean, modern weather chart. Add a visual on what I should wear each day",
           tools: [{"type": "google_search"}],
           response_format: {
@@ -1198,7 +3029,7 @@ Nano Banana 模型可讓你混合最多 14 張參考圖像。這 14 張圖像可
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-nano-banana-2.1"))
+              .model(Model.of("gemini-nano-banana-3"))
               .input(InteractionsInput.of(prompt))
               .tools(Arrays.asList(new GoogleSearch()))
               .responseFormat(format)
@@ -1249,7 +3080,7 @@ Nano Banana 模型可讓你混合最多 14 張參考圖像。這 14 張圖像可
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-nano-banana-2.1"),
+                  Model: interactions.Model("gemini-nano-banana-3"),
                   Input: interactions.NewInteractionsInput(prompt),
                   Tools: []interactions.Tool{
                       interactions.NewTool(interactions.GoogleSearch{}),
@@ -1282,7 +3113,7 @@ Nano Banana 模型可讓你混合最多 14 張參考圖像。這 14 張圖像可
         -H "Content-Type: application/json" \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-          "model": "gemini-nano-banana-2.1",
+          "model": "gemini-nano-banana-3",
           "input": [
             {"type": "text", "text": "Visualize the current weather forecast for the next 5 days in San Francisco as a clean, modern weather chart. Add a visual on what I should wear each day"}
           ],
@@ -1314,12 +3145,12 @@ Nano Banana 模型可讓你混合最多 14 張參考圖像。這 14 張圖像可
 - **`url_citation` 註記**：文字步驟上的行內引用，將回應的各個部分連結至其網路來源。
 
 
-### 使用 Google 搜尋進行圖像接地（Nano Banana 2.1 與 3.1 Flash）{#image-search}
+### 使用 Google 搜尋進行圖像接地（Nano Banana 3、Nano Banana 2.1 與 3.1 Flash）{#image-search}
 
 
 !!! note " "
 
-      注意：這項功能僅適用於 Gemini Nano Banana 2.1 與 Gemini 3.1 Flash Image 模型。
+      這項功能適用於 Gemini Nano Banana 3、Gemini Nano Banana 2.1 與 Gemini 3.1 Flash Image 模型。
 
 
 使用 Google 圖片搜尋接地，可讓模型將透過 Google 圖片搜尋擷取的網路圖像作為圖像生成的視覺上下文。圖片搜尋是既有的 Google 搜尋接地工具中的一種新搜尋類型，與標準的[網路搜尋](/docs/image-generation/#use-with-grounding)並行運作。
@@ -1335,7 +3166,7 @@ Nano Banana 模型可讓你混合最多 14 張參考圖像。這 14 張圖像可
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-nano-banana-2.1",
+          model="gemini-nano-banana-3",
           input="A detailed painting of a Timareta butterfly resting on a flower",
           tools=[{
             "type": "google_search",
@@ -1353,7 +3184,7 @@ Nano Banana 模型可讓你混合最多 14 張參考圖像。這 14 張圖像可
         const ai = new GoogleGenAI({});
 
         const interaction = await ai.interactions.create({
-          model: "gemini-nano-banana-2.1",
+          model: "gemini-nano-banana-3",
           input: "A detailed painting of a Timareta butterfly resting on a flower",
           tools: [{
             "type": "google_search",
@@ -1389,7 +3220,7 @@ Nano Banana 模型可讓你混合最多 14 張參考圖像。這 14 張圖像可
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-nano-banana-2.1"))
+              .model(Model.of("gemini-nano-banana-3"))
               .input(
                   InteractionsInput.of(
                       "A detailed painting of a Timareta butterfly resting on a flower"))
@@ -1430,7 +3261,7 @@ Nano Banana 模型可讓你混合最多 14 張參考圖像。這 14 張圖像可
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-nano-banana-2.1"),
+                  Model: interactions.Model("gemini-nano-banana-3"),
                   Input: interactions.NewInteractionsInput("A detailed painting of a Timareta butterfly resting on a flower"),
                   Tools: []interactions.Tool{
                       interactions.NewTool(searchTool),
@@ -1446,14 +3277,14 @@ Nano Banana 模型可讓你混合最多 14 張參考圖像。這 14 張圖像可
 
 === "REST"
 
-      ```shell
+      ```bash
       curl -s -X POST \
         "https://generativelanguage.googleapis.com/v1beta/interactions" \
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H "Content-Type: application/json" \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-          "model": "gemini-nano-banana-2.1",
+          "model": "gemini-nano-banana-3",
           "input": "A detailed painting of a Timareta butterfly resting on a flower",
           "tools": [{"type": "google_search", "search_types": ["web_search", "image_search"]}]
         }'
@@ -1473,12 +3304,12 @@ Nano Banana 模型可讓你混合最多 14 張參考圖像。這 14 張圖像可
 * **`google_search_result`**：包含 `search_suggestions`，這是一段 HTML 程式碼片段，用於在你的 UI 中算繪搜尋建議。
 
 
-### 影片轉圖像生成（Nano Banana 2.1、3.1 Flash 與 3.1 Flash Lite）{#video-to-image}
+### 影片轉圖像生成（Nano Banana 3、Nano Banana 2.1、3.1 Flash 與 3.1 Flash Lite）{#video-to-image}
 
 
 !!! note " "
 
-      注意：這項功能僅適用於 Gemini Nano Banana 2.1、Gemini 3.1 Flash Image 與 Gemini 3.1 Flash Lite Image 模型。
+      這項功能適用於 Gemini Nano Banana 3、Gemini Nano Banana 2.1、Gemini 3.1 Flash Image 與 Gemini 3.1 Flash Lite Image 模型。
 
 
 影片轉圖像生成可讓你以影片的上下文作為多模態參考，生成新的圖像。這適用於製作高品質的影片縮圖、電影海報、摘要資訊圖表，或受影片場景啟發的新作品。
@@ -1498,7 +3329,7 @@ Nano Banana 模型可讓你混合最多 14 張參考圖像。這 14 張圖像可
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-nano-banana-2.1",
+          model="gemini-nano-banana-3",
           input=[
               {
                   "type": "video",
@@ -1531,7 +3362,7 @@ Nano Banana 模型可讓你混合最多 14 張參考圖像。這 14 張圖像可
         const ai = new GoogleGenAI({});
 
         const interaction = await ai.interactions.create({
-          model: "gemini-nano-banana-2.1",
+          model: "gemini-nano-banana-3",
           input: [
             {
               type: "video",
@@ -1615,7 +3446,7 @@ Nano Banana 模型可讓你混合最多 14 張參考圖像。這 14 張圖像可
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-nano-banana-2.1"))
+              .model(Model.of("gemini-nano-banana-3"))
               .input(InteractionsInput.ofContent(contents))
               .responseFormat(format)
               .build();
@@ -1688,7 +3519,7 @@ Nano Banana 模型可讓你混合最多 14 張參考圖像。這 14 張圖像可
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model:          interactions.Model("gemini-nano-banana-2.1"),
+                  Model:          interactions.Model("gemini-nano-banana-3"),
                   Input:          interactions.NewInteractionsInput(contents),
                   ResponseFormat: genai.Ptr(format),
               }),
@@ -1727,7 +3558,7 @@ Nano Banana 模型可讓你混合最多 14 張參考圖像。這 14 張圖像可
         -H 'Content-Type: application/json' \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-          "model": "gemini-nano-banana-2.1",
+          "model": "gemini-nano-banana-3",
           "input": [
             {
               "type": "video",
@@ -1756,11 +3587,11 @@ Nano Banana 模型可讓你混合最多 14 張參考圖像。這 14 張圖像可
       ```
 
 
-![AI 根據 YouTube 影片生成的資訊圖表](https://www.gstatic.com/cloud-cms/f0d79a97f2742cf79b96cc961e8625bb.jpg)### 生成最高 4K 解析度的圖像
+![AI 根據 YouTube 影片生成的資訊圖表](https://www.gstatic.com/cloud-cms/f0d79a97f2742cf79b96cc961e8625bb.jpg)### 生成最高 8K 解析度的圖像
 
-Gemini 3 圖像模型預設生成 1K 圖像，但也能輸出 2K、4K 與 512px（05.K）圖像（僅 Gemini 3.1 Flash Image）。如要生成更高解析度的素材，請指定 `image_size`（位於 `response_format` 中）。
+Nano Banana 圖像模型預設生成 1K 圖像，並支援 2K 與 4K 輸出。Gemini Nano Banana 3（`gemini-nano-banana-3`）另外支援 8K 輸出，Gemini 3.1 Flash Image 則支援 512px（0.5K）輸出（Gemini Nano Banana 3 與 Gemini Nano Banana 2.1 不支援）。如要選擇解析度，請在 `response_format` 中設定 `image_size`。
 
-你必須使用大寫的「K」（例如 512px (05.K)、1K、2K、4K）。小寫參數（例如 1k）會遭到拒絕。
+請使用大寫的 `K`（`1K`、`2K`、`4K` 或 `8K`）。小寫值（例如 `1k`）會遭到拒絕。使用 `"8K"` 的請求需要 `v1beta` API 版本（Python 中為 `http_options={"api_version": "v1beta"}`，JavaScript 中為 `{ httpOptions: { apiVersion: "v1beta" } }`）。由於 `8K` 輸出的酬載較大，且需要額外的升採樣時間，請將用戶端逾時設定為 300 秒或以上。
 
 
 === "Python"
@@ -1775,7 +3606,7 @@ Gemini 3 圖像模型預設生成 1K 圖像，但也能輸出 2K、4K 與 512px�
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-nano-banana-2.1",
+          model="gemini-nano-banana-3",
           input=prompt,
           response_format={
               "type": "image",
@@ -1801,7 +3632,7 @@ Gemini 3 圖像模型預設生成 1K 圖像，但也能輸出 2K、4K 與 512px�
         const ai = new GoogleGenAI({});
 
         const interaction = await ai.interactions.create({
-          model: "gemini-nano-banana-2.1",
+          model: "gemini-nano-banana-3",
           input: "Da Vinci style anatomical sketch of a dissected Monarch butterfly. Detailed drawings of the head, wings, and legs on textured parchment with notes in English.",
           response_format: {
             type: "image",
@@ -1857,7 +3688,7 @@ Gemini 3 圖像模型預設生成 1K 圖像，但也能輸出 2K、4K 與 512px�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-nano-banana-2.1"))
+              .model(Model.of("gemini-nano-banana-3"))
               .input(InteractionsInput.of(prompt))
               .responseFormat(format)
               .build();
@@ -1911,7 +3742,7 @@ Gemini 3 圖像模型預設生成 1K 圖像，但也能輸出 2K、4K 與 512px�
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model:          interactions.Model("gemini-nano-banana-2.1"),
+                  Model:          interactions.Model("gemini-nano-banana-3"),
                   Input:          interactions.NewInteractionsInput(prompt),
                   ResponseFormat: genai.Ptr(format),
               }),
@@ -1945,7 +3776,7 @@ Gemini 3 圖像模型預設生成 1K 圖像，但也能輸出 2K、4K 與 512px�
         -H "Content-Type: application/json" \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-          "model": "gemini-nano-banana-2.1",
+          "model": "gemini-nano-banana-3",
           "input": "Da Vinci style anatomical sketch of a dissected Monarch butterfly. Detailed drawings of the head, wings, and legs on textured parchment with notes in English.",
           "response_format": {
             "type": "image",
@@ -2032,7 +3863,7 @@ Gemini 3 圖像模型是思考模型，會針對複雜的提示詞運用推理�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-nano-banana-2.1"))
+              .model(Model.of("gemini-nano-banana-3"))
               .input(
                   InteractionsInput.of(
                       "A futuristic city built inside a giant glass bottle floating in space"))
@@ -2089,7 +3920,7 @@ Gemini 3 圖像模型是思考模型，會針對複雜的提示詞運用推理�
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-nano-banana-2.1"),
+                  Model: interactions.Model("gemini-nano-banana-3"),
                   Input: interactions.NewInteractionsInput("A futuristic city built inside a giant glass bottle floating in space"),
               }),
           })
@@ -2291,13 +4122,16 @@ Gemini 3 圖像模型是思考模型，會針對複雜的提示詞運用推理�
 
 #### 控制思考等級 {#thinking-levels}
 
-使用 Gemini Nano Banana 2.1、Gemini 3.1 Flash Image 與 Gemini 3.1 Flash Lite Image 時，你可以控制模型使用的思考量，在品質與延遲之間取得平衡：
+使用 Gemini Nano Banana 3、Gemini Nano Banana 2.1、Gemini 3.1 Flash Image 與 Gemini 3.1 Flash Lite Image 時，你可以控制模型使用的思考量，在品質與延遲之間取得平衡：
 
 | 模型 | 支援的思考等級 | 預設值 |
 | :--- | :--- | :--- |
+| **Gemini Nano Banana 3** | `minimal`、`medium`、`high` | `medium` |
 | **Gemini Nano Banana 2.1** | `minimal`、`medium`、`high` | `medium` |
 | **Gemini 3.1 Flash Image** | `minimal`、`high` | `minimal` |
 | **Gemini 3.1 Flash Lite Image** | `minimal`、`high` | `minimal` |
+
+較低的等級（`minimal` 與 `medium`）可降低延遲。較高的等級（`high`）有助於處理密集版面、多物件分割與複雜的圖層拆分。
 
 
 === "Python"
@@ -2311,7 +4145,7 @@ Gemini 3 圖像模型是思考模型，會針對複雜的提示詞運用推理�
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-nano-banana-2.1",
+          model="gemini-nano-banana-3",
           input="A futuristic city built inside a giant glass bottle floating in space",
           generation_config={"thinking_level": "high"},
       )
@@ -2333,7 +4167,7 @@ Gemini 3 圖像模型是思考模型，會針對複雜的提示詞運用推理�
         const ai = new GoogleGenAI({});
 
         const interaction = await ai.interactions.create({
-          model: "gemini-nano-banana-2.1",
+          model: "gemini-nano-banana-3",
           input: "A futuristic city built inside a giant glass bottle floating in space",
           generation_config: { thinking_level: "high" },
         });
@@ -2367,7 +4201,7 @@ Gemini 3 圖像模型是思考模型，會針對複雜的提示詞運用推理�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-nano-banana-2.1"))
+              .model(Model.of("gemini-nano-banana-3"))
               .input(
                   InteractionsInput.of(
                       "A futuristic city built inside a giant glass bottle floating in space"))
@@ -2413,7 +4247,7 @@ Gemini 3 圖像模型是思考模型，會針對複雜的提示詞運用推理�
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-nano-banana-2.1"),
+                  Model: interactions.Model("gemini-nano-banana-3"),
                   Input: interactions.NewInteractionsInput("A futuristic city built inside a giant glass bottle floating in space"),
                   GenerationConfig: &interactions.GenerationConfig{
                       ThinkingLevel: interactions.ThinkingLevelHigh.ToPointer(),
@@ -2442,14 +4276,14 @@ Gemini 3 圖像模型是思考模型，會針對複雜的提示詞運用推理�
 
 === "REST"
 
-      ```shell
+      ```bash
       curl -s -X POST \
         "https://generativelanguage.googleapis.com/v1beta/interactions" \
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H "Content-Type: application/json" \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-          "model": "gemini-nano-banana-2.1",
+          "model": "gemini-nano-banana-3",
           "input": "A futuristic city built inside a giant glass bottle floating in space",
           "generation_config": {
             "thinking_level": "high"
@@ -2467,6 +4301,12 @@ Gemini 3 圖像模型是思考模型，會針對複雜的提示詞運用推理�
 
 
 請注意，思考模型的思考 token 預設會計費，因為無論你是否查看[思考流程](/docs/image-generation/#thinking-process)，該流程預設都會進行。
+
+
+!!! note " "
+
+      Nano Banana 圖像生成模型不支援 `generation_config.max_output_tokens`，因此請勿在圖像生成請求中設定此參數。此參數不會限制圖像 token 或計費輸出，設定它可能導致請求不完整或失敗。請使用 `generation_config.thinking_level` 與 `response_format.image_size` 來控制推理深度、延遲與輸出 token。
+
 
 ## 其他圖像生成模式 {#other-modes}
 
@@ -2518,7 +4358,7 @@ Gemini 3 圖像模型是思考模型，會針對複雜的提示詞運用推理�
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-nano-banana-2.1",
+          model="gemini-nano-banana-3",
           input="A photorealistic wide-angle shot of a vibrant coral reef teeming with tropical fish. Crystal-clear turquoise water with sunbeams filtering down from the surface, illuminating a sea turtle gliding gracefully over the coral. Shot from a low perspective with a wide-angle lens. Aspect ratio 16:9.",
           response_format=[
               {
@@ -2546,7 +4386,7 @@ Gemini 3 圖像模型是思考模型，會針對複雜的提示詞運用推理�
         const ai = new GoogleGenAI({});
 
         const interaction = await ai.interactions.create({
-          model: "gemini-nano-banana-2.1",
+          model: "gemini-nano-banana-3",
           input: "A photorealistic wide-angle shot of a vibrant coral reef teeming with tropical fish. Crystal-clear turquoise water with sunbeams filtering down from the surface, illuminating a sea turtle gliding gracefully over the coral. Shot from a low perspective with a wide-angle lens. Aspect ratio 16:9.",
           response_format: [
             {
@@ -2599,7 +4439,7 @@ Gemini 3 圖像模型是思考模型，會針對複雜的提示詞運用推理�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-nano-banana-2.1"))
+              .model(Model.of("gemini-nano-banana-3"))
               .input(
                   InteractionsInput.of(
                       "A photorealistic wide-angle shot of a vibrant coral reef teeming with tropical fish. Crystal-clear turquoise water with sunbeams filtering down from the surface, illuminating a sea turtle gliding gracefully over the coral. Shot from a low perspective with a wide-angle lens. Aspect ratio 16:9."))
@@ -2652,7 +4492,7 @@ Gemini 3 圖像模型是思考模型，會針對複雜的提示詞運用推理�
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model:          interactions.Model("gemini-nano-banana-2.1"),
+                  Model:          interactions.Model("gemini-nano-banana-3"),
                   Input:          interactions.NewInteractionsInput("A photorealistic wide-angle shot of a vibrant coral reef teeming with tropical fish. Crystal-clear turquoise water with sunbeams filtering down from the surface, illuminating a sea turtle gliding gracefully over the coral. Shot from a low perspective with a wide-angle lens. Aspect ratio 16:9."),
                   ResponseFormat: genai.Ptr(format),
               }),
@@ -2686,7 +4526,7 @@ Gemini 3 圖像模型是思考模型，會針對複雜的提示詞運用推理�
         -H "Content-Type: application/json" \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-          "model": "gemini-nano-banana-2.1",
+          "model": "gemini-nano-banana-3",
           "input": "A photorealistic wide-angle shot of a vibrant coral reef teeming with tropical fish. Crystal-clear turquoise water with sunbeams filtering down from the surface, illuminating a sea turtle gliding gracefully over the coral. Shot from a low perspective with a wide-angle lens. Aspect ratio 16:9.",
           "response_format": {
             "type": "image",
@@ -2699,7 +4539,7 @@ Gemini 3 圖像模型是思考模型，會針對複雜的提示詞運用推理�
 
 #### 2. 風格化插圖與貼圖 {#2-stylized-illustrations-stickers}
 
-描述藝術風格、主體與媒材。具體說明視覺細節（粗線條、色彩等），才能得到一致的結果。
+描述藝術風格、主體與媒材。具體說明視覺細節（粗線條、色彩等），才能得到一致的結果。如要生成透明背景而非白色背景的貼圖，請在 `gemini-nano-banana-3` 上將 `response_format.background` 設定為 `"transparent"`（請參閱[原生 alpha 透明度](/docs/image-generation/#native-alpha-transparency)）。
 
 
 === "範本"
@@ -2725,7 +4565,7 @@ Gemini 3 圖像模型是思考模型，會針對複雜的提示詞運用推理�
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-nano-banana-2.1",
+          model="gemini-nano-banana-3",
           input="A kawaii-style sticker of a happy red panda wearing a tiny bamboo hat. It's munching on a green bamboo leaf. The design features bold, clean outlines, simple cel-shading, and a vibrant color palette. The background must be white.",
       )
 
@@ -2749,7 +4589,7 @@ Gemini 3 圖像模型是思考模型，會針對複雜的提示詞運用推理�
         const ai = new GoogleGenAI({});
 
         const interaction = await ai.interactions.create({
-          model: "gemini-nano-banana-2.1",
+          model: "gemini-nano-banana-3",
           input: "A kawaii-style sticker of a happy red panda wearing a tiny bamboo hat. It's munching on a green bamboo leaf. The design features bold, clean outlines, simple cel-shading, and a vibrant color palette. The background must be white.",
         });
         for (const step of interaction.steps) {
@@ -2793,7 +4633,7 @@ Gemini 3 圖像模型是思考模型，會針對複雜的提示詞運用推理�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-nano-banana-2.1"))
+              .model(Model.of("gemini-nano-banana-3"))
               .input(
                   InteractionsInput.of(
                       "A kawaii-style sticker of a happy red panda wearing a tiny bamboo hat. It's munching on a green bamboo leaf. The design features bold, clean outlines, simple cel-shading, and a vibrant color palette. The background must be white."))
@@ -2850,7 +4690,7 @@ Gemini 3 圖像模型是思考模型，會針對複雜的提示詞運用推理�
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-nano-banana-2.1"),
+                  Model: interactions.Model("gemini-nano-banana-3"),
                   Input: interactions.NewInteractionsInput("A kawaii-style sticker of a happy red panda wearing a tiny bamboo hat. It's munching on a green bamboo leaf. The design features bold, clean outlines, simple cel-shading, and a vibrant color palette. The background must be white."),
               }),
           })
@@ -2886,7 +4726,7 @@ Gemini 3 圖像模型是思考模型，會針對複雜的提示詞運用推理�
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
-          "model": "gemini-nano-banana-2.1",
+          "model": "gemini-nano-banana-3",
           "input": "A kawaii-style sticker of a happy red panda wearing a tiny bamboo hat. It is munching on a green bamboo leaf. The design features bold, clean outlines, simple cel-shading, and a vibrant color palette. The background must be white."
         }'
       ```
@@ -2920,7 +4760,7 @@ Gemini 擅長算繪文字。請清楚說明文字內容、字體風格（以描�
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-nano-banana-2.1",
+          model="gemini-nano-banana-3",
           input="Create a modern, minimalist logo for a coffee shop called 'The Daily Grind'. The text should be in a clean, bold, sans-serif font. The color scheme is black and white. Put the logo in a circle. Use a coffee bean in a clever way.",
           response_format={"type": "image", "aspect_ratio": "1:1"},
       )
@@ -2945,7 +4785,7 @@ Gemini 擅長算繪文字。請清楚說明文字內容、字體風格（以描�
         const ai = new GoogleGenAI({});
 
         const interaction = await ai.interactions.create({
-          model: "gemini-nano-banana-2.1",
+          model: "gemini-nano-banana-3",
           input: "Create a modern, minimalist logo for a coffee shop called 'The Daily Grind'. The text should be in a clean, bold, sans-serif font. The color scheme is black and white. Put the logo in a circle. Use a coffee bean in a clever way.",
           response_format: { type: "image", aspect_ratio: "1:1" },
         });
@@ -3001,7 +4841,7 @@ Gemini 擅長算繪文字。請清楚說明文字內容、字體風格（以描�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-nano-banana-2.1"))
+              .model(Model.of("gemini-nano-banana-3"))
               .input(
                   InteractionsInput.of(
                       "Create a modern, minimalist logo for a coffee shop called 'The Daily Grind'. The text should be in a clean, bold, sans-serif font. The color scheme is black and white. Put the logo in a circle. Use a coffee bean in a clever way."))
@@ -3065,7 +4905,7 @@ Gemini 擅長算繪文字。請清楚說明文字內容、字體風格（以描�
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model:          interactions.Model("gemini-nano-banana-2.1"),
+                  Model:          interactions.Model("gemini-nano-banana-3"),
                   Input:          interactions.NewInteractionsInput("Create a modern, minimalist logo for a coffee shop called 'The Daily Grind'. The text should be in a clean, bold, sans-serif font. The color scheme is black and white. Put the logo in a circle. Use a coffee bean in a clever way."),
                   ResponseFormat: genai.Ptr(format),
               }),
@@ -3102,7 +4942,7 @@ Gemini 擅長算繪文字。請清楚說明文字內容、字體風格（以描�
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
-          "model": "gemini-nano-banana-2.1",
+          "model": "gemini-nano-banana-3",
           "input": "Create a modern, minimalist logo for a coffee shop called The Daily Grind. The text should be in a clean, bold, sans-serif font. The color scheme is black and white. Put the logo in a circle. Use a coffee bean in a clever way.",
           "response_format": {
             "type": "image",
@@ -3148,7 +4988,7 @@ Gemini 擅長算繪文字。請清楚說明文字內容、字體風格（以描�
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-nano-banana-2.1",
+          model="gemini-nano-banana-3",
           input="A high-resolution, studio-lit product photograph of a minimalist ceramic coffee mug in matte black, presented on a polished concrete surface. The lighting is a three-point softbox setup designed to create soft, diffused highlights and eliminate harsh shadows. The camera angle is a slightly elevated 45-degree shot to showcase its clean lines. Ultra-realistic, with sharp focus on the steam rising from the coffee. Square image.",
       )
 
@@ -3172,7 +5012,7 @@ Gemini 擅長算繪文字。請清楚說明文字內容、字體風格（以描�
         const ai = new GoogleGenAI({});
 
         const interaction = await ai.interactions.create({
-          model: "gemini-nano-banana-2.1",
+          model: "gemini-nano-banana-3",
           input: "A high-resolution, studio-lit product photograph of a minimalist ceramic coffee mug in matte black, presented on a polished concrete surface. The lighting is a three-point softbox setup designed to create soft, diffused highlights and eliminate harsh shadows. The camera angle is a slightly elevated 45-degree shot to showcase its clean lines. Ultra-realistic, with sharp focus on the steam rising from the coffee. Square image.",
         });
         for (const step of interaction.steps) {
@@ -3216,7 +5056,7 @@ Gemini 擅長算繪文字。請清楚說明文字內容、字體風格（以描�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-nano-banana-2.1"))
+              .model(Model.of("gemini-nano-banana-3"))
               .input(
                   InteractionsInput.of(
                       "A high-resolution, studio-lit product photograph of a minimalist ceramic coffee mug in matte black, presented on a polished concrete surface. The lighting is a three-point softbox setup designed to create soft, diffused highlights and eliminate harsh shadows. The camera angle is a slightly elevated 45-degree shot to showcase its clean lines. Ultra-realistic, with sharp focus on the steam rising from the coffee. Square image."))
@@ -3273,7 +5113,7 @@ Gemini 擅長算繪文字。請清楚說明文字內容、字體風格（以描�
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-nano-banana-2.1"),
+                  Model: interactions.Model("gemini-nano-banana-3"),
                   Input: interactions.NewInteractionsInput("A high-resolution, studio-lit product photograph of a minimalist ceramic coffee mug in matte black, presented on a polished concrete surface. The lighting is a three-point softbox setup designed to create soft, diffused highlights and eliminate harsh shadows. The camera angle is a slightly elevated 45-degree shot to showcase its clean lines. Ultra-realistic, with sharp focus on the steam rising from the coffee. Square image."),
               }),
           })
@@ -3309,7 +5149,7 @@ Gemini 擅長算繪文字。請清楚說明文字內容、字體風格（以描�
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
-          "model": "gemini-nano-banana-2.1",
+          "model": "gemini-nano-banana-3",
           "input": "A high-resolution, studio-lit product photograph of a minimalist ceramic coffee mug in matte black, presented on a polished concrete surface. The lighting is a three-point softbox setup designed to create soft, diffused highlights and eliminate harsh shadows. The camera angle is a slightly elevated 45-degree shot to showcase its clean lines. Ultra-realistic, with sharp focus on the steam rising from the coffee. Square image."
         }'
       ```
@@ -3348,7 +5188,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-nano-banana-2.1",
+          model="gemini-nano-banana-3",
           input="A minimalist composition featuring a single, delicate red maple leaf positioned in the bottom-right of the frame. The background is a vast, empty off-white canvas, creating significant negative space for text. Soft, diffused lighting from the top left. Square image.",
       )
 
@@ -3372,7 +5212,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
         const ai = new GoogleGenAI({});
 
         const interaction = await ai.interactions.create({
-          model: "gemini-nano-banana-2.1",
+          model: "gemini-nano-banana-3",
           input: "A minimalist composition featuring a single, delicate red maple leaf positioned in the bottom-right of the frame. The background is a vast, empty off-white canvas, creating significant negative space for text. Soft, diffused lighting from the top left. Square image.",
         });
         for (const step of interaction.steps) {
@@ -3416,7 +5256,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-nano-banana-2.1"))
+              .model(Model.of("gemini-nano-banana-3"))
               .input(
                   InteractionsInput.of(
                       "A minimalist composition featuring a single, delicate red maple leaf positioned in the bottom-right of the frame. The background is a vast, empty off-white canvas, creating significant negative space for text. Soft, diffused lighting from the top left. Square image."))
@@ -3473,7 +5313,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-nano-banana-2.1"),
+                  Model: interactions.Model("gemini-nano-banana-3"),
                   Input: interactions.NewInteractionsInput("A minimalist composition featuring a single, delicate red maple leaf positioned in the bottom-right of the frame. The background is a vast, empty off-white canvas, creating significant negative space for text. Soft, diffused lighting from the top left. Square image."),
               }),
           })
@@ -3509,7 +5349,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
-          "model": "gemini-nano-banana-2.1",
+          "model": "gemini-nano-banana-3",
           "input": "A minimalist composition featuring a single, delicate red maple leaf positioned in the bottom-right of the frame. The background is a vast, empty off-white canvas, creating significant negative space for text. Soft, diffused lighting from the top left. Square image."
         }'
       ```
@@ -3546,7 +5386,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
       text_input = "Make a 3 panel comic in a gritty, noir art style with high-contrast black and white inks. Put the character in a humurous scene."
 
       interaction = client.interactions.create(
-          model="gemini-nano-banana-2.1",
+          model="gemini-nano-banana-3",
           input=[
               {"type": "text", "text": text_input},
               {
@@ -3581,7 +5421,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
         const base64Image = imageData.toString("base64");
 
         const interaction = await ai.interactions.create({
-          model: "gemini-nano-banana-2.1",
+          model: "gemini-nano-banana-3",
           input: [
             { type: "text", text: "Make a 3 panel comic in a gritty, noir art style with high-contrast black and white inks. Put the character in a humurous scene." },
             {
@@ -3649,7 +5489,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-nano-banana-2.1"))
+              .model(Model.of("gemini-nano-banana-3"))
               .input(InteractionsInput.ofContent(contents))
               .build();
 
@@ -3721,7 +5561,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-nano-banana-2.1"),
+                  Model: interactions.Model("gemini-nano-banana-3"),
                   Input: interactions.NewInteractionsInput(contents),
               }),
           })
@@ -3757,7 +5597,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
-          "model": "gemini-nano-banana-2.1",
+          "model": "gemini-nano-banana-3",
           "input": [
             {"type": "text", "text": "Make a 3 panel comic in a gritty, noir art style with high-contrast black and white inks. Put the character in a humurous scene."},
             {"type": "image", "data": "[BASE64_IMAGE_DATA]", "mime_type": "image/jpeg"}
@@ -3792,7 +5632,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-nano-banana-2.1",
+          model="gemini-nano-banana-3",
           input="Make a simple but stylish graphic of last night's Arsenal game in the Champion's League",
           tools=[{"type": "google_search"}],
           response_format={"type": "image", "aspect_ratio": "16:9"},
@@ -3818,7 +5658,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
         const ai = new GoogleGenAI({});
 
         const interaction = await ai.interactions.create({
-          model: "gemini-nano-banana-2.1",
+          model: "gemini-nano-banana-3",
           input: "Make a simple but stylish graphic of last night's Arsenal game in the Champion's League",
           tools: [{ type: "google_search" }],
           response_format: { type: "image", aspect_ratio: "16:9", image_size: "2K" },
@@ -3878,7 +5718,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-nano-banana-2.1"))
+              .model(Model.of("gemini-nano-banana-3"))
               .input(
                   InteractionsInput.of(
                       "Make a simple but stylish graphic of last night's Arsenal game in the Champion's League"))
@@ -3943,7 +5783,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-nano-banana-2.1"),
+                  Model: interactions.Model("gemini-nano-banana-3"),
                   Input: interactions.NewInteractionsInput("Make a simple but stylish graphic of last night's Arsenal game in the Champion's League"),
                   Tools: []interactions.Tool{
                       interactions.NewTool(interactions.GoogleSearch{}),
@@ -3983,7 +5823,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
-          "model": "gemini-nano-banana-2.1",
+          "model": "gemini-nano-banana-3",
           "input": "Make a simple but stylish graphic of last nights Arsenal game in the Champions League",
           "tools": [{"type": "google_search"}],
           "response_format": {
@@ -4033,7 +5873,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
       text_input = """Using the provided image of my cat, please add a small, knitted wizard hat on its head. Make it look like it's sitting comfortably and not falling off."""
 
       interaction = client.interactions.create(
-          model="gemini-nano-banana-2.1",
+          model="gemini-nano-banana-3",
           input=[
               {"type": "text", "text": text_input},
               {
@@ -4068,7 +5908,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
         const base64Image = imageData.toString("base64");
 
         const interaction = await ai.interactions.create({
-          model: "gemini-nano-banana-2.1",
+          model: "gemini-nano-banana-3",
           input: [
             { type: "text", text: "Using the provided image of my cat, please add a small, knitted wizard hat on its head. Make it look like it's sitting comfortably and not falling off." },
             {
@@ -4136,7 +5976,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-nano-banana-2.1"))
+              .model(Model.of("gemini-nano-banana-3"))
               .input(InteractionsInput.ofContent(contents))
               .build();
 
@@ -4208,7 +6048,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-nano-banana-2.1"),
+                  Model: interactions.Model("gemini-nano-banana-3"),
                   Input: interactions.NewInteractionsInput(contents),
               }),
           })
@@ -4244,7 +6084,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
           -H "x-goog-api-key: $GEMINI_API_KEY" \
           -H 'Content-Type: application/json' \
           -d "{
-            \"model\": \"gemini-nano-banana-2.1\",
+            \"model\": \"gemini-nano-banana-3\",
             \"input\": [
                   {\"type\": \"text\", \"text\": \"Using the provided image of my cat, please add a small, knitted wizard hat on its head. Make it look like it's sitting comfortably and not falling off.\"},
                   {\"type\": \"image\", \"mime_type\":\"image/png\", \"data\": \"[BASE64_IMAGE_DATA]\"}
@@ -4293,7 +6133,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
       text_input = """Using the provided image of a living room, change only the blue sofa to be a vintage, brown leather chesterfield sofa. Keep the rest of the room, including the pillows on the sofa and the lighting, unchanged."""
 
       interaction = client.interactions.create(
-          model="gemini-nano-banana-2.1",
+          model="gemini-nano-banana-3",
           input=[
               {
                   "type": "image",
@@ -4328,7 +6168,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
         const base64Image = imageData.toString("base64");
 
         const interaction = await ai.interactions.create({
-          model: "gemini-nano-banana-2.1",
+          model: "gemini-nano-banana-3",
           input: [
             {
               type: "image",
@@ -4396,7 +6236,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-nano-banana-2.1"))
+              .model(Model.of("gemini-nano-banana-3"))
               .input(InteractionsInput.ofContent(contents))
               .build();
 
@@ -4468,7 +6308,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-nano-banana-2.1"),
+                  Model: interactions.Model("gemini-nano-banana-3"),
                   Input: interactions.NewInteractionsInput(contents),
               }),
           })
@@ -4504,7 +6344,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
           -H "x-goog-api-key: $GEMINI_API_KEY" \
           -H 'Content-Type: application/json' \
           -d "{
-            \"model\": \"gemini-nano-banana-2.1\",
+            \"model\": \"gemini-nano-banana-3\",
             \"input\": [
               {\"type\": \"image\", \"mime_type\":\"image/png\", \"data\": \"[BASE64_IMAGE_DATA]\"},
               {\"type\": \"text\", \"text\": \"Using the provided image of a living room, change only the blue sofa to be a vintage, brown leather chesterfield sofa. Keep the rest of the room, including the pillows on the sofa and the lighting, unchanged.\"}
@@ -4549,7 +6389,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
       text_input = """Transform the provided photograph of a modern city street at night into the artistic style of Vincent van Gogh's 'Starry Night'. Preserve the original composition of buildings and cars, but render all elements with swirling, impasto brushstrokes and a dramatic palette of deep blues and bright yellows."""
 
       interaction = client.interactions.create(
-          model="gemini-nano-banana-2.1",
+          model="gemini-nano-banana-3",
           input=[
               {
                   "type": "image",
@@ -4582,7 +6422,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
         const base64Image = imageData.toString("base64");
 
         const interaction = await ai.interactions.create({
-          model: "gemini-nano-banana-2.1",
+          model: "gemini-nano-banana-3",
           input: [
             {
               type: "image",
@@ -4650,7 +6490,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-nano-banana-2.1"))
+              .model(Model.of("gemini-nano-banana-3"))
               .input(InteractionsInput.ofContent(contents))
               .build();
 
@@ -4722,7 +6562,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-nano-banana-2.1"),
+                  Model: interactions.Model("gemini-nano-banana-3"),
                   Input: interactions.NewInteractionsInput(contents),
               }),
           })
@@ -4758,7 +6598,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
           -H "x-goog-api-key: $GEMINI_API_KEY" \
           -H 'Content-Type: application/json' \
           -d "{
-            \"model\": \"gemini-nano-banana-2.1\",
+            \"model\": \"gemini-nano-banana-3\",
             \"input\": [
               {\"type\": \"image\", \"mime_type\":\"image/png\", \"data\": \"[BASE64_IMAGE_DATA]\"},
               {\"type\": \"text\", \"text\": \"Transform the provided photograph of a modern city street at night into the artistic style of Vincent van Gogh's 'Starry Night'. Preserve the original composition of buildings and cars, but render all elements with swirling, impasto brushstrokes and a dramatic palette of deep blues and bright yellows.\"}
@@ -4810,7 +6650,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
       text_input = """Create a professional e-commerce fashion photo. Take the blue floral dress from the first image and let the woman from the second image wear it. Generate a realistic, full-body shot of the woman wearing the dress, with the lighting and shadows adjusted to match the outdoor environment."""
 
       interaction = client.interactions.create(
-          model="gemini-nano-banana-2.1",
+          model="gemini-nano-banana-3",
           input=[
               {
                   "type": "image",
@@ -4853,7 +6693,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
         const base64Image2 = imageData2.toString("base64");
 
         const interaction = await ai.interactions.create({
-          model: "gemini-nano-banana-2.1",
+          model: "gemini-nano-banana-3",
           input: [
             {
               type: "image",
@@ -4931,7 +6771,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-nano-banana-2.1"))
+              .model(Model.of("gemini-nano-banana-3"))
               .input(InteractionsInput.ofContent(contents))
               .build();
 
@@ -5010,7 +6850,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-nano-banana-2.1"),
+                  Model: interactions.Model("gemini-nano-banana-3"),
                   Input: interactions.NewInteractionsInput(contents),
               }),
           })
@@ -5046,7 +6886,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
           -H "x-goog-api-key: $GEMINI_API_KEY" \
           -H 'Content-Type: application/json' \
           -d "{
-            \"model\": \"gemini-nano-banana-2.1\",
+            \"model\": \"gemini-nano-banana-3\",
             \"input\": [
                   {\"type\": \"image\", \"mime_type\":\"image/png\", \"data\": \"[BASE64_IMAGE_DATA_1]\"},
                   {\"type\": \"image\", \"mime_type\":\"image/png\", \"data\": \"[BASE64_IMAGE_DATA_2]\"},
@@ -5101,7 +6941,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
       text_input = """Take the first image of the woman with brown hair, blue eyes, and a neutral expression. Add the logo from the second image onto her black t-shirt. Ensure the woman's face and features remain completely unchanged. The logo should look like it's naturally printed on the fabric, following the folds of the shirt."""
 
       interaction = client.interactions.create(
-          model="gemini-nano-banana-2.1",
+          model="gemini-nano-banana-3",
           input=[
             {"type": "image", "mime_type":"image/png", "data": base64.b64encode(woman_bytes).decode('utf-8')},
             {"type": "image", "mime_type":"image/png", "data": base64.b64encode(logo_bytes).decode('utf-8')},
@@ -5136,7 +6976,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
         const base64Image2 = imageData2.toString("base64");
 
         const interaction = await ai.interactions.create({
-          model: "gemini-nano-banana-2.1",
+          model: "gemini-nano-banana-3",
           input: [
             {"type": "image", "mime_type":"image/png", "data": base64Image1},
             {"type": "image", "mime_type":"image/png", "data": base64Image2},
@@ -5206,7 +7046,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-nano-banana-2.1"))
+              .model(Model.of("gemini-nano-banana-3"))
               .input(InteractionsInput.ofContent(contents))
               .build();
 
@@ -5285,7 +7125,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-nano-banana-2.1"),
+                  Model: interactions.Model("gemini-nano-banana-3"),
                   Input: interactions.NewInteractionsInput(contents),
               }),
           })
@@ -5321,7 +7161,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
           -H "x-goog-api-key: $GEMINI_API_KEY" \
           -H 'Content-Type: application/json' \
           -d "{
-            \"model\": \"gemini-nano-banana-2.1\",
+            \"model\": \"gemini-nano-banana-3\",
             \"input\": [
               {\"type\": \"image\", \"mime_type\":\"image/png\", \"data\": \"[BASE64_IMAGE_DATA_1]\"},
               {\"type\": \"image\", \"mime_type\":\"image/png\", \"data\": \"[BASE64_IMAGE_DATA_2]\"},
@@ -5368,7 +7208,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
       text_input = """Turn this rough pencil sketch of a futuristic car into a polished photo of the finished concept car in a showroom. Keep the sleek lines and low profile from the sketch but add metallic blue paint and neon rim lighting."""
 
       interaction = client.interactions.create(
-          model="gemini-nano-banana-2.1",
+          model="gemini-nano-banana-3",
           input=[
             {"type": "image", "mime_type":"image/png", "data": base64.b64encode(sketch_bytes).decode('utf-8')},
             {"type": "text", "text": text_input}
@@ -5399,7 +7239,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
         const base64Image = imageData.toString("base64");
 
         const interaction = await ai.interactions.create({
-          model: "gemini-nano-banana-2.1",
+          model: "gemini-nano-banana-3",
           input: [
             {"type": "image", "mime_type":"image/png", "data": base64Image},
             {"type": "text", "text": "Turn this rough pencil sketch of a futuristic car into a polished photo of the finished concept car in a showroom. Keep the sleek lines and low profile from the sketch but add metallic blue paint and neon rim lighting."},
@@ -5462,7 +7302,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-nano-banana-2.1"))
+              .model(Model.of("gemini-nano-banana-3"))
               .input(InteractionsInput.ofContent(contents))
               .build();
 
@@ -5533,7 +7373,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-nano-banana-2.1"),
+                  Model: interactions.Model("gemini-nano-banana-3"),
                   Input: interactions.NewInteractionsInput(contents),
               }),
           })
@@ -5569,7 +7409,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
           -H "x-goog-api-key: $GEMINI_API_KEY" \
           -H 'Content-Type: application/json' \
           -d "{
-            \"model\": \"gemini-nano-banana-2.1\",
+            \"model\": \"gemini-nano-banana-3\",
             \"input\": [
               {\"type\": \"image\", \"mime_type\":\"image/png\", \"data\": \"[BASE64_IMAGE_DATA]\"},
               {\"type\": \"text\", \"text\": \"Turn this rough pencil sketch of a futuristic car into a polished photo of the finished concept car in a showroom. Keep the sleek lines and low profile from the sketch but add metallic blue paint and neon rim lighting.\"}
@@ -5614,11 +7454,11 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
       text_input = """A studio portrait of this man against white, in profile looking right"""
 
       interaction = client.interactions.create(
-          model="gemini-nano-banana-2.1",
-          input={
+          model="gemini-nano-banana-3",
+          input=[
             {"type": "text", "text": text_input},
             {"type": "image", "mime_type":"image/png", "data": base64.b64encode(image_bytes).decode('utf-8')}
-          },
+          ],
       )
 
       for step in interaction.steps:
@@ -5668,7 +7508,7 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-nano-banana-2.1"))
+              .model(Model.of("gemini-nano-banana-3"))
               .input(InteractionsInput.ofContent(contents))
               .build();
 
@@ -5725,15 +7565,23 @@ perspective` 等術語。
 
 * 為獲得最佳效能，請使用下列語言：EN、ar-EG、de-DE、es-MX、fr-FR、hi-IN、id-ID、it-IT、ja-JP、ko-KR、pt-BR、ru-RU、ua-UA、vi-VN、zh-CN。
 
-* 圖像生成不支援音訊輸入。影片輸入僅支援 Gemini Nano Banana 2.1、Gemini 3.1 Flash Image 與 Gemini 3.1 Flash Lite Image。
+* 圖像生成不支援音訊輸入。僅 Gemini Nano Banana 3、Gemini Nano Banana 2.1、Gemini 3.1 Flash Image 與 Gemini 3.1 Flash Lite Image 支援影片輸入。
 
 * 模型不一定會完全依照使用者明確要求的圖像輸出數量生成。
 
-* `gemini-2.5-flash-image` 最適合以最多 3 張圖像作為輸入；`gemini-3-pro-image` 支援 5 張高擬真圖像，總計最多 14 張圖像。`gemini-nano-banana-2.1` 與 `gemini-3.1-flash-image` 在單一工作流程中，支援最多 4 個角色的相似度與最多 10 個物件的擬真度。
+* `gemini-2.5-flash-image` 最適合以最多 3 張圖像作為輸入；`gemini-3-pro-image` 支援 5 張高擬真圖像，總計最多 14 張圖像。`gemini-nano-banana-3`、`gemini-nano-banana-2.1` 與 `gemini-3.1-flash-image` 在單一工作流程中，支援最多 4 個角色的相似度與最多 10 個物件的擬真度。
 
 * 為圖像生成文字時，Gemini 的最佳做法是先生成文字，再要求產生包含該文字的圖像。
 
-* `gemini-nano-banana-2.1` 與 `gemini-3.1-flash-image` 的 Google 搜尋接地目前不支援使用網路搜尋中找到的真人圖像。
+* `gemini-nano-banana-3`、`gemini-nano-banana-2.1` 與 `gemini-3.1-flash-image` 的 Google 搜尋接地不支援使用網路搜尋中找到的真人圖像。
+
+* 在 `gemini-nano-banana-3` 上，透明背景輸出需要 PNG 格式。將 `response_format.background: "transparent"` 與 `response_format.mime_type: "image/jpeg"` 併用會傳回 `400 INVALID_ARGUMENT` 錯誤。
+
+* 在 `gemini-nano-banana-3` 上，`generation_config.temperature` 與 `generation_config.top_p` 在 Interactions API 中已淘汰，僅適用於文字模型，而非圖像擴散取樣。如要調整品質與延遲，請使用 `generation_config.thinking_level`。
+
+* Nano Banana 圖像生成模型不支援 `generation_config.max_output_tokens`，因此請勿在圖像生成請求中設定此參數。此參數不會限制圖像 token 或計費輸出，設定它可能導致請求不完整或失敗。在支援的模型上，請調整 [`thinking_level`](/docs/image-generation/#thinking-levels) 與 [`image_size`](/docs/image-generation/#aspect-ratios-and-image-size) 來控制延遲與輸出 token。
+
+* 複雜的多圖層分解，以及 `high` 思考等級下的 `4K` 與 `8K` 輸出，可能需要數分鐘。請將用戶端逾時設定為 300 秒或以上。
 
 * 所有生成的圖像都包含 [SynthID 浮水印](https://deepmind.google/technologies/synthid/)。
 
@@ -5748,12 +7596,14 @@ perspective` 等術語。
 
 如要請求多種模態（例如同時傳回文字與生成的圖像），請改為將格式項目陣列傳入 `response_format`。
 
+當你省略 `response_format.mime_type`、輸入圖像為不透明，且提示詞未要求透明背景時，`gemini-nano-banana-3` 預設使用 `image/jpeg`。需要無損 PNG 輸出時，請將 `response_format.mime_type` 設定為 `"image/png"`。
+
 
 === "Python"
 
       ```python
       interaction = client.interactions.create(
-          model="gemini-nano-banana-2.1",
+          model="gemini-nano-banana-3",
           input="Write a short poem about a starry night and generate an image of it.",
           response_format=[
               {"type": "text"},
@@ -5766,7 +7616,7 @@ perspective` 等術語。
 
       ```javascript
       const interaction = await ai.interactions.create({
-        model: "gemini-nano-banana-2.1",
+        model: "gemini-nano-banana-3",
         input: "Write a short poem about a starry night and generate an image of it.",
         response_format: [
           { type: "text" },
@@ -5800,7 +7650,7 @@ perspective` 等術語。
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-nano-banana-2.1"))
+              .model(Model.of("gemini-nano-banana-3"))
               .input(
                   InteractionsInput.of(
                       "Write a short poem about a starry night and generate an image of it."))
@@ -5839,7 +7689,7 @@ perspective` 等術語。
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model:          interactions.Model("gemini-nano-banana-2.1"),
+                  Model:          interactions.Model("gemini-nano-banana-3"),
                   Input:          interactions.NewInteractionsInput("Write a short poem about a starry night and generate an image of it."),
                   ResponseFormat: genai.Ptr(format),
               }),
@@ -5860,7 +7710,7 @@ perspective` 等術語。
         -H 'Content-Type: application/json' \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-          "model": "gemini-nano-banana-2.1",
+          "model": "gemini-nano-banana-3",
           "input": "Write a short poem about a starry night and generate an image of it.",
           "response_format": [
             { "type": "text" },
@@ -5887,7 +7737,7 @@ perspective` 等術語。
 
       ```python
       interaction = client.interactions.create(
-          model="gemini-nano-banana-2.1",
+          model="gemini-nano-banana-3",
           input=prompt,
           response_format={
               "type": "image",
@@ -5901,7 +7751,7 @@ perspective` 等術語。
 
       ```javascript
       const interaction = await ai.interactions.create({
-          model: "gemini-nano-banana-2.1",
+          model: "gemini-nano-banana-3",
           input: prompt,
           response_format: {
             type: "image",
@@ -5939,7 +7789,7 @@ perspective` 等術語。
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-nano-banana-2.1"))
+              .model(Model.of("gemini-nano-banana-3"))
               .input(InteractionsInput.of(prompt))
               .responseFormat(format)
               .build();
@@ -5980,7 +7830,7 @@ perspective` 等術語。
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model:          interactions.Model("gemini-nano-banana-2.1"),
+                  Model:          interactions.Model("gemini-nano-banana-3"),
                   Input:          interactions.NewInteractionsInput(prompt),
                   ResponseFormat: genai.Ptr(format),
               }),
@@ -6001,7 +7851,7 @@ perspective` 等術語。
         -H 'Content-Type: application/json' \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-          "model": "gemini-nano-banana-2.1",
+          "model": "gemini-nano-banana-3",
           "input": "Create a picture of a nano banana dish in a fancy restaurant with a Gemini theme",
           "response_format": {
             "type": "image",
@@ -6023,6 +7873,26 @@ perspective` 等術語。
 
 下表列出可用的各種比例，以及生成的圖像大小：
 
+
+=== "Nano Banana 3"
+
+
+    | 長寬比 | 1K 解析度 | 1Ktokens數 | 2K 解析度 | 2Ktokens數 | 4K 解析度 | 4Ktokens數 | 8K 解析度 | 8Ktokens數 |
+    | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+    | **1:1** | 1024x1024 | 1120 | 2048x2048 | 1680 | 4096x4096 | 3780 | 8192x8192 | 11340 |
+    | **1:4** | 512x2048 | 1120 | 1024x4096 | 1680 | 2048x8192 | 3780 | 4096x16384 | 11340 |
+    | **1:8** | 352x2816 | 1120 | 704x5632 | 1680 | 1408x11264 | 3780 | 2816x22528 | 11340 |
+    | **2:3** | 832x1248 | 1120 | 1664x2496 | 1680 | 3328x4992 | 3780 | 6656x9984 | 11340 |
+    | **3:2** | 1248x832 | 1120 | 2496x1664 | 1680 | 4992x3328 | 3780 | 9984x6656 | 11340 |
+    | **3:4** | 864x1152 | 1120 | 1752x2336 | 1680 | 3504x4672 | 3780 | 7008x9344 | 11340 |
+    | **4:1** | 2048x512 | 1120 | 4096x1024 | 1680 | 8192x2048 | 3780 | 16384x4096 | 11340 |
+    | **4:3** | 1152x864 | 1120 | 2336x1752 | 1680 | 4672x3504 | 3780 | 9344x7008 | 11340 |
+    | **4:5** | 895x1120 | 1120 | 1817x2272 | 1680 | 3634x4544 | 3780 | 7268x9088 | 11340 |
+    | **5:4** | 1120x895 | 1120 | 2272x1817 | 1680 | 4544x3634 | 3780 | 9088x7268 | 11340 |
+    | **8:1** | 2816x352 | 1120 | 5632x704 | 1680 | 11264x1408 | 3780 | 22528x2816 | 11340 |
+    | **9:16** | 756x1344 | 1120 | 1530x2720 | 1680 | 3060x5440 | 3780 | 6120x10880 | 11340 |
+    | **16:9** | 1344x756 | 1120 | 2720x1530 | 1680 | 5440x3060 | 3780 | 10880x6120 | 11340 |
+    | **21:9** | 1493x640 | 1120 | 3061x1312 | 1680 | 6122x2624 | 3780 | 12244x5248 | 11340 |
 
 === "Nano Banana 2.1"
 
@@ -6096,6 +7966,8 @@ perspective` 等術語。
     | 16:9 | 1344x768 | 1290 |
     | 21:9 | 1536x672 | 1290 |
 
+
+`gemini-nano-banana-3` 以像素面積而非標準 UHD 尺寸定義解析度等級，因此 `16:9` 的 `8K` 輸出為 `10880x6120`（約 66.6 MP，面積相當於 `8192x8192`）。
 
 ## 何時使用 Imagen {#choose-a-model}
 

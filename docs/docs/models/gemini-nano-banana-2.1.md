@@ -1,6 +1,6 @@
 # Gemini Nano Banana 2.1
 
-**Gemini Nano Banana 2.1**（`gemini-nano-banana-2.1`）是最新的高效圖片生成與對話式編輯模型。它是 Nano Banana 2（[Gemini 3.1 Flash Image](/docs/models/gemini-3.1-flash-image/)）的更新版本，在維持 Flash 等級速度與成本效率的同時，大幅提升了視覺品質、提示詞遵循度、多輪角色一致性與文字渲染表現。它是 [Gemini 3 Pro Image](/docs/models/gemini-3-pro-image/)（Nano Banana Pro）更具效率的對應版本。
+**Gemini Nano Banana 2.1**（`gemini-nano-banana-2.1`）是高效的圖片生成與對話式編輯模型。它是 Nano Banana 2（[Gemini 3.1 Flash Image](/docs/models/gemini-3.1-flash-image/)）的更新版本，在維持 Flash 等級速度與成本效率的同時，大幅提升了視覺品質、提示詞遵循度、多輪角色一致性與文字渲染表現。它是 [Gemini 3 Pro Image](/docs/models/gemini-3-pro-image/)（Nano Banana Pro）更具效率的對應版本。需要原生 alpha 透明度、圖層分解或物件分割的新專案，請使用 [Gemini Nano Banana 3](/docs/models/gemini-nano-banana-3/)（`gemini-nano-banana-3`）。
 
 **主要更新：**
 

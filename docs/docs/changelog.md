@@ -2,6 +2,41 @@
 
 本頁記錄 Gemini API 的更新內容。
 
+## 2026 年 12 月 8 日 {#12-08-2026}
+
+*   **Gemini Nano Banana 3（`gemini-nano-banana-3`）正式推出（GA）**：
+    推出 [Gemini Nano Banana 3](/docs/models/gemini-nano-banana-3/)
+    （`gemini-nano-banana-3`），於[付費層級](/docs/billing/)提供（無免費層級），
+    可透過 [Interactions API](/docs/interactions-overview/) 與 `generateContent`
+    進行圖片生成與編輯。主要新增功能包括：
+
+    *   **[原生 alpha 透明度](/docs/image-generation/#native-alpha-transparency)**：
+        生成與編輯透明的 RGBA PNG。
+    *   **[圖層分解](/docs/image-generation/#layer-decomposition)**：
+        一次呼叫即可將圖片拆分為 3 到 6 個全畫布點陣 PNG 圖層。
+    *   **[物件分割](/docs/image-generation/#object-segmentation)**：
+        將單一或多個物件擷取至透明 PNG 上，並可選擇加上視覺標記。
+    *   **[可提示的密集視覺感知](/docs/image-generation/#promptable-dense-visual-perception)**：
+        生成像素對齊的圖譜，用於密集實例分割、度量深度與 3D 表面法線。
+    *   **[直接升採樣](/docs/image-generation/#direct-upsampling)**：
+        在保留構圖的同時，將既有圖片放大至 `2K`、`4K` 或 `8K`。
+    *   **[分層 SVG 生成](/docs/image-generation/#svg-layering)**：
+        生成自成一體、可編輯的 `image/svg+xml` 檔案（含 `<text>` 與 `<g>` 群組），
+        並附上扁平化的 PNG 預覽。
+    *   **[硬遮罩編輯](/docs/image-generation/#hard-mask-editing)**：
+        將編輯限制在二值 PNG 遮罩的白色區域內，未遮罩的像素保持不變。
+    *   **最高 `8K` 輸出與可設定的思考**：生成 `1K`（預設）、`2K`、`4K` 或 `8K`
+        圖片，支援 Google 網頁與圖片搜尋接地，以及
+        [思考等級](/docs/thinking/#understanding-thinking-levels)
+        （`minimal`、預設 `medium` 與 `high`）。
+
+    請參閱[圖片生成指南](/docs/image-generation/)、
+    [定價](/docs/pricing/#gemini-nano-banana-3)與
+    [速率限制](/docs/rate-limits/#gemini-nano-banana-3)。
+    [`gemini-nano-banana-2.1`](/docs/models/gemini-nano-banana-2.1/) 仍可使用，
+    尚未公布關閉日期。
+
+
 ## 2026 年 12 月 4 日 {#12-04-2026}
 
 *   **Gemini 4 模型的持久性隱式快取（SSD）**：Gemini 4 模型現在可將被逐出的隱式快取前綴存放在加密的持久性儲存空間（SSD）中，最長 12 小時，以提高快取命中率，且不收取額外儲存費用。已獲核准零資料保留（ZDR）例外的專案仍使用記憶體內快取。詳情請參閱[隱式快取](/docs/caching/#implicit-caching)與[零資料保留](/docs/zdr/#customer-data-retention-and-achieving-zero-data-retention)。

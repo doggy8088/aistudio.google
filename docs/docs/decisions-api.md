@@ -655,7 +655,7 @@ Content = TextContent | ImageContent | AudioContent | VideoContent | DocumentCon
 | `document` | `data` or `uri`, `mime_type`, 選填的 `resolution`、選填的 `processing` | `application/pdf` |
 
 *   行內資料接受 base64 編碼的位元組（每個要求上限 100 MB，PDF 為 50 MB）。
-*   URI 輸入接受 [Files API](/docs/files/) URI（`file.uri`）以及公開或已簽署的 HTTPS URL（每個外部 URL 上限 15 MB）。
+*   URI 輸入接受 [Files API](/docs/files/) URI（`file.uri`）、公開 YouTube URL（適用於影片），以及公開或已簽署的 HTTPS URL（每個外部 URL 上限 15 MB）。
 *   請務必將 MIME 類型設定為真實的檔案格式。API 會拒絕通用的 octet-stream 類型，以及與區塊類型不符的內容。
 *   API 會依序串連 `input` 與 `instructions` 中相鄰的文字區塊，且不加入分隔符。請在區塊之間自行加入空格或換行（`\n`）。
 *   輸入不可為空。
@@ -1010,9 +1010,9 @@ audio_block = {"type": "audio", "uri": uploaded.uri, "mime_type": uploaded.mime_
 
 ### Video {#video}
 
-透過 [Files API](/docs/files/)、公開或已簽署的 HTTPS URL，或行內 base64 位元組傳入影片。當不需要精細的視覺細節時，請將解析度設為 low。
+透過 [Files API](/docs/files/)、公開 YouTube URL、公開或已簽署的 HTTPS URL，或行內 base64 位元組傳入影片。當不需要精細的視覺細節時，請將解析度設為 low。
 
-這個範例以低解析度檢查一段 MP4 影片片段：
+這個範例以低解析度比較一段公開 MP4 片段與一段公開 YouTube 影片：
 
 
 === "Python"
@@ -1025,22 +1025,36 @@ audio_block = {"type": "audio", "uri": uploaded.uri, "mime_type": uploaded.mime_
       result = client.decisions.create(
           model="gemini-decision-1",
           input=[
+              {"type": "text", "text": "Clip A:"},
               {
                   "type": "video",
                   "uri": "https://storage.googleapis.com/generativeai-downloads/videos/ForBiggerBlazes.mp4",
                   "mime_type": "video/mp4",
                   "resolution": "low",
               },
+              {"type": "text", "text": "\nClip B:"},
+              {
+                  "type": "video",
+                  "uri": "https://www.youtube.com/watch?v=9hE5-98ZeCg",
+                  "mime_type": "video/mp4",
+                  "resolution": "low",
+              },
           ],
           questions={
-              "shows_fire": {
-                  "type": "noul",
-                  "instructions": "Does the video show fire or flames?",
+              "has_fire": {
+                  "type": "choice",
+                  "instructions": "Which clip shows fire or flames?",
+                  "criteria": {
+                      "clip_a": "Clip A only",
+                      "clip_b": "Clip B only",
+                      "both": "Both clips",
+                      "neither": "Neither clip",
+                  },
               },
           },
       )
 
-      print(result.answers["shows_fire"].noul)
+      print(result.answers["has_fire"].choice, result.answers["has_fire"].confidence)
       ```
 
 === "JavaScript"
@@ -1053,23 +1067,37 @@ audio_block = {"type": "audio", "uri": uploaded.uri, "mime_type": uploaded.mime_
       const result = await ai.decisions.create({
         model: "gemini-decision-1",
         input: [
+          { type: "text", text: "Clip A:" },
           {
             type: "video",
             uri: "https://storage.googleapis.com/generativeai-downloads/videos/ForBiggerBlazes.mp4",
             mime_type: "video/mp4",
             resolution: "low",
           },
+          { type: "text", text: "\nClip B:" },
+          {
+            type: "video",
+            uri: "https://www.youtube.com/watch?v=9hE5-98ZeCg",
+            mime_type: "video/mp4",
+            resolution: "low",
+          },
         ],
         questions: {
-          shows_fire: {
-            type: "noul",
-            instructions: "Does the video show fire or flames?",
+          has_fire: {
+            type: "choice",
+            instructions: "Which clip shows fire or flames?",
+            criteria: {
+              clip_a: "Clip A only",
+              clip_b: "Clip B only",
+              both: "Both clips",
+              neither: "Neither clip",
+            },
           },
         },
       });
 
-      const answer = result.answers?.shows_fire;
-      if (answer?.type === "noul") console.log(answer.noul);
+      const answer = result.answers?.has_fire;
+      if (answer?.type === "choice") console.log(answer.choice, answer.confidence);
       ```
 
 === "REST"
@@ -1081,17 +1109,31 @@ audio_block = {"type": "audio", "uri": uploaded.uri, "mime_type": uploaded.mime_
         -d '{
           "model": "gemini-decision-1",
           "input": [
+            {"type": "text", "text": "Clip A:"},
             {
               "type": "video",
               "uri": "https://storage.googleapis.com/generativeai-downloads/videos/ForBiggerBlazes.mp4",
               "mime_type": "video/mp4",
               "resolution": "low"
+            },
+            {"type": "text", "text": "\nClip B:"},
+            {
+              "type": "video",
+              "uri": "https://www.youtube.com/watch?v=9hE5-98ZeCg",
+              "mime_type": "video/mp4",
+              "resolution": "low"
             }
           ],
           "questions": {
-            "shows_fire": {
-              "type": "noul",
-              "instructions": "Does the video show fire or flames?"
+            "has_fire": {
+              "type": "choice",
+              "instructions": "Which clip shows fire or flames?",
+              "criteria": {
+                "clip_a": "Clip A only",
+                "clip_b": "Clip B only",
+                "both": "Both clips",
+                "neither": "Neither clip"
+              }
             }
           }
         }'
@@ -1190,8 +1232,7 @@ API 會針對共用輸入獨立評估每個問題。問題之間彼此看不到�
 *   僅在 Gemini Developer API（v1beta）上搭配
     [Gemini Decision 1](/docs/models/gemini-decision-1/) 提供。
 *   問題指令僅接受文字。不支援在問題中放入媒體。
-*   Decisions API 不支援 YouTube URL 或直接的 Cloud Storage
-    （`gs://`）URI。請使用 [Files API](/docs/files/) URI、公開或已簽署的 HTTPS URL，或行內 base64 位元組傳入媒體。
+*   Decisions API 不支援直接的 Cloud Storage（`gs://`）URI。請使用 [Files API](/docs/files/) URI、公開 YouTube URL（適用於影片）、公開或已簽署的 HTTPS URL，或行內 base64 位元組傳入媒體。
 *   不支援將對話記錄、thought 與 tool-call 區塊作為輸入區塊。請將多輪上下文序列化為文字。
 *   Decisions API 不支援上下文快取、
     [Batch API](/docs/batch-api/)，以及 Flex 或 Priority 推論。跨要求重複的輸入會完整計算。

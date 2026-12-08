@@ -155,6 +155,11 @@
 
 
 
+      **stream_function_call_arguments**：`boolean`
+
+      當為 true 時，單一函式呼叫的引數會以多個 `arguments_delta` 片段串流輸出。與工具選擇模式無關。
+
+
     ??? note "**thinking_level**：`ThinkingLevel` 模型應產生的思考 token 層級。"
 
         可能的值：
@@ -3928,6 +3933,11 @@ Interaction 資源。
 
 
 
+      **stream_function_call_arguments**：`boolean`
+
+      當為 true 時，單一函式呼叫的引數會以多個 `arguments_delta` 片段串流輸出。與工具選擇模式無關。
+
+
     ??? note "**thinking_level**：`ThinkingLevel` 模型應產生的思考 token 層級。"
 
         可能的值：
@@ -5127,6 +5137,54 @@ Interaction 資源。
 
 
 
+    ??? note "**annotations**：`ImageAnnotation array` 此圖片的中繼資料與註釋。"
+
+
+          **可能的類型**： 
+
+
+        ??? note "**ImageMetadata**"
+
+
+              說明模型如何使用輸入圖片的中繼資料。
+
+              **type**：必填 `object`
+              值：`image_metadata`
+
+
+            ??? note "**reference_type**：`string enum` 模型使用此圖片的方式。"
+
+
+                  可能的值：
+
+                  - `base_image`：要編輯的圖片；遮罩會套用至此圖片。每一輪至多一張。若未標記任何圖片，模型會自行選取要編輯的圖片。
+                  - `mask`：套用於基礎圖片的遮罩。白色像素標示要編輯的區域。每次遮罩編輯恰好一張；必須與基礎圖片大小相同。
+
+
+        ??? note "**ImageUrlCitation**"
+
+
+              URL 引用註釋。
+
+              **type**：必填 `object`
+              值：`url_citation`
+
+              **url**：`string`
+
+              URL。
+
+              **title**：`string`
+
+              URL 的標題。
+
+              **image_url**：`string`
+
+              用於接地的來源圖片 URL。
+
+
+    ---
+
+
     ??? note "**mime_type**：`string enum` 圖片的 MIME 類型。"
 
         可能的值：
@@ -5335,6 +5393,10 @@ Interaction 資源。
             **title**：`string`
 
             URL 的標題。
+
+            **image_url**：`string`
+
+            用於接地的來源圖片 URL。
 
             **start_index**：`integer`
 
@@ -7845,6 +7907,8 @@ Interaction 資源。
 
       **index**：必填 `integer`
 
+      此 delta 適用的步驟索引（從 0 開始）。
+
 
     ---
 
@@ -8156,6 +8220,58 @@ Interaction 資源。
               用於後端驗證的簽章雜湊。
 
 
+        ??? note "**ImageAnnotationDelta**"
+
+
+              **type**：必填 `object`
+              值：`image_annotation_delta`
+
+
+            ??? note "**annotations**：`ImageAnnotation array` 模型產生圖片內容的引用資訊。"
+
+
+                  **可能的類型**： 
+
+
+                ??? note "**ImageMetadata**"
+
+
+                      說明模型如何使用輸入圖片的中繼資料。
+
+                      **type**：必填 `object`
+                      值：`image_metadata`
+
+
+                    ??? note "**reference_type**：`string enum` 模型使用此圖片的方式。"
+
+
+                          可能的值：
+
+                          - `base_image`：要編輯的圖片；遮罩會套用至此圖片。每一輪至多一張。若未標記任何圖片，模型會自行選取要編輯的圖片。
+                          - `mask`：套用於基礎圖片的遮罩。白色像素標示要編輯的區域。每次遮罩編輯恰好一張；必須與基礎圖片大小相同。
+
+
+                ??? note "**ImageUrlCitation**"
+
+
+                      URL 引用註釋。
+
+                      **type**：必填 `object`
+                      值：`url_citation`
+
+                      **url**：`string`
+
+                      URL。
+
+                      **title**：`string`
+
+                      URL 的標題。
+
+                      **image_url**：`string`
+
+                      用於接地的來源圖片 URL。
+
+
         ??? note "**ImageDelta**"
 
 
@@ -8412,6 +8528,10 @@ Interaction 資源。
                       **title**：`string`
 
                       URL 的標題。
+
+                      **image_url**：`string`
+
+                      用於接地的來源圖片 URL。
 
                       **start_index**：`integer`
 
@@ -8799,6 +8919,8 @@ Interaction 資源。
 
       **index**：必填 `integer`
 
+      步驟索引（從 0 開始）。
+
 
     ---
 
@@ -8845,6 +8967,8 @@ Interaction 資源。
 
 
       **index**：必填 `integer`
+
+      已停止步驟的索引（從 0 開始）。
 
 
     ---
@@ -9269,6 +9393,7 @@ Interaction 資源。
         可能的值：
 
         - `image/jpeg`：JPEG 圖片格式。
+        - `image/png`：PNG 圖片格式。
 
 
 
@@ -9331,6 +9456,20 @@ Interaction 資源。
         - `1K`：1K 圖片大小。
         - `2K`：2K 圖片大小。
         - `4K`：4K 圖片大小。
+        - `8K`：8K 圖片大小。
+
+
+    ---
+
+
+    ??? note "**background**：`string enum` 圖片輸出的背景透明度模式。"
+
+
+        可能的值：
+
+        - `auto`：模型會根據提示詞自動決定背景為透明或不透明。支援輸出 MIME 類型為 `image/png`、`image/jpeg` 或未設定時（未設定時，透明圖片以 `image/png` 傳回，不透明圖片以 `image/jpeg` 傳回）。
+        - `transparent`：產生具有透明背景的圖片。支援輸出 MIME 類型為 `image/png` 或未設定時（未設定時傳回 `image/png`）；輸出 MIME 類型為 `image/jpeg` 時會以 `INVALID_ARGUMENT` 失敗。
+        - `opaque`：產生具有不透明背景的圖片。
 
 
 
@@ -11971,6 +12110,57 @@ Interaction 資源。
 
   
 
+??? note "**annotations**：`ImageAnnotation array` 此圖片的中繼資料與註釋。"
+
+
+      **可能的類型**： 
+
+
+    ??? note "**ImageMetadata**"
+
+
+          說明模型如何使用輸入圖片的中繼資料。
+
+          **type**：必填 `object`
+          值：`image_metadata`
+
+
+        ??? note "**reference_type**：`string enum` 模型使用此圖片的方式。"
+
+
+              可能的值：
+
+              - `base_image`：要編輯的圖片；遮罩會套用至此圖片。每一輪至多一張。若未標記任何圖片，模型會自行選取要編輯的圖片。
+              - `mask`：套用於基礎圖片的遮罩。白色像素標示要編輯的區域。每次遮罩編輯恰好一張；必須與基礎圖片大小相同。
+
+
+    ??? note "**ImageUrlCitation**"
+
+
+          URL 引用註釋。
+
+          **type**：必填 `object`
+          值：`url_citation`
+
+          **url**：`string`
+
+          URL。
+
+          **title**：`string`
+
+          URL 的標題。
+
+          **image_url**：`string`
+
+          用於接地的來源圖片 URL。
+
+
+  
+---
+
+
+  
+
 ??? note "**mime_type**：`string enum` 圖片的 MIME 類型。"
 
     可能的值：
@@ -12182,6 +12372,10 @@ Interaction 資源。
         **title**：`string`
 
         URL 的標題。
+
+        **image_url**：`string`
+
+        用於接地的來源圖片 URL。
 
         **start_index**：`integer`
 

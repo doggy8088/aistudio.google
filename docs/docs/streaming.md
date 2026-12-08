@@ -1543,7 +1543,7 @@ Interactions API 支援 Deep Research 等代理。代理會使用 `background=Tr
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-3.1-flash-image-preview"),
+                  Model: interactions.Model("gemini-nano-banana-3"),
                   Input: interactions.NewInteractionsInput("Generate a watercolor illustration of a lighthouse at sunset and describe the scene."),
                   ResponseFormat: genai.Ptr(interactions.NewCreateModelInteractionResponseFormat([]interactions.ResponseFormat{
                       interactions.NewResponseFormat(interactions.TextResponseFormat{}),
@@ -1644,7 +1644,7 @@ data: [DONE]
 
 Interactions API 支援同時串流多種輸出模態。只要同時要求 `text` 與 `image`，並將兩者放入 `response_format` 中，你就能在同一個串流中接收交錯的文字與生成的圖片。
 
-以下範例使用 `gemini-3.1-flash-image`（Nano Banana 2）搜尋資訊，並生成一篇穿插插圖的故事。
+以下範例使用 `gemini-nano-banana-3`（Nano Banana 3）搜尋資訊，並生成一篇穿插插圖的故事。
 
 
 === "Python"
@@ -1655,7 +1655,7 @@ Interactions API 支援同時串流多種輸出模態。只要同時要求 `text
       client = genai.Client()
 
       stream = client.interactions.create(
-          model="gemini-3.1-flash-image",
+          model="gemini-nano-banana-3",
           tools=[{"type": "google_search", "search_types": ["web_search", "image_search"]}],
           input="Search for the history of the Colosseum and write a short illustrated story about a gladiator named Marcus. Interleave text and generated images.",
           response_format=[
@@ -1681,7 +1681,7 @@ Interactions API 支援同時串流多種輸出模態。只要同時要求 `text
       const client = new GoogleGenAI({});
 
       const stream = await client.interactions.create({
-          model: "gemini-3.1-flash-image",
+          model: "gemini-nano-banana-3",
           tools: [{ type: "google_search", search_types: ["web_search", "image_search"] }],
           input: "Search for the history of the Colosseum and write a short illustrated story about a gladiator named Marcus. Interleave text and generated images.",
           response_format: [
@@ -1730,7 +1730,7 @@ Interactions API 支援同時串流多種輸出模態。只要同時要求 `text
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-3.1-flash-image"))
+              .model(Model.of("gemini-nano-banana-3"))
               .tools(
                   Arrays.asList(
                       GoogleSearch.builder()
@@ -1864,7 +1864,7 @@ Interactions API 支援同時串流多種輸出模態。只要同時要求 `text
         -H "Content-Type: application/json" \
         --no-buffer \
         -d '{
-          "model": "gemini-3.1-flash-image",
+          "model": "gemini-nano-banana-3",
           "input": "Search for the history of the Colosseum and write a short illustrated story about a gladiator named Marcus. Interleave text and generated images.",
           "stream": true,
           "tools": [
@@ -1884,7 +1884,7 @@ Interactions API 支援同時串流多種輸出模態。只要同時要求 `text
 
 ```none
 event: interaction.created
-data: {"interaction":{"id":"v1_...","status":"in_progress","object":"interaction","model":"gemini-3.1-flash-image"},"event_type":"interaction.created"}
+data: {"interaction":{"id":"v1_...","status":"in_progress","object":"interaction","model":"gemini-nano-banana-3"},"event_type":"interaction.created"}
 
 event: interaction.status_update
 data: {"interaction_id":"v1_...","status":"in_progress","event_type":"interaction.status_update"}

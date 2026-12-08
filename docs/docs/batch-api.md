@@ -1642,7 +1642,7 @@ Created batch job from file: batches/123456789
       ]
 
       inline_batch_job = client.batches.create(
-          model="gemini-3-pro-image-preview",
+          model="gemini-nano-banana-3",
           src=inline_requests,
           config={
               'display_name': "inlined-image-requests-job-1",
@@ -1710,7 +1710,7 @@ Created batch job from file: batches/123456789
           ]
 
           const inlineBatchJob = await ai.batches.create({
-              model: 'gemini-3-pro-image-preview',
+              model: 'gemini-nano-banana-3',
               src: inlinedRequests,
               config: {
                   displayName: 'inlined-image-requests-job-1',
@@ -1820,7 +1820,7 @@ Created batch job from file: batches/123456789
 
       BatchJob inlineBatchJob =
           client.batches.create(
-              "gemini-3-pro-image-preview",
+              "gemini-nano-banana-3",
               BatchJobSource.builder().inlinedRequests(inlineRequests).build(),
               CreateBatchJobConfig.builder().displayName("inlined-image-requests-job-1").build());
 
@@ -1902,7 +1902,7 @@ Created batch job from file: batches/123456789
               }
           }
       }'
-      curl https://generativelanguage.googleapis.com/v1beta/models/gemini-3-pro-image-preview:batchGenerateContent \
+      curl https://generativelanguage.googleapis.com/v1beta/models/gemini-nano-banana-3:batchGenerateContent \
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -X POST \
         -H "Content-Type:application/json" \
@@ -1962,7 +1962,7 @@ Created batch job from file: batches/123456789
 
       # 2. Create batch job
       file_batch_job = client.batches.create(
-          model="gemini-3-pro-image-preview",
+          model="gemini-nano-banana-3",
           src=uploaded_file.name,
           config={
               'display_name': "file-image-upload-job-1",
@@ -2048,7 +2048,7 @@ Created batch job from file: batches/123456789
 
           // 2. Create batch job
           const fileBatchJob = await ai.batches.create({
-              model: 'gemini-3-pro-image-preview',
+              model: 'gemini-nano-banana-3',
               src: uploadedFile.name || '',
               config: {
                   displayName: 'file-image-upload-job-1',
@@ -2153,7 +2153,7 @@ Created batch job from file: batches/123456789
       // 2. Create batch job
       BatchJob fileBatchJob =
           client.batches.create(
-              "gemini-3-pro-image-preview",
+              "gemini-nano-banana-3",
               BatchJobSource.builder().fileName(uploadedFile.name().get()).build(),
               CreateBatchJobConfig.builder().displayName("file-image-upload-job-1").build());
       System.out.println("Created batch job: " + fileBatchJob.name().orElse(""));
@@ -2212,7 +2212,7 @@ Created batch job from file: batches/123456789
               "input_config": { "file_name": "%s" }
           }
       }' "$BATCH_INPUT_FILE"
-      curl https://generativelanguage.googleapis.com/v1beta/models/gemini-3-pro-image-preview:batchGenerateContent \
+      curl https://generativelanguage.googleapis.com/v1beta/models/gemini-nano-banana-3:batchGenerateContent \
         -X POST \
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H "Content-Type:application/json" \

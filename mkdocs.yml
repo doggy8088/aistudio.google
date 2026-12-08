@@ -78,6 +78,7 @@ nav:
           - docs/models/gemini-4-hydrogen.md
           - docs/models/gemini-4-carbon.md
           - docs/models/gemini-4-argon.md
+          - docs/models/gemini-nano-banana-3.md
           - docs/models/gemini-nano-banana-2.1.md
           - docs/models/gemini-3.1-flash-image.md
           - docs/models/gemini-3.1-pro-preview.md
@@ -465,6 +466,7 @@ nav:
   - learn/text-to-speech.md
   - learn/unlock-pdf-insights-gemini.md
   - learn/use-google-ai-plan-credits-in-ai-studio.md
+  - learn/visual-perception-with-nano-banana-3.md
   - learn/what-is-the-gemini-api-cli.md
   - learn/what-is-vibe-coding.md
   - learn/xr-blocks-in-ai-studio.md

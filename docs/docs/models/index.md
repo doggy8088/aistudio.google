@@ -169,6 +169,13 @@
 
   
 
+**[Nano Banana 3](/docs/models/gemini-nano-banana-3/)**
+
+具備原生 alpha 透明度、圖層分解與物件分割的圖片生成與編輯模型，支援 1K、2K、4K 與 8K 解析度。
+
+
+  
+
 **[Nano Banana 2.1](/docs/models/gemini-nano-banana-2.1/)**
 
 高效率的圖片生成與編輯模型，視覺品質、排版與多回合一致性皆有所提升。
@@ -257,6 +264,7 @@
 | [Gemini 3.6 Flash](/docs/models/gemini-3.6-flash/) | `gemini-3.6-flash` |
 | [Gemini 3.5 Flash-Lite](/docs/models/gemini-3.5-flash-lite/) | `gemini-3.5-flash-lite` |
 | [Gemini 3.1 Flash-Lite](/docs/models/gemini-3.1-flash-lite/) | `gemini-3.1-flash-lite` |
+| [Nano Banana 3](/docs/models/gemini-nano-banana-3/) | `gemini-nano-banana-3` |
 | [Nano Banana 2.1](/docs/models/gemini-nano-banana-2.1/) | `gemini-nano-banana-2.1` |
 | [Nano Banana 2](/docs/models/gemini-3.1-flash-image/) | `gemini-3.1-flash-image` |
 | [Nano Banana 2 Lite](/docs/models/gemini-3.1-flash-lite-image/) | `gemini-3.1-flash-lite-image` |
@@ -339,6 +347,7 @@
 
 | 模型 | 說明 | 端點 |
 | --- | --- | --- |
+| [Nano Banana 3](/docs/models/gemini-nano-banana-3/) | 具備原生 alpha 透明度、圖層分解與物件分割的圖片生成與編輯模型，支援 1K、2K、4K 與 8K 解析度。 | `gemini-nano-banana-3` |
 | [Nano Banana 2.1](/docs/models/gemini-nano-banana-2.1/) | 高效率的圖片生成與編輯模型，視覺品質、排版與多回合一致性皆有所提升。 | `gemini-nano-banana-2.1` |
 | [Nano Banana 2](/docs/models/gemini-3.1-flash-image/) | 高效率的正式環境規模視覺創作，結合 Gemini 3 系列的智慧與極快的生成速度。 | `gemini-3.1-flash-image` |
 | [Nano Banana 2 Lite](/docs/models/gemini-3.1-flash-lite-image/) | 我們速度最快、價格最低的 Gemini 圖片模型，專為速度與規模而設計，適合以速度與成本為主要營運考量的情境。不針對多個參考輸入或多回合連續編輯最佳化。 | `gemini-3.1-flash-lite-image` |

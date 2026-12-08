@@ -1144,7 +1144,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-3.1-flash-image",
+          model="gemini-nano-banana-3",
           input="Generate an image of a futuristic city skyline at sunset",
       )
 
@@ -1161,7 +1161,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
       const ai = new GoogleGenAI({});
 
       const interaction = await ai.interactions.create({
-        model: "gemini-3.1-flash-image",
+        model: "gemini-nano-banana-3",
         input: "Generate an image of a futuristic city skyline at sunset",
       });
 
@@ -1190,7 +1190,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-3.1-flash-image"))
+              .model(Model.of("gemini-nano-banana-3"))
               .input(InteractionsInput.of("Generate an image of a futuristic city skyline at sunset"))
               .build();
 
@@ -1231,7 +1231,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-3.1-flash-image"),
+                  Model: interactions.Model("gemini-nano-banana-3"),
                   Input: genai.Ptr(interactions.NewInteractionsInput("Generate an image of a futuristic city skyline at sunset")),
               }),
           })
@@ -1259,7 +1259,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
         -H 'Content-Type: application/json' \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-          "model": "gemini-3.1-flash-image",
+          "model": "gemini-nano-banana-3",
           "input": [
             {"type": "text", "text": "Generate an image of a futuristic city skyline at sunset"}
           ]
@@ -1285,7 +1285,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
           }
         ],
         "object": "interaction",
-        "model": "gemini-3.1-flash-image",
+        "model": "gemini-nano-banana-3",
       }
       ```
 
@@ -1293,7 +1293,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
 
       ```bash
       gemini-api image "Generate an image of a futuristic city skyline at sunset" \
-        -m gemini-3.1-flash-image \
+        -m gemini-nano-banana-3 \
         --out generated_image.png
       ```
 

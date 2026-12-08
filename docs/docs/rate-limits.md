@@ -67,6 +67,20 @@
 
 所列速率限制不保證實際容量，實際容量可能有所差異。
 
+### Gemini Nano Banana 3 速率限制 {#gemini-nano-banana-3}
+
+以下標準互動式速率限制適用於
+[`gemini-nano-banana-3`](/docs/models/gemini-nano-banana-3/)：
+
+
+| 使用層級 | 每分鐘要求數（RPM） | 每分鐘 token 數（TPM） | 每日要求數（RPD） |
+| --- | --- | --- | --- |
+| Free | Not supported | Not supported | Not supported |
+| Tier 1 | 100 | 500,000 | 1,000 |
+| Tier 2 | 1,000 | 1,000,000 | 15,000 |
+| Tier 3 | 5,000 | 10,000,000 | Unlimited |
+
+
 ### Gemini 4 Live 速率限制 {#gemini-4-live}
 
 以下標準互動式速率限制適用於 [Gemini Live API](/docs/live-api/) 上的
@@ -177,6 +191,7 @@ Gemini Decision 1 不支援 [Batch API](/docs/batch-api/)。
     | Gemini 2.0 Flash | 10,000,000 |
     | Gemini 2.0 Flash Image | 3,000,000 |
     | Gemini 2.0 Flash Lite | 10,000,000 |
+    | Gemini Nano Banana 3 🍌 | 2,000,000 |
     | Gemini 3.1 Flash Image Preview 🍌 | 1,000,000 |
     | Gemini 3.1 Flash Lite Image 🍌 | 2,000,000 |
     | Gemini 3 Pro Image Preview 🍌 | 2,000,000 |
@@ -205,6 +220,7 @@ Gemini Decision 1 不支援 [Batch API](/docs/batch-api/)。
     | Gemini 2.0 Flash | 1,000,000,000 |
     | Gemini 2.0 Flash Image | 400,000,000 |
     | Gemini 2.0 Flash Lite | 1,000,000,000 |
+    | Gemini Nano Banana 3 🍌 | 400,000,000 |
     | Gemini 3.1 Flash Image Preview 🍌 | 250,000,000 |
     | Gemini 3.1 Flash Lite Image 🍌 | 270,000,000 |
     | Gemini 3 Pro Image Preview 🍌 | 270,000,000 |
@@ -233,6 +249,7 @@ Gemini Decision 1 不支援 [Batch API](/docs/batch-api/)。
     | Gemini 2.0 Flash | 5,000,000,000 |
     | Gemini 2.0 Flash Image | 1,000,000,000 |
     | Gemini 2.0 Flash Lite | 5,000,000,000 |
+    | Gemini Nano Banana 3 🍌 | 1,000,000,000 |
     | Gemini 3.1 Flash Image Preview 🍌 | 750,000,000 |
     | Gemini 3.1 Flash Lite Image 🍌 | 1,000,000,000 |
     | Gemini 3 Pro Image Preview 🍌 | 1,000,000,000 |

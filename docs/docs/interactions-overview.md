@@ -376,6 +376,7 @@ Interaction 物件會依照[條款](/docs/terms/)處理。
 | Gemini 3.1 Flash-Lite | Model | `gemini-3.1-flash-lite` |
 | Gemini 3 Flash Preview | Model | `gemini-3-flash-preview` |
 | Gemini 2.5 Flash-lite | Model | `gemini-2.5-flash-lite` |
+| Gemini Nano Banana 3 | Model | `gemini-nano-banana-3` |
 | Gemini 3 Pro Image | Model | `gemini-3-pro-image` |
 | Gemini 3.1 Flash Image | Model | `gemini-3.1-flash-image` |
 | Gemini 3.1 Flash TTS Preview | Model | `gemini-3.1-flash-tts-preview` |
@@ -402,7 +403,7 @@ Interaction 物件會依照[條款](/docs/terms/)處理。
 ## 限制 {#limitations}
 
 *   **遠端 MCP**：Gemini 3 尚不支援遠端 MCP，此功能即將推出。
-*   **多輪模型相容性**：在一段對話中混用不同模型時（不論有狀態或無狀態），後續模型必須能將先前模型的輸出模態作為輸入。例如，如果你使用 `gemini-3.1-flash-image` 產生圖片，就無法用不接受圖片輸入的模型（例如純文字模型，或 Lyria 這類音樂生成模型）延續該段對話。
+*   **多輪模型相容性**：在一段對話中混用不同模型時（不論有狀態或無狀態），後續模型必須能將先前模型的輸出模態作為輸入。例如，如果你使用 `gemini-nano-banana-3` 產生圖片，就無法用不接受圖片輸入的模型（例如純文字模型，或 Lyria 這類音樂生成模型）延續該段對話。
 
 下列功能已由 [`generateContent`](/docs/text-generation/?generate-content=true) API 支援，但在 Interactions API 中**尚未提供**：
 

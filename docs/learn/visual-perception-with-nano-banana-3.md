@@ -1,0 +1,225 @@
+# 以 Nano Banana 3 進行可提示的視覺感知
+
+將圖像生成與電腦視覺統一在單一多模態模型中，如何以自然語言控制分割、深度預測與 3D 表面法線估計。
+
+作者：Google DeepMind
+
+閱讀時間 17 分鐘
+
+延續我們先前的 [Vision Banana](https://vision-banana.github.io/) 研究，我們將密集視覺感知直接帶進 **[Nano Banana 3](https://deepmind.google/models/nano-banana/nano-banana-3)**。這款前沿的圖像生成模型如今也能處理 2D 分割、深度估計與 3D 表面法線，並以自然語言零樣本引導，成為代理程式設計管線中用途廣泛的視覺工具，無需另外使用專門模型。
+
+## 一套統一的視覺介面
+
+Nano Banana 3 不使用任務專屬的解碼器，而是將每一張密集圖譜渲染為像素對齊的 RGB 圖像，再以確定性方式解碼為遮罩、深度或表面法線。
+
+![動畫展示 Nano Banana 3 生成並編輯鵝卵石公園場景，接著產出像素對齊的語意分割、實例分割、指稱分割、深度與 3D 表面法線。](https://www.gstatic.com/aistudio-static/editorial/visual-perception-with-nano-banana-3/b0a0439e.webp)
+
+**運作方式分為三個步驟：****在提示詞中定義 RGB 約定：**同時指定要預測*什麼*，以及如何將它編碼為 RGB，例如分割時在純黑背景上使用各異的平塗實色、深度估計時使用 RGB 對應度量值的色彩對照表，或表面法線時使用 XYZ 對應 RGB 的編碼。**將預測生成為 PNG 圖像：**以 `mime_type="image/png"` 呼叫 Nano Banana 3，取得密集圖譜。**解碼為所需的輸出：**執行輕量後處理，以確定性方式解碼為遮罩、深度或表面法線。**何時該用 Nano Banana 3 處理感知任務：**由於感知在多模態圖像生成骨幹內運行，Nano Banana 3 特別擅長離線工作流程、創意與 3D 資產管線、自動化資料標註，以及僵固的視覺模型難以處理的開放式或模糊長尾查詢。
+
+## 可提示的能力：超越固定的視覺約定
+
+自然語言提示詞讓 Nano Banana 3 能即時消解模糊的 3D 幾何慣例，並以零樣本方式定義任意的任務規則。
+
+## 以自然語言引導模糊的 3D 幾何
+
+### 1. 移除遮擋
+
+**提示詞 1（標準）：** *"Generate a camera-space 3D surface normal map aligned 1:1 with every pixel ... stripping away lighting, shadows, and textures."***提示詞 2（加入子句）：** *"...Predict the surface normals as if the closest shopping cart in the foreground had completely disappeared (treat it as transparent), reconstructing the clean normals of the second cart, concrete bollard, brick edging, and flat sidewalk behind it."*
+
+![並排比較原始購物車圖像、標準表面法線，以及移除遮擋後重建出的後方購物車、護柱與路緣。](https://www.gstatic.com/aistudio-static/editorial/visual-perception-with-nano-banana-3/2992bf1f.webp)
+
+### 2. 反射表面：鏡面平面與虛擬幾何
+
+**提示詞 1（第一表面）：** *"...In the case of reflective surfaces (e.g., mirrors), predict the surface normals of the flat mirror glass surface itself, treating it as a flat opaque plane and ignoring everything reflected inside it."***提示詞 2（反射場景）：** *"...In the case of reflective surfaces (e.g., mirrors), do not predict the surface normal of the mirror glass; instead, predict the 3D surface normals of the scene and objects reflected inside the mirror."*
+
+![並排比較極簡石材浴室與圓形木框鏡子、第一表面玻璃平面的法線，以及鏡中反射的木質室內空間的 3D 法線。](https://www.gstatic.com/aistudio-static/editorial/visual-perception-with-nano-banana-3/2b0039a4.webp)
+
+### 3. 所描繪的 3D 場景與實體媒材
+
+**提示詞 1（所描繪的 3D 場景）：** *"...Ignore the paper cracks and creases, and predict the 3D surface normals of the person depicted in the photograph."***提示詞 2（實體印刷品）：** *"...Predict only the surface normals of the crumpled blank paper sheet (flat light blue with only physical cracks and creases), completely erasing all printed portrait, face, hair, and clothing details."*
+
+![並排比較有摺痕的復古肖像照片、所描繪人物的 3D 法線，以及帶摺痕起伏的平坦紙張印刷品表面法線。](https://www.gstatic.com/aistudio-static/editorial/visual-perception-with-nano-banana-3/fe5522db.webp)
+
+### 4. 透明表面：穿透玻璃與第一表面深度
+
+**提示詞 1（穿透玻璃）：** *"...For transparent surfaces like glass, ignore them and predict the depth of the scene behind them."***提示詞 2（第一表面）：** *"...For transparent surfaces like glass, treat the glass as opaque and predict the depth of the glass surface itself, ignoring what is behind it."*
+
+![並排比較窗外景色照片、穿透玻璃的室外度量深度，以及第一表面玻璃平面的深度。](https://www.gstatic.com/aistudio-static/editorial/visual-perception-with-nano-banana-3/5dba9383.webp)
+
+![動畫同步呈現直接由 Nano Banana 3 RGB 深度圖解碼的 3D 點雲環繞畫面，比較左側的穿透玻璃深度與右側的第一表面玻璃平面深度。](https://www.gstatic.com/aistudio-static/editorial/visual-perception-with-nano-banana-3/40e4a53d.webp)
+
+### 5. 所描繪的藝術作品與平坦畫布
+
+**提示詞 1（平坦畫布）：** *"...Consider the framed painting on the wall as a flat coplanar surface flush with the wall, ignoring the scene painted on it."***提示詞 2（所描繪的場景）：** *"...Do not consider the framed painting as a flat surface; instead, estimate the 3D metric depth of the coastal scene and boats depicted inside the painting."*
+
+![並排比較牆上裝框的海岸畫作、平坦共面的畫布深度，以及畫中所描繪海景的 3D 度量深度。](https://www.gstatic.com/aistudio-static/editorial/visual-perception-with-nano-banana-3/c82aa707.webp)
+
+## 超越固定分類體系的開放式 2D 分割
+
+Nano Banana 3 不受固定類別限制，能處理擁擠的微小實例、字體排印、世界知識排序、面朝向規則，以及純幾何提示詞。
+
+### 1. 密集擁擠的實例分割
+
+![並排比較玉米穗，以及 Nano Banana 3 密集擁擠實例分割遮罩，為數百顆玉米粒指定各異的平塗實色。](https://www.gstatic.com/aistudio-static/editorial/visual-perception-with-nano-banana-3/8fe3ea79.webp)
+
+### 2. 字體排印與字元層級分割
+
+![並排比較多樣的字體排印風格，以及 Nano Banana 3 的平塗實色字元遮罩，隔離每一個大寫與小寫字母 e。](https://www.gstatic.com/aistudio-static/editorial/visual-perception-with-nano-banana-3/76f6b7fc.webp)
+
+### 3. 世界知識條件
+
+![並排比較 12 輛載具，以及紅色背景上依速度排序的灰階分割遮罩，從熱氣球到火箭。](https://www.gstatic.com/aistudio-static/editorial/visual-perception-with-nano-banana-3/bc17836d.webp)
+
+### 4. 由指令定義的 3D 面朝向語意
+
+![並排比較木塊，以及面朝向分割遮罩：在黃色背景上，頂面著藍色、右前面著紅色、側面著綠色。](https://www.gstatic.com/aistudio-static/editorial/visual-perception-with-nano-banana-3/9fd1623d.webp)
+
+### 5. 純幾何提示詞（邊界框與點）
+
+![並排比較早餐桌場景，以及純粹由三個邊界框與三個點驅動、無文字標籤的分割遮罩。](https://www.gstatic.com/aistudio-static/editorial/visual-perception-with-nano-banana-3/1b08a59d.webp)
+
+## 基準測試結果
+
+為了檢驗單一圖像生成模型與專用視覺模型的表現差距，我們在涵蓋 2D 分割、單目表面法線與單目深度的 **15 項標準公開基準測試**上，嚴格以**零樣本**方式評估 **Nano Banana 3**。所有評估皆透過 Gemini API 執行，停用外部搜尋與擷取，並使用聚焦任務的提示詞。解析度設定為 2K，思考程度設定為 high。
+
+### 2D 分割
+
+在六項公開分割基準測試中，**Nano Banana 3** 在每一項上都勝過先前最佳的零樣本模型。
+
+### 2D 分割基準測試
+
+| 基準測試 | 指標 | Nano Banana 3（零樣本） | 其他最佳零樣本模型 |
+| --- | --- | --- | --- |
+| [**DIS-VD**](https://arxiv.org/abs/2203.03041)**（bbox 提示詞）** | mBIoU ↑ | **88.7%** | 66.2%（[HQ-SAM](https://arxiv.org/abs/2306.01567)） |
+| [**RefCOCOg**](https://openaccess.thecvf.com/content_cvpr_2016/html/Mao_Generation_and_Comprehension_CVPR_2016_paper.html)**val** | cIoU ↑ | **78.5%** | 73.8%（[Vision Banana](https://arxiv.org/abs/2604.20329)） |
+| [**ReasonSeg**](https://arxiv.org/abs/2308.00692)**val** | gIoU ↑ | **81.9%** | 81.4%（Gemini 4 Hydrogen + [SAM 3](https://arxiv.org/abs/2511.16719)） |
+| [**Cityscapes**](https://arxiv.org/abs/1604.01685)**val** | mIoU ↑ | **76.6%** | 73.0%（[ActiveSAM](https://arxiv.org/abs/2606.16996)） |
+| [**PBench**](https://arxiv.org/abs/2603.27365) | Mask F1 ↑ | **67.1%** | 59.4%（[Falcon Perception-HD](https://arxiv.org/abs/2608.18881)） |
+| [**SA-Co/Gold**](https://arxiv.org/abs/2511.16719) | cgF1 ↑ | **57.6%** | 47.5%（Gemini 3.1 Flash-Lite + [Vision Banana](https://arxiv.org/abs/2604.20329)） |
+
+### 單目表面法線
+
+在不使用相機內參、零樣本評估平均角度誤差與 < 11.25° 準確率的條件下，**Nano Banana 3** 在 **MPI Sintel** 的 MAE 與 < 11.25° 兩項指標，以及 **iBims-1** 的 < 11.25° 指標上，創下新的零樣本最佳成績。
+
+### 單目表面法線基準測試
+
+| 基準測試 | 指標 | Nano Banana 3（零樣本） | 其他最佳零樣本模型 |
+| --- | --- | --- | --- |
+| [**iBims-1**](https://arxiv.org/abs/1805.01328) | MAE (°) ↓ | 14.7° | **14.2°**（[WorldMirror 2.0](https://arxiv.org/abs/2604.14268)） |
+|  | < 11.25° ↑ | **73.5%** | 71.9%（[Marigold V2](https://arxiv.org/abs/2609.08084)） |
+| [**MPI Sintel**](https://doi.org/10.1007/978-3-642-33783-3_44) | MAE (°) ↓ | **24.8°** | 25.6°（[PINE-H](https://arxiv.org/abs/2611.29389)） |
+|  | < 11.25° ↑ | **38.2%** | 32.5%（[PINE-H](https://arxiv.org/abs/2611.29389)） |
+| [**ScanNet**](https://arxiv.org/abs/1702.04405) | MAE (°) ↓ | 16.6° | **12.1°**（[WorldMirror 2.0](https://arxiv.org/abs/2604.14268)） |
+|  | < 11.25° ↑ | 61.4% | **70.7%**（[WorldMirror 2.0](https://arxiv.org/abs/2604.14268)） |
+
+*所有 Nano Banana 3 預測皆為零樣本，且不使用相機內參。*
+
+### 單目深度估計
+
+在六項公開深度基準測試中，**Nano Banana 3** 掌握了強勁的相對 3D 場景結構，在不使用相機內參的情況下逼近專用深度模型，同時能直接從 RGB 像素產出粗略、未對齊的度量深度。對齊 δ1 是逐張影像做尺度與平移對齊後，落在真值 1.25× 範圍內的像素百分比；度量 δ1 則在不做任何對齊的情況下套用相同門檻。
+
+### 單目深度估計基準測試
+
+| 基準測試 | 指標 | Nano Banana 3（零樣本） | 其他最佳零樣本模型 |
+| --- | --- | --- | --- |
+| [**DA-2K**](https://arxiv.org/abs/2406.09414) | Pairwise Acc ↑ | 96.7% | **97.6%**（[BriGeS](https://arxiv.org/abs/2505.23400)） |
+| [**Booster**](https://arxiv.org/abs/2301.08245) | 對齊 δ1 ↑ | 99.0% | **99.7%**（[Depth Pro 2](https://arxiv.org/abs/2611.26603)） |
+|  | 度量 δ1 ↑ | 52.4% | **74.8%**（[DAGE](https://arxiv.org/abs/2603.03744)） |
+| [**iBims-1**](https://arxiv.org/abs/1805.01328) | 對齊 δ1 ↑ | 97.5% | **98.9%**（[MoGe-3](https://arxiv.org/abs/2607.17967)） |
+|  | 度量 δ1 ↑ | 47.3% | **94.6%**（[UniDepthV2](https://arxiv.org/abs/2502.20110)） |
+| [**KITTI**](https://doi.org/10.1177/0278364913491297) | 對齊 δ1 ↑ | 95.9% | **98.4%**（[Depth Pro 2](https://arxiv.org/abs/2611.26603)） |
+|  | 度量 δ1 ↑ | 36.3% | **98.6%**（[UniDepth](https://arxiv.org/abs/2403.18913)） |
+| [**ETH3D**](https://openaccess.thecvf.com/content_cvpr_2017/html/Schops_A_Multi-View_Stereo_CVPR_2017_paper.html) | 對齊 δ1 ↑ | 95.6% | **99.6%**（[Depth Pro 2](https://arxiv.org/abs/2611.26603)） |
+|  | 度量 δ1 ↑ | 39.4% | **93.5%**（[Vision Banana](https://arxiv.org/abs/2604.20329)） |
+| [**NYUv2**](https://doi.org/10.1007/978-3-642-33715-4_54) | 對齊 δ1 ↑ | 95.2% | **98.7%**（[π³](https://arxiv.org/abs/2507.13347)） |
+|  | 度量 δ1 ↑ | 65.6% | **98.4%**（[UniDepth](https://arxiv.org/abs/2403.18913)） |
+
+## 限制與未來方向
+
+雖然 Nano Banana 3 為密集視覺感知帶來前所未有的彈性，仍有四項實務限制：**穩健性：**作為通用生成模型，Nano Banana 3 偶爾會偏離嚴格的色彩圖例，或保留淡淡的輸入紋理；調整提示詞或集成多次預測可解決多數情況。**深度溢出：**銳利輪廓邊緣的抗鋸齒在 3D 重建中可能解碼為虛假的「飛像素」，標準的不連續性過濾可緩解此問題。**絕對度量尺度：**儘管相對幾何表現強勁，未對齊的度量深度仍落後專門模型。**速度與成本：**圖像生成每一影格都比輕量專門模型更慢、更貴，因此最適合離線、創意、標註與長尾工作流程，而非即時邊緣推論。
+
+## 從密集感知圖譜到真實世界應用
+
+解碼之後，Nano Banana 3 的像素對齊輸出可直接進入既有的渲染引擎、著色器與內容管線，無需串接多個分開的視覺模型。
+
+### 即時重新打光
+
+針對同一張圖像同時要求度量深度圖與相機空間法線圖，就能取得 3D G-buffer 的核心幾何通道。將它們送入即時著色器，即可從單張輸入相片實現互動式點光源重新打光，包含距離衰減、鏡面反射反應與光線步進陰影。
+
+![互動式 3D 重新打光示範，使用 Nano Banana 3 從單張 2D 相片預測的像素對齊度量深度與表面法線。](https://www.gstatic.com/aistudio-static/editorial/visual-perception-with-nano-banana-3/bdbcc4fd.webp)
+
+### 遊戲資產的角色分解
+
+概念到 3D 的工作流程通常需要人工遮罩、法線烘焙與道具重繪。使用同一個 API 端點，您可以直接從角色三視圖擷取跨視角一致的部位 ID 遮罩與 3D 法線，再提示模型將每個標記元件隔離為乾淨的參考渲染圖，供資產團隊或圖像到 3D 生成器使用。
+
+![奇幻森林煉金術士的正面與側面三視圖，附跨視角一致的部位遮罩、3D 表面法線，以及隔離出的模組化 3D 資產，包括女巫帽、連帽小斗篷、束腰外衣與藥水腰帶。](https://www.gstatic.com/aistudio-static/editorial/visual-perception-with-nano-banana-3/a28d5d2b.webp)
+
+### 2.5D 動畫的單次著色器圖表
+
+Nano Banana 3 能在單次呼叫中結合多個紋理通道，降低延遲與成本。例如，它可以在一張圖像輸出中同時生成透明去背圖、深度與表面法線。由於它也理解視覺語意，還能為著色器效果生成任意遮罩，例如角色呼吸時哪些部位會移動。
+
+![Nano Banana 3 生成的兩張單次著色器圖表：上方在單次呼叫中產出透明去背圖、3D 表面法線與度量深度，下方則是浮現的金屬度、粗糙度與呼吸位移遮罩。](https://www.gstatic.com/aistudio-static/editorial/visual-perception-with-nano-banana-3/f35b15de.webp)
+
+![動畫呈現 2.5D 角色渲染，結合單次去背圖、深度、表面法線與浮現的呼吸遮罩，實現視差、動態打光與動畫效果。](https://www.gstatic.com/aistudio-static/editorial/visual-perception-with-nano-banana-3/a4cc75e3.webp)
+
+## 快速入門：Interactions API 與解碼
+
+使用 Gemini Interactions API（`google-genai`）要求無損的 PNG 感知圖譜。以下範例預測一張 3D 表面法線圖。
+
+```
+import base64
+from io import BytesIO
+import numpy as np
+from PIL import Image
+from google import genai
+
+client = genai.Client(http_options={"api_version": "v1beta"})  # reads GEMINI_API_KEY
+orig_img = Image.open("scene.png").convert("RGB")
+with open("scene.png", "rb") as f:
+    png_b64 = base64.b64encode(f.read()).decode()
+
+prompt = (
+    "Generate a camera-space 3D surface normal map aligned 1:1 with every pixel "
+    "(+x right, +y up, +z toward viewer; R=(1-nx)/2*255, G=(1+ny)/2*255, B=(1+nz)/2*255): "
+    "camera-facing (+Z) is light blue (128,128,255), left (-X) is pinkish red (255,128,128), "
+    "right (+X) is teal (0,128,128), up (+Y) is light green (128,255,128), "
+    "down (-Y) is purple (128,0,128), stripping away lighting, shadows, and textures."
+)
+
+interaction = client.interactions.create(
+    model="gemini-nano-banana-3",
+    input=[
+        {"type": "text", "text": prompt},
+        {"type": "image", "data": png_b64, "mime_type": "image/png"},
+    ],
+    response_format={
+        "type": "image",
+        "image_size": "2K",        # "1K" or "2K"
+        "mime_type": "image/png",  # lossless PNG avoids compression artifacts
+    },
+    generation_config={"thinking_level": "high"},  # "minimal" | "medium" | "high"
+)
+
+# Decode RGB map to unit surface normals at original resolution
+rgb_map = Image.open(BytesIO(base64.b64decode(interaction.output_image.data))).convert("RGB")
+rgb = np.asarray(rgb_map.resize(orig_img.size, Image.BILINEAR), dtype=np.float32)
+v = (rgb / 255.0) * 2.0 - 1.0
+v /= np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-6)
+normals = np.stack([-v[..., 0], v[..., 1], v[..., 2]], axis=-1)  # (H, W, 3)
+```
+
+**關鍵 API 參數 `mime_type="image/png"`：**務必要求無損 PNG，以避免壓縮偽影，讓輸出能夠解碼。探索提示詞範本、RGB 解碼器與 API 詳情：**Python Cookbook：**[可提示視覺感知 Notebook](https://colab.research.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Promptable_visual_perception_NB3_Preview.ipynb)（遮罩、深度與法線的提示詞範本與 RGB 解碼器）**API 文件：**[Gemini API 圖像生成文件](/docs/image-generation/)
+
+## 參考資料
+
+### Vision Banana 報告
+
+**Vision Banana：**V. Gabeur et al., [Image Generators are Generalist Vision Learners](https://arxiv.org/abs/2604.20329), arXiv:2604.20329, 2026（[專案頁面](https://vision-banana.github.io/)）。
+
+### 基準測試
+
+**Booster：**P. Zama Ramirez et al., [Booster: A Benchmark for Depth from Images of Specular and Transparent Surfaces](https://arxiv.org/abs/2301.08245), CVPR 2022 / IEEE TPAMI 2024。**Cityscapes：**M. Cordts et al., [The Cityscapes Dataset for Semantic Urban Scene Understanding](https://arxiv.org/abs/1604.01685), CVPR 2016。**DA-2K：**L. Yang et al., [Depth Anything V2](https://arxiv.org/abs/2406.09414), NeurIPS 2024。**DIS-VD (DIS5K)：**X. Qin et al., [Highly Accurate Dichotomous Image Segmentation](https://arxiv.org/abs/2203.03041), ECCV 2022。**ETH3D：**T. Schöps et al., [A Multi-View Stereo Benchmark with High-Resolution Images and Multi-Camera Videos](https://openaccess.thecvf.com/content_cvpr_2017/html/Schops_A_Multi-View_Stereo_CVPR_2017_paper.html), CVPR 2017。**iBims-1：**T. Koch et al., [Evaluation of CNN-based Single-Image Depth Estimation Methods](https://arxiv.org/abs/1805.01328), ECCV Workshops 2018 (CC BY 4.0)。**KITTI：**A. Geiger et al., [Vision meets Robotics: The KITTI Dataset](https://doi.org/10.1177/0278364913491297), IJRR 2013; Eigen test split from D. Eigen et al., [Depth Map Prediction from a Single Image using a Multi-Scale Deep Network](https://arxiv.org/abs/1406.2283), NeurIPS 2014。**MPI Sintel：**D. J. Butler et al., [A Naturalistic Open Source Movie for Optical Flow Evaluation](https://doi.org/10.1007/978-3-642-33783-3_44), ECCV 2012。**NYUv2：**N. Silberman et al., [Indoor Segmentation and Support Inference from RGBD Images](https://doi.org/10.1007/978-3-642-33715-4_54), ECCV 2012。**PBench：**A. Bevli et al., [Falcon Perception](https://arxiv.org/abs/2603.27365), arXiv:2603.27365, 2026（資料集：[tiiuae/PBench](https://huggingface.co/datasets/tiiuae/PBench), Apache 2.0）。**ReasonSeg：**X. Lai et al., [LISA: Reasoning Segmentation via Large Language Model](https://arxiv.org/abs/2308.00692), CVPR 2024。**RefCOCOg：**J. Mao et al., [Generation and Comprehension of Unambiguous Object Descriptions](https://openaccess.thecvf.com/content_cvpr_2016/html/Mao_Generation_and_Comprehension_CVPR_2016_paper.html), CVPR 2016; UMD split from V. K. Nagaraja et al., [Modeling Context Between Objects for Referring Expression Understanding](https://arxiv.org/abs/1608.00525), ECCV 2016。**SA-Co/Gold：**N. Carion et al., [SAM 3: Segment Anything with Concepts](https://arxiv.org/abs/2511.16719), Meta AI, arXiv:2511.16719, 2025（資料集：[facebook/SACo-Gold](https://huggingface.co/datasets/facebook/SACo-Gold), Meta SAM License）。**ScanNet：**A. Dai et al., [ScanNet: Richly-annotated 3D Reconstructions of Indoor Scenes](https://arxiv.org/abs/1702.04405), CVPR 2017。
+
+### 比較模型
+
+**ActiveSAM：** T. D. Tien and Z. Shen, [ActiveSAM: Fast and Accurate Open-Vocabulary Semantic Segmentation with Frozen SAM 3](https://arxiv.org/abs/2606.16996), arXiv:2606.16996, 2026。**BriGeS：** S. Ma et al., [Bridging Geometric and Semantic Foundation Models for Generalized Monocular Depth Estimation](https://arxiv.org/abs/2505.23400), arXiv:2505.23400, 2025。**DAGE：** T. D. Ngo et al., [DAGE: Dual-Stream Architecture for Efficient and Fine-Grained Geometry Estimation](https://arxiv.org/abs/2603.03744), CVPR 2026。**Depth Anything V2：** L. Yang et al., [Depth Anything V2](https://arxiv.org/abs/2406.09414), NeurIPS 2024。**Depth Pro 2：** P. Hu et al., [Depth Pro 2: Sharp and Temporally Consistent Metric Monocular Depth](https://arxiv.org/abs/2611.26603), arXiv:2611.26603, 2026。**Falcon Perception-HD：** S. Chaybouti et al., [Falcon Perception-HD: High Density Perception via Reinforcement Learning](https://arxiv.org/abs/2608.18881), arXiv:2608.18881, 2026。**HQ-SAM：** L. Ke et al., [Segment Anything in High Quality](https://arxiv.org/abs/2306.01567), NeurIPS 2023。**Marigold V2：** I. Pavlovic et al., [Marigold V2: Revisiting Diffusion Transformers for Monocular Depth Estimation](https://arxiv.org/abs/2609.08084), arXiv:2609.08084, 2026。**MoGe-3：** L. Kong et al., [MoGe-3: Fine-Detail Monocular Geometry Estimation with Self-Guided Sparse Volumetric Refinement](https://arxiv.org/abs/2607.17967), arXiv:2607.17967, 2026。**π³：** Y. Wang et al., [π³: Permutation-Equivariant Visual Geometry Learning](https://arxiv.org/abs/2507.13347), ICLR 2026。**PINE-H：** Z. Ren et al., [PINE: Point, Instance and Normal Estimation in One-Step Diffusion Model](https://arxiv.org/abs/2611.29389), arXiv:2611.29389, 2026。**SAM 3：** N. Carion et al., [SAM 3: Segment Anything with Concepts](https://arxiv.org/abs/2511.16719), Meta AI, arXiv:2511.16719, 2025。**UniDepth：** L. Piccinelli et al., [UniDepth: Universal Monocular Metric Depth Estimation](https://arxiv.org/abs/2403.18913), arXiv:2403.18913, 2024。**UniDepthV2：** L. Piccinelli et al., [UniDepthV2: Universal Monocular Metric Depth Estimation Made Simpler](https://arxiv.org/abs/2502.20110), arXiv:2502.20110, 2025。**Vision Banana：** V. Gabeur et al., [Image Generators are Generalist Vision Learners](https://arxiv.org/abs/2604.20329), arXiv:2604.20329, 2026（[專案頁面](https://vision-banana.github.io/)）。**WorldMirror 2.0：** Tencent Hunyuan, [HY-World 2.0: A Multi-Modal World Model for Reconstructing, Generating, and Simulating 3D Worlds](https://arxiv.org/abs/2604.14268), arXiv:2604.14268, 2026。

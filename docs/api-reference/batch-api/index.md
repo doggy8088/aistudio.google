@@ -300,7 +300,7 @@ Gemini API 支援批次 API，可讓你在單次呼叫中處理多個要求。�
                                                   Union 欄位 `value` 只能是下列其中之一：
 
 
-                                                ??? note "**level**：`string enum` 用於指定媒體的 Tokenizer 品質。適用於 Gemini API 支援。"
+                                                ??? note "**level**：`string enum` 用於指定媒體的 Tokenizer 品質。"
 
 
                                                       可能的值：
@@ -569,7 +569,7 @@ Gemini API 支援批次 API，可讓你在單次呼叫中處理多個要求。�
 
 
 
-                                    ??? note "**level**：`string enum` 用於指定媒體的 Tokenizer 品質。適用於 Gemini API 支援。"
+                                    ??? note "**level**：`string enum` 用於指定媒體的 Tokenizer 品質。"
 
                                         可能的值：
 
@@ -634,6 +634,18 @@ Gemini API 支援批次 API，可讓你在單次呼叫中處理多個要求。�
                                 **style**：`string`
 
                                 選填。語音合成的風格指令（選填）。
+
+
+
+                            ??? note "**imageMetadata**：`ImageMetadata` 選填。描述模型如何使用輸入圖片的中繼資料。僅對包含圖片的部分有效。"
+
+                                ??? note "**referenceType**：`string enum` 選填。模型如何使用這張圖片。"
+
+                                    可能的值：
+
+                                    - `REFERENCE_TYPE_UNSPECIFIED`：預設值。不為圖片指派遮罩編輯角色。
+                                    - `BASE_IMAGE`：要編輯的圖片；遮罩會套用到這張圖片上。每一輪最多一張。若未標記任何圖片，模型會自行選擇要編輯的圖片。
+                                    - `MASK`：覆蓋在基礎圖片上的遮罩。白色像素標示要編輯的區域。每次遮罩編輯恰好一張；大小必須與基礎圖片相同。
 
 
 
@@ -875,7 +887,7 @@ Gemini API 支援批次 API，可讓你在單次呼叫中處理多個要求。�
                                                   Union 欄位 `value` 只能是下列其中之一：
 
 
-                                                ??? note "**level**：`string enum` 用於指定媒體的 Tokenizer 品質。適用於 Gemini API 支援。"
+                                                ??? note "**level**：`string enum` 用於指定媒體的 Tokenizer 品質。"
 
 
                                                       可能的值：
@@ -1144,7 +1156,7 @@ Gemini API 支援批次 API，可讓你在單次呼叫中處理多個要求。�
 
 
 
-                                    ??? note "**level**：`string enum` 用於指定媒體的 Tokenizer 品質。適用於 Gemini API 支援。"
+                                    ??? note "**level**：`string enum` 用於指定媒體的 Tokenizer 品質。"
 
                                         可能的值：
 
@@ -1209,6 +1221,18 @@ Gemini API 支援批次 API，可讓你在單次呼叫中處理多個要求。�
                                 **style**：`string`
 
                                 選填。語音合成的風格指令（選填）。
+
+
+
+                            ??? note "**imageMetadata**：`ImageMetadata` 選填。描述模型如何使用輸入圖片的中繼資料。僅對包含圖片的部分有效。"
+
+                                ??? note "**referenceType**：`string enum` 選填。模型如何使用這張圖片。"
+
+                                    可能的值：
+
+                                    - `REFERENCE_TYPE_UNSPECIFIED`：預設值。不為圖片指派遮罩編輯角色。
+                                    - `BASE_IMAGE`：要編輯的圖片；遮罩會套用到這張圖片上。每一輪最多一張。若未標記任何圖片，模型會自行選擇要編輯的圖片。
+                                    - `MASK`：覆蓋在基礎圖片上的遮罩。白色像素標示要編輯的區域。每次遮罩編輯恰好一張；大小必須與基礎圖片相同。
 
 
 
@@ -1869,6 +1893,19 @@ Gemini API 支援批次 API，可讓你在單次呼叫中處理多個要求。�
 
 
 
+                            ??? note "**textNormalization**：`string enum` 選填。控制語音合成前的文字正規化。"
+
+                                可能的值：
+
+                                - `TEXT_NORMALIZATION_UNSPECIFIED`：未指定的文字正規化模式。預設為 `AUTO`。
+                                - `AUTO`：根據模型與語音模式，自動判斷是否套用文字正規化。
+                                - `ENABLED`：啟用數字、貨幣、日期與單位的文字正規化。
+                                - `DISABLED`：停用文字正規化，適用於已預先正規化或音標形式的輸入。
+
+
+
+
+
                         ??? note "**thinkingConfig**：`ThinkingConfig` 選填。思考功能的設定。若對不支援思考的模型設定這個欄位，將傳回錯誤。"
 
                               **includeThoughts**：`boolean`
@@ -1905,6 +1942,31 @@ Gemini API 支援批次 API，可讓你在單次呼叫中處理多個要求。�
                             **imageSize**：`string`
 
                             選填。指定生成圖片的大小。支援的值為 `512`、`1K`、`2K`、`4K`。若未指定，模型會使用預設值 `1K`。
+
+
+
+
+
+                            ??? note "**background**：`string enum` 選填。產生圖片的背景透明模式。"
+
+                                可能的值：
+
+                                - `BACKGROUND_UNSPECIFIED`：預設值。視為 `AUTO`。
+                                - `AUTO`：模型會根據提示詞，自動判斷背景應為透明或不透明。輸出 MIME 類型為 `image/png`、`image/jpeg` 或未設定時支援（未設定時，透明圖片以 `image/png` 回傳，不透明圖片以 `image/jpeg` 回傳）。
+                                - `TRANSPARENT`：產生具有透明背景的圖片。輸出 MIME 類型為 `image/png` 或未設定時支援（未設定時回傳 `image/png`）；輸出 MIME 類型為 `image/jpeg` 時，會以 `INVALID_ARGUMENT` 失敗。
+                                - `OPAQUE`：產生具有不透明背景的圖片。
+
+
+
+
+
+                            ??? note "**task**：`string enum` 選填。選填的圖片任務。若未設定，模型會根據提示詞與輸入圖片判斷要執行的操作。"
+
+                                可能的值：
+
+                                - `TASK_UNSPECIFIED`：模型會根據提示詞與輸入圖片判斷要執行的操作。
+                                - `UPSCALE`：將輸入圖片放大至 `image_size`，不改變其內容。每張輸入圖片回傳一張圖片，並依輸入順序排列。
+                                - `SVG_LAYERING`：將圖片產生為多個獨立的 SVG 圖層。
 
 
 
@@ -1997,6 +2059,7 @@ Gemini API 支援批次 API，可讓你在單次呼叫中處理多個要求。�
 
                                     - `MIME_TYPE_UNSPECIFIED`：預設值。這個值未使用。
                                     - `IMAGE_JPEG`：JPEG 圖片格式。
+                                    - `IMAGE_PNG`：PNG 圖片格式。
 
 
 
@@ -2441,7 +2504,7 @@ Gemini API 支援批次 API，可讓你在單次呼叫中處理多個要求。�
                                                           Union 欄位 `value` 只能是下列其中之一：
 
 
-                                                        ??? note "**level**：`string enum` 用於指定媒體的 Tokenizer 品質。適用於 Gemini API 支援。"
+                                                        ??? note "**level**：`string enum` 用於指定媒體的 Tokenizer 品質。"
 
 
                                                               可能的值：
@@ -2710,7 +2773,7 @@ Gemini API 支援批次 API，可讓你在單次呼叫中處理多個要求。�
 
 
 
-                                            ??? note "**level**：`string enum` 用於指定媒體的 Tokenizer 品質。適用於 Gemini API 支援。"
+                                            ??? note "**level**：`string enum` 用於指定媒體的 Tokenizer 品質。"
 
                                                 可能的值：
 
@@ -2775,6 +2838,18 @@ Gemini API 支援批次 API，可讓你在單次呼叫中處理多個要求。�
                                         **style**：`string`
 
                                         選填。語音合成的風格指令（選填）。
+
+
+
+                                    ??? note "**imageMetadata**：`ImageMetadata` 選填。描述模型如何使用輸入圖片的中繼資料。僅對包含圖片的部分有效。"
+
+                                        ??? note "**referenceType**：`string enum` 選填。模型如何使用這張圖片。"
+
+                                            可能的值：
+
+                                            - `REFERENCE_TYPE_UNSPECIFIED`：預設值。不為圖片指派遮罩編輯角色。
+                                            - `BASE_IMAGE`：要編輯的圖片；遮罩會套用到這張圖片上。每一輪最多一張。若未標記任何圖片，模型會自行選擇要編輯的圖片。
+                                            - `MASK`：覆蓋在基礎圖片上的遮罩。白色像素標示要編輯的區域。每次遮罩編輯恰好一張；大小必須與基礎圖片相同。
 
 
 
@@ -3155,7 +3230,7 @@ Gemini API 支援批次 API，可讓你在單次呼叫中處理多個要求。�
                                                               Union 欄位 `value` 只能是下列其中之一：
 
 
-                                                            ??? note "**level**：`string enum` 用於指定媒體的 Tokenizer 品質。適用於 Gemini API 支援。"
+                                                            ??? note "**level**：`string enum` 用於指定媒體的 Tokenizer 品質。"
 
 
                                                                   可能的值：
@@ -3424,7 +3499,7 @@ Gemini API 支援批次 API，可讓你在單次呼叫中處理多個要求。�
 
 
 
-                                                ??? note "**level**：`string enum` 用於指定媒體的 Tokenizer 品質。適用於 Gemini API 支援。"
+                                                ??? note "**level**：`string enum` 用於指定媒體的 Tokenizer 品質。"
 
                                                     可能的值：
 
@@ -3489,6 +3564,18 @@ Gemini API 支援批次 API，可讓你在單次呼叫中處理多個要求。�
                                             **style**：`string`
 
                                             選填。語音合成的風格指令（選填）。
+
+
+
+                                        ??? note "**imageMetadata**：`ImageMetadata` 選填。描述模型如何使用輸入圖片的中繼資料。僅對包含圖片的部分有效。"
+
+                                            ??? note "**referenceType**：`string enum` 選填。模型如何使用這張圖片。"
+
+                                                可能的值：
+
+                                                - `REFERENCE_TYPE_UNSPECIFIED`：預設值。不為圖片指派遮罩編輯角色。
+                                                - `BASE_IMAGE`：要編輯的圖片；遮罩會套用到這張圖片上。每一輪最多一張。若未標記任何圖片，模型會自行選擇要編輯的圖片。
+                                                - `MASK`：覆蓋在基礎圖片上的遮罩。白色像素標示要編輯的區域。每次遮罩編輯恰好一張；大小必須與基礎圖片相同。
 
 
 

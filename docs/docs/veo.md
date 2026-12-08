@@ -12,7 +12,7 @@
       提供的 GA 模型。
 
 
-> 如需瞭解影片理解功能，請參閱[影片理解](/docs/video-understanding/)指南。
+如需瞭解影片理解功能，請參閱[影片理解](/docs/video-understanding/)指南。
 
 [Veo 3.1](https://deepmind.google/models/veo/) 是一款可生成 8 秒影片（720p、1080p 或 4k）並原生生成音訊的模型。你可以透過 Gemini API 以程式方式存取
 這個模型。如需瞭解可用的 Veo 模型版本，請參閱[模型版本](/docs/veo/#model-versions)一節。
@@ -933,7 +933,7 @@ Veo 3.1 也可以直接生成 720p、1080p 或 4k 影片（Veo 3.1 Lite 不提�
 ## 圖片轉影片生成 {#generate-from-images}
 
 以下程式碼示範如何先使用
-[Gemini 3.1 Flash Image（即 Nano Banana 2）](/docs/image-generation/)生成圖片，
+[Gemini Nano Banana 3](/docs/image-generation/)生成圖片，
 再將該圖片作為
 起始影格，使用 Veo 3.1 生成影片。
 
@@ -948,9 +948,9 @@ Veo 3.1 也可以直接生成 720p、1080p 或 4k 影片（Veo 3.1 Lite 不提�
 
       prompt = "Panning wide shot of a calico kitten sleeping in the sunshine"
 
-      # Step 1: Generate an image with Nano Banana 2.
+      # Step 1: Generate an image with Nano Banana 3.
       image = client.models.generate_content(
-          model="gemini-3.1-flash-image-preview",
+          model="gemini-nano-banana-3",
           contents=prompt,
           config={"response_modalities":['IMAGE']}
       )
@@ -983,9 +983,9 @@ Veo 3.1 也可以直接生成 720p、1080p 或 4k 影片（Veo 3.1 Lite 不提�
 
       const prompt = "Panning wide shot of a calico kitten sleeping in the sunshine";
 
-      // Step 1: Generate an image with Nano Banana 2.
+      // Step 1: Generate an image with Nano Banana 3.
       const imageResponse = await ai.models.generateContent({
-        model: "gemini-3.1-flash-image-preview",
+        model: "gemini-nano-banana-3",
         contents: prompt,
         config: { responseModalities: ["IMAGE"] },
       });
@@ -1045,10 +1045,10 @@ Veo 3.1 也可以直接生成 720p、1080p 或 4k 影片（Veo 3.1 Lite 不提�
 
           prompt := "Panning wide shot of a calico kitten sleeping in the sunshine"
 
-          // Step 1: Generate an image with Nano Banana 2.
+          // Step 1: Generate an image with Nano Banana 3.
           imageResponse, err := client.Models.GenerateContent(
               ctx,
-              "gemini-3.1-flash-image-preview",
+              "gemini-nano-banana-3",
               prompt,
               nil, // GenerateImagesConfig
           )
@@ -1099,10 +1099,10 @@ Veo 3.1 也可以直接生成 720p、1080p 或 4k 影片（Veo 3.1 Lite 不提�
 
       String prompt = "Panning wide shot of a calico kitten sleeping in the sunshine";
 
-      // Step 1: Generate an image with Nano Banana 2.
+      // Step 1: Generate an image with Nano Banana 3.
       GenerateContentResponse imageResponse =
           client.models.generateContent(
-              "gemini-3.1-flash-image-preview",
+              "gemini-nano-banana-3",
               prompt,
               GenerateContentConfig.builder().responseModalities("IMAGE").build());
 

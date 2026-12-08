@@ -13,7 +13,7 @@ Google AI Pro 與 Ultra 訂閱可解鎖付費模型與更高的每日速率限�
 | 方案 | AI Studio 每日配額 | 模型存取權限 | 每月 API 點數 |
 | :--- | :--- | :--- | :--- |
 | **Free** | 配額較低 | 基本存取權限，包含 [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen/)。 | 無 |
-| **AI Pro** | 配額較高 | 可存取 [Gemini 4 Neon](/docs/models/gemini-4-neon/)、[Gemini Nano Banana 2.1](/docs/models/gemini-nano-banana-2.1/) 與 [Lyria 3.5](/docs/models/lyria-3.5/)。 | 每月 $10 |
+| **AI Pro** | 配額較高 | 可存取 [Gemini 4 Neon](/docs/models/gemini-4-neon/)、[Gemini Nano Banana 3](/docs/models/gemini-nano-banana-3/) 與 [Lyria 3.5](/docs/models/lyria-3.5/)。 | 每月 $10 |
 | **AI Ultra** | 配額最高 | 最高上限與前沿模型，包含 [Gemini 4 Carbon](/docs/models/gemini-4-carbon/) 與 [Gemini 4 Neon](/docs/models/gemini-4-neon/)。 | 每月 $40（Ultra 5x）或 $100（Ultra 20x） |
 
 ## 在 AI Studio 中領取每月 API 點數 {#claim-api-credits}

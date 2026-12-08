@@ -135,16 +135,16 @@
 
 **圖片（Nano Banana）**
 
-對話式圖片生成、多輪編輯、角色一致性，以及最高 4K 的精準文字渲染。
+對話式圖片生成與多輪編輯，具備原生 alpha 透明度、圖層分解、物件分割，以及最高 8K 解析度。
 
-*   *預設高效率* **[`gemini-nano-banana-2.1`](/docs/models/gemini-nano-banana-2.1/)**
+*   *預設高效率* **[`gemini-nano-banana-3`](/docs/models/gemini-nano-banana-3/)**
   *   *Studio 4K 與版面配置* **[`gemini-3-pro-image`](/docs/models/gemini-3-pro-image/)**
   *   *超低延遲* **[`gemini-3.1-flash-lite-image`](/docs/models/gemini-3.1-flash-lite-image/)**
 
   
 
   
-  [在 AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-nano-banana-2.1) [閱讀圖片生成指南](/docs/image-generation/)
+  [在 AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-nano-banana-3) [閱讀圖片生成指南](/docs/image-generation/)
 
 
   

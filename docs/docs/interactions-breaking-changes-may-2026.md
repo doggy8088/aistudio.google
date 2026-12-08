@@ -3,10 +3,10 @@
 
 !!! warning " "
 
-      **重大變更**：本指南所述的變更屬於 Interactions API 的重大變更，舊版結構將於 **2026 年 6 月 8 日**移除。請使用 `Api-Revision` 要求標頭來[管理遷移作業](/docs/interactions-breaking-changes-may-2026/#how-to-migrate)。
+      本指南記錄一項已完成的遷移。Interactions API 已於 2026 年 6 月 8 日移除舊版 `outputs` 結構，`steps` 是唯一支援的結構。帶有 `Api-Revision: 2026-05-07` 標頭的要求，或來自 2.0.0 以前 Python 或 JavaScript SDK 版本的要求，會失敗並傳回 HTTP `400`（`invalid_request`）錯誤。升級說明請參閱[如何遷移至新結構](/docs/interactions-breaking-changes-may-2026/#how-to-migrate)。
 
 
-`v1beta` Interactions API 將導入重大變更，重新調整 API 的結構，以支援執行中途引導、非同步工具呼叫等未來功能。本頁說明變更內容，並提供變更前後的程式碼範例，協助你完成遷移。變更分為兩大類：
+如果你仍維護舊版 `v1beta` Interactions API 整合，請使用這份歷史參考文件更新程式碼。2026 年 5 月，API 重新調整了結構，以支援執行中途引導、非同步工具呼叫等功能。本指南以變更前後的程式碼範例，記錄兩大類變更的內容：
 
 1. [**Steps 結構**](/docs/interactions-breaking-changes-may-2026/#steps-schema)：新的 `steps` 陣列取代 `outputs` 陣列，為每一輪互動提供結構化的時間軸。
 2. [**輸出格式設定**](/docs/interactions-breaking-changes-may-2026/#output-format-config)：新的多型 `response_format` 整合所有輸出格式控制項，並移除 `response_mime_type`。
@@ -111,10 +111,8 @@
 === "REST"
 
       ```bash
-      # Opt-in needed before May 26th
       curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions?key=$GEMINI_API_KEY" \
         -H "Content-Type: application/json" \
-        {{ '**' }}-H "Api-Revision: 2026-05-20" \{{ '**' }}
         -d '{
           "model": "gemini-3.8-flash",
           "input": "Tell me a joke."
@@ -373,10 +371,8 @@
 === "REST"
 
       ```bash
-      # Opt-in needed before May 26th
       curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions?key=$GEMINI_API_KEY" \
         -H "Content-Type: application/json" \
-        {{ '**' }}-H "Api-Revision: 2026-05-20" \{{ '**' }}
         -d '{
           "model": "gemini-3.8-flash",
           "input": "Who won the last Super Bowl?",
@@ -442,6 +438,8 @@
 -  `step.stop`
 
 `interaction.status_update` 維持不變，它會攜帶新的 `status`（例如 `in_progress` 或 `requires_action`）。每個事件都會在 JSON 負載的 `event_type` 欄位中標示其類型，與 SSE 的 `event:` 行相符。
+
+`interaction.requires_action` 與 `interaction.failed` 是 [webhook 事件名稱](/docs/webhooks/#event-catalog)，而 SSE 串流則透過 `interaction.status_update` 事件回報狀態轉換。
 
 #### 已淘汰的事件類型 {#deprecated-event-types}
 
@@ -565,11 +563,9 @@
 === "REST"
 
       ```bash
-      {{ '**' }}# Opt-in needed before May 26th{{ '**' }}
       curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions?key=$GEMINI_API_KEY" \
         -H "Content-Type: application/json" \
         -H "Accept: text/event-stream" \
-        {{ '**' }}-H "Api-Revision: 2026-05-20" \{{ '**' }}
         -d '{
           "model": "gemini-3.8-flash",
           "input": "Tell me a story.",
@@ -736,10 +732,8 @@
 === "REST"
 
       ```bash
-      # Opt-in needed before May 26th
       curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions?key=$GEMINI_API_KEY" \
         -H "Content-Type: application/json" \
-        {{ '**' }}-H "Api-Revision: 2026-05-20" \{{ '**' }}
         -d '{
           "model": "gemini-3.8-flash",
           "input": "Summarize this article.",
@@ -850,10 +844,8 @@
 === "REST"
 
       ```bash
-      # Opt-in needed before May 26th
       curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions?key=$GEMINI_API_KEY" \
         -H "Content-Type: application/json" \
-        {{ '**' }}-H "Api-Revision: 2026-05-20" \{{ '**' }}
         -d '{
           "model": "gemini-3.8-flash",
           "input": "Generate an image of a sunset over the ocean.",
@@ -964,10 +956,8 @@
 === "REST"
 
       ```bash
-      # Opt-in needed before May 26th
       curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions?key=$GEMINI_API_KEY" \
         -H "Content-Type: application/json" \
-        -H "Api-Revision: 2026-05-20" \
         -d '{
           "model": "gemini-3.1-flash-tts-preview",
           "input": "Say cheerfully: Have a wonderful day!",
@@ -989,24 +979,24 @@
 
 ### SDK 使用者 {#sdk-users}
 
-請升級至最新版 SDK（Python ≥2.0.0、JavaScript ≥2.0.0）。SDK 會自動讓你採用新結構，除了更新讀取回應的方式（見上方範例）之外，無需變更任何程式碼。請注意，這些 SDK 版本僅支援新結構。舊版 SDK（Python 1.x.x、JavaScript 1.x.x）仍可繼續使用，直到舊版結構於 **2026 年 6 月 8 日**移除為止。
+請升級至 Python `google-genai` 2.0.0 或更新版本，或 JavaScript `@google/genai` 2.0.0 或更新版本。這些版本僅支援 `steps` 結構，因此請依照範例更新回應解析與 `response_format` 設定。來自 Python 1.x.x 或 JavaScript 1.x.x SDK 版本的 Interactions API 要求，會傳回 HTTP `400`（`invalid_request`）錯誤。
 
 ### REST API 使用者 {#raw-api-users}
 
-在要求中加入 `Api-Revision: 2026-05-20` 標頭，即可立即採用新結構。**5 月 26 日**之後，新結構將成為所有要求的預設。你可以暫時使用 `Api-Revision: 2026-05-07` 退出，直到 **6 月 8 日** API 永久移除舊版結構為止。
+你不需要傳送 `Api-Revision` 標頭。所有 Interactions API 要求皆使用 `steps` 結構，舊版 `outputs` 結構已不再提供。傳送 `Api-Revision: 2026-05-07` 標頭的要求，會傳回 HTTP `400`（`invalid_request`）錯誤。
 
 ### 時間表 {#timeline}
 
 | 日期 | 階段 | SDK 使用者 | REST API 使用者 |
 | --- | --- | --- | --- |
-| **5 月 7 日** | 開放採用 | 新版 SDK 上市（Python ≥2.0.0、JS ≥2.0.0），升級後即自動取得新結構。 | 加入 `Api-Revision: 2026-05-20` 標頭以採用新結構，預設仍為舊版。 |
-| **5 月 26 日** | 預設切換 | 若已升級，無需採取任何行動。舊版 SDK（Python 1.x.x、JS 1.x.x）仍可運作，但會傳回舊版回應。 | 新結構即日起成為預設。如需退出，請傳送 `Api-Revision: 2026-05-07` 標頭。 |
-| **6 月 8 日** | 終止支援 | Python 1.x.x 與 JS 1.x.x 版 SDK 將無法再呼叫 Interactions API。 | Interactions API 移除舊版結構，`Api-Revision` 標頭將被忽略。 |
+| **2026 年 5 月 7 日** | 開放採用 | Python 與 JavaScript SDK 2.0.0 或更新版本上市，採用 `steps` 結構。 | 傳送 `Api-Revision: 2026-05-20` 標頭可讓要求採用 `steps` 結構，舊版 `outputs` 結構仍為預設。 |
+| **2026 年 5 月 26 日** | 預設切換 | 已升級的 SDK 無需變更。舊版 SDK（Python 1.x.x、JavaScript 1.x.x）仍傳回舊版回應。 | `steps` 結構成為預設。傳送 `Api-Revision: 2026-05-07` 標頭可讓要求採用舊版結構。 |
+| **2026 年 6 月 8 日** | 終止支援 | 來自 Python 1.x.x 與 JavaScript 1.x.x SDK 的 Interactions API 呼叫已停止運作，這些版本的要求會傳回 HTTP `400`（`invalid_request`）錯誤。 | API 已移除舊版 `outputs` 結構。你不需要 `Api-Revision` 標頭，傳送 `Api-Revision: 2026-05-07` 標頭會傳回 HTTP `400`（`invalid_request`）錯誤。 |
 
 
 !!! note " "
 
-      **注意**：5 月 7 日之後推出的新功能只會出現在 `steps` 回應中。使用舊版 `outputs` 結構的使用者，在完成遷移前將無法獲得新功能。
+      2026 年 5 月 7 日之後推出的所有功能皆使用 `steps` 結構。API 已不再支援舊版 `outputs` 結構；如要使用 Interactions API，請遷移至 `steps` 結構。
 
 
 ## 遷移檢查清單 {#migration-checklist}

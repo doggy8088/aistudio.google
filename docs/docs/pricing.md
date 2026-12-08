@@ -1114,6 +1114,51 @@ Gemini 4 Argon 是已淘汰的 Gemini 4 前沿推理模型。自 2026 年 12 月
       \*\* 可在 Google AI Studio 中測試。
 
 
+## Gemini Nano Banana 3 🍌 {#gemini-nano-banana-3}
+
+
+  
+  *[`gemini-nano-banana-3`](/docs/models/gemini-nano-banana-3/)*
+
+  
+
+  
+  [在 Google AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-nano-banana-3)
+
+  
+
+
+
+---
+
+
+圖片生成與對話式編輯模型，具備原生 alpha 透明度、圖層分解、物件分割、搜尋接地生成，以及 1K、2K、4K 與 8K 解析度下可設定的思考功能。
+
+
+=== "標準"
+
+
+    | 功能 | 免費級 | 付費級，每 100 萬 tokens（美元） |
+    | --- | --- | --- |
+    | 輸入價格 | 不提供 | $1.50（文字/圖片/影片） |
+    | 輸出價格 | 不提供 | $7.50（文字與思考）$30.00（圖片），相當於每張 1K 圖片 $0.0336、每張 2K 圖片 $0.0504、每張 4K 圖片 $0.113 與每張 8K 圖片 $0.3402。 |
+    | 使用 Google 網頁與圖片搜尋接地 | 不提供 | 每月 5,000 次免費搜尋請求（所有 Gemini 3 及更新模型共用），其後文字與圖片接地每 1,000 次請求 $14（受[每日上限](/docs/pricing/#pricing-for-tools)限制，每日 1,500 次請求）。 |
+    | 用於改善我們的產品 | [是](/docs/terms/) | [否](/docs/terms/) |
+
+=== "批次"
+
+
+    | 功能 | 免費級 | 付費級，每 100 萬 tokens（美元） |
+    | --- | --- | --- |
+    | 輸入價格 | 不提供 | $0.75（文字/圖片/影片） |
+    | 輸出價格 | 不提供 | $3.75（文字與思考）$15.00（圖片），相當於每張 1K 圖片 $0.0168、每張 2K 圖片 $0.0252、每張 4K 圖片 $0.0567 與每張 8K 圖片 $0.1701。 |
+    | 用於改善我們的產品 | [是](/docs/terms/) | [否](/docs/terms/) |
+
+
+* 圖片輸出價格為每 1,000,000 tokens $30（Standard）與每 1,000,000 tokens $15（Batch）。1K（1024x1024px）輸出圖片消耗 1,120 tokens（Standard 每張圖片 $0.0336、Batch 每張圖片 $0.0168）。2K（2048x2048px）輸出圖片消耗 1,680 tokens（Standard 每張圖片 $0.0504、Batch 每張圖片 $0.0252）。4K（4096x4096px）輸出圖片消耗 3,780 tokens（Standard 每張圖片 $0.113、Batch 每張圖片 $0.0567）。8K（8192x8192px）輸出圖片消耗 11,340 tokens（Standard 每張圖片 $0.3402、Batch 每張圖片 $0.1701）。分層 SVG 輸出（`svg_layering` / `SVG_LAYERING`）採用與標準文字（Standard 每 100 萬 $7.50、Batch 每 100 萬 $3.75）及圖片（Standard 每 100 萬 $30.00、Batch 每 100 萬 $15.00）相同的輸出 token 費率，而非另設的定價級距。
+
+\*\* 客戶提交給 Gemini 的請求可能會產生一或多個 Google 搜尋查詢。每一次個別搜尋查詢都會向您收費。使用 Google 搜尋接地提供的取回上下文（文字或圖片）不會以輸入 token 計費。
+
 ## Gemini Nano Banana 2.1 🍌 {#gemini-nano-banana-2.1}
 
 

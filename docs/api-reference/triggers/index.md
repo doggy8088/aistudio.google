@@ -504,6 +504,7 @@ Trigger 可讓你依 cron 排程排定代理執行的時間，實現自動化與
                 可能的值：
 
                 - `image/jpeg`: JPEG 圖片格式。
+                - `image/png`: PNG 圖片格式。
 
 
 
@@ -551,6 +552,19 @@ Trigger 可讓你依 cron 排程排定代理執行的時間，實現自動化與
                 - `1K`: 1K 圖片大小。
                 - `2K`: 2K 圖片大小。
                 - `4K`: 4K 圖片大小。
+                - `8K`: 8K 圖片大小。
+
+
+
+
+
+            ??? note "**background**: `string enum` 圖片輸出的背景透明模式。"
+
+                可能的值：
+
+                - `auto`: 模型會根據提示詞，自動判斷背景應為透明或不透明。輸出 MIME 類型為 `image/png`、`image/jpeg` 或未設定時支援（未設定時，透明圖片以 `image/png` 回傳，不透明圖片以 `image/jpeg` 回傳）。
+                - `transparent`: 產生具有透明背景的圖片。輸出 MIME 類型為 `image/png` 或未設定時支援（未設定時回傳 `image/png`）；輸出 MIME 類型為 `image/jpeg` 時，會以 `INVALID_ARGUMENT` 失敗。
+                - `opaque`: 產生具有不透明背景的圖片。
 
 
 

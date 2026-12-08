@@ -190,7 +190,7 @@ Gemini 4 Carbon、Neon 與 Hydrogen 共用一個 100 萬 tokens 的統一上下�
 | 工作負載 | 從這裡開始 |
 | :--- | :--- |
 | 分類、路由與評分 | [`gemini-decision-1`](/docs/decisions-api/) |
-| 圖片生成與編輯 | [`gemini-nano-banana-2.1`](/docs/image-generation/) |
+| 圖片生成與編輯 | [`gemini-nano-banana-3`](/docs/image-generation/) |
 | 影片生成與編輯 | [`gemini-omni-1.2-flash`](/docs/omni/) |
 | 即時語音與影片代理 | [`gemini-4-live`](/docs/live-api/) |
 | 即時語音對語音翻譯 | [`gemini-4-live-translate`](/docs/live-api/live-translate/) |

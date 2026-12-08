@@ -204,9 +204,10 @@
 
 | 模型 | 發布日期 | 關閉日期 | 建議替代模型 |
 | --- | --- | --- | --- |
+| `gemini-nano-banana-3` | 2026 年 12 月 8 日 | 尚未公布關閉日期 |  |
 | `gemini-nano-banana-2.1` | 2026 年 10 月 6 日 | 尚未公布關閉日期 |  |
 | `gemini-3.1-flash-lite-image` | 2026 年 6 月 30 日 | 尚未公布關閉日期 |  |
-| `gemini-3.1-flash-image` | 2026 年 5 月 28 日 | 尚未公布關閉日期 | `gemini-nano-banana-2.1` |
+| `gemini-3.1-flash-image` | 2026 年 5 月 28 日 | 尚未公布關閉日期 | `gemini-nano-banana-3` |
 | `gemini-3-pro-image` | 2026 年 5 月 28 日 | 尚未公布關閉日期 |  |
 | `gemini-2.5-flash-image` | 2025 年 10 月 2 日 | 2027 年 3 月 15 日 | `gemini-3.1-flash-lite-image` |
 
@@ -216,10 +217,10 @@
 
 | 模型 | 發布日期 | 關閉日期 | 建議替代模型 |
 | --- | --- | --- | --- |
-| `gemini-3.1-flash-image-preview` | 2026 年 2 月 26 日 | 2026 年 6 月 25 日 | `gemini-nano-banana-2.1` |
+| `gemini-3.1-flash-image-preview` | 2026 年 2 月 26 日 | 2026 年 6 月 25 日 | `gemini-nano-banana-3` |
 | `gemini-3-pro-image-preview` | 2025 年 11 月 20 日 | 2026 年 6 月 25 日 | `gemini-3-pro-image` |
-| `gemini-2.5-flash-image-preview` | 2025 年 5 月 7 日 | 2026 年 1 月 15 日 | `gemini-nano-banana-2.1` |
-| `gemini-2.0-flash-preview-image-generation` | 2025 年 5 月 7 日 | 2025 年 11 月 14 日 | `gemini-nano-banana-2.1` |
+| `gemini-2.5-flash-image-preview` | 2025 年 5 月 7 日 | 2026 年 1 月 15 日 | `gemini-nano-banana-3` |
+| `gemini-2.0-flash-preview-image-generation` | 2025 年 5 月 7 日 | 2025 年 11 月 14 日 | `gemini-nano-banana-3` |
 
 
 ## Imagen 模型 {#imagen-models}
@@ -229,12 +230,12 @@
 
 | 模型 | 發布日期 | 關閉日期 | 建議替代模型 |
 | --- | --- | --- | --- |
-| `imagen-4.0-generate-001` | 2025 年 6 月 24 日 | 2026 年 8 月 17 日 | `gemini-nano-banana-2.1` |
-| `imagen-4.0-ultra-generate-001` | 2025 年 6 月 24 日 | 2026 年 8 月 17 日 | `gemini-nano-banana-2.1` |
-| `imagen-4.0-fast-generate-001` | 2025 年 6 月 24 日 | 2026 年 8 月 17 日 | `gemini-nano-banana-2.1` |
-| `imagen-4.0-generate-preview-06-06` | 2025 年 6 月 24 日 | 2026 年 2 月 17 日 | `gemini-nano-banana-2.1` |
-| `imagen-4.0-ultra-generate-preview-06-06` | 2025 年 6 月 24 日 | 2026 年 2 月 17 日 | `gemini-nano-banana-2.1` |
-| `imagen-3.0-generate-002` | 2025 年 2 月 6 日 | 2025 年 11 月 10 日 | `gemini-nano-banana-2.1` |
+| `imagen-4.0-generate-001` | 2025 年 6 月 24 日 | 2026 年 8 月 17 日 | `gemini-nano-banana-3` |
+| `imagen-4.0-ultra-generate-001` | 2025 年 6 月 24 日 | 2026 年 8 月 17 日 | `gemini-nano-banana-3` |
+| `imagen-4.0-fast-generate-001` | 2025 年 6 月 24 日 | 2026 年 8 月 17 日 | `gemini-nano-banana-3` |
+| `imagen-4.0-generate-preview-06-06` | 2025 年 6 月 24 日 | 2026 年 2 月 17 日 | `gemini-nano-banana-3` |
+| `imagen-4.0-ultra-generate-preview-06-06` | 2025 年 6 月 24 日 | 2026 年 2 月 17 日 | `gemini-nano-banana-3` |
+| `imagen-3.0-generate-002` | 2025 年 2 月 6 日 | 2025 年 11 月 10 日 | `gemini-nano-banana-3` |
 
 
 ## Veo 模型 {#veo-models}

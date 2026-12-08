@@ -219,19 +219,19 @@
 
   
 
-**Nano Banana 2.1**
+**Nano Banana 3**
 
-高效率的圖片生成與編輯模型，視覺品質、文字排版與多輪一致性皆有所提升。
+高效率的圖片生成與編輯模型，具備原生 alpha 透明度、圖層分解與物件分割功能。
 
-*   *模型代碼* **gemini-nano-banana-2.1**
+*   *模型代碼* **gemini-nano-banana-3**
   *   *上下文* **128Ktokens**
-  *   *輸出上限* **32Ktokens**
-  *   *模態* **文字、圖片、影片、PDF → 圖片、文字**
+  *   *輸出上限* **64Ktokens**
+  *   *模態* **文字、圖片、影片 → 圖片、文字**
 
   
 
   
-  [在 AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-nano-banana-2.1) [查看 Nano Banana 2.1 模型詳細資訊](/docs/models/gemini-nano-banana-2.1/)
+  [在 AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-nano-banana-3) [查看 Nano Banana 3 模型詳細資訊](/docs/models/gemini-nano-banana-3/)
 
 
   
@@ -254,7 +254,7 @@
           client = genai.Client()
 
           interaction = client.interactions.create(
-              model="gemini-nano-banana-2.1",
+              model="gemini-nano-banana-3",
               input="Generate an image of a nano banana dish in a fancy restaurant",
               response_format={"type": "image", "aspect_ratio": "16:9", "image_size": "2K"},
           )
@@ -272,7 +272,7 @@
           const ai = new GoogleGenAI({});
 
           const interaction = await ai.interactions.create({
-            model: "gemini-nano-banana-2.1",
+            model: "gemini-nano-banana-3",
             input: "Generate an image of a nano banana dish in a fancy restaurant",
             response_format: { type: "image", aspect_ratio: "16:9", image_size: "2K" },
           });
@@ -286,7 +286,8 @@
       使用 Nano Banana 模型原生生成與編輯高度貼合情境的圖片，可透過文字、圖片或交錯的多模態提示詞進行。
 
 
-      *    **最高 4K 解析度**，並可彈性調整長寬比
+      *    **原生 alpha 透明度**、圖層分解與物件分割
+      *    **最高 8K 解析度**，並可彈性調整長寬比
       *    **多輪編輯**與角色一致性
       *    **以搜尋接地**提升視覺準確度與文字呈現效果
 

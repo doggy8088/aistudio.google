@@ -3,7 +3,7 @@
 
 !!! warning " "
 
-      Imagen 4 的 standard、ultra 與 fast 端點已[淘汰](/docs/deprecations/)，將於 **2026 年 8 月 17 日**關閉；請移轉至 [Gemini 3.1 Flash Image](/docs/models/gemini-3.1-flash-image/)，以免服務中斷。
+      Imagen 4 的 standard、ultra 與 fast 端點已於 2026 年 8 月 17 日[關閉](/docs/deprecations/)。圖片生成請移轉至 [Gemini Nano Banana 3](/docs/models/gemini-nano-banana-3/)。
 
 
 這是專為進階視覺合成打造的高效能引擎，提供精細的創作控制與擬真輸出。Imagen 4 適用於專業品牌設計、複雜的場景構圖，以及需要精準文字呈現與複雜光影的高擬真設計任務。

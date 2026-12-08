@@ -630,6 +630,7 @@ Gemini 模型預設會進行動態思考，依請求的複雜程度自動調整�
 | gemini-3.5-flash-lite | On (minimal) | minimal, low, medium, high |
 | gemini-3.1-pro-preview | On (high) | low, medium, high |
 | gemini-3.1-flash-lite | On (minimal) | minimal, low, medium, high |
+| gemini-nano-banana-3 | On (medium) | minimal, medium, high |
 | gemini-3.1-flash-lite-image | On (minimal) | minimal, high |
 | gemini-3-flash-preview | On (high) | minimal, low, medium, high |
 | gemini-3-pro-preview | On (high) | low, high |
@@ -836,6 +837,12 @@ Gemini 模型預設會進行動態思考，依請求的複雜程度自動調整�
 設定這個參數時，它會成為由基礎架構強制執行的硬性上限，不會改變模型分配思考預算（`thinking_level`）的方式。
 
 如果模型在推理過程中達到這個上限，就會以 `"incomplete"` 狀態停止生成，並回傳截斷或空白的輸出（同時仍會針對已生成的思考 token 計費）。若要在不截斷回應的情況下降低成本或延遲，請調低 `thinking_level`（`low` 或 `medium`），而不是設定較小的 `max_output_tokens`。
+
+
+!!! note " "
+
+      [Nano Banana 圖片生成模型](/docs/image-generation/)不支援 `max_output_tokens`，請勿在圖片生成請求中加入此參數。此參數不會限制圖片 token 數或計費輸出，設定它可能導致請求不完整或失敗。在支援的模型上，請調整 `thinking_level` 與 `image_size` 來控制延遲與輸出 token 數。
+
 
 使用 Gemini 4 模型（`gemini-4-carbon`、`gemini-4-argon`、`gemini-4-neon` 與 `gemini-4-hydrogen`）時，請留意下列上下文與輸出上限：
 

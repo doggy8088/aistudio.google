@@ -1383,7 +1383,129 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
       ```
 
 
-![一張擺有杯子蛋糕的桌子，木製與玻璃物件已被標示出來](https://www.gstatic.com/cloud-cms/86b50800e5bf459eeb2a91d96a5ed82a.jpg)## 支援的圖片格式  
+![一張擺有杯子蛋糕的桌子，木製與玻璃物件已被標示出來](https://www.gstatic.com/cloud-cms/86b50800e5bf459eeb2a91d96a5ed82a.jpg)### 使用 Nano Banana 3 進行像素對齊分割與密集視覺感知  
+
+依下游管線取用的內容，在結構化 JSON 遮罩與像素對齊的視覺輸出之間做選擇：
+
+*   **結構化 JSON 遮罩（Gemini 多模態模型，例如 `gemini-4-hydrogen`）**：當應用程式需要 `box_2d` 邊界框、文字標籤與輪廓遮罩，用於計數、程式化管線或空間分析時，請使用 JSON 分割。
+*   **像素對齊的視覺輸出（[Gemini Nano Banana 3](/docs/models/gemini-nano-banana-3/)、`gemini-nano-banana-3`）**：當您需要邊緣精細（毛髮、皮毛、枝葉或玻璃）的像素精確 RGBA 摳圖，或像素對齊的感知對映圖時，請使用 `gemini-nano-banana-3`：
+    *   **將物件摳圖至透明 RGBA PNG**：將 `response_format.background` 設為 `"transparent"`、`response_format.mime_type` 設為 `"image/png"`，即可擷取單一主體、在單次請求中擷取多個物件，或使用視覺標記區分擁擠場景中的物件。請參閱[物件分割](/docs/image-generation/#object-segmentation)。
+    *   **可提示的密集視覺感知**：要求無損 PNG（`"mime_type": "image/png"`），即可產生像素對齊的 RGB 對映圖，用於密集實例分割（將數百個密集排列的重複物件分離成平坦的純色遮罩）、可引導的單目度量深度圖，以及相機空間 3D 表面法線。請參閱[可提示的密集視覺感知](/docs/image-generation/#promptable-dense-visual-perception)。
+
+
+以下範例使用 `v1beta` 上的 `gemini-nano-banana-3`，將單一主體擷取至透明 RGBA PNG，並保留其原始畫布位置：
+
+
+=== "Python"
+
+      ```python
+      from google import genai
+      import base64
+
+      client = genai.Client(http_options={"api_version": "v1beta"})
+
+      with open("scene.jpg", "rb") as f:
+          image_b64 = base64.b64encode(f.read()).decode("utf-8")
+
+      interaction = client.interactions.create(
+          model="gemini-nano-banana-3",
+          input=[
+              {"type": "image", "mime_type": "image/jpeg", "data": image_b64},
+              {
+                  "type": "text",
+                  "text": (
+                      "Segment and extract only the red espresso machine onto a transparent background. "
+                      "Keep the object at its original canvas position, scale, lighting, and edge detail. "
+                      "Remove all other objects, shadows on the counter, and background."
+                  ),
+              },
+          ],
+          response_format={
+              "type": "image",
+              "background": "transparent",
+              "mime_type": "image/png",
+              "image_size": "2K",
+          },
+      )
+
+      with open("espresso_machine.png", "wb") as f:
+          f.write(base64.b64decode(interaction.output_image.data))
+      ```
+
+=== "JavaScript"
+
+      ```javascript
+      import { GoogleGenAI } from "@google/genai";
+      import * as fs from "node:fs";
+
+      async function main() {
+        const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+        const imageB64 = fs.readFileSync("scene.jpg", { encoding: "base64" });
+
+        const interaction = await ai.interactions.create({
+          model: "gemini-nano-banana-3",
+          input: [
+            { type: "image", mime_type: "image/jpeg", data: imageB64 },
+            {
+              type: "text",
+              text: "Segment and extract only the red espresso machine onto a transparent background. Keep the object at its original canvas position, scale, lighting, and edge detail. Remove all other objects, shadows on the counter, and background.",
+            },
+          ],
+          response_format: {
+            type: "image",
+            background: "transparent",
+            mime_type: "image/png",
+            image_size: "2K",
+          },
+        });
+
+        if (interaction.output_image && interaction.output_image.data) {
+          const buffer = Buffer.from(interaction.output_image.data, "base64");
+          fs.writeFileSync("espresso_machine.png", buffer);
+        }
+      }
+
+      await main();
+      ```
+
+=== "REST"
+
+      ```bash
+      base64 < scene.jpg | tr -d '\n' > scene.b64
+
+      jq -n --rawfile img scene.b64 '{
+        model: "gemini-nano-banana-3",
+        input: [
+          {type: "image", mime_type: "image/jpeg", data: $img},
+          {type: "text", text: "Segment and extract only the red espresso machine onto a transparent background. Keep the object at its original canvas position, scale, lighting, and edge detail. Remove all other objects, shadows on the counter, and background."}
+        ],
+        response_format: {
+          type: "image",
+          background: "transparent",
+          mime_type: "image/png",
+          image_size: "2K"
+        }
+      }' > segment_single_req.json
+
+      curl -sS --max-time 300 -X POST \
+        "https://generativelanguage.googleapis.com/v1beta/interactions" \
+        -H "x-goog-api-key: $GEMINI_API_KEY" \
+        -H "Content-Type: application/json" \
+        -H "Api-Revision: 2026-05-20" \
+        -d @segment_single_req.json \
+        -o segment_single_resp.json
+
+      jq -r '[.steps[] | select(.type == "model_output") | .content[] | select(.type == "image")][0].data' \
+        segment_single_resp.json | base64 -d > espresso_machine.png
+      ```
+
+
+!!! note " "
+
+      使用 `response_format.background` 或 `response_format.mime_type` 的請求需要 `v1beta` API 版本。`gemini-nano-banana-3` 的 `generation_config.thinking_level` 預設為 `"medium"`。對於密集場景、多物件摳圖或複雜遮擋，請設定 `"thinking_level": "high"`。多物件擷取、視覺標記提示詞與密集視覺感知工作流程，請參閱[物件分割](/docs/image-generation/#object-segmentation)與[可提示的密集視覺感知](/docs/image-generation/#promptable-dense-visual-perception)。
+
+
+## 支援的圖片格式 {#supported-formats}
 
 Gemini 支援以下圖片格式的 MIME 類型：
 
