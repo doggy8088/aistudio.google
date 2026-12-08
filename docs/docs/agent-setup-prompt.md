@@ -29,7 +29,7 @@ npx add-mcp "https://gemini-api-docs-mcp.dev"
   claude mcp add --transport http geminiDocs https://gemini-api-docs-mcp.dev
   ```
 
-  - **OpenAI Codex:**
+- **OpenAI Codex:**
   ```bash
   codex mcp add geminiDocs --url https://gemini-api-docs-mcp.dev
   ```
@@ -40,7 +40,7 @@ npx add-mcp "https://gemini-api-docs-mcp.dev"
   url = "https://gemini-api-docs-mcp.dev"
   ```
 
-  - **Cursor (`.cursor/mcp.json` 或 `~/.cursor/mcp.json`):**
+- **Cursor (`.cursor/mcp.json` 或 `~/.cursor/mcp.json`):**
   ```json
   {
     "mcpServers": {
@@ -64,13 +64,13 @@ npx add-mcp "https://gemini-api-docs-mcp.dev"
   ```
 
 
-  ## 2. 安裝 Gemini 代理技能
+## 2. 安裝 Gemini 代理技能
 
-  安裝官方 `gemini-api-dev` 技能，載入最新的 API 規則、模型名稱與 SDK 模式：
+安裝官方 `gemini-api-dev` 技能，載入最新的 API 規則、模型名稱與 SDK 模式：
 
-  ```bash
-  npx skills add google-gemini/gemini-skills --skill gemini-api-dev
-  ```
+```bash
+npx skills add google-gemini/gemini-skills --skill gemini-api-dev
+```
 
 ## 3. 使用機器可讀文件（`llms.txt` 與 `.md` 網址）
 

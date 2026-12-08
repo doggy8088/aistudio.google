@@ -202,7 +202,7 @@ prompts = [
   A 30-second lofi hip hop beat with dusty vinyl crackle, mellow Rhodes piano chords, a relaxed boom-bap drum groove at 82 BPM, and a warm upright bassline. Instrumental only.
   ```
 
-  * **Pop Anthem**：
+* **Pop Anthem**：
   ```none
   An upbeat, feel-good indie-pop song in G major at 122 BPM. Bright acoustic guitar strumming, driving kick drum, handclaps, and warm female vocal harmonies. The lyrics describe an unforgettable summer road trip with friends.
   ```
@@ -215,24 +215,24 @@ prompts = [
 
 ### Lyria RealTime 操控組合
 
-  ```python
-  # Initial high-energy groove
-  await session.set_weighted_prompts(
+```python
+# Initial high-energy groove
+await session.set_weighted_prompts(
     prompts=[
         types.WeightedPrompt(text="techno groove", weight=1.0),
         types.WeightedPrompt(text="acid 303 bass", weight=0.8),
     ]
-  )
+)
 
-  # Transition to a melodic breakdown
-  await session.set_weighted_prompts(
+# Transition to a melodic breakdown
+await session.set_weighted_prompts(
     prompts=[
         types.WeightedPrompt(text="ambient synth pads", weight=1.0),
         types.WeightedPrompt(text="subtle reverberant piano", weight=0.7),
         types.WeightedPrompt(text="techno groove", weight=0.2),
     ]
-  )
-  ```
+)
+```
 
 ## 後續步驟 {#whats-next}
 

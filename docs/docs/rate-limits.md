@@ -43,16 +43,17 @@
 
 ## 使用層級 {#usage-tiers}
 
-速率限制與專案的使用層級連動。隨著你的 API 使用量與支出增加，你會自動升級至更高的層級，享有更高的速率限制。
+速率限制與你的計費帳戶使用層級連動。只要符合資格條件，你的帳號就會自動升級至更高的層級，享有更高的速率限制。
 
-Tier 2 與 Tier 3 的資格，取決於與你專案連結的計費帳戶在 Google Cloud 服務（包括但不限於 Gemini API）上的累計總支出。
+* **Prepay**：升級至 Tier 2 與 Tier 3 是依加入你的 Prepay 餘額的點數總額而定（手動購買與自動儲值，扣除任何退單或付款撤銷）。付款結清後，點數即會計入；你無須先消費這些點數，也沒有等待期。
+* **Postpay**：Tier 2 與 Tier 3 的資格，取決於與你專案連結的計費帳戶在 Google Cloud 服務（包括但不限於 Gemini API）上的累計付款總額，以及自首次成功付款起經過的時間。
 
-| 使用層級 | 資格 | [計費層級上限](/docs/billing/#tier-spend-caps) |
-| :--- | :--- | :--- |
-| **Free** | [有效專案](/docs/api-key/#google-cloud-projects)或免費試用；部分專案需要[驗證](/docs/verification/) | N/A |
-| **Tier 1** | [設定並連結有效的計費帳戶](/docs/billing/#setup-billing) | $250 |
-| **Tier 2** | 已付款 $100，且自首次成功付款起滿 3 天 | $2,000 |
-| **Tier 3** | 已付款 $1,000，且自首次成功付款起滿 30 天 | $20,000 - $100,000+ |
+| 使用層級 | [Prepay](/docs/billing/#prepay) 資格 | [Postpay](/docs/billing/#postpay) 資格 | [計費層級上限](/docs/billing/#tier-spend-caps) |
+| :--- | :--- | :--- | :--- |
+| **Free** | [有效專案](/docs/api-key/#google-cloud-projects)或免費試用；部分專案需要[驗證](/docs/verification/) | 與 Prepay 相同 | N/A |
+| **Tier 1** | [設定計費](/docs/billing/#setup-billing)，並為你的 Prepay 餘額加入至少 $5 | [設定並連結有效的計費帳戶](/docs/billing/#setup-billing) | $250 |
+| **Tier 2** | 為你的 Prepay 餘額累計加入 $100（無等待期） | 已付款 $100，且自首次成功付款起滿 3 天 | $2,000 |
+| **Tier 3** | 為你的 Prepay 餘額累計加入 $1,000（無等待期） | 已付款 $1,000，且自首次成功付款起滿 30 天 | $20,000 - $100,000+ |
 
 符合所列資格條件通常即足以獲准，但在極少數情況下，升級申請仍可能因審查過程中發現的其他因素而被拒絕。
 
@@ -132,9 +133,9 @@ Tier 2 與 Tier 3 的資格，取決於與你專案連結的計費帳戶在 Goog
 | 使用層級 | 每分鐘要求數（RPM） | 每分鐘 token 數（TPM） | 每日要求數（RPD） |
 | --- | --- | --- | --- |
 | Free | 200 | 50,000 | 10,000 |
-| Tier 1 | 1,500 | 1,000,000 | 50,000 |
-| Tier 2 | 5,000 | 4,000,000 | Unlimited |
-| Tier 3 | 15,000 | 10,000,000 | Unlimited |
+| Tier 1 | 4,500 | 3,000,000 | 150,000 |
+| Tier 2 | 15,000 | 12,000,000 | Unlimited |
+| Tier 3 | 90,000 | 60,000,000 | Unlimited |
 
 
 Gemini Decision 1 不支援 [Batch API](/docs/batch-api/)。
@@ -242,11 +243,13 @@ Gemini Decision 1 不支援 [Batch API](/docs/batch-api/)。
 
 若要從 Free 層級轉換為付費層級，你必須先[在 AI Studio 中設定計費](/docs/billing/)。
 
-當你的專案符合[所列條件](/docs/rate-limits/#usage-tiers)後，系統會自動將其升級至下一層級。從 Free 升級至 Tier 1 通常立即生效，後續的層級升級則會在 10 分鐘內生效。前往 AI Studio 的 [Projects page](https://aistudio.google.com/projects) 即可查看你的層級。
+當你的計費帳戶符合[所列條件](/docs/rate-limits/#usage-tiers)後，系統會自動將其升級至下一層級。在 Prepay 方案下，加入足夠的點數以達到 Tier 2（累計 $100）或 Tier 3（累計 $1,000）時，只要付款結清，即會觸發升級，沒有等待期。信用卡付款通常會立即結清，銀行轉帳則可能需要數天。從 Free 升級至 Tier 1 通常立即生效，後續的層級升級通常會在 10 分鐘內反映。前往 AI Studio 的 [Projects page](https://aistudio.google.com/projects) 或 [Billing page](https://aistudio.google.com/billing)，即可查看你的層級。
 
 ## 申請提高速率限制 {#request-rate-limit-increase}
 
 每個模型變體都有對應的速率限制（每分鐘要求數，RPM）。如需各速率限制的詳細資訊，請參閱 [AI Studio Rate Limit](https://aistudio.google.com/rate-limit) 頁面。
+
+如果你需要無上限的計費層級上限，或 Tier 3 以上的自訂速率限制，請使用下方表單提交申請。
 
 [申請提高付費層級速率限制](https://forms.gle/ETzX94k8jf7iSotH9)
 

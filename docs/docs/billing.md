@@ -6,18 +6,18 @@
 
 Gemini API 的計費級別取決於你的付款紀錄。
 
-| 使用級別 | 資格條件 | [計費級別上限](/docs/billing/#spend-caps) |
-| :--- | :--- | :--- |
-| **Free** | [有效專案](/docs/api-key/#google-cloud-projects)或免費試用；部分專案需要[驗證](/docs/verification/) | 不適用 |
-| **Tier 1** | [設定並連結有效的計費帳戶](/docs/billing/#setup-billing) | $250 |
-| **Tier 2** | 已付款 $100，且自首次成功付款起滿 3 天 | $2,000 |
-| **Tier 3** | 已付款 $1,000，且自首次成功付款起滿 30 天 | $20,000 - $100,000+ |
+| 使用級別 | [Prepay](/docs/billing/#prepay) 資格條件 | [Postpay](/docs/billing/#postpay) 資格條件 | [計費級別上限](/docs/billing/#spend-caps) |
+| :--- | :--- | :--- | :--- |
+| **Free** | [有效專案](/docs/api-key/#google-cloud-projects)或免費試用；部分專案需要[驗證](/docs/verification/) | 與 Prepay 相同 | 不適用 |
+| **Tier 1** | [設定計費](/docs/billing/#setup-billing)，並為你的 Prepay 餘額加入至少 $5 | [設定並連結有效的計費帳戶](/docs/billing/#setup-billing) | $250 |
+| **Tier 2** | 為你的 Prepay 餘額累計加入 $100（無等待期） | 已付款 $100，且自首次成功付款起滿 3 天 | $2,000 |
+| **Tier 3** | 為你的 Prepay 餘額累計加入 $1,000（無等待期） | 已付款 $1,000，且自首次成功付款起滿 30 天 | $20,000 - $100,000+ |
 
 新帳號一開始屬於 Free Tier，可在 Gemini API 與 AI Studio 中使用[特定模型](/docs/pricing/)，上限為各模型的免費級別[速率限制](https://aistudio.google.com/rate-limit)。
 
 若要直接從 Build mode 發布應用程式，符合資格的帳號可使用 **Google Cloud Starter Tier**。這個級別可讓你發布最多 2 個全端應用程式，無須設定 Google Cloud 專案或計費帳戶。資格詳情請參閱[在 Google AI Studio 中發布應用程式](/docs/aistudio-deploying/#starter-tier-eligibility)，更多資訊請參閱 [Google Cloud Starter Tier 文件](https://docs.cloud.google.com/docs/starter-tier)。
 
-若要取得更高的速率限制、使用進階模型，並確保你的提示詞與回應**不會**被用來改善 Google 產品*，你可以[連結計費帳戶](/docs/billing/#setup-billing)並透過 [Prepay](/docs/billing/#prepay) 進入付費級別。之後，系統會依累計消費與帳號年齡，將你逐步升級到更高的級別。
+若要取得更高的速率限制、使用進階模型，並確保你的提示詞與回應**不會**被用來改善 Google 產品*，你可以[連結計費帳戶](/docs/billing/#setup-billing)並透過 [Prepay](/docs/billing/#prepay) 進入付費級別。在 Prepay 方案下，升級至 Tier 2 與 Tier 3 是依加入你的 Prepay 餘額的點數總額而定（手動購買與自動儲值，扣除任何退單或付款撤銷）。付款結清後，點數即會計入；你無須先消費這些點數，也沒有等待期。在 Postpay 方案下，系統會依累計的 Google Cloud 付款金額與自首次成功付款起經過的時間，將你升級到更高的級別。如要申請無上限或自訂級別以取得更高上限，請[提交申請](https://docs.google.com/forms/d/e/1FAIpQLSdiP6BWJyNNN65lnwnlOr-5Kv0MOFp0jLQyqi_ixVCfddqWBw/viewform)。
 
 級別、速率限制與計費帳戶上限，皆以[計費帳戶](/docs/billing/#cloud-billing)為單位判定。
 
@@ -60,7 +60,7 @@ Gemini API 的計費級別取決於你的付款紀錄。
 
 ### 升級至下一個付費級別 {#request-an-upgrade}
 
-如果你已使用付費級別，且符合方案變更的[條件](/docs/billing/#about-billing)，系統會自動將你升級至下一個級別（仍須視[處理時間](/docs/billing/#processing-times)而定）。
+如果你已使用付費級別，且符合下一個級別的[條件](/docs/billing/#about-billing)，你的帳號會自動升級（仍須視[處理時間](/docs/billing/#processing-times)而定）。在 [Prepay](/docs/billing/#prepay) 方案下，只要你累計購買的 Prepay 點數總額達到 $100 或 $1,000 且付款結清，即使尚未消費這些點數，升級至 Tier 2 與 Tier 3 也沒有等待期。如要申請無上限或自訂級別以取得更高上限，請[提交申請](https://docs.google.com/forms/d/e/1FAIpQLSdiP6BWJyNNN65lnwnlOr-5Kv0MOFp0jLQyqi_ixVCfddqWBw/viewform)。
 
 ## 驗證計費狀態 {#verify-billing}
 
@@ -209,7 +209,7 @@ AI Studio 中的計費資料處理時間可能延遲，最長約 10 分鐘。如
 | **Tier 2** | $2,000 |
 | **Tier 3** | $20,000 - $100,000 |
 
-每月的用量上限會在 Gemini API 的[計費帳戶](/docs/billing/#cloud-billing)層級強制執行。雖然預設上限已預先設定，你可以[申請提高上限](https://docs.google.com/forms/d/e/1FAIpQLSdiP6BWJyNNN65lnwnlOr-5Kv0MOFp0jLQyqi_ixVCfddqWBw/viewform)，以因應更高的用量。總消費會彙總所有已啟用 Gemini API 服務的連結專案。當帳戶累計總額達到級別上限時，所有連結至該計費帳戶的專案服務都會暫停，直到下一個計費週期開始（每月 1 日）為止。
+每月的用量上限會在 Gemini API 的[計費帳戶](/docs/billing/#cloud-billing)層級強制執行。雖然預設上限已預先設定，你可以[提交申請](https://docs.google.com/forms/d/e/1FAIpQLSdiP6BWJyNNN65lnwnlOr-5Kv0MOFp0jLQyqi_ixVCfddqWBw/viewform)，以取得無上限的級別上限或自訂的更高上限。總消費會彙總所有已啟用 Gemini API 服務的連結專案。當帳戶累計總額達到級別上限時，所有連結至該計費帳戶的專案服務都會暫停，直到下一個計費週期開始（每月 1 日）為止。
 
 #### 評估你的計費帳戶消費 {#evaluate-spend}
 
@@ -234,7 +234,7 @@ AI Studio 中的計費資料處理時間可能延遲，最長約 10 分鐘。如
 
 * **付款確認**：雖然大多數信用卡付款都是即時的，但某些付款方式（例如銀行轉帳）可能需要數天才能結清。服務僅在點數購買正式確認後，才會恢復或升級。
 
-* **級別升級**：付款成功後，或當你符合[升級條件](/docs/billing/#about-billing)時，級別升級通常會在 10 分鐘內反映。
+* **級別升級**：在 Prepay 方案下，符合資格的 Prepay 點數購買結清後；或在 Postpay 方案下，當你符合[升級條件](/docs/billing/#about-billing)時，級別升級通常會在 10 分鐘內反映。退單或付款撤銷會減少你符合資格的 Prepay 總額，並可能使你的帳號降回較低的級別。
 
 * **總費用明細圖表**：[Billing](https://aistudio.google.com/billing) 頁面與 [Spend](https://aistudio.google.com/spend) 頁面上顯示總費用明細的圖表，最長可能需要 24 小時才會更新。
 
@@ -269,7 +269,7 @@ Gemini API 使用 [Cloud Billing 帳戶](https://cloud.google.com/billing/docs/c
 
 所有連結至 Cloud Billing 帳戶的[專案](/docs/api-key/#google-cloud-projects)，都會繼承該計費帳戶的使用級別，以及相關的速率限制與帳戶上限。如果你[將專案從一個計費帳戶變更至另一個計費帳戶](https://docs.cloud.google.com/billing/docs/how-to/modify-project#change_the_billing_account_for_a_project)，其級別，以及隨之而來的速率限制與帳戶上限，都會切換為新計費帳戶的級別。
 
-連結至某個計費帳戶的所有專案，其累計消費（涵蓋所有 Google Cloud 產品）與帳號年齡，都會計入該計費帳戶的[級別資格](/docs/billing/#about-billing)。
+對於 Prepay 帳號，加入計費帳戶的 Prepay 點數總額（手動購買與自動儲值，扣除任何退單或付款撤銷）會在付款結清後立即計入[級別資格](/docs/billing/#about-billing)，即使你尚未消費這些點數。對於 Postpay 帳號，連結至該計費帳戶的所有專案，其累計付款（涵蓋所有 Google Cloud 產品）與自首次成功付款起經過的時間，都會計入該計費帳戶的[級別資格](/docs/billing/#about-billing)。
 
 你可以[將專案與其計費帳戶解除連結](https://docs.cloud.google.com/billing/docs/how-to/modify-project#disable_billing_for_a_project)，以回到免費級別。
 
@@ -296,7 +296,7 @@ Gemini API 的定價依據如下：
 
 ### 如何移至更高的速率限制級別，或申請更多配額？ {#how-do-i-request-more-quota}
 
-當你的帳號達到下一個[級別要求](/docs/rate-limits/#usage-tiers)時，系統會自動授予你更多配額。
+當你的帳號達到下一個[級別要求](/docs/rate-limits/#usage-tiers)時，系統會自動授予你更多配額。Prepay 帳號只要累計購買的 Prepay 點數總額達到 $100 或 $1,000 且付款結清，即使尚未消費這些點數，也會自動升級至 Tier 2 與 Tier 3，沒有等待期。如要取得無上限級別或自訂的更高上限，請[提交申請](https://docs.google.com/forms/d/e/1FAIpQLSdiP6BWJyNNN65lnwnlOr-5Kv0MOFp0jLQyqi_ixVCfddqWBw/viewform)。
 
 ### 我可以在 EEA（包括 EU）、英國與瑞士免費使用 Gemini API 嗎？ {#is-Gemini-free-in-EEA-UK-CH}
 

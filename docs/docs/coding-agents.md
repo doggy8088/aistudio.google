@@ -202,25 +202,25 @@ npx add-mcp "https://gemini-api-docs-mcp.dev"
   ```
 
 
-## 機器可讀文件  {#machine-readable-docs}
+## 機器可讀文件 {#machine-readable-docs}
 
-  標準網頁包含 HTML 標籤、導覽列與指令碼，會占用上下文視窗空間。AI Studio 以乾淨的 Markdown 提供文件，以節省 tokens，並協助代理直接閱讀文件。
+標準網頁包含 HTML 標籤、導覽列與指令碼，會占用上下文視窗空間。AI Studio 以乾淨的 Markdown 提供文件，以節省 tokens，並協助代理直接閱讀文件。
 
-### 如何存取 Markdown  {#markdown-access-methods}
+### 如何存取 Markdown {#markdown-access-methods}
 
-  | 方法 | 使用方式 | 使用理由 |
-  | :--- | :--- | :--- |
-  | **Accept header (content negotiation)** | 在任何 URL 上傳送 `Accept: text/markdown`，URL 形式為 `/docs/...` | 從你在瀏覽器中造訪的同一個 URL 取得原始 Markdown，無需變更路徑。 |
-  | **Direct `.md` URLs** | 在任何文件 URL 後加上 `.md`（例如 `/docs/coding-agents.md`） | 提供乾淨的 Markdown 連結，可在提示詞、`AGENTS.md` 檔案或指令碼中分享。 |
-  | **`llms.txt` index** | [`https://aistudio.google.com/llms.txt`](https://aistudio.google.com/llms.txt) | 列出每個文件頁面，並附上各原始 Markdown 檔案的連結。 |
-  | **`llms-full.txt` file** | [`https://aistudio.google.com/llms-full.txt`](https://aistudio.google.com/llms-full.txt) | 將所有 Gemini API 文件頁面合併為單一檔案，以便載入完整上下文。 |
-  | **Discovery headers** | 包含於所有 `/docs` HTTP 回應中 | 設定 `Link` 與 `X-Llms-Txt` 標頭，並在 Markdown 頁面中加入 `AI Agent Context` 區塊，將代理導向文件索引。 |
+| 方法 | 使用方式 | 使用理由 |
+| :--- | :--- | :--- |
+| **Accept header (content negotiation)** | 在任何 URL 上傳送 `Accept: text/markdown`，URL 形式為 `/docs/...` | 從你在瀏覽器中造訪的同一個 URL 取得原始 Markdown，無需變更路徑。 |
+| **Direct `.md` URLs** | 在任何文件 URL 後加上 `.md`（例如 `/docs/coding-agents.md`） | 提供乾淨的 Markdown 連結，可在提示詞、`AGENTS.md` 檔案或指令碼中分享。 |
+| **`llms.txt` index** | [`https://aistudio.google.com/llms.txt`](https://aistudio.google.com/llms.txt) | 列出每個文件頁面，並附上各原始 Markdown 檔案的連結。 |
+| **`llms-full.txt` file** | [`https://aistudio.google.com/llms-full.txt`](https://aistudio.google.com/llms-full.txt) | 將所有 Gemini API 文件頁面合併為單一檔案，以便載入完整上下文。 |
+| **Discovery headers** | 包含於所有 `/docs` HTTP 回應中 | 設定 `Link` 與 `X-Llms-Txt` 標頭，並在 Markdown 頁面中加入 `AI Agent Context` 區塊，將代理導向文件索引。 |
 
-  若要使用 `Accept` 標頭從任何文件 URL 取得 Markdown：
+若要使用 `Accept` 標頭從任何文件 URL 取得 Markdown：
 
-  ```bash
-  curl --header "Accept: text/markdown" https://aistudio.google.com/docs/interactions-overview
-  ```
+```bash
+curl --header "Accept: text/markdown" https://aistudio.google.com/docs/interactions-overview
+```
 
 你也可以點選任何文件頁面頂端的 **Copy page**，將 Markdown 原始內容複製到剪貼簿。
 
@@ -267,9 +267,9 @@ Look up the request schema for the Gemini Interactions API in the documentation.
   npx skills add google-gemini/gemini-skills --skill gemini-api-dev
   ```
 
-  - **規則遭到忽略**：請確認你的 `AGENTS.md`、`.cursorrules` 或 `CLAUDE.md` 檔案位於專案的根目錄。
+- **規則遭到忽略**：請確認你的 `AGENTS.md`、`.cursorrules` 或 `CLAUDE.md` 檔案位於專案的根目錄。
 
-## 後續步驟  {#whats-next}
+## 後續步驟 {#whats-next}
 
 - [Gemini API CLI](/docs/cli/)
 - [Gemini API Skills guide](/learn/gemini-api-skills/)

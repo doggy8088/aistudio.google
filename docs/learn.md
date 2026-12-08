@@ -80,6 +80,8 @@
 
 Computer Use、工具擷取、Managed Agents、CLI 工具，以及 AI 點數。
 
+### 使用 LiteLLM 搭配 Gemini API
+
 ### Gemini 電腦操作入門
 
 ### Gemini API 中的動態工具擷取

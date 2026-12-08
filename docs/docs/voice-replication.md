@@ -66,7 +66,8 @@
 2.  **同意音訊（`consent_audio`）**：同一位說話者以其中一種
     [支援的語言](/docs/voice-replication/#consent-phrases-by-language)
     清楚朗讀強制同意聲明的錄音
-    （例如英文版）：> *「I am the owner of this voice and I consent to Google using this voice to
+    （例如英文版）：
+    > *「I am the owner of this voice and I consent to Google using this voice to
     > create a synthetic voice model.」*
 
 
