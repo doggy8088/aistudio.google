@@ -3,19 +3,26 @@
 
 !!! note " "
 
-      Lyria RealTime 是一個[實驗版模型](/docs/models/#experimental)。
+      Lyria RealTime（`lyria-realtime-exp`）與
+      [Live Music API](/api-reference/live-music/)（`BidiGenerateMusic` 端點）已
+      [淘汰](/docs/deprecations/#lyria-preview-models)，並將於 2026 年 12 月 15 日
+      關閉。自該日起，`lyria-realtime-exp` 將不再於 Gemini API 或 Google AI Studio
+      中提供。Live Music API 工作階段將因 WebSocket 關閉錯誤而失敗，REST 呼叫
+      `lyria-realtime-exp` 則會回傳 HTTP `4xx` 錯誤。
+
+      API 不會自動重新導向請求，也沒有可直接替換的即時串流方案。Google GenAI SDK
+      的 `live.music.connect` 方法也將在同一天停止運作。請在 2026 年 12 月 15 日
+      之前移除或停用 Live Music API 與 `live.music.connect` 呼叫。
+
+      如需非即時音樂生成，請使用 [`lyria-3.5`](/docs/models/lyria-3.5/) 或
+      [`lyria-3-clip-preview`](/docs/models/lyria-3-clip-preview/) 模型。請參閱
+      [使用 Lyria 3.5 生成音樂](/docs/music-generation/)。
 
 
-Gemini API 透過 [Lyria Realtime](https://deepmind.google/technologies/lyria/realtime/)，提供最先進的即時串流音樂生成模型。開發人員可藉此打造讓使用者能互動式創作、持續引導並演奏器樂的應用程式。
-
-Lyria Realtime 音樂生成使用 [WebSocket](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API)，以持久、雙向、低延遲的串流連線進行。
-
-想親身體驗 Lyria Realtime 能打造出什麼樣的應用，可在 AI Studio 上試用 [Prompt DJ](https://aistudio.google.com/apps/bundled/promptdj) 或 [MIDI DJ](https://aistudio.google.com/apps/bundled/promptdj-midi) 應用程式。
-
-
-!!! note " "
-
-      想找非串流的音樂生成方式？請參閱[使用 Lyria 3.5 生成音樂](/docs/music-generation/)。
+[Lyria RealTime](https://deepmind.google/technologies/lyria/realtime/) 是已淘汰的
+實驗版即時串流音樂生成模型，將於 2026 年 12 月 15 日關閉。它使用持久的雙向
+[WebSocket](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API)
+連線，讓你生成並引導器樂。
 
 
 ## 生成並控制音樂 {#generate-music}
@@ -126,8 +133,6 @@ Lyria Realtime 的運作方式與[多模態 Live API](/docs/live-api/) 類似，
 
       await main();
       ```
-
-      目標：如需更完整的程式碼範例，可試用 AI Studio 上的 [Prompt DJ](https://aistudio.google.com/apps/bundled/promptdj) 與 [MIDI DJ](https://aistudio.google.com/apps/bundled/promptdj-midi) 應用程式
 
       接著你可以使用 `session.play()`、`session.pause()`、`session.stop()` 與 `session.reset_context()` 來啟動、暫停、停止或重設工作階段。
 

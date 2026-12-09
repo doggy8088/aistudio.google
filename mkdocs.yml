@@ -522,6 +522,7 @@ nav:
       - docs/models/genie-4.md
   - docs/agent-setup-prompt.md
   - docs/choosing-a-model.md
+  - docs/connect-ai-ultra-success.md
   - docs/genie.md
   - docs/genie-prompting.md
   - docs/mid-conversation-instructions.md

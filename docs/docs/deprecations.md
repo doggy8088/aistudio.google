@@ -291,11 +291,20 @@
 ### 預覽模型 {#lyria-preview-models}
 
 
+!!! note " "
+
+      `lyria-realtime-exp` 已淘汰，將於 2026 年 12 月 15 日關閉。自該日起，它將不再提供於 Gemini API 或 Google AI Studio。API 要求不會自動轉向。Live Music 工作階段將以 WebSocket 關閉錯誤失敗，傳送至 `lyria-realtime-exp` 的 REST 呼叫將回傳 HTTP `4xx` 錯誤。
+
+      `lyria-realtime-exp` 是 [Live Music API](/api-reference/live-music/)（`BidiGenerateMusic` 端點）上唯一的模型。即時串流音樂生成與 Google GenAI SDK 的 `live.music.connect` 方法將於同日退場。
+
+      請在 2026 年 12 月 15 日前移除或停用 Live Music API 與 `live.music.connect` 呼叫。如需非即時音樂生成，請使用 [`lyria-3.5`](/docs/models/lyria-3.5/) 或 [`lyria-3-clip-preview`](/docs/models/lyria-3-clip-preview/) 模型。請參閱[使用 Lyria 3.5 生成音樂](/docs/music-generation/)。
+
+
 | 模型 | 發布日期 | 關閉日期 | 建議替代模型 |
 | --- | --- | --- | --- |
 | `lyria-3-clip-preview` | 2026 年 3 月 25 日 | 尚未公布關閉日期 |  |
 | `lyria-3-pro-preview` | 2026 年 3 月 25 日 | 尚未公布關閉日期 | `lyria-3.5` |
-| `lyria-realtime-exp` | 2025 年 5 月 20 日 | 尚未公布關閉日期 |  |
+| `lyria-realtime-exp` | 2025 年 5 月 20 日 | 2026 年 12 月 15 日 | 無（`lyria-realtime-exp` 與 Live Music API 的 `BidiGenerateMusic` 端點將於 2026 年 12 月 15 日關閉，不會自動轉向。如需非即時音樂生成，請參閱 [`lyria-3.5`](/docs/models/lyria-3.5/) 與 [`lyria-3-clip-preview`](/docs/models/lyria-3-clip-preview/)。） |
 
 
 ## 機器人模型 {#robotics-models}

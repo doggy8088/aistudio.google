@@ -1162,7 +1162,7 @@ Created batch job from file: batches/123456789
       ```python
       from google import genai
 
-      client = genai.Client(http_options={"api_version": "v1beta"})
+      client = genai.Client()
 
       webhook = client.webhooks.create(
           name="MyBatchWebhook",
@@ -1178,7 +1178,7 @@ Created batch job from file: batches/123456789
       ```javascript
       import { GoogleGenAI } from "@google/genai";
 
-      const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+      const client = new GoogleGenAI();
 
       async function createWebhook() {
         const webhook = await client.webhooks.create({
@@ -1198,13 +1198,12 @@ Created batch job from file: batches/123456789
       ```java
       import java.util.Arrays;
       import com.google.genai.Client;
-      import com.google.genai.types.HttpOptions;
       import com.google.genai.gaos.models.webhooks.Webhook;
       import com.google.genai.gaos.models.webhooks.WebhookInput;
       import com.google.genai.gaos.models.webhooks.WebhookSubscribedEvent;
       import java.util.List;
 
-      Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
+      Client client = new Client();
 
       WebhookInput input =
           WebhookInput.builder()
@@ -1224,7 +1223,7 @@ Created batch job from file: batches/123456789
 
       ```shell
       curl -X POST \
-        "https://generativelanguage.googleapis.com/v1beta/webhooks?webhook_id=my-example-webhook-123" \
+        "https://generativelanguage.googleapis.com/v1/webhooks?webhook_id=my-example-webhook-123" \
         -H "Content-Type: application/json" \
         -H "x-goog-api-key: $GOOGLE_API_KEY" \
         -d '{

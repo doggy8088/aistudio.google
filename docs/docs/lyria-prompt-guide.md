@@ -3,7 +3,7 @@
 Gemini API 提供兩種使用 Lyria 產生音樂的方式：
 
 * **Lyria 3.5 & Lyria 3 Clip**：非串流產生方式，可產生 30 秒短片，或附歌詞與人聲的完整歌曲。請參閱[使用 Lyria 3.5 產生音樂](/docs/music-generation/)。
-* **Lyria RealTime**：透過 WebSockets 進行即時、互動式的音樂串流與即時操控。請參閱[使用 Lyria RealTime 即時產生音樂](/docs/realtime-music-generation/)。
+* **Lyria RealTime**（[已淘汰](/docs/deprecations/#lyria-preview-models)）：透過 WebSockets 進行即時、互動式的音樂串流與即時操控。Lyria RealTime 將於 2026 年 12 月 15 日關閉，不會自動重新導向。請參閱[使用 Lyria RealTime 即時產生音樂](/docs/realtime-music-generation/)。
 
 這兩個模型都能理解描述性文字提示詞、音樂術語與結構指示。本指南說明如何為批次產生與即時操控撰寫有效的提示詞。
 
@@ -162,6 +162,22 @@ An upbeat dance-pop track with a repetitive, high-energy vocal hook: "Feel the r
 
 ## 為 Lyria RealTime 撰寫提示詞 {#realtime-prompting}
 
+
+!!! note " "
+
+      Lyria RealTime（`lyria-realtime-exp`）與
+      [Live Music API](/api-reference/live-music/)（`BidiGenerateMusic` 端點）已
+      [淘汰](/docs/deprecations/#lyria-preview-models)，並將於 2026 年 12 月 15 日
+      關閉。自該日起，對 `lyria-realtime-exp` 的 API 請求將會失敗，且不會自動
+      重新導向。
+
+      請在 2026 年 12 月 15 日之前移除或停用 Live Music API 與 Google GenAI SDK
+      `live.music.connect` 呼叫。如需非即時音樂生成，請使用
+      [`lyria-3.5`](/docs/models/lyria-3.5/) 或
+      [`lyria-3-clip-preview`](/docs/models/lyria-3-clip-preview/) 模型。請參閱
+      [使用 Lyria 3.5 生成音樂](/docs/music-generation/)。
+
+
 Lyria RealTime 採用**加權提示詞**，而非單一完整的提示詞字串。這種方式讓你能動態混搭多種音樂影響，並透過 WebSocket 連線持續操控音樂。
 
 ### 加權提示詞結構 {#weighted-prompts}
@@ -213,7 +229,9 @@ prompts = [
   ```
 
 
-### Lyria RealTime 操控組合
+### Lyria RealTime 操控組合（已淘汰）
+
+此參考範例適用於已淘汰的 Lyria RealTime 模型，該模型將於 2026 年 12 月 15 日關閉。
 
 ```python
 # Initial high-energy groove
@@ -237,4 +255,4 @@ await session.set_weighted_prompts(
 ## 後續步驟 {#whats-next}
 
 * [使用 Lyria 3.5 產生音樂](/docs/music-generation/)：使用 Interactions API 產生完整歌曲與 30 秒短片。
-* [使用 Lyria RealTime 即時產生音樂](/docs/realtime-music-generation/)：透過 WebSockets 打造即時、互動式的音樂串流應用程式。
+* [使用 Lyria RealTime 即時產生音樂](/docs/realtime-music-generation/)（[已淘汰](/docs/deprecations/#lyria-preview-models)）：在 2026 年 12 月 15 日關閉前查閱 Lyria RealTime 的參考文件。

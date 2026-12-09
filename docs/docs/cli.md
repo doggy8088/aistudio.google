@@ -392,7 +392,7 @@ cat logs.txt | gemini-api generate "Extract every error message from these logs.
 
 ## 限制 {#limitations}
 
-- **API 版本預設值**：與最新的 Google GenAI SDKs（預設為 `v1`）不同，`gemini-api` 預設使用 **`v1beta`**，讓預覽版端點（例如 TTS、轉錄、webhook 與託管代理）無需額外設定即可運作。請使用 `--api-version` 或 `GEMINI_API_VERSION` 覆寫（請參閱 [API 版本](/api-reference/api-versions/)）。
+- **API 版本預設值**：與最新的 Google GenAI SDKs（預設為 `v1`）不同，`gemini-api` 預設使用 **`v1beta`**，讓預覽版端點（例如 TTS、轉錄與託管代理）無需額外設定即可運作。請使用 `--api-version` 或 `GEMINI_API_VERSION` 覆寫（請參閱 [API 版本](/api-reference/api-versions/)）。
 - **串流與 `--jq`**：在 `generate` 與 `agent run` 上傳入 `--stream=false` 搭配 `-o json`，可回傳單一 JSON 回應物件，而非 NDJSON SSE 事件。將 `--jq` 與 `-o` 或 `GEMINI_OUTPUT_FORMAT` 併用時，也請加入 `--stream=false`，讓篩選器針對完整回應執行。
 - **行內檔案大小與網址輸入**：行內 `-i` 輸入共用上限約為每次請求原始二進位資料 **累計** 14 MB（包含 base64 編碼的酬載為 20 MB）。`-i` 接受本機路徑、`files/<id>` 與公開 YouTube 網址（不接受任意 `https://` 網址；`transcribe` 不接受 YouTube 網址）。較大的檔案請使用 `gemini-api files upload` 上傳（每個檔案上限 2 GB，PDF 上限 50 MB；48 小時後刪除）。
 - **旗標語法說明**：`-o` 一律代表 `--output-format`（`--out` 沒有短旗標）。陣列型旗標（例如 `files register --uris`、`webhooks create --subscribed-events` 與 `voices list` 篩選條件）接受單一 JSON 陣列字串（`'["a","b"]'`），而非重複傳入旗標。

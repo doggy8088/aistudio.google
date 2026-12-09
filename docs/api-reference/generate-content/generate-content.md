@@ -2829,6 +2829,513 @@
       說明模型狀態的訊息。
 
 
+  
+
+  
+
+  
+  **範例回應** 
+
+  
+
+=== "文字"
+
+      ```json
+      {
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "text": "Maya found the backpack at a flea market, faded blue with a silver zipper that hummed when she touched it. That night she reached inside for a pencil and pulled out a lantern, then a map of a city that didn't exist, then a note in her own handwriting: \"Don't forget to bring it back.\"\n\nThe next morning, the backpack was a little heavier, and the zipper hummed a tune she almost recognized..."
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP",
+            "index": 0
+          }
+        ],
+        "modelVersion": "gemini-3.8-flash",
+        "responseId": "7xH5aO2bKoGqz7IPv9fx-AQ",
+        "usageMetadata": {
+          "candidatesTokenCount": 96,
+          "promptTokenCount": 8,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 8
+            }
+          ],
+          "thoughtsTokenCount": 412,
+          "totalTokenCount": 516
+        }
+      }
+      ```
+
+=== "圖片"
+
+      ```json
+      {
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "text": "This is a pipe organ, a keyboard instrument that makes sound by driving pressurized air through rows of pipes. The pipes visible here are arranged in ranks, each rank producing a different tone color. The player uses one or more manuals (keyboards) and a pedalboard, and selects ranks with stops."
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP",
+            "index": 0
+          }
+        ],
+        "modelVersion": "gemini-3.8-flash",
+        "responseId": "lyH5aJ3eF6Ccz7IP0sKp-Qw",
+        "usageMetadata": {
+          "candidatesTokenCount": 68,
+          "promptTokenCount": 1094,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 6
+            },
+            {
+              "modality": "IMAGE",
+              "tokenCount": 1088
+            }
+          ],
+          "thoughtsTokenCount": 301,
+          "totalTokenCount": 1463
+        }
+      }
+      ```
+
+=== "音訊"
+
+      ```json
+      {
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "text": "The audio is a recording of a speech. The speaker reflects on the progress of the space program, describes the challenges of the coming decade, and calls on the audience to support an ambitious goal of sending astronauts to the Moon."
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP",
+            "index": 0
+          }
+        ],
+        "modelVersion": "gemini-3.8-flash",
+        "responseId": "2iH5aL6yNO2iz7IPjbaY6Q8",
+        "usageMetadata": {
+          "candidatesTokenCount": 52,
+          "promptTokenCount": 7461,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 6
+            },
+            {
+              "modality": "AUDIO",
+              "tokenCount": 7455
+            }
+          ],
+          "thoughtsTokenCount": 388,
+          "totalTokenCount": 7901
+        }
+      }
+      ```
+
+=== "影片"
+
+      ```json
+      {
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "text": "**00:00** - A wide shot of a forest at dawn; birdsong, no speech.\n**00:04** - Narrator: \"Every spring, the forest wakes up all at once.\"\n**00:09** - Close-up of a squirrel climbing a tree trunk.\n**00:15** - Narrator: \"And everyone is in a hurry.\" The camera pans across a stream."
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP",
+            "index": 0
+          }
+        ],
+        "modelVersion": "gemini-3.8-flash",
+        "responseId": "SyL5aPmBDtiiz7IPsr2g8Q0",
+        "usageMetadata": {
+          "candidatesTokenCount": 104,
+          "promptTokenCount": 5236,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 22
+            },
+            {
+              "modality": "VIDEO",
+              "tokenCount": 4560
+            },
+            {
+              "modality": "AUDIO",
+              "tokenCount": 654
+            }
+          ],
+          "thoughtsTokenCount": 620,
+          "totalTokenCount": 5960
+        }
+      }
+      ```
+
+=== "Pdf"
+
+      ```json
+      {
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "text": "Here are a few more lines in the same style:\n\nThe lamplight hums its quiet tune,\nAnd shadows stretch to meet the moon;\nThe window keeps the cold at bay,\nUntil the dark gives way to day."
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP",
+            "index": 0
+          }
+        ],
+        "modelVersion": "gemini-3.8-flash",
+        "responseId": "fCL5aIPZB9Gcz7IPrMi-6Ac",
+        "usageMetadata": {
+          "candidatesTokenCount": 41,
+          "promptTokenCount": 1302,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 12
+            },
+            {
+              "modality": "DOCUMENT",
+              "tokenCount": 1290
+            }
+          ],
+          "thoughtsTokenCount": 455,
+          "totalTokenCount": 1798
+        }
+      }
+      ```
+
+=== "聊天"
+
+      ```json
+      {
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "text": "Two dogs have 4 paws each, so there are 8 paws in your house."
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP",
+            "index": 0
+          }
+        ],
+        "modelVersion": "gemini-3.8-flash",
+        "responseId": "oSL5aKGyLJ6az7IP6Lyt0QY",
+        "usageMetadata": {
+          "candidatesTokenCount": 18,
+          "promptTokenCount": 31,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 31
+            }
+          ],
+          "thoughtsTokenCount": 97,
+          "totalTokenCount": 146
+        }
+      }
+      ```
+
+=== "JSON 模式"
+
+      ```json
+      {
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "text": "[{\"recipe_name\": \"Chocolate Chip Cookies\"}, {\"recipe_name\": \"Oatmeal Raisin Cookies\"}, {\"recipe_name\": \"Peanut Butter Cookies\"}, {\"recipe_name\": \"Snickerdoodles\"}, {\"recipe_name\": \"Sugar Cookies\"}]"
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP",
+            "index": 0
+          }
+        ],
+        "modelVersion": "gemini-3.8-flash",
+        "responseId": "5iL5aMaiGKOdz7IPyY3_mAk",
+        "usageMetadata": {
+          "candidatesTokenCount": 52,
+          "promptTokenCount": 7,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 7
+            }
+          ],
+          "thoughtsTokenCount": 143,
+          "totalTokenCount": 202
+        }
+      }
+      ```
+
+=== "函式呼叫"
+
+      ```json
+      {
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "functionCall": {
+                    "name": "enable_lights",
+                    "args": {}
+                  }
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP",
+            "index": 0
+          }
+        ],
+        "modelVersion": "gemini-3.8-flash",
+        "responseId": "MCP5aKr0Hcuhz7IPnrO_0QU",
+        "usageMetadata": {
+          "candidatesTokenCount": 5,
+          "promptTokenCount": 142,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 142
+            }
+          ],
+          "thoughtsTokenCount": 64,
+          "totalTokenCount": 211
+        }
+      }
+      ```
+
+=== "產生設定"
+
+      ```json
+      {
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "text": "At its core, AI works by learning patterns from data. A model is shown many examples, makes predictions, measures how wrong those predictions are, and adjusts its internal parameters to do better next time. After enough training, it can apply those patterns to new inputs it has never seen."
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP",
+            "index": 0
+          }
+        ],
+        "modelVersion": "gemini-3.8-flash",
+        "responseId": "VyP5aNmbBPKcz7IPxLWx2As",
+        "usageMetadata": {
+          "candidatesTokenCount": 61,
+          "promptTokenCount": 4,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 4
+            }
+          ],
+          "thoughtsTokenCount": 289,
+          "totalTokenCount": 354
+        }
+      }
+      ```
+
+=== "安全設定"
+
+      ```json
+      {
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "text": "\"Ah, Jupiterians Football Club: proof that even with the biggest planet behind you, you can still find a way to come in last.\""
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP",
+            "index": 0
+          }
+        ],
+        "modelVersion": "gemini-3.8-flash",
+        "responseId": "eyP5aL3oJ_Wjz7IPgsGQ6Q0",
+        "usageMetadata": {
+          "candidatesTokenCount": 30,
+          "promptTokenCount": 26,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 26
+            }
+          ],
+          "thoughtsTokenCount": 211,
+          "totalTokenCount": 267
+        }
+      }
+      ```
+
+=== "系統指令"
+
+      ```json
+      {
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "text": "Mrrrow! Hello there, human. I am Neko. Have you come to offer me a treat, or perhaps a warm sunbeam to nap in?"
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP",
+            "index": 0
+          }
+        ],
+        "modelVersion": "gemini-3.8-flash",
+        "responseId": "niP5aIz3Kuqgz7IP1oOa8Qw",
+        "usageMetadata": {
+          "candidatesTokenCount": 28,
+          "promptTokenCount": 13,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 13
+            }
+          ],
+          "thoughtsTokenCount": 120,
+          "totalTokenCount": 161
+        }
+      }
+      ```
+
+=== "快取"
+
+      ```json
+      {
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "text": "The transcript covers the Apollo 11 mission from launch to splashdown. It records the crew's communications with Mission Control during translunar flight, the lunar module's descent and landing at Tranquility Base, the moonwalk, and the return journey to Earth."
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP",
+            "index": 0
+          }
+        ],
+        "modelVersion": "gemini-3.8-flash",
+        "responseId": "xCL5aOf8IbChz7IP_e6y-Ao",
+        "usageMetadata": {
+          "cacheTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 323386
+            }
+          ],
+          "cachedContentTokenCount": 323386,
+          "candidatesTokenCount": 58,
+          "promptTokenCount": 323394,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 323394
+            }
+          ],
+          "thoughtsTokenCount": 512,
+          "totalTokenCount": 323964
+        }
+      }
+      ```
+
+=== "程式碼執行"
+
+      ```json
+      {
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "executableCode": {
+                    "code": "def is_prime(n):\n    if n < 2:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\nprimes = []\nn = 2\nwhile len(primes) < 50:\n    if is_prime(n):\n        primes.append(n)\n    n += 1\n\nprint(sum(primes))\n",
+                    "language": "PYTHON"
+                  }
+                },
+                {
+                  "codeExecutionResult": {
+                    "outcome": "OUTCOME_OK",
+                    "output": "5117\n"
+                  }
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP",
+            "index": 0
+          }
+        ],
+        "modelVersion": "gemini-3.8-flash",
+        "responseId": "CyP5aI_ODZ-iz7IPhq7G2Q4",
+        "usageMetadata": {
+          "candidatesTokenCount": 121,
+          "promptTokenCount": 30,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 30
+            }
+          ],
+          "thoughtsTokenCount": 236,
+          "toolUsePromptTokenCount": 158,
+          "totalTokenCount": 545
+        }
+      }
+      ```
+
+
+  
+
 
 ## 資料模型 {#data-models}
 

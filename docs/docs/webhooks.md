@@ -37,7 +37,7 @@ Gemini API 提供兩種設定 webhook 的方式：
       ```python
       from google import genai
 
-      client = genai.Client(http_options={"api_version": "v1beta"})
+      client = genai.Client()
 
       webhook = client.webhooks.create(
           name="MyBatchWebhook",
@@ -55,7 +55,7 @@ Gemini API 提供兩種設定 webhook 的方式：
       ```javascript
       import { GoogleGenAI } from "@google/genai";
 
-      const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+      const client = new GoogleGenAI();
 
       async function createWebhook() {
         const webhook = await client.webhooks.create({
@@ -76,13 +76,12 @@ Gemini API 提供兩種設定 webhook 的方式：
 
       ```java
       import com.google.genai.Client;
-      import com.google.genai.types.HttpOptions;
       import com.google.genai.gaos.models.webhooks.Webhook;
       import com.google.genai.gaos.models.webhooks.WebhookInput;
       import com.google.genai.gaos.models.webhooks.WebhookSubscribedEvent;
       import java.util.Arrays;
 
-      Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
+      Client client = new Client();
 
       WebhookInput input =
           WebhookInput.builder()
@@ -118,7 +117,7 @@ Gemini API 提供兩種設定 webhook 的方式：
 
       func main() {
           ctx := context.Background()
-          client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
+          client, err := genai.NewClient(ctx, nil)
           if err != nil {
               log.Fatal(err)
           }
@@ -148,7 +147,7 @@ Gemini API 提供兩種設定 webhook 的方式：
 
       ```shell
       curl -X POST \
-        "https://generativelanguage.googleapis.com/v1beta/webhooks" \
+        "https://generativelanguage.googleapis.com/v1/webhooks" \
         -H "Content-Type: application/json" \
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -d '{
@@ -180,7 +179,7 @@ Gemini API 提供兩種設定 webhook 的方式：
       ```python
       from google import genai
 
-      client = genai.Client(http_options={"api_version": "v1beta"})
+      client = genai.Client()
 
       webhook = client.webhooks.get(id="")
 
@@ -194,7 +193,7 @@ Gemini API 提供兩種設定 webhook 的方式：
       ```javascript
       import { GoogleGenAI } from "@google/genai";
 
-      const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } }); // Assumes process.env.GEMINI_API_KEY is set
+      const client = new GoogleGenAI(); // Assumes process.env.GEMINI_API_KEY is set
 
       async function getWebhook() {
         const webhook = await client.webhooks.get("");
@@ -211,11 +210,10 @@ Gemini API 提供兩種設定 webhook 的方式：
 
       ```java
       import com.google.genai.Client;
-      import com.google.genai.types.HttpOptions;
       import com.google.genai.gaos.models.webhooks.Webhook;
       import java.util.Collections;
 
-      Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
+      Client client = new Client();
 
       Webhook webhook = client.webhooks.get("<your_webhook_id>").webhook().get();
 
@@ -240,7 +238,7 @@ Gemini API 提供兩種設定 webhook 的方式：
 
       func main() {
           ctx := context.Background()
-          client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
+          client, err := genai.NewClient(ctx, nil)
           if err != nil {
               log.Fatal(err)
           }
@@ -265,7 +263,7 @@ Gemini API 提供兩種設定 webhook 的方式：
 
       ```shell
       curl -X GET \
-        "https://generativelanguage.googleapis.com/v1beta/webhooks/" \
+        "https://generativelanguage.googleapis.com/v1/webhooks/<your_webhook_id>" \
         -H "x-goog-api-key: $GEMINI_API_KEY"
       ```
 
@@ -286,7 +284,7 @@ Gemini API 提供兩種設定 webhook 的方式：
       ```python
       from google import genai
 
-      client = genai.Client(http_options={"api_version": "v1beta"})
+      client = genai.Client()
 
       webhooks = client.webhooks.list()
 
@@ -299,7 +297,7 @@ Gemini API 提供兩種設定 webhook 的方式：
       ```javascript
       import { GoogleGenAI } from "@google/genai";
 
-      const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+      const client = new GoogleGenAI();
 
       async function listWebhooks() {
         const webhooks = await client.webhooks.list();
@@ -316,12 +314,11 @@ Gemini API 提供兩種設定 webhook 的方式：
 
       ```java
       import com.google.genai.Client;
-      import com.google.genai.types.HttpOptions;
       import com.google.genai.gaos.models.webhooks.Webhook;
       import com.google.genai.gaos.models.webhooks.WebhookListResponse;
       import java.util.Collections;
 
-      Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
+      Client client = new Client();
 
       WebhookListResponse response =
           client.webhooks.listDirect().webhookListResponse().orElse(new WebhookListResponse());
@@ -348,7 +345,7 @@ Gemini API 提供兩種設定 webhook 的方式：
 
       func main() {
           ctx := context.Background()
-          client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
+          client, err := genai.NewClient(ctx, nil)
           if err != nil {
               log.Fatal(err)
           }
@@ -370,7 +367,7 @@ Gemini API 提供兩種設定 webhook 的方式：
 
       ```shell
       curl -X GET \
-        "https://generativelanguage.googleapis.com/v1beta/webhooks" \
+        "https://generativelanguage.googleapis.com/v1/webhooks" \
         -H "x-goog-api-key: $GEMINI_API_KEY"
       ```
 
@@ -391,7 +388,7 @@ Gemini API 提供兩種設定 webhook 的方式：
       ```python
       from google import genai
 
-      client = genai.Client(http_options={"api_version": "v1beta"})
+      client = genai.Client()
 
       updated_webhook = client.webhooks.update(
           id="",
@@ -406,7 +403,7 @@ Gemini API 提供兩種設定 webhook 的方式：
       ```javascript
       import { GoogleGenAI } from "@google/genai";
 
-      const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+      const client = new GoogleGenAI();
 
       async function updateWebhook() {
         const updatedWebhook = await client.webhooks.update(
@@ -426,13 +423,12 @@ Gemini API 提供兩種設定 webhook 的方式：
 
       ```java
       import com.google.genai.Client;
-      import com.google.genai.types.HttpOptions;
       import com.google.genai.gaos.models.webhooks.Webhook;
       import com.google.genai.gaos.models.webhooks.WebhookUpdate;
       import com.google.genai.gaos.models.webhooks.WebhookUpdateSubscribedEvent;
       import java.util.Arrays;
 
-      Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
+      Client client = new Client();
 
       WebhookUpdate updateBody =
           WebhookUpdate.builder()
@@ -473,7 +469,7 @@ Gemini API 提供兩種設定 webhook 的方式：
 
       func main() {
           ctx := context.Background()
-          client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
+          client, err := genai.NewClient(ctx, nil)
           if err != nil {
               log.Fatal(err)
           }
@@ -503,7 +499,7 @@ Gemini API 提供兩種設定 webhook 的方式：
 
       ```shell
       curl -X PATCH \
-        "https://generativelanguage.googleapis.com/v1beta/webhooks/" \
+        "https://generativelanguage.googleapis.com/v1/webhooks/<your_webhook_id>" \
         -H "Content-Type: application/json" \
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -d '{
@@ -529,7 +525,7 @@ Gemini API 提供兩種設定 webhook 的方式：
       ```python
       from google import genai
 
-      client = genai.Client(http_options={"api_version": "v1beta"})
+      client = genai.Client()
 
       client.webhooks.delete(id="")
 
@@ -541,7 +537,7 @@ Gemini API 提供兩種設定 webhook 的方式：
       ```javascript
       import { GoogleGenAI } from "@google/genai";
 
-      const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+      const client = new GoogleGenAI();
 
       async function deleteWebhook() {
         await client.webhooks.delete("");
@@ -556,9 +552,8 @@ Gemini API 提供兩種設定 webhook 的方式：
 
       ```java
       import com.google.genai.Client;
-      import com.google.genai.types.HttpOptions;
 
-      Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
+      Client client = new Client();
 
       client.webhooks.delete("<your_webhook_id>");
 
@@ -581,7 +576,7 @@ Gemini API 提供兩種設定 webhook 的方式：
 
       func main() {
           ctx := context.Background()
-          client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
+          client, err := genai.NewClient(ctx, nil)
           if err != nil {
               log.Fatal(err)
           }
@@ -601,7 +596,7 @@ Gemini API 提供兩種設定 webhook 的方式：
 
       ```shell
       curl -X DELETE \
-        "https://generativelanguage.googleapis.com/v1beta/webhooks/" \
+        "https://generativelanguage.googleapis.com/v1/webhooks/<your_webhook_id>" \
         -H "x-goog-api-key: $GEMINI_API_KEY"
       ```
 
@@ -625,7 +620,7 @@ Gemini API 提供兩種設定 webhook 的方式：
       from google import genai
       from google.genai import types
 
-      client = genai.Client(http_options={"api_version": "v1beta"})
+      client = genai.Client()
 
       response = client.webhooks.rotate_signing_secret(
           id="",
@@ -641,7 +636,7 @@ Gemini API 提供兩種設定 webhook 的方式：
       ```javascript
       import { GoogleGenAI } from "@google/genai";
 
-      const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+      const client = new GoogleGenAI();
 
       async function rotateSigningSecret() {
         const response = await client.webhooks.rotateSigningSecret(
@@ -662,12 +657,11 @@ Gemini API 提供兩種設定 webhook 的方式：
 
       ```java
       import com.google.genai.Client;
-      import com.google.genai.types.HttpOptions;
       import com.google.genai.gaos.models.webhooks.RevocationBehavior;
       import com.google.genai.gaos.models.webhooks.RotateSigningSecretRequest;
       import com.google.genai.gaos.models.webhooks.WebhookRotateSigningSecretResponse;
 
-      Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
+      Client client = new Client();
 
       RotateSigningSecretRequest requestBody =
           RotateSigningSecretRequest.builder()
@@ -705,7 +699,7 @@ Gemini API 提供兩種設定 webhook 的方式：
 
       func main() {
           ctx := context.Background()
-          client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
+          client, err := genai.NewClient(ctx, nil)
           if err != nil {
               log.Fatal(err)
           }
@@ -730,7 +724,7 @@ Gemini API 提供兩種設定 webhook 的方式：
 
       ```shell
       curl -X POST \
-        "https://generativelanguage.googleapis.com/v1beta/webhooks//rotate_secret" \
+        "https://generativelanguage.googleapis.com/v1/webhooks/<your_webhook_id>:rotateSigningSecret" \
         -H "Content-Type: application/json" \
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -d '{
@@ -805,7 +799,7 @@ Gemini 在安全標頭方面嚴格遵循 [Standard Webhooks](https://github.com/
       import express from "express";
 
       const app = express();
-      const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+      const client = new GoogleGenAI();
 
       // Don't use express.json() because signature verification needs the raw text body
       app.use(express.text({ type: "application/json" }));
@@ -1017,7 +1011,7 @@ Gemini 在安全標頭方面嚴格遵循 [Standard Webhooks](https://github.com/
       # This will only work for SDK newer than 2.0.0
       from google import genai
 
-      client = genai.Client(http_options={"api_version": "v1beta"})
+      client = genai.Client()
 
       response = client.interactions.create(
           model='gemini-4-hydrogen',
@@ -1039,7 +1033,7 @@ Gemini 在安全標頭方面嚴格遵循 [Standard Webhooks](https://github.com/
       // This will only work for SDK newer than 2.0.0
       import { GoogleGenAI } from "@google/genai";
 
-      const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+      const client = new GoogleGenAI();
 
       async function createInteractionWithWebhook() {
         const response = await client.interactions.create({
@@ -1063,7 +1057,6 @@ Gemini 在安全標頭方面嚴格遵循 [Standard Webhooks](https://github.com/
 
       ```java
       import com.google.genai.Client;
-      import com.google.genai.types.HttpOptions;
       import com.google.genai.gaos.models.interactions.CreateModelInteraction;
       import com.google.genai.gaos.models.interactions.Interaction;
       import com.google.genai.gaos.models.interactions.InteractionStatus;
@@ -1074,7 +1067,7 @@ Gemini 在安全標頭方面嚴格遵循 [Standard Webhooks](https://github.com/
       import java.util.HashMap;
       import java.util.Map;
 
-      Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
+      Client client = new Client();
 
       Map<String, Object> userMetadata = new HashMap<>();
       userMetadata.put("job_group", "nightly-eval");
@@ -1119,7 +1112,7 @@ Gemini 在安全標頭方面嚴格遵循 [Standard Webhooks](https://github.com/
 
       func main() {
           ctx := context.Background()
-          client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
+          client, err := genai.NewClient(ctx, nil)
           if err != nil {
               log.Fatal(err)
           }
@@ -1154,7 +1147,7 @@ Gemini 在安全標頭方面嚴格遵循 [Standard Webhooks](https://github.com/
       ```shell
       # Specifies the API revision to avoid breaking changes when they become default
       curl -X POST \
-        "https://generativelanguage.googleapis.com/v1beta/interactions" \
+        "https://generativelanguage.googleapis.com/v1/interactions" \
         -H "Content-Type: application/json" \
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H "Api-Revision: 2026-05-20" \

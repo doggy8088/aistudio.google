@@ -208,7 +208,7 @@ v /= np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-6)
 normals = np.stack([-v[..., 0], v[..., 1], v[..., 2]], axis=-1)  # (H, W, 3)
 ```
 
-**關鍵 API 參數 `mime_type="image/png"`：**務必要求無損 PNG，以避免壓縮偽影，讓輸出能夠解碼。探索提示詞範本、RGB 解碼器與 API 詳情：**Python Cookbook：**[可提示視覺感知 Notebook](https://colab.research.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Promptable_visual_perception_NB3_Preview.ipynb)（遮罩、深度與法線的提示詞範本與 RGB 解碼器）**API 文件：**[Gemini API 圖像生成文件](/docs/image-generation/)
+**關鍵 API 參數 `mime_type="image/png"`：**務必要求無損 PNG，以避免壓縮偽影，讓輸出能夠解碼。探索提示詞範本、RGB 解碼器與 API 詳情：**Python Cookbook：**[可提示視覺感知 Notebook](https://colab.research.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Promptable_visual_perception.ipynb)（遮罩、深度與法線的提示詞範本與 RGB 解碼器）**API 文件：**[Gemini API 圖像生成文件](/docs/image-generation/)
 
 ## 參考資料
 

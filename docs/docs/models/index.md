@@ -364,12 +364,19 @@
 *本節收錄所有音樂生成模型，包含可能已列於其他章節的模型*
 
 
+!!! note " "
+
+      `lyria-realtime-exp` 與 [Live Music API](/api-reference/live-music/)（`BidiGenerateMusic` 端點）已[淘汰](/docs/deprecations/#lyria-preview-models)，將於 2026 年 12 月 15 日關閉。自該日起，`lyria-realtime-exp` 將不再提供於 Gemini API 或 Google AI Studio。傳送至 `lyria-realtime-exp` 的 API 要求將失敗，且不會自動轉向。
+
+      請在 2026 年 12 月 15 日前移除或停用對 `lyria-realtime-exp` 與 Live Music API 的呼叫。如需非即時音樂生成，請使用 [`lyria-3.5`](/docs/models/lyria-3.5/) 或 [`lyria-3-clip-preview`](/docs/models/lyria-3-clip-preview/) 模型。請參閱[使用 Lyria 3.5 生成音樂](/docs/music-generation/)。
+
+
 | 模型 | 說明 | 端點 |
 | --- | --- | --- |
 | [Lyria 3.5](/docs/models/lyria-3.5/) | 我們的旗艦音樂生成模型，專為結構連貫複雜的完整歌曲最佳化。 | `lyria-3.5` |
 | [Lyria 3 Clip](/docs/models/lyria-3-clip-preview/) | 專為生成最長 30 秒的短篇音樂片段、循環樂段與預覽最佳化。 | `lyria-3-clip-preview` |
 | [Lyria 3 Pro](/docs/models/lyria-3-pro-preview/) | 上一代的音樂生成模型，適用於完整歌曲。 | `lyria-3-pro-preview` |
-| [Lyria RealTime](/docs/models/lyria-realtime-exp/) | 高擬真音樂生成模型，提供精細的創作控制與即時串流能力。 | `lyria-realtime-exp` |
+| [Lyria RealTime](/docs/models/lyria-realtime-exp/)（已淘汰） | 已淘汰的實驗性即時串流音樂生成模型。此模型將於 2026 年 12 月 15 日關閉，不會自動轉向。 | `lyria-realtime-exp` |
 
 
 ## 工具與代理模型 {#tool-and-agent-models}

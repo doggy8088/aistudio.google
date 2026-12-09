@@ -1384,6 +1384,251 @@
       說明模型狀態的訊息。
 
 
+  
+
+  
+
+  
+  **範例回應**
+
+  串流的最後一個區塊。每個區塊都是一個 GenerateContentResponse；使用 `alt=sse` 時，每個區塊會以獨立的 `data:` 事件送達。
+
+  
+
+=== "文字"
+
+      ```json
+      {
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "text": " At the bottom was a note in her own handwriting: \"Don't forget to bring it back.\""
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP",
+            "index": 0
+          }
+        ],
+        "modelVersion": "gemini-3.8-flash",
+        "responseId": "7xH5aO2bKoGqz7IPv9fx-AQ",
+        "usageMetadata": {
+          "candidatesTokenCount": 62,
+          "promptTokenCount": 8,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 8
+            }
+          ],
+          "thoughtsTokenCount": 398,
+          "totalTokenCount": 468
+        }
+      }
+      ```
+
+=== "圖片"
+
+      ```json
+      {
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "text": " The player uses one or more keyboards and a pedalboard, and selects ranks of pipes with stops."
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP",
+            "index": 0
+          }
+        ],
+        "modelVersion": "gemini-3.8-flash",
+        "responseId": "lyH5aJ3eF6Ccz7IP0sKp-Qw",
+        "usageMetadata": {
+          "candidatesTokenCount": 41,
+          "promptTokenCount": 1094,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 6
+            },
+            {
+              "modality": "IMAGE",
+              "tokenCount": 1088
+            }
+          ],
+          "thoughtsTokenCount": 301,
+          "totalTokenCount": 1436
+        }
+      }
+      ```
+
+=== "音訊"
+
+      ```json
+      {
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "text": " The speaker describes the challenges of the coming decade and calls for sending astronauts to the Moon."
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP",
+            "index": 0
+          }
+        ],
+        "modelVersion": "gemini-3.8-flash",
+        "responseId": "2iH5aL6yNO2iz7IPjbaY6Q8",
+        "usageMetadata": {
+          "candidatesTokenCount": 36,
+          "promptTokenCount": 7461,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 6
+            },
+            {
+              "modality": "AUDIO",
+              "tokenCount": 7455
+            }
+          ],
+          "thoughtsTokenCount": 388,
+          "totalTokenCount": 7885
+        }
+      }
+      ```
+
+=== "影片"
+
+      ```json
+      {
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "text": " It then cuts to a squirrel climbing a tree and pans across a stream."
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP",
+            "index": 0
+          }
+        ],
+        "modelVersion": "gemini-3.8-flash",
+        "responseId": "SyL5aPmBDtiiz7IPsr2g8Q0",
+        "usageMetadata": {
+          "candidatesTokenCount": 49,
+          "promptTokenCount": 5220,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 6
+            },
+            {
+              "modality": "VIDEO",
+              "tokenCount": 4560
+            },
+            {
+              "modality": "AUDIO",
+              "tokenCount": 654
+            }
+          ],
+          "thoughtsTokenCount": 344,
+          "totalTokenCount": 5613
+        }
+      }
+      ```
+
+=== "Pdf"
+
+      ```json
+      {
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "text": "\nThe window keeps the cold at bay,\nUntil the dark gives way to day."
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP",
+            "index": 0
+          }
+        ],
+        "modelVersion": "gemini-3.8-flash",
+        "responseId": "fCL5aIPZB9Gcz7IPrMi-6Ac",
+        "usageMetadata": {
+          "candidatesTokenCount": 41,
+          "promptTokenCount": 1302,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 12
+            },
+            {
+              "modality": "DOCUMENT",
+              "tokenCount": 1290
+            }
+          ],
+          "thoughtsTokenCount": 455,
+          "totalTokenCount": 1798
+        }
+      }
+      ```
+
+=== "聊天"
+
+      ```json
+      {
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "text": " so there are 8 paws in your house."
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP",
+            "index": 0
+          }
+        ],
+        "modelVersion": "gemini-3.8-flash",
+        "responseId": "oSL5aKGyLJ6az7IP6Lyt0QY",
+        "usageMetadata": {
+          "candidatesTokenCount": 18,
+          "promptTokenCount": 31,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 31
+            }
+          ],
+          "thoughtsTokenCount": 97,
+          "totalTokenCount": 146
+        }
+      }
+      ```
+
+
+  
+
+
 ## 資料模型 {#data-models}
 
 ### Candidate {#Resource:Candidate}

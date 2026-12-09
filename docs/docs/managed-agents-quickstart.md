@@ -891,6 +891,9 @@ API 會追蹤兩個彼此獨立的狀態面向：
 
 ## 後續步驟 {#whats-next}
 
+-   [Managed Agents Dashboard](/docs/aistudio-agents/#managed-agents-dashboard)：
+    在 Google AI Studio 中觀察多輪 Interactions、就地編輯 Configuration、
+    管理與執行排程 Triggers，並檢視沙箱檔案與 egress 規則。
 - [Antigravity Agent](/docs/antigravity-agent/)：功能、模型選擇、預算控制、背景執行、排程觸發與定價。
 - [建構 Managed Agents](/docs/custom-agents/)：以你自己的指令（`AGENTS.md`）、技能（`SKILL.md`）與自訂工具擴充 Antigravity。
 - [Environments](/docs/agent-environment/)：檔案上傳與下載、環境變數、網路，以及環境生命週期 API。

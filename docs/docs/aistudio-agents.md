@@ -1,4 +1,31 @@
-# AI Studio Playground 中的代理
+# Google AI Studio 中的代理
+
+Google AI Studio 提供兩個視覺化介面，用於操作 Gemini 受管代理：
+
+* **[Managed Agents Dashboard](https://aistudio.google.com/agent-dashboard)**（**Dashboard > Observe > Agents**）：觀察、設定、觸發與除錯以 API 部署、範圍限於你的 Google Cloud 專案的受管代理。
+* **[AI Studio Playground](/docs/aistudio-agents/#ai-studio-playground)**：無需撰寫 API 呼叫，即可透過預先建構的範本，以互動方式試作與測試受管代理。
+
+## Managed Agents Dashboard {#managed-agents-dashboard}
+
+以 Interactions API 或 Gemini API SDK 部署受管代理後，開啟 [Managed Agents Dashboard](https://aistudio.google.com/agent-dashboard)（**Dashboard > Observe > Agents**），即可在單一主控台中管理它們。
+
+從頂端列的專案切換器選取 Google Cloud 專案（或直接進入已有部署代理的專案），在左側欄依名稱、ID 或說明搜尋或篩選代理，並開啟任一代理，檢視五個分頁：
+
+| 分頁 | 你可以做的事 |
+| --- | --- |
+| **Configuration** | 直接編輯顯示名稱、說明、模型、系統指令、內建工具（Code Execution、Google Search、URL Context）與自訂函式結構描述，並查看已設定的 MCP 伺服器。使用標頭中的 **Get code** 匯出對應的 SDK 程式碼片段。 |
+| **Triggers** | 列出、建立、編輯、暫停或刪除排程（Cron）與 Webhook 觸發條件，檢視執行歷程，並以 **Run now** 隨時手動執行任一排程觸發條件。 |
+| **Interactions** | 追蹤依時間排序的 API 與觸發條件啟動的執行記錄，包含狀態指示、互動次數、token 使用量與逐步的工具呼叫。 |
+| **Files & environment** | 在內建檔案總管中瀏覽、搜尋、上傳與編輯 `/workspace` 與環境檔案。 |
+| **Network & credentials** | 檢視唯讀的對外網路 egress 網域允許清單，並驗證綁定至代理環境的憑證（唯寫機密保持隱藏）。 |
+
+
+!!! tip " "
+
+      **快速操作**：使用任一代理的標頭工具列開啟 **Agents documentation**、以 **Get code** 匯出可直接執行的 SDK 程式碼片段，或從溢位選單複製 Agent ID 與 Environment ID。
+
+
+## AI Studio Playground {#ai-studio-playground}
 
 Google AI Studio Playground 提供視覺化介面，讓你無需建立並撰寫 API 呼叫，就能試作並了解如何建構受管代理。
 

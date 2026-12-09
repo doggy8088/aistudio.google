@@ -18,8 +18,12 @@ API](/docs/interactions-overview/) 使用，支援多模態輸入（文字與
 
 !!! note " "
 
-      想找即時串流音樂生成嗎？請參閱[使用 Lyria RealTime
-      即時生成音樂](/docs/realtime-music-generation/)。
+      [Lyria RealTime](/docs/realtime-music-generation/)（`lyria-realtime-exp`）與
+      [Live Music API](/api-reference/live-music/) 已
+      [淘汰](/docs/deprecations/#lyria-preview-models)，並將於
+      2026 年 12 月 15 日關閉，且不會自動轉向。`lyria-3.5` 與
+      `lyria-3-clip-preview` 模型仍可用於非即時音樂
+      生成。
 
 
 ## 生成音樂片段 {#generate-music}
@@ -1489,8 +1493,6 @@ Lyria 3.5 會分析你的提示詞，模型會依據你的提示詞推理出音�
 *   參閱 [Lyria 提示詞指南](/docs/lyria-prompt-guide/)，深入了解提示策略與關鍵字詞彙，
 
 *   查看 Lyria 3.5 模型的[定價](/docs/pricing/)，
-
-*   透過 Lyria RealTime 嘗試[即時串流音樂生成](/docs/realtime-music-generation/)，
 
 *   使用 [TTS
     模型](/docs/speech-generation/)生成多講者對話，

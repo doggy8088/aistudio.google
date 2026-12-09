@@ -21,7 +21,12 @@ Gemini API 上的受管代理提供可設定的代理框架。只要一次 API �
 
 **[AI Studio 中的代理](/docs/aistudio-agents/)**
 
-無需撰寫程式碼即可試作代理的視覺化 Playground。
+在儀表板中觀察與管理已部署的代理，或在 Playground 中試作。
+
+
+!!! tip " "
+
+      **以視覺化方式觀察與管理已部署的代理**：請參閱下方的 [Managed Agents Dashboard](/docs/agents/#managed-agents-dashboard) 一節，或 [Google AI Studio 中的代理指南](/docs/aistudio-agents/#managed-agents-dashboard)。
 
 
 ## 可用的受管代理 {#managed-agents}
@@ -32,6 +37,18 @@ Gemini API 上的受管代理提供可設定的代理框架。只要一次 API �
 
 
 如要直接從 shell 或 CI 管線呼叫並管理 Gemini 受管代理，而不需加入 SDK 相依性，請使用 [Gemini API CLI](/docs/cli/)（`gemini-api`）。
+
+## Managed Agents Dashboard {#managed-agents-dashboard}
+
+你透過 API 或 CLI 建立的每個受管代理，都會出現在 Google AI Studio 的 **Observe > Agents** 下，位於 [Managed Agents Dashboard](https://aistudio.google.com/agent-dashboard)。你可以使用儀表板管理與觀察已部署的代理，無需撰寫自訂工具：
+
+* **Configuration**：直接編輯代理的顯示名稱、說明、模型、系統指令、內建工具與自訂函式工具，並查看已設定的 MCP 伺服器。
+* **Triggers**：建立、編輯與刪除排程（Cron）與 Webhook 觸發條件，並可隨時手動執行排程（Cron）觸發條件，測試端到端執行。
+* **Interactions**：檢視近期的代理執行記錄，包含結構化的對話回合、工具呼叫、token 使用量與連結的觸發條件。
+* **Files & environment**：瀏覽代理沙箱 Linux 環境中持久保存的 `/workspace` 檔案。
+* **Network & credentials**：驗證對外網路允許清單與綁定的唯寫憑證。
+
+如需每個分頁的完整操作說明，請參閱 [Google AI Studio 中的代理](/docs/aistudio-agents/#managed-agents-dashboard)。
 
 ## 安全性與最佳做法 {#security-best-practices}
 

@@ -4,6 +4,16 @@
 
 ## 2026 年 12 月 8 日 {#12-08-2026}
 
+*   **Google AI Studio 中的 Managed Agents Dashboard**：推出
+    [Managed Agents Dashboard](https://aistudio.google.com/agent-dashboard)
+    （**Observe > Agents**），可依 Google Cloud 專案觀察、設定、觸發與除錯
+    以 API 部署的 Gemini 受管代理。檢視多回合 **Interactions**（含工具呼叫與
+    token 使用量）、直接編輯 **Configuration**、管理 Cron 與 Webhook
+    **Triggers**（並隨時手動執行排程觸發條件）、在 **Files & environment**
+    中瀏覽 `/workspace` 檔案，以及在 **Network & credentials** 中驗證對外
+    允許清單與綁定的憑證。請參閱
+    [Google AI Studio 中的代理指南](/docs/aistudio-agents/#managed-agents-dashboard)。
+
 *   **Gemini Nano Banana 3（`gemini-nano-banana-3`）正式推出（GA）**：
     推出 [Gemini Nano Banana 3](/docs/models/gemini-nano-banana-3/)
     （`gemini-nano-banana-3`），於[付費層級](/docs/billing/)提供（無免費層級），
@@ -35,6 +45,25 @@
     [速率限制](/docs/rate-limits/#gemini-nano-banana-3)。
     [`gemini-nano-banana-2.1`](/docs/models/gemini-nano-banana-2.1/) 仍可使用，
     尚未公布關閉日期。
+
+*   **Lyria RealTime 已淘汰**：
+    [`lyria-realtime-exp`](/docs/models/lyria-realtime-exp/) 已
+    [淘汰](/docs/deprecations/#lyria-preview-models)，將於 2026 年 12 月 15 日
+    關閉。自該日起，Lyria RealTime 將不再提供於 Gemini API 或
+    Google AI Studio。API 要求不會自動轉向。Live Music 工作階段將以
+    WebSocket 關閉錯誤失敗，傳送至 `lyria-realtime-exp` 的 REST 呼叫將回傳
+    HTTP `4xx` 錯誤。
+
+    `lyria-realtime-exp` 是 [Live Music API](/api-reference/live-music/)
+    （`BidiGenerateMusic` 端點）上唯一的模型。即時串流音樂生成與
+    Google GenAI SDK 的 `live.music.connect` 方法將於同日退場。請在
+    2026 年 12 月 15 日前移除或停用 Live Music API 與 `live.music.connect`
+    呼叫。
+
+    目前沒有可直接取代的即時串流替代方案。如需非即時音樂生成，請使用
+    [`lyria-3.5`](/docs/models/lyria-3.5/) 或
+    [`lyria-3-clip-preview`](/docs/models/lyria-3-clip-preview/) 模型。請參閱
+    [使用 Lyria 3.5 生成音樂](/docs/music-generation/)。
 
 
 ## 2026 年 12 月 4 日 {#12-04-2026}
