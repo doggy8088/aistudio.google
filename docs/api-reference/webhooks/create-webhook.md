@@ -3,7 +3,7 @@
 
 !!! note " "
 
-      此 API 目前為 Beta 版。端點位於 `/v1beta/` 之下。
+      您正在檢視 Webhooks API 的 Beta 版。端點位於 `/v1beta/` 之下。穩定的 [v1 版](/api-reference/webhooks/create-webhook/?api-version=v1) 也可使用。
 
 
 `POST` `https://generativelanguage.googleapis.com/v1beta/webhooks`

@@ -547,6 +547,41 @@ Interaction 資源。
 ---
 
 
+  
+
+??? note "**cache_control**: `RequestCacheControl` or `string enum` 僅供輸入。此輪次的請求層級前綴快取控制。省略時，適用專案或平台預設值。不會儲存，也不會跨 `previous_interaction_id` 輪次繼承。"
+
+
+      **可能類型**: 
+
+
+    ??? note "**RequestCacheControl**"
+
+
+          請求層級的前綴快取控制。
+
+
+        ??? note "**mode**: required `string enum` 請求層級的前綴快取模式。省略 `cache_control` 時，適用專案或平台預設值。"
+
+
+              可能的值：
+
+              - `off`：停用此輪次的所有快取寫入，同時仍允許快取讀取查詢。
+
+
+    ??? note "**string enum**"
+
+
+          可能的值：
+
+          - `off`：停用此輪次的所有快取寫入，同時仍允許快取讀取查詢。
+
+
+  
+
+---
+
+
   **system_instruction**: `string`
 
   互動的系統指令。

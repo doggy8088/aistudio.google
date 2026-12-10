@@ -107,7 +107,7 @@ Gemini API 的官方用戶端 SDK（例如 [Python SDK](https://github.com/googl
 
 ## 專案受限或無法使用 {#project-unavailable}
 
-你的 API 要求可能會傳回 `403 PERMISSION_DENIED`（「Your project has been denied access」）。你在 [Google AI Studio](https://aistudio.google.com/) 中的專案狀態也可能顯示 **Verification needed**、**Restricted**、**Free tier unavailable**、**Payment needed** 或 **Unavailable**。下列各節說明如何排解每種類型。請參閱適用於你專案的章節：
+你的 API 要求可能會傳回 `403 PERMISSION_DENIED`（「Your project has been denied access」）。你在 [Google AI Studio](https://aistudio.google.com/) 中的專案狀態也可能顯示 **Verification needed**、**Restricted**、**Free tier unavailable**、**Billing issue** 或 **Unavailable**。下列各節說明如何排解每種類型。請參閱適用於你專案的章節：
 
 ### 需要專案或帳戶驗證 {#verification-required}
 
@@ -124,11 +124,11 @@ Gemini API 的官方用戶端 SDK（例如 [Python SDK](https://github.com/googl
 *   **To use the Gemini API with this project, you must upgrade to the paid tier**，方法是連結有效的 [Cloud Billing account](https://aistudio.google.com/billing)。
 *   注意：將專案升級至付費層級並不會解鎖免費層級配額。Google 會依照 [Gemini API 定價](/docs/pricing/)收取付費層級用量費用，或從符合資格的 Google Cloud 抵免額中扣除。
 
-### Cloud Billing 帳戶需要付款 {#payment-needed}
+### Cloud Billing 帳戶付款或驗證問題 {#payment-needed}
 
-如果你的專案已連結 Cloud Billing 帳戶，且顯示 **Payment needed**（或傳回提及未結清餘額的 `403 PERMISSION_DENIED`）：
+如果你的專案已連結 Cloud Billing 帳戶，且顯示 **Billing issue**（或傳回提及付款或驗證問題的 `403 PERMISSION_DENIED`）：
 
-*   請造訪 [AI Studio Billing page](https://aistudio.google.com/billing) 或 [Google Cloud Billing Console](https://console.cloud.google.com/billing)，以解決任何逾期餘額或更新付款方式。
+*   請造訪 [AI Studio Billing page](https://aistudio.google.com/billing) 或 [Google Cloud Billing Console](https://console.cloud.google.com/billing)，以查看任何驗證提示、更新付款方式，或解決逾期餘額。
 *   計費帳戶恢復正常狀態後，你的專案將自動重新取得 API 存取權。
 
 ### API 金鑰外洩或遭封鎖 {#api-key-leaked-or-blocked}

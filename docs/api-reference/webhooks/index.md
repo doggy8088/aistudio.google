@@ -3,7 +3,7 @@
 
 !!! note " "
 
-      此 API 目前為 Beta 版。端點位於 `/v1beta/` 之下。
+      您正在檢視 Webhooks API 的 Beta 版。端點位於 `/v1beta/` 之下。穩定的 [v1 版](/api-reference/webhooks/?api-version=v1) 也可使用。
 
 
 Webhook 讓 Gemini API 能在非同步作業或長時間執行作業（LRO）完成時，將即時通知推送到您的伺服器。這省去了輪詢 API 以取得狀態更新的需要，可降低延遲與額外負擔。

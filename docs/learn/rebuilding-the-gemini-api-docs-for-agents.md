@@ -22,7 +22,7 @@
 
 ### 自動提供 Markdown，必要時附上指引
 
-只有當你的代理真的收到 Markdown，Markdown 才有幫助。我們不想等代理在 URL 後面加上 `.md`，或送出 `text/markdown` 標頭，因為它們往往只是擷取一般連結，然後卡在臃腫的 HTML 裡。因此現在，當代理 CLI、`curl` 或程式碼程式庫要求標準文件 URL 時，我們的伺服器會自動回傳 Markdown，而瀏覽器與 `Googlebot` 仍可獲得完整的 HTML 體驗。萬一代理落到 HTML 頁面，或想從單一連結找到其餘文件，我們也在每個層級標示替代方案：**每個 Markdown 頁面的頂端：**一段簡短的標頭會直接指引代理前往完整的文件索引（`/llms.txt`）、我們的 MCP 伺服器，以及程式設計代理設定指南。請親自到 [aistudio.google.com/docs/pricing.md](/docs/pricing/) 看看。**每個 HTML 頁面內部：**文件 `<head>` 中的連結探索標籤與 HTTP 回應標頭，會指向該頁面的 `.md` 版本與 `/llms.txt`。
+只有當你的代理真的收到 Markdown，Markdown 才有幫助。我們不想等代理在 URL 後面加上 `.md`，或送出 `text/markdown` 標頭，因為它們往往只是擷取一般連結，然後卡在臃腫的 HTML 裡。因此現在，當代理 CLI、`curl` 或程式碼程式庫要求標準文件 URL 時，我們的伺服器會自動回傳 Markdown，而瀏覽器與 `Googlebot` 仍可獲得完整的 HTML 體驗。萬一代理落到 HTML 頁面，或想從單一連結找到其餘文件，我們也在每個層級標示替代方案：**每個 Markdown 頁面的頂端：**一段簡短的標頭會直接指引代理前往完整的文件索引（`/llms.txt`）、我們的 MCP 伺服器，以及程式設計代理設定指南。請親自到 [aistudio.google.com/docs/pricing.md](/docs/pricing.md/) 看看。**每個 HTML 頁面內部：**文件 `<head>` 中的連結探索標籤與 HTTP 回應標頭，會指向該頁面的 `.md` 版本與 `/llms.txt`。
 
 ![並排 HTTP 回應圖表，比較 aistudio.google.com/docs/function-calling：瀏覽器與 Googlebot 收到附有 head 探索標籤的 text/html，代理 CLI、curl 與 Accept: text/markdown 要求則自動收到附有 AI Agent Context 區塊的 text/markdown，體積大約小 70%。](https://www.gstatic.com/aistudio-static/editorial/rebuilding-the-gemini-api-docs-for-agents/c705a87a.png)
 

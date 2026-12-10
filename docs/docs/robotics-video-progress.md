@@ -21,33 +21,74 @@ Gemini Robotics ER 2 可透過兩項能力，從連續影片串流追蹤任務�
 
 以下範例提示詞要求模型找出影片中指定任務的完成時刻：
 
-```python
-from google import genai
 
-client = genai.Client()
+=== "Python"
 
-uploaded_file = client.files.upload(file="task_video.mp4")
+      ```python
+      from google import genai
 
-prompt = """
-At what timestamp (in seconds) does the task reach successful completion?
-Return a JSON object: {"completion_time_seconds": <float>}.
-If the task is not completed, return {"completion_time_seconds": null}.
-"""
+      client = genai.Client()
 
-interaction = client.interactions.create(
-    model="gemini-robotics-er-2-preview",
-    input=[
-        {
-            "type": "video",
-            "uri": uploaded_file.uri,
-            "mime_type": uploaded_file.mime_type
-        },
-        {"type": "text", "text": prompt}
-    ],
-)
+      uploaded_file = client.files.upload(file="task_video.mp4")
 
-print(interaction.output_text)
-```
+      prompt = """
+      At what timestamp (in seconds) does the task reach successful completion?
+      Return a JSON object: {"completion_time_seconds": <float>}.
+      If the task is not completed, return {"completion_time_seconds": null}.
+      """
+
+      interaction = client.interactions.create(
+          model="gemini-robotics-er-2-preview",
+          input=[
+              {
+                  "type": "video",
+                  "uri": uploaded_file.uri,
+                  "mime_type": uploaded_file.mime_type
+              },
+              {"type": "text", "text": prompt}
+          ],
+      )
+
+      print(interaction.output_text)
+      ```
+
+=== "JavaScript"
+
+      ```javascript
+      import { GoogleGenAI } from "@google/genai";
+
+      const client = new GoogleGenAI();
+
+      let uploadedFile = await client.files.upload({ file: "task_video.mp4" });
+      while (uploadedFile.state === "PROCESSING") {
+        await new Promise((resolve) => setTimeout(resolve, 5000));
+        uploadedFile = await client.files.get({ name: uploadedFile.name });
+      }
+      if (uploadedFile.state === "FAILED") {
+        throw new Error("Video processing failed.");
+      }
+
+      const prompt = `
+      At what timestamp (in seconds) does the task reach successful completion?
+      Return a JSON object: {"completion_time_seconds": <float>}.
+      If the task is not completed, return {"completion_time_seconds": null}.
+      `;
+
+      const interaction = await client.interactions.create({
+        model: "gemini-robotics-er-2-preview",
+        input: [
+          {
+            type: "video",
+            uri: uploadedFile.uri,
+            mime_type: uploadedFile.mimeType,
+          },
+          { type: "text", text: prompt },
+        ],
+      });
+
+      console.log(interaction.output_text);
+      ```
+
 
 以下顯示時刻搜尋影片的範例影格，
 模型已在其中標示任務完成的時間戳記：
@@ -63,33 +104,74 @@ print(interaction.output_text)
 
 以下範例提示詞要求模型根據影片分類目前的進度等級：
 
-```python
-from google import genai
 
-client = genai.Client()
+=== "Python"
 
-uploaded_file = client.files.upload(file="task_video.mp4")
+      ```python
+      from google import genai
 
-prompt = """
-Watch this video and classify the task progress level at the final frame.
-Return a JSON object with the progress bracket:
-{"progress_level": "0-20" | "20-40" | "40-60" | "60-80" | "80-100"}.
-"""
+      client = genai.Client()
 
-interaction = client.interactions.create(
-    model="gemini-robotics-er-2-preview",
-    input=[
-        {
-            "type": "video",
-            "uri": uploaded_file.uri,
-            "mime_type": uploaded_file.mime_type
-        },
-        {"type": "text", "text": prompt}
-    ],
-)
+      uploaded_file = client.files.upload(file="task_video.mp4")
 
-print(interaction.output_text)
-```
+      prompt = """
+      Watch this video and classify the task progress level at the final frame.
+      Return a JSON object with the progress bracket:
+      {"progress_level": "0-20" | "20-40" | "40-60" | "60-80" | "80-100"}.
+      """
+
+      interaction = client.interactions.create(
+          model="gemini-robotics-er-2-preview",
+          input=[
+              {
+                  "type": "video",
+                  "uri": uploaded_file.uri,
+                  "mime_type": uploaded_file.mime_type
+              },
+              {"type": "text", "text": prompt}
+          ],
+      )
+
+      print(interaction.output_text)
+      ```
+
+=== "JavaScript"
+
+      ```javascript
+      import { GoogleGenAI } from "@google/genai";
+
+      const client = new GoogleGenAI();
+
+      let uploadedFile = await client.files.upload({ file: "task_video.mp4" });
+      while (uploadedFile.state === "PROCESSING") {
+        await new Promise((resolve) => setTimeout(resolve, 5000));
+        uploadedFile = await client.files.get({ name: uploadedFile.name });
+      }
+      if (uploadedFile.state === "FAILED") {
+        throw new Error("Video processing failed.");
+      }
+
+      const prompt = `
+      Watch this video and classify the task progress level at the final frame.
+      Return a JSON object with the progress bracket:
+      {"progress_level": "0-20" | "20-40" | "40-60" | "60-80" | "80-100"}.
+      `;
+
+      const interaction = await client.interactions.create({
+        model: "gemini-robotics-er-2-preview",
+        input: [
+          {
+            type: "video",
+            uri: uploadedFile.uri,
+            mime_type: uploadedFile.mimeType,
+          },
+          { type: "text", text: prompt },
+        ],
+      });
+
+      console.log(interaction.output_text);
+      ```
+
 
 以下顯示進度分類影片的範例影格，
 模型已在其中指派進度區間：

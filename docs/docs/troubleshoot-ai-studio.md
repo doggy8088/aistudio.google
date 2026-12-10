@@ -37,7 +37,7 @@
 你必須年滿 18 歲才能使用 Google AI Studio。如果 AI Studio 在你嘗試登入時將你導向本節，請確認你的 Google 帳戶符合年齡要求：
 
 * **Check your birthday**：確認你的出生日期在[生日設定](https://myaccount.google.com/birthday)中設定為 18 歲以上。
-* **Verify your age**：在 Google 帳戶上完成[年齡驗證](https://myaccount.google.com/age-verification)。如需瞭解驗證選項，請參閱[在 Google 帳戶上驗證年齡](https://support.google.com/accounts/answer/10071085)。
+* **Verify your age**：在 Google 帳戶上完成[年齡驗證](https://accounts.google.com/AccountChooser?faa=1&continue=https://myaccount.google.com/age-verification%3Favl%3D1%26p%3D68)。如需瞭解驗證選項，請參閱[在 Google 帳戶上驗證年齡](https://support.google.com/accounts/answer/10071085)。
 * **Match your ID date of birth**：如果你使用身分證件驗證年齡，請確認你的[生日](https://myaccount.google.com/birthday)與證件上的日期相符。
 * **Google Workspace accounts**：如果是 Google Workspace for Education 帳戶，請聯絡你的管理員，確認你的帳戶已標示為 18 歲以上。詳情請參閱[使用 Workspace 帳戶存取 Google AI Studio](/docs/workspace/)。
 

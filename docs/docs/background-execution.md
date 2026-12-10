@@ -328,6 +328,11 @@
       ```
 
 
+!!! note " "
+
+      `output_text` 是僅限 SDK 的便利屬性（Java 中為 `outputText()`，Go 中為 `OutputText`），不會包含在原始 REST 回應中。直接透過 REST 輪詢時，請讀取 `text` 內容項目，它們來自結尾的一個或多個 `model_output` 步驟（位於 `steps` 中）。
+
+
 ### 串流模式 {#streaming-pattern}
 
 如果網路中斷導致串流斷線，串流可以從最後收到的事件接續。每個 delta 的酬載中都包含唯一的 `event_id`。將這個 ID 作為 `last_event_id` 傳入，即可從該事件接續串流。

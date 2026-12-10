@@ -134,8 +134,7 @@
 
 回應會回傳一個 `Interaction` 物件。請儲存 `interaction.id` 與
 `interaction.environment_id`，以便在同一個沙箱中延續對話。
-使用 `interaction.output_text` 取得代理的最終回應。
-`interaction.steps` 會列出代理執行的每個步驟（推理、工具呼叫、程式碼執行）。
+在 SDK 中，請使用用戶端的 `interaction.output_text` 便利屬性取得代理的最終回應。原始 REST 回應不包含 `output_text`，因此請讀取 `text` 內容項目，它們來自結尾的一個或多個 `model_output` 步驟（位於 `steps` 中）。`interaction.steps` 會列出代理執行的每個步驟（推理、工具呼叫、程式碼執行）。
 
 ## 延續對話（多輪） {#continue-conversation}
 

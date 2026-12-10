@@ -466,6 +466,7 @@ nav:
   - learn/text-to-speech.md
   - learn/unlock-pdf-insights-gemini.md
   - learn/use-google-ai-plan-credits-in-ai-studio.md
+  - learn/use-google-ai-ultra-in-coding-tools.md
   - learn/visual-perception-with-nano-banana-3.md
   - learn/what-is-the-gemini-api-cli.md
   - learn/what-is-vibe-coding.md
@@ -525,6 +526,8 @@ nav:
   - docs/connect-ai-ultra-success.md
   - docs/genie.md
   - docs/genie-prompting.md
+  - docs/google-ai-plan-in-other-apps.md
+  - docs/google-ai-ultra-coding-app-interest.md
   - docs/mid-conversation-instructions.md
   - docs/tool-retrieval.md
   - docs/whats-new-gemini-4-neon.md

@@ -58,7 +58,7 @@ Google AI Pro 與 Ultra 訂閱者可以透過 AI Studio 內的引導流程領取
 ## 限制 {#limitations}
 
 * **僅限個人 Google 帳號**：本頁的方案僅適用於個人 Google 帳號。AI Studio 中的 AI Pro 與 AI Ultra 權益[不包含在 Google Workspace](https://one.google.com/about/google-ai-plans/#:~:text=I%E2%80%99m%20a%20Google%20Workspace%20customer%2C%20can%20I%20sign%20up%20for%20Google%20AI%20plans%3F) 方案及其關聯方案中。如需更高的速率限制並存取所有模型，建議改用 [Gemini API 金鑰](https://aistudio.google.com/apikey)。
-* **訂閱配額與 API 點數的差異**：你的 Google AI 方案每日配額僅適用於 Google AI Studio 網頁介面。已領取的 Google Cloud 點數適用於使用付費 API 金鑰發出的 Gemini API 要求，無論是在 AI Studio 內或外部應用程式中皆然。
+* **訂閱配額與 API 點數的差異**：你的 AI Studio 訂閱配額適用於 Google AI Studio 網頁介面內。個人 Google AI Ultra 訂閱者另會獲得每月額外額度，可在固定的 30 天試辦期間（至 2027 年 1 月 9 日止）用於[符合資格的第三方程式設計代理](/docs/google-ai-plan-in-other-apps/)。在此期間訂閱，不會影響試辦結束後你的 Google AI Ultra 方案對 Google 應用程式的存取權。已領取的 Google Cloud 點數適用於使用付費 API 金鑰發出的 Gemini API 要求，無論是在 AI Studio 內或外部應用程式中皆然。
 * **與 API 計費不同**：AI Studio 的 Google AI 方案與 [Gemini API 用量級別](/docs/billing/)是分開的，後者規範 API 速率限制與支出上限。
 * **僅限主要訂閱者**：每月 API 點數僅發放給主要訂閱者的 Google 帳號，且只能套用至單一 Cloud Billing 帳戶。家庭方案成員與 Google AI Plus 方案不符合 Google Developer Program API 點數的領取資格。
 * **Google One AI 點數**：[Google One AI 點數](https://support.google.com/googleone/answer/16287445)是獨立的消費者點數系統。它們無法在 AI Studio 中使用，也不會與 Google Cloud 點數重疊。
@@ -67,6 +67,7 @@ Google AI Pro 與 Ultra 訂閱者可以透過 AI Studio 內的引導流程領取
 
 ## 後續步驟 {#whats-next}
 
+* 在固定的 30 天試辦期間（至 2027 年 1 月 9 日止）[在符合資格的程式設計代理中使用你的 Google AI Ultra 方案](/docs/google-ai-plan-in-other-apps/)。
 * 依循圖解指南，在 AI Studio 中[領取 Google AI 方案點數](/learn/claim-google-ai-plan-credits-in-ai-studio/)。
 * 瞭解 [Gemini API 計費、Prepay 與支出上限](/docs/billing/)。
 * 瞭解 [AI Studio Build 模式](/docs/aistudio-build-mode/)。

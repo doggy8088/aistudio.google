@@ -97,5 +97,3 @@ Computer Use、工具擷取、Managed Agents、CLI 工具，以及 AI 點數。
 ### 以程式設計代理使用 Gemini API 技能
 
 ### OpenClaw 搭配 Gemini：60 秒快速入門
-
-### 在 AI Studio 使用 Google AI 方案點數

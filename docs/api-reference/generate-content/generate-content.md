@@ -625,6 +625,25 @@
 
 
 
+---
+
+
+
+
+??? note "**cacheControl**：`RequestCacheControl` 選填。請求層級的前綴快取控制。省略時，適用專案或平台預設值。除非 `mode` 為 `OFF`，否則不可與 `cached_content` 併用（傳回 `INVALID_ARGUMENT`）。"
+
+
+    ??? note "**mode**：必填 `string enum` 請求層級的前綴快取模式。省略 `cache_control` 時，適用專案或平台預設值。"
+
+
+          可能的值：
+
+          - `MODE_UNSPECIFIED`：未指定的快取模式。在請求中提供 `cache_control` 時，請明確設定 `mode`。
+          - `OFF`：停用此請求的所有快取寫入，同時仍允許快取讀取查詢。
+
+
+  
+
   **範例請求**
 
   

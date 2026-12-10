@@ -12,30 +12,61 @@ Gemini Robotics ER 模型可以撰寫並執行 Python 程式碼來處理圖片�
 
 以下範例將思考等級設為 `high`，用於複雜的計數任務：
 
-```python
-from google import genai
 
-client = genai.Client()
+=== "Python"
 
-uploaded_file = client.files.upload(file="scene.jpeg")
+      ```python
+      from google import genai
 
-interaction = client.interactions.create(
-    model="gemini-robotics-er-2-preview",
-    input=[
-        {
-            "type": "image",
-            "uri": uploaded_file.uri,
-            "mime_type": uploaded_file.mime_type
+      client = genai.Client()
+
+      uploaded_file = client.files.upload(file="scene.jpeg")
+
+      interaction = client.interactions.create(
+          model="gemini-robotics-er-2-preview",
+          input=[
+              {
+                  "type": "image",
+                  "uri": uploaded_file.uri,
+                  "mime_type": uploaded_file.mime_type
+              },
+              {"type": "text", "text": "Identify and count all objects on the table."}
+          ],
+          generation_config={
+              "thinking_level": "high"  # Use "minimal" or "low" for faster spatial tasks
+          }
+      )
+
+      print(interaction.output_text)
+      ```
+
+=== "JavaScript"
+
+      ```javascript
+      import { GoogleGenAI } from "@google/genai";
+
+      const client = new GoogleGenAI();
+
+      const uploadedFile = await client.files.upload({ file: "scene.jpeg" });
+
+      const interaction = await client.interactions.create({
+        model: "gemini-robotics-er-2-preview",
+        input: [
+          {
+            type: "image",
+            uri: uploadedFile.uri,
+            mime_type: uploadedFile.mimeType,
+          },
+          { type: "text", text: "Identify and count all objects on the table." },
+        ],
+        generation_config: {
+          thinking_level: "high", // Use "minimal" or "low" for faster spatial tasks
         },
-        {"type": "text", "text": "Identify and count all objects on the table."}
-    ],
-    generation_config={
-        "thinking_level": "high"  # Use "minimal" or "low" for faster spatial tasks
-    }
-)
+      });
 
-print(interaction.output_text)
-```
+      console.log(interaction.output_text);
+      ```
+
 
 詳情請參閱[思考](/docs/thinking/)。
 
@@ -43,35 +74,71 @@ print(interaction.output_text)
 
 以下範例使用程式碼執行來縮放並裁切圖片，以便在偵測物件並傳回邊界框時看得更清楚。
 
-```python
-from google import genai
 
-client = genai.Client()
+=== "Python"
 
-uploaded_file = client.files.upload(file="sorting.jpeg")
+      ```python
+      from google import genai
 
-prompt = """
-Return JSON in the format {label: val, y: val, x: val, y2: val, x2: val} for
-the compostable objects in this scene. Please Zoom and crop the image for a
-clearer view. Return an annotated image of the final result with the bounding
-boxes drawn on it to the API caller as a part of your process.
-"""
+      client = genai.Client()
 
-interaction = client.interactions.create(
-    model="gemini-robotics-er-2-preview",
-    input=[
-        {
-            "type": "image",
-            "uri": uploaded_file.uri,
-            "mime_type": uploaded_file.mime_type
-        },
-        {"type": "text", "text": prompt}
-    ],
-    tools=[{"type": "code_execution"}]
-)
+      uploaded_file = client.files.upload(file="sorting.jpeg")
 
-print(interaction.output_text)
-```
+      prompt = """
+      Return JSON in the format {label: val, y: val, x: val, y2: val, x2: val} for
+      the compostable objects in this scene. Please Zoom and crop the image for a
+      clearer view. Return an annotated image of the final result with the bounding
+      boxes drawn on it to the API caller as a part of your process.
+      """
+
+      interaction = client.interactions.create(
+          model="gemini-robotics-er-2-preview",
+          input=[
+              {
+                  "type": "image",
+                  "uri": uploaded_file.uri,
+                  "mime_type": uploaded_file.mime_type
+              },
+              {"type": "text", "text": prompt}
+          ],
+          tools=[{"type": "code_execution"}]
+      )
+
+      print(interaction.output_text)
+      ```
+
+=== "JavaScript"
+
+      ```javascript
+      import { GoogleGenAI } from "@google/genai";
+
+      const client = new GoogleGenAI();
+
+      const uploadedFile = await client.files.upload({ file: "sorting.jpeg" });
+
+      const prompt = `
+      Return JSON in the format {label: val, y: val, x: val, y2: val, x2: val} for
+      the compostable objects in this scene. Please Zoom and crop the image for a
+      clearer view. Return an annotated image of the final result with the bounding
+      boxes drawn on it to the API caller as a part of your process.
+      `;
+
+      const interaction = await client.interactions.create({
+        model: "gemini-robotics-er-2-preview",
+        input: [
+          {
+            type: "image",
+            uri: uploadedFile.uri,
+            mime_type: uploadedFile.mimeType,
+          },
+          { type: "text", text: prompt },
+        ],
+        tools: [{ type: "code_execution" }],
+      });
+
+      console.log(interaction.output_text);
+      ```
+
 
 模型輸出會與以下 JSON 回應類似：
 
@@ -93,92 +160,201 @@ print(interaction.output_text)
 
 以下範例示範如何使用模型讀取類比儀表並執行時間計算。它使用系統指令來強制 JSON 輸出。
 
-```python
-from google import genai
 
-client = genai.Client()
+=== "Python"
 
-uploaded_file = client.files.upload(file="gauge.jpeg")
+      ```python
+      from google import genai
 
-interaction = client.interactions.create(
-    model="gemini-robotics-er-2-preview",
-    system_instruction="Be precise. When JSON is requested, reply with ONLY that JSON (no preface, no code block).",
-    input=[
-        {
-            "type": "image",
-            "uri": uploaded_file.uri,
-            "mime_type": uploaded_file.mime_type
-        },
-        {"type": "text", "text": """Read the current value from this gauge. Then, calculate how long
-        it will take at the current rate for the value to reach maximum.
-        Reply in JSON: {"current_value": val, "max_value": val,
-        "time_to_max_minutes": val}"""}
-    ],
-    tools=[{"type": "code_execution"}]
-)
+      client = genai.Client()
 
-print(interaction.output_text)
-```
+      uploaded_file = client.files.upload(file="gauge.jpeg")
+
+      interaction = client.interactions.create(
+          model="gemini-robotics-er-2-preview",
+          system_instruction="Be precise. When JSON is requested, reply with ONLY that JSON (no preface, no code block).",
+          input=[
+              {
+                  "type": "image",
+                  "uri": uploaded_file.uri,
+                  "mime_type": uploaded_file.mime_type
+              },
+              {"type": "text", "text": """Read the current value from this gauge. Then, calculate how long
+              it will take at the current rate for the value to reach maximum.
+              Reply in JSON: {"current_value": val, "max_value": val,
+              "time_to_max_minutes": val}"""}
+          ],
+          tools=[{"type": "code_execution"}]
+      )
+
+      print(interaction.output_text)
+      ```
+
+=== "JavaScript"
+
+      ```javascript
+      import { GoogleGenAI } from "@google/genai";
+
+      const client = new GoogleGenAI();
+
+      const uploadedFile = await client.files.upload({ file: "gauge.jpeg" });
+
+      const interaction = await client.interactions.create({
+        model: "gemini-robotics-er-2-preview",
+        system_instruction:
+          "Be precise. When JSON is requested, reply with ONLY that JSON (no preface, no code block).",
+        input: [
+          {
+            type: "image",
+            uri: uploadedFile.uri,
+            mime_type: uploadedFile.mimeType,
+          },
+          {
+            type: "text",
+            text: `Read the current value from this gauge. Then, calculate how long
+              it will take at the current rate for the value to reach maximum.
+              Reply in JSON: {"current_value": val, "max_value": val,
+              "time_to_max_minutes": val}`,
+          },
+        ],
+        tools: [{ type: "code_execution" }],
+      });
+
+      console.log(interaction.output_text);
+      ```
+
 
 ## 測量容器中的液體 {#measuring-fluid}
 
 以下範例示範如何使用程式碼執行來測量容器中的液體量。
 
-```python
-from google import genai
 
-client = genai.Client()
+=== "Python"
 
-uploaded_file = client.files.upload(file="fluid.jpeg")
+      ```python
+      from google import genai
 
-interaction = client.interactions.create(
-    model="gemini-robotics-er-2-preview",
-    system_instruction="Be precise. When JSON is requested, reply with ONLY that JSON (no preface, no code block).",
-    input=[
-        {
-            "type": "image",
-            "uri": uploaded_file.uri,
-            "mime_type": uploaded_file.mime_type
-        },
-        {"type": "text", "text": """Measure the amount of fluid in the container. Reply in JSON:
-        {"fluid_level_ml": val, "container_capacity_ml": val,
-        "percentage_full": val}"""}
-    ],
-    tools=[{"type": "code_execution"}]
-)
+      client = genai.Client()
 
-print(interaction.output_text)
-```
+      uploaded_file = client.files.upload(file="fluid.jpeg")
+
+      interaction = client.interactions.create(
+          model="gemini-robotics-er-2-preview",
+          system_instruction="Be precise. When JSON is requested, reply with ONLY that JSON (no preface, no code block).",
+          input=[
+              {
+                  "type": "image",
+                  "uri": uploaded_file.uri,
+                  "mime_type": uploaded_file.mime_type
+              },
+              {"type": "text", "text": """Measure the amount of fluid in the container. Reply in JSON:
+              {"fluid_level_ml": val, "container_capacity_ml": val,
+              "percentage_full": val}"""}
+          ],
+          tools=[{"type": "code_execution"}]
+      )
+
+      print(interaction.output_text)
+      ```
+
+=== "JavaScript"
+
+      ```javascript
+      import { GoogleGenAI } from "@google/genai";
+
+      const client = new GoogleGenAI();
+
+      const uploadedFile = await client.files.upload({ file: "fluid.jpeg" });
+
+      const interaction = await client.interactions.create({
+        model: "gemini-robotics-er-2-preview",
+        system_instruction:
+          "Be precise. When JSON is requested, reply with ONLY that JSON (no preface, no code block).",
+        input: [
+          {
+            type: "image",
+            uri: uploadedFile.uri,
+            mime_type: uploadedFile.mimeType,
+          },
+          {
+            type: "text",
+            text: `Measure the amount of fluid in the container. Reply in JSON:
+              {"fluid_level_ml": val, "container_capacity_ml": val,
+              "percentage_full": val}`,
+          },
+        ],
+        tools: [{ type: "code_execution" }],
+      });
+
+      console.log(interaction.output_text);
+      ```
+
 
 ## 讀取電路板上的標記 {#reading-circuit-board}
 
 以下範例示範如何使用程式碼執行來讀取電路板上的標記。
 
-```python
-from google import genai
 
-client = genai.Client()
+=== "Python"
 
-uploaded_file = client.files.upload(file="circuit_board.jpeg")
+      ```python
+      from google import genai
 
-interaction = client.interactions.create(
-    model="gemini-robotics-er-2-preview",
-    system_instruction="Be precise. When JSON is requested, reply with ONLY that JSON (no preface, no code block).",
-    input=[
-        {
-            "type": "image",
-            "uri": uploaded_file.uri,
-            "mime_type": uploaded_file.mime_type
-        },
-        {"type": "text", "text": """Read all visible component labels and markings on this circuit
-        board. Reply in JSON: {"components": [{"label": val,
-        "location": [y, x]}]}"""}
-    ],
-    tools=[{"type": "code_execution"}]
-)
+      client = genai.Client()
 
-print(interaction.output_text)
-```
+      uploaded_file = client.files.upload(file="circuit_board.jpeg")
+
+      interaction = client.interactions.create(
+          model="gemini-robotics-er-2-preview",
+          system_instruction="Be precise. When JSON is requested, reply with ONLY that JSON (no preface, no code block).",
+          input=[
+              {
+                  "type": "image",
+                  "uri": uploaded_file.uri,
+                  "mime_type": uploaded_file.mime_type
+              },
+              {"type": "text", "text": """Read all visible component labels and markings on this circuit
+              board. Reply in JSON: {"components": [{"label": val,
+              "location": [y, x]}]}"""}
+          ],
+          tools=[{"type": "code_execution"}]
+      )
+
+      print(interaction.output_text)
+      ```
+
+=== "JavaScript"
+
+      ```javascript
+      import { GoogleGenAI } from "@google/genai";
+
+      const client = new GoogleGenAI();
+
+      const uploadedFile = await client.files.upload({ file: "circuit_board.jpeg" });
+
+      const interaction = await client.interactions.create({
+        model: "gemini-robotics-er-2-preview",
+        system_instruction:
+          "Be precise. When JSON is requested, reply with ONLY that JSON (no preface, no code block).",
+        input: [
+          {
+            type: "image",
+            uri: uploadedFile.uri,
+            mime_type: uploadedFile.mimeType,
+          },
+          {
+            type: "text",
+            text: `Read all visible component labels and markings on this circuit
+              board. Reply in JSON: {"components": [{"label": val,
+              "location": [y, x]}]}`,
+          },
+        ],
+        tools: [{ type: "code_execution" }],
+      });
+
+      console.log(interaction.output_text);
+      ```
+
 
 ![](https://www.gstatic.com/cloud-cms/ff8225012208552392922fd97916c147.png)
 
@@ -186,35 +362,71 @@ print(interaction.output_text)
 
 以下範例示範如何使用程式碼執行來標註圖片（例如以箭頭標示丟棄指示），並傳回修改後的圖片。
 
-```python
-from google import genai
 
-client = genai.Client()
+=== "Python"
 
-# Load your image
-uploaded_file = client.files.upload(file="sorting.jpeg")
+      ```python
+      from google import genai
 
-prompt = """
-Look at this image and return it as an annotated version using arrows of
-different colors to represent which items should go in which bins for
-disposal. You must return the final image to the API caller.
-"""
+      client = genai.Client()
 
-interaction = client.interactions.create(
-    model="gemini-robotics-er-2-preview",
-    input=[
-        {
-            "type": "image",
-            "uri": uploaded_file.uri,
-            "mime_type": uploaded_file.mime_type
-        },
-        {"type": "text", "text": prompt}
-    ],
-    tools=[{"type": "code_execution"}]
-)
+      # Load your image
+      uploaded_file = client.files.upload(file="sorting.jpeg")
 
-print(interaction.output_text)
-```
+      prompt = """
+      Look at this image and return it as an annotated version using arrows of
+      different colors to represent which items should go in which bins for
+      disposal. You must return the final image to the API caller.
+      """
+
+      interaction = client.interactions.create(
+          model="gemini-robotics-er-2-preview",
+          input=[
+              {
+                  "type": "image",
+                  "uri": uploaded_file.uri,
+                  "mime_type": uploaded_file.mime_type
+              },
+              {"type": "text", "text": prompt}
+          ],
+          tools=[{"type": "code_execution"}]
+      )
+
+      print(interaction.output_text)
+      ```
+
+=== "JavaScript"
+
+      ```javascript
+      import { GoogleGenAI } from "@google/genai";
+
+      const client = new GoogleGenAI();
+
+      // Load your image
+      const uploadedFile = await client.files.upload({ file: "sorting.jpeg" });
+
+      const prompt = `
+      Look at this image and return it as an annotated version using arrows of
+      different colors to represent which items should go in which bins for
+      disposal. You must return the final image to the API caller.
+      `;
+
+      const interaction = await client.interactions.create({
+        model: "gemini-robotics-er-2-preview",
+        input: [
+          {
+            type: "image",
+            uri: uploadedFile.uri,
+            mime_type: uploadedFile.mimeType,
+          },
+          { type: "text", text: prompt },
+        ],
+        tools: [{ type: "code_execution" }],
+      });
+
+      console.log(interaction.output_text);
+      ```
+
 
 以下是一張範例輸入圖片。
 

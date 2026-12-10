@@ -1,11 +1,11 @@
-# 在 AI Studio 中直接解鎖每月 API 點數，搭配 Google AI 方案
+# 直接在 Google AI Studio 領取每月 Gemini API 點數
 
-Google AI Pro 與 Ultra 包含每月 Gemini API 點數，現在你可以在 AI Studio 中透過一個引導流程直接領取。連結付費金鑰，突破每日上限，盡情使用 Gemini API。
+Google AI Pro 與 Ultra 方案包含每月 Gemini API 點數。在 AI Studio 內透過單一引導流程領取並連結，無需在其他地方進行任何設定。
 
 作者：Seth Odoom
 發布於 2026 年 10 月 20 日
 閱讀時間 6 分鐘
 
-## 將 Google AI 方案福利延伸到 Gemini API，直接在 AI Studio 中完成
+## 無需離開 AI Studio，即可領取你方案的每月 API 點數
 
-Google AI Pro 與 Ultra 方案每月包含促銷 Google Cloud 點數，每個月的點數效期為 12 個月。你可以把點數套用到自己的 Gemini API 金鑰，在自己的應用程式中使用，適用於任何 Gemini 模型。使用與 Google AI Pro 或 Ultra 方案關聯的 @gmail.com 地址登入 AI Studio，留意左側選單中的 **Claim your monthly API credits** 卡片。點選後，一個引導式對話方塊會帶你完成專案與 API 計費設定，直到領取點數，並可搭配 API 金鑰直接在 AI Studio 中使用。從那之後，你的 API 點數會先支付費用，讓你突破每日基準用量，繼續打造。
+Google AI Pro 與 Ultra 方案包含每月促銷 Google Cloud 點數，點數會逐月累積。每筆每月發放的點數效期為 12 個月，可搭配任何付費 Gemini API 金鑰，在 Playground、Build 模式或你自己的應用程式中使用。以與你方案連結的個人 @gmail.com 帳戶登入 Google AI Studio，並點選左側選單中的 **Claim monthly credits**（或 **Redeem** 卡片）。單一引導式對話方塊會帶你完成專案設定、Prepay 計費、點數兌換與 API 金鑰連結。

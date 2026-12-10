@@ -252,7 +252,7 @@
                               聯集欄位 `value` 只能是下列其中之一：
 
 
-                            ??? note "**level**: `string enum` 指定媒體所使用的 Tokenizer 品質。供 Gemini API 支援使用。"
+                            ??? note "**level**: `string enum` 指定媒體所使用的 Tokenizer 品質。"
 
 
                                   可能的值：
@@ -521,7 +521,7 @@
 
 
 
-                ??? note "**level**: `string enum` 指定媒體所使用的 Tokenizer 品質。供 Gemini API 支援使用。"
+                ??? note "**level**: `string enum` 指定媒體所使用的 Tokenizer 品質。"
 
                     可能的值：
 
@@ -587,6 +587,19 @@
 
             選用。語音合成時選用的風格指令。
 
+
+
+        ??? note "**imageMetadata**: `ImageMetadata` 選用。描述模型如何使用輸入圖片的中繼資料。僅在包含圖片的 Part 上有效。"
+
+
+            ??? note "**referenceType**: `string enum` 選用。模型如何使用此圖片。"
+
+
+                  可能的值：
+
+                  - `REFERENCE_TYPE_UNSPECIFIED`: 預設值。未指派遮罩編輯角色給圖片。
+                  - `BASE_IMAGE`: 要編輯的圖片；遮罩會套用至該圖片。每輪最多一張。若未標記任何圖片，模型會選擇要編輯的圖片。
+                  - `MASK`: 覆蓋在基礎圖片上的遮罩。白色像素標示要編輯的區域。每次遮罩編輯恰好一張；必須與基礎圖片大小相符。
 
 
       **role**: `string`
@@ -840,7 +853,7 @@
                                   聯集欄位 `value` 只能是下列其中之一：
 
 
-                                ??? note "**level**: `string enum` 指定媒體所使用的 Tokenizer 品質。供 Gemini API 支援使用。"
+                                ??? note "**level**: `string enum` 指定媒體所使用的 Tokenizer 品質。"
 
 
                                       可能的值：
@@ -1109,7 +1122,7 @@
 
 
 
-                    ??? note "**level**: `string enum` 指定媒體所使用的 Tokenizer 品質。供 Gemini API 支援使用。"
+                    ??? note "**level**: `string enum` 指定媒體所使用的 Tokenizer 品質。"
 
                         可能的值：
 
@@ -1175,6 +1188,19 @@
 
                 選用。語音合成時選用的風格指令。
 
+
+
+            ??? note "**imageMetadata**: `ImageMetadata` 選用。描述模型如何使用輸入圖片的中繼資料。僅在包含圖片的 Part 上有效。"
+
+
+                ??? note "**referenceType**: `string enum` 選用。模型如何使用此圖片。"
+
+
+                      可能的值：
+
+                      - `REFERENCE_TYPE_UNSPECIFIED`: 預設值。未指派遮罩編輯角色給圖片。
+                      - `BASE_IMAGE`: 要編輯的圖片；遮罩會套用至該圖片。每輪最多一張。若未標記任何圖片，模型會選擇要編輯的圖片。
+                      - `MASK`: 覆蓋在基礎圖片上的遮罩。白色像素標示要編輯的區域。每次遮罩編輯恰好一張；必須與基礎圖片大小相符。
 
 
           **role**: `string`
@@ -1415,7 +1441,7 @@
                                   聯集欄位 `value` 只能是下列其中之一：
 
 
-                                ??? note "**level**: `string enum` 指定媒體所使用的 Tokenizer 品質。供 Gemini API 支援使用。"
+                                ??? note "**level**: `string enum` 指定媒體所使用的 Tokenizer 品質。"
 
 
                                       可能的值：
@@ -1684,7 +1710,7 @@
 
 
 
-                    ??? note "**level**: `string enum` 指定媒體所使用的 Tokenizer 品質。供 Gemini API 支援使用。"
+                    ??? note "**level**: `string enum` 指定媒體所使用的 Tokenizer 品質。"
 
                         可能的值：
 
@@ -1750,6 +1776,19 @@
 
                 選用。語音合成時選用的風格指令。
 
+
+
+            ??? note "**imageMetadata**: `ImageMetadata` 選用。描述模型如何使用輸入圖片的中繼資料。僅在包含圖片的 Part 上有效。"
+
+
+                ??? note "**referenceType**: `string enum` 選用。模型如何使用此圖片。"
+
+
+                      可能的值：
+
+                      - `REFERENCE_TYPE_UNSPECIFIED`: 預設值。未指派遮罩編輯角色給圖片。
+                      - `BASE_IMAGE`: 要編輯的圖片；遮罩會套用至該圖片。每輪最多一張。若未標記任何圖片，模型會選擇要編輯的圖片。
+                      - `MASK`: 覆蓋在基礎圖片上的遮罩。白色像素標示要編輯的區域。每次遮罩編輯恰好一張；必須與基礎圖片大小相符。
 
 
           **role**: `string`
@@ -2409,6 +2448,17 @@
 
 
 
+            ??? note "**textNormalization**: `string enum` 選用。控制語音合成前的文字正規化。"
+
+
+                  可能的值：
+
+                  - `TEXT_NORMALIZATION_UNSPECIFIED`: 未指定的文字正規化模式。預設為 `AUTO`。
+                  - `AUTO`: 根據模型與語音模式自動決定是否套用文字正規化。
+                  - `ENABLED`: 針對數字、貨幣、日期與單位啟用文字正規化。
+                  - `DISABLED`: 針對已正規化或語音輸入停用文字正規化。
+
+
         ??? note "**thinkingConfig**: `ThinkingConfig` 選用。思考功能的設定。若為不支援思考的模型設定此欄位，將傳回錯誤。"
 
               **includeThoughts**: `boolean`
@@ -2448,6 +2498,27 @@
 
 
 
+
+
+            ??? note "**background**: `string enum` 選用。生成圖片的背景透明度模式。"
+
+
+                  可能的值：
+
+                  - `BACKGROUND_UNSPECIFIED`: 預設值。視為 `AUTO`。
+                  - `AUTO`: 模型會根據提示詞自動決定背景為透明或不透明。當輸出 MIME 類型為 `image/png`、`image/jpeg` 或未設定時支援（未設定時，透明圖片以 `image/png` 傳回，不透明圖片以 `image/jpeg` 傳回）。
+                  - `TRANSPARENT`: 生成具有透明背景的圖片。當輸出 MIME 類型為 `image/png` 或未設定時支援（未設定時傳回 `image/png`）；否則會以 `INVALID_ARGUMENT` 失敗，例如輸出 MIME 類型為 `image/jpeg` 時。
+                  - `OPAQUE`: 生成具有不透明背景的圖片。
+
+
+            ??? note "**task**: `string enum` 選用。選用的圖片任務。若未設定，模型會根據提示詞與輸入圖片決定要做什麼。"
+
+
+                  可能的值：
+
+                  - `TASK_UNSPECIFIED`: 模型根據提示詞與輸入圖片決定要做什麼。
+                  - `UPSCALE`: 將輸入圖片放大至 `image_size`，不改變其內容。每張輸入圖片傳回一張圖片，依輸入順序排列。
+                  - `SVG_LAYERING`: 以分開的 SVG 圖層生成圖片。
 
 
         ??? note "**mediaResolution**: `string enum` 選用。若有指定，將使用指定的媒體解析度。"
@@ -2537,6 +2608,7 @@
 
                     - `MIME_TYPE_UNSPECIFIED`: 預設值。此值未使用。
                     - `IMAGE_JPEG`: JPEG 圖片格式。
+                    - `IMAGE_PNG`: PNG 圖片格式。
 
 
 
@@ -2684,6 +2756,18 @@
   
 
   
+    ??? note "**cacheControl**: `RequestCacheControl` 選用。請求層級的前綴快取控制。省略時，適用專案或平台預設值。除非 `mode` 為 `OFF`，否則不可與 `cached_content` 併用（傳回 `INVALID_ARGUMENT`）。"
+
+
+        ??? note "**mode**: required `string enum` 請求層級的前綴快取模式。省略 `cache_control` 時，適用專案或平台預設值。"
+
+
+              可能的值：
+
+              - `MODE_UNSPECIFIED`: 未指定的快取模式。在請求中提供 `cache_control` 時，請明確設定 `mode`。
+              - `OFF`: 停用此請求的所有快取寫入，同時仍允許快取讀取查詢。
+
+
   **範例要求**
 
   
