@@ -19,11 +19,12 @@ Gemini Omni 1.2 Flash（`gemini-omni-1.2-flash`）是為快速影片生成、對
 
 !!! note " "
 
-      `gemini-omni-1.1-flash` 在 4 週的過渡期內仍可使用。
-      自 **2026 年 12 月 3 日**起，所有指向 `gemini-omni-1.1-flash` 的 API 請求
-      都會自動導向 `gemini-omni-1.2-flash`，無需修改任何程式碼，
-      並按較低的 [Gemini Omni 1.2 Flash
-      費率](/docs/pricing/#gemini-omni-1.2-flash) 計費。
+      `gemini-omni-1.1-flash` 模型已
+      [淘汰](/docs/deprecations/#gemini-omni-flash-deprecated-models)，且不再能
+      在 Google AI Studio 中選取。傳送至 `gemini-omni-1.1-flash` 的 API 要求會
+      導向 `gemini-omni-1.2-flash`，並按
+      [Gemini Omni 1.2 Flash 費率](/docs/pricing/#gemini-omni-1.2-flash)計費。
+      請將模型字串更新為 `gemini-omni-1.2-flash`。
 
 
 ## 文字轉影片生成 {#text-to-video-generation}

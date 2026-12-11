@@ -1,8 +1,8 @@
 # 音訊轉錄
 
-Gemini API 運用 Gemini 3.5 Transcribe 模型（`gemini-3.5-transcribe`），將音訊檔案中的語音轉換為文字。此模型以 Gemini 的音訊理解能力為基礎，能提供精確的轉錄，並具備自動語言識別、說話者分離、單字層級時間戳記與自訂詞彙提示等功能。它還提供[智慧轉錄](/docs/transcribe/#transcription-modes)模式，具備去除不流暢語句與智慧格式設定等特色。
+Gemini API 運用 [Gemini Transcribe 1](/docs/models/gemini-transcribe-1/)（`gemini-transcribe-1`），將音訊檔案中的語音轉換為文字。它能轉錄最長 8 小時的錄音，支援多達 93 種語言，並具備單字層級時間戳記、說話者分離（最多 8 位說話者）、自訂詞彙（最多 1,000 個詞彙），以及具備語音編輯功能的[智慧轉錄](/docs/transcribe/#transcription-modes)。
 
-如要轉錄音訊檔案，請上傳音訊並將其傳給 `gemini-3.5-transcribe`：
+如要轉錄音訊檔案，請上傳音訊並將其傳給 `gemini-transcribe-1`：
 
 
 === "Python"
@@ -15,8 +15,14 @@ Gemini API 運用 Gemini 3.5 Transcribe 模型（`gemini-3.5-transcribe`），�
       audio_file = client.files.upload(file="path/to/sample.mp3")
 
       response = client.interactions.create(
-          model="gemini-3.5-transcribe",
-          input=[audio_file],
+          model="gemini-transcribe-1",
+          input=[
+              {
+                  "type": "audio",
+                  "uri": audio_file.uri,
+                  "mime_type": audio_file.mime_type,
+              }
+          ],
       )
 
       print(response.output_text)
@@ -35,7 +41,7 @@ Gemini API 運用 Gemini 3.5 Transcribe 模型（`gemini-3.5-transcribe`），�
       });
 
       const response = await ai.interactions.create({
-        model: "gemini-3.5-transcribe",
+        model: "gemini-transcribe-1",
         input: [
           {
             type: "audio",
@@ -77,7 +83,7 @@ Gemini API 運用 Gemini 3.5 Transcribe 模型（`gemini-3.5-transcribe`），�
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-3.5-transcribe"),
+                  Model: interactions.Model("gemini-transcribe-1"),
                   Input: interactions.NewInteractionsInput([]interactions.Content{
                       interactions.NewContent(interactions.AudioContent{
                           URI:      genai.Ptr(audioFile.URI),
@@ -90,7 +96,9 @@ Gemini API 運用 Gemini 3.5 Transcribe 模型（`gemini-3.5-transcribe`），�
               log.Fatal(err)
           }
 
-          fmt.Println(res.Interaction.GetOutputText())
+          if text := res.Interaction.GetOutputText(); text != nil {
+              fmt.Println(*text)
+          }
       }
       ```
 
@@ -102,11 +110,12 @@ Gemini API 運用 Gemini 3.5 Transcribe 模型（`gemini-3.5-transcribe`），�
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
-          "model": "models/gemini-3.5-transcribe",
+          "model": "gemini-transcribe-1",
           "input": [
             {
-              "type": "file",
-              "file_uri": "YOUR_FILE_URI"
+              "type": "audio",
+              "uri": "YOUR_FILE_URI",
+              "mime_type": "audio/mp3"
             }
           ]
         }'
@@ -115,22 +124,22 @@ Gemini API 運用 Gemini 3.5 Transcribe 模型（`gemini-3.5-transcribe`），�
 
 !!! note " "
 
-      如需透過麥克風或即時音訊串流進行即時、低延遲的串流語音辨識，請參閱使用 Live API 與 `gemini-3.5-transcribe-live` 的[即時轉錄](/docs/live-api/live-transcribe/)。
+      如需即時串流轉錄，請參閱使用 `gemini-transcribe-live-1` 的[即時轉錄](/docs/live-api/live-transcribe/)。
 
 
 ## 總覽 {#overview}
 
-Gemini 3.5 Transcribe 專為語音轉文字工作最佳化，能處理多元口音、背景噪音與多語言對話。
+Gemini Transcribe 1 能處理預錄音訊中的多元口音、背景噪音與多語言語音：
 
-主要功能包括：
-
-*   **自動語音辨識（ASR）**：自動偵測 [85 多種地區語言](/docs/transcribe/#supported-languages)的語言。無需手動設定，即可處理句內與句間的語碼轉換。
-*   **自訂詞彙**：可傳入多達 1,000 個片語，讓辨識偏向特定領域的術語、縮寫與專有名詞。
-*   **說話者分離**：區分多位說話者，並將說話片段歸屬到不同的標籤。
-*   **單字層級時間戳記**：為每個辨識出的單字產生精確的開始與結束時間偏移。
-*   **智慧轉錄**：清除不流暢語句、填充詞與重複內容，並套用結構化格式。
-*   **語音編輯**：在智慧轉錄模式下預設啟用。透過口述指令編輯、改寫或格式化口述內容或現有參考文字（`source_text`）。
-*   **格式設定與正規化**：套用大小寫、標點符號與反文字正規化，例如將「twenty six million dollars」轉換為「$26M」。
+*   **長篇音訊**：可在單一請求中轉錄最長 8 小時的錄音。
+*   **自動語音辨識（ASR）**：自動偵測多達 [93 種語言](/docs/transcribe/#supported-languages)，並能處理語碼轉換。
+*   **自訂詞彙**：讓辨識偏向多達 1,000 個領域術語、縮寫與專有名詞。
+*   **說話者分離**：在最長 15 分鐘的錄音中，區分並標示最多 8 位說話者。
+*   **單字層級時間戳記**：在最長 8 小時的錄音中，回傳每個單字的開始與結束偏移。
+*   **智慧轉錄**：移除填充詞，並套用結構化格式。
+*   **語音編輯**：在智慧模式下預設啟用，可透過口述指令編輯、改寫或格式化口述內容或 `source_text`。
+*   **格式設定與正規化**：套用大小寫、標點符號與反文字正規化（例如將「twenty six million dollars」轉換為「$26M」）。
+*   **靜音過濾**：忽略背景靜音，並忠實轉錄語音內容。
 
 如需針對音訊內容進行一般音訊推理或問答，請使用[音訊理解](/docs/audio/)。如需文字轉語音的音訊合成，請使用[文字轉語音](/docs/speech-generation/)。
 
@@ -148,29 +157,56 @@ Gemini 3.5 Transcribe 專為語音轉文字工作最佳化，能處理多元口�
 
       client = genai.Client(http_options={"api_version": "v1beta"})
 
+      audio_file = client.files.upload(file="path/to/sample.mp3")
+
       response = client.interactions.create(
-          model="gemini-3.5-transcribe",
-          input=[audio_file],
+          model="gemini-transcribe-1",
+          input=[
+              {
+                  "type": "audio",
+                  "uri": audio_file.uri,
+                  "mime_type": audio_file.mime_type,
+              }
+          ],
           generation_config={
               "transcription_config": {
                   "language_codes": [],
               }
           },
       )
+
+      print(response.output_text)
       ```
 
 === "JavaScript"
 
       ```javascript
+      import { GoogleGenAI } from "@google/genai";
+
+      const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+      const audioFile = await ai.files.upload({
+        file: "path/to/sample.mp3",
+        config: { mimeType: "audio/mp3" },
+      });
+
       const response = await ai.interactions.create({
-        model: "gemini-3.5-transcribe",
-        input: [audioFile],
-        generationConfig: {
-          transcriptionConfig: {
-            languageCodes: [],
+        model: "gemini-transcribe-1",
+        input: [
+          {
+            type: "audio",
+            uri: audioFile.uri,
+            mime_type: audioFile.mimeType,
+          },
+        ],
+        generation_config: {
+          transcription_config: {
+            language_codes: [],
           },
         },
       });
+
+      console.log(response.output_text);
       ```
 
 === "Go"
@@ -202,7 +238,7 @@ Gemini 3.5 Transcribe 專為語音轉文字工作最佳化，能處理多元口�
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-3.5-transcribe"),
+                  Model: interactions.Model("gemini-transcribe-1"),
                   Input: interactions.NewInteractionsInput([]interactions.Content{
                       interactions.NewContent(interactions.AudioContent{
                           URI:      genai.Ptr(audioFile.URI),
@@ -220,7 +256,9 @@ Gemini 3.5 Transcribe 專為語音轉文字工作最佳化，能處理多元口�
               log.Fatal(err)
           }
 
-          fmt.Println(res.Interaction.GetOutputText())
+          if text := res.Interaction.GetOutputText(); text != nil {
+              fmt.Println(*text)
+          }
       }
       ```
 
@@ -231,11 +269,12 @@ Gemini 3.5 Transcribe 專為語音轉文字工作最佳化，能處理多元口�
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
-          "model": "models/gemini-3.5-transcribe",
+          "model": "gemini-transcribe-1",
           "input": [
             {
-              "type": "file",
-              "file_uri": "YOUR_FILE_URI"
+              "type": "audio",
+              "uri": "YOUR_FILE_URI",
+              "mime_type": "audio/mp3"
             }
           ],
           "generation_config": {
@@ -264,8 +303,8 @@ Gemini 3.5 Transcribe 專為語音轉文字工作最佳化，能處理多元口�
 
       ```javascript
       const generationConfig = {
-        transcriptionConfig: {
-          languageCodes: ["es-ES"],
+        transcription_config: {
+          language_codes: ["es-ES"],
         },
       };
       ```
@@ -304,12 +343,7 @@ Gemini 3.5 Transcribe 專為語音轉文字工作最佳化，能處理多元口�
 
 ## 自訂詞彙 {#custom-vocabulary}
 
-你可以引導語音模型偏向不常見的詞彙、技術術語、品牌名稱或專有名詞。在 `custom_vocabulary` 陣列中提供多達 1,000 個詞彙（通常以不超過 100 個詞彙時效果最佳）：
-
-
-!!! note " "
-
-      `custom_vocabulary` 無法與說話者分離或單字層級時間戳記併用。若請求同時包含 `custom_vocabulary` 與其中任一功能，API 會拒絕該請求。
+在 `custom_vocabulary` 中傳入多達 1,000 個不常見詞彙、縮寫、品牌名稱或專有名詞，以提升辨識準確度：
 
 
 === "Python"
@@ -319,29 +353,56 @@ Gemini 3.5 Transcribe 專為語音轉文字工作最佳化，能處理多元口�
 
       client = genai.Client(http_options={"api_version": "v1beta"})
 
+      audio_file = client.files.upload(file="path/to/sample.mp3")
+
       response = client.interactions.create(
-          model="gemini-3.5-transcribe",
-          input=[audio_file],
+          model="gemini-transcribe-1",
+          input=[
+              {
+                  "type": "audio",
+                  "uri": audio_file.uri,
+                  "mime_type": audio_file.mime_type,
+              }
+          ],
           generation_config={
               "transcription_config": {
                   "custom_vocabulary": ["Gemini", "Kubernetes", "BigQuery"],
               }
           },
       )
+
+      print(response.output_text)
       ```
 
 === "JavaScript"
 
       ```javascript
+      import { GoogleGenAI } from "@google/genai";
+
+      const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+      const audioFile = await ai.files.upload({
+        file: "path/to/sample.mp3",
+        config: { mimeType: "audio/mp3" },
+      });
+
       const response = await ai.interactions.create({
-        model: "gemini-3.5-transcribe",
-        input: [audioFile],
-        generationConfig: {
-          transcriptionConfig: {
-            customVocabulary: ["Gemini", "Kubernetes", "BigQuery"],
+        model: "gemini-transcribe-1",
+        input: [
+          {
+            type: "audio",
+            uri: audioFile.uri,
+            mime_type: audioFile.mimeType,
+          },
+        ],
+        generation_config: {
+          transcription_config: {
+            custom_vocabulary: ["Gemini", "Kubernetes", "BigQuery"],
           },
         },
       });
+
+      console.log(response.output_text);
       ```
 
 === "Go"
@@ -373,7 +434,7 @@ Gemini 3.5 Transcribe 專為語音轉文字工作最佳化，能處理多元口�
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-3.5-transcribe"),
+                  Model: interactions.Model("gemini-transcribe-1"),
                   Input: interactions.NewInteractionsInput([]interactions.Content{
                       interactions.NewContent(interactions.AudioContent{
                           URI:      genai.Ptr(audioFile.URI),
@@ -391,7 +452,9 @@ Gemini 3.5 Transcribe 專為語音轉文字工作最佳化，能處理多元口�
               log.Fatal(err)
           }
 
-          fmt.Println(res.Interaction.GetOutputText())
+          if text := res.Interaction.GetOutputText(); text != nil {
+              fmt.Println(*text)
+          }
       }
       ```
 
@@ -402,11 +465,12 @@ Gemini 3.5 Transcribe 專為語音轉文字工作最佳化，能處理多元口�
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
-          "model": "models/gemini-3.5-transcribe",
+          "model": "gemini-transcribe-1",
           "input": [
             {
-              "type": "file",
-              "file_uri": "YOUR_FILE_URI"
+              "type": "audio",
+              "uri": "YOUR_FILE_URI",
+              "mime_type": "audio/mp3"
             }
           ],
           "generation_config": {
@@ -420,7 +484,13 @@ Gemini 3.5 Transcribe 專為語音轉文字工作最佳化，能處理多元口�
 
 ## 說話者分離 {#speaker-diarization}
 
-說話者分離能識別錄音中不同的聲音，並為每個片段標上 `spk_1` 或 `spk_2` 之類的說話者識別碼。最多支援 8 位說話者（3 位以上說話者的歸屬判定仍屬實驗性質）。
+說話者分離能識別不同的聲音，並為每個片段標上 `spk:0` 或 `spk:1` 之類的說話者標籤。Gemini Transcribe 1 在最長 15 分鐘的錄音中，最多支援 8 位說話者。
+
+
+!!! note " "
+
+      說話者分離支援最長 15 分鐘的錄音。如需處理更長的音訊，請停用說話者分離，或將錄音切成 15 分鐘或更短的片段。
+
 
 如要啟用說話者分離，請將 `diarization_mode` 設為 `"speaker"`（位於 `mode` 內）：
 
@@ -432,9 +502,17 @@ Gemini 3.5 Transcribe 專為語音轉文字工作最佳化，能處理多元口�
 
       client = genai.Client(http_options={"api_version": "v1beta"})
 
+      audio_file = client.files.upload(file="path/to/sample.mp3")
+
       response = client.interactions.create(
-          model="gemini-3.5-transcribe",
-          input=[audio_file],
+          model="gemini-transcribe-1",
+          input=[
+              {
+                  "type": "audio",
+                  "uri": audio_file.uri,
+                  "mime_type": audio_file.mime_type,
+              }
+          ],
           generation_config={
               "transcription_config": {
                   "mode": {
@@ -444,23 +522,42 @@ Gemini 3.5 Transcribe 專為語音轉文字工作最佳化，能處理多元口�
               }
           },
       )
+
+      print(response.output_text)
       ```
 
 === "JavaScript"
 
       ```javascript
+      import { GoogleGenAI } from "@google/genai";
+
+      const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+      const audioFile = await ai.files.upload({
+        file: "path/to/sample.mp3",
+        config: { mimeType: "audio/mp3" },
+      });
+
       const response = await ai.interactions.create({
-        model: "gemini-3.5-transcribe",
-        input: [audioFile],
-        generationConfig: {
-          transcriptionConfig: {
+        model: "gemini-transcribe-1",
+        input: [
+          {
+            type: "audio",
+            uri: audioFile.uri,
+            mime_type: audioFile.mimeType,
+          },
+        ],
+        generation_config: {
+          transcription_config: {
             mode: {
               type: "verbatim",
-              diarizationMode: "speaker",
+              diarization_mode: "speaker",
             },
           },
         },
       });
+
+      console.log(response.output_text);
       ```
 
 === "Go"
@@ -492,7 +589,7 @@ Gemini 3.5 Transcribe 專為語音轉文字工作最佳化，能處理多元口�
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-3.5-transcribe"),
+                  Model: interactions.Model("gemini-transcribe-1"),
                   Input: interactions.NewInteractionsInput([]interactions.Content{
                       interactions.NewContent(interactions.AudioContent{
                           URI:      genai.Ptr(audioFile.URI),
@@ -512,7 +609,9 @@ Gemini 3.5 Transcribe 專為語音轉文字工作最佳化，能處理多元口�
               log.Fatal(err)
           }
 
-          fmt.Println(res.Interaction.GetOutputText())
+          if text := res.Interaction.GetOutputText(); text != nil {
+              fmt.Println(*text)
+          }
       }
       ```
 
@@ -523,11 +622,12 @@ Gemini 3.5 Transcribe 專為語音轉文字工作最佳化，能處理多元口�
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
-          "model": "models/gemini-3.5-transcribe",
+          "model": "gemini-transcribe-1",
           "input": [
             {
-              "type": "file",
-              "file_uri": "YOUR_FILE_URI"
+              "type": "audio",
+              "uri": "YOUR_FILE_URI",
+              "mime_type": "audio/mp3"
             }
           ],
           "generation_config": {
@@ -544,12 +644,7 @@ Gemini 3.5 Transcribe 專為語音轉文字工作最佳化，能處理多元口�
 
 ## 單字層級時間戳記 {#word-timestamps}
 
-單字層級時間戳記能為音訊串流中每個辨識出的單字，提供精確的開始與結束偏移。
-
-
-!!! note " "
-
-      啟用單字層級時間戳記可能會降低整體轉錄準確度。
+單字層級時間戳記能為最長 8 小時錄音中每個辨識出的單字，提供開始與結束偏移，可用於同步字幕、可搜尋的轉錄文字與音訊播放導覽。
 
 
 如要啟用時間戳記，請將 `timestamp_granularities` 設為 `["word"]`（位於 `mode` 內）：
@@ -562,9 +657,17 @@ Gemini 3.5 Transcribe 專為語音轉文字工作最佳化，能處理多元口�
 
       client = genai.Client(http_options={"api_version": "v1beta"})
 
+      audio_file = client.files.upload(file="path/to/sample.mp3")
+
       response = client.interactions.create(
-          model="gemini-3.5-transcribe",
-          input=[audio_file],
+          model="gemini-transcribe-1",
+          input=[
+              {
+                  "type": "audio",
+                  "uri": audio_file.uri,
+                  "mime_type": audio_file.mime_type,
+              }
+          ],
           generation_config={
               "transcription_config": {
                   "mode": {
@@ -574,23 +677,42 @@ Gemini 3.5 Transcribe 專為語音轉文字工作最佳化，能處理多元口�
               }
           },
       )
+
+      print(response.output_text)
       ```
 
 === "JavaScript"
 
       ```javascript
+      import { GoogleGenAI } from "@google/genai";
+
+      const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+      const audioFile = await ai.files.upload({
+        file: "path/to/sample.mp3",
+        config: { mimeType: "audio/mp3" },
+      });
+
       const response = await ai.interactions.create({
-        model: "gemini-3.5-transcribe",
-        input: [audioFile],
-        generationConfig: {
-          transcriptionConfig: {
+        model: "gemini-transcribe-1",
+        input: [
+          {
+            type: "audio",
+            uri: audioFile.uri,
+            mime_type: audioFile.mimeType,
+          },
+        ],
+        generation_config: {
+          transcription_config: {
             mode: {
               type: "verbatim",
-              timestampGranularities: ["word"],
+              timestamp_granularities: ["word"],
             },
           },
         },
       });
+
+      console.log(response.output_text);
       ```
 
 === "Go"
@@ -622,7 +744,7 @@ Gemini 3.5 Transcribe 專為語音轉文字工作最佳化，能處理多元口�
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-3.5-transcribe"),
+                  Model: interactions.Model("gemini-transcribe-1"),
                   Input: interactions.NewInteractionsInput([]interactions.Content{
                       interactions.NewContent(interactions.AudioContent{
                           URI:      genai.Ptr(audioFile.URI),
@@ -642,7 +764,9 @@ Gemini 3.5 Transcribe 專為語音轉文字工作最佳化，能處理多元口�
               log.Fatal(err)
           }
 
-          fmt.Println(res.Interaction.GetOutputText())
+          if text := res.Interaction.GetOutputText(); text != nil {
+              fmt.Println(*text)
+          }
       }
       ```
 
@@ -653,11 +777,12 @@ Gemini 3.5 Transcribe 專為語音轉文字工作最佳化，能處理多元口�
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
-          "model": "models/gemini-3.5-transcribe",
+          "model": "gemini-transcribe-1",
           "input": [
             {
-              "type": "file",
-              "file_uri": "YOUR_FILE_URI"
+              "type": "audio",
+              "uri": "YOUR_FILE_URI",
+              "mime_type": "audio/mp3"
             }
           ],
           "generation_config": {
@@ -672,7 +797,7 @@ Gemini 3.5 Transcribe 專為語音轉文字工作最佳化，能處理多元口�
       ```
 
 
-你可以在單一請求中同時結合 `diarization_mode` 與 `timestamp_granularities`，一併取得說話者標籤與單字時間戳記：
+對於最長 15 分鐘的錄音，你可以在單一請求中同時結合 `diarization_mode` 與 `timestamp_granularities`，一併取得說話者標籤與單字時間戳記：
 
 
 === "Python"
@@ -693,11 +818,11 @@ Gemini 3.5 Transcribe 專為語音轉文字工作最佳化，能處理多元口�
 
       ```javascript
       const generationConfig = {
-        transcriptionConfig: {
+        transcription_config: {
           mode: {
             type: "verbatim",
-            diarizationMode: "speaker",
-            timestampGranularities: ["word"],
+            diarization_mode: "speaker",
+            timestamp_granularities: ["word"],
           },
         },
       };
@@ -745,13 +870,13 @@ Gemini 3.5 Transcribe 專為語音轉文字工作最佳化，能處理多元口�
 
 ## 轉錄模式 {#transcription-modes}
 
-Gemini 3.5 Transcribe 透過 `mode` 參數支援兩種轉錄模式：
+Gemini Transcribe 1 透過 `mode` 參數支援兩種轉錄模式：
 
-*   **`verbatim`（預設）**：逐字回傳所說內容的精確轉錄，保留原始的填充詞（「um」、「uh」、「like」、「you know」）、重複、停頓與誤起句。使用時間戳記或說話者分離時必須採用此模式。
-*   **`smart`（智慧轉錄）**：透過智慧後處理，讓轉錄內容更易於閱讀：
+*   **`verbatim`（預設）**：回傳口述音訊的逐字轉錄。使用時間戳記或說話者分離時必須採用此模式。
+*   **`smart`（智慧轉錄）**：透過後處理，讓轉錄內容更易於閱讀：
     *   **去除不流暢語句**：移除對話中的填充詞、口吃與誤起句。
     *   **行內自我修正**：直接消解口頭修正（例如 *「Let's meet on Tuesday, actually no, Wednesday at two」* 會變成 *「Let's meet on Wednesday at 2:00 PM」*）。
-    *   **自動結構化格式**：自動將口述想法整理成段落、編號清單、項目符號，以及格式化的日期、貨幣與數字。
+    *   **自動結構化格式**：將口述想法整理成段落、編號清單、項目符號，以及格式化的日期、貨幣與數字。
     *   **文法清理**：套用自然的標點符號、句首大寫與流暢度。
     *   **語音編輯（預設啟用）**：將口述的編輯、改寫與格式設定指令，套用到口述內容或現有參考文字（`source_text`）。
 
@@ -769,9 +894,17 @@ Gemini 3.5 Transcribe 透過 `mode` 參數支援兩種轉錄模式：
 
       client = genai.Client(http_options={"api_version": "v1beta"})
 
+      audio_file = client.files.upload(file="path/to/sample.mp3")
+
       response = client.interactions.create(
-          model="gemini-3.5-transcribe",
-          input=[audio_file],
+          model="gemini-transcribe-1",
+          input=[
+              {
+                  "type": "audio",
+                  "uri": audio_file.uri,
+                  "mime_type": audio_file.mime_type,
+              }
+          ],
           generation_config={
               "transcription_config": {
                   "mode": "smart",
@@ -784,8 +917,17 @@ Gemini 3.5 Transcribe 透過 `mode` 參數支援兩種轉錄模式：
 === "JavaScript"
 
       ```javascript
+      import { GoogleGenAI } from "@google/genai";
+
+      const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+      const audioFile = await ai.files.upload({
+        file: "path/to/sample.mp3",
+        config: { mimeType: "audio/mp3" },
+      });
+
       const response = await ai.interactions.create({
-        model: "gemini-3.5-transcribe",
+        model: "gemini-transcribe-1",
         input: [
           {
             type: "audio",
@@ -831,7 +973,7 @@ Gemini 3.5 Transcribe 透過 `mode` 參數支援兩種轉錄模式：
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-3.5-transcribe"),
+                  Model: interactions.Model("gemini-transcribe-1"),
                   Input: interactions.NewInteractionsInput([]interactions.Content{
                       interactions.NewContent(interactions.AudioContent{
                           URI:      genai.Ptr(audioFile.URI),
@@ -862,11 +1004,12 @@ Gemini 3.5 Transcribe 透過 `mode` 參數支援兩種轉錄模式：
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
-          "model": "models/gemini-3.5-transcribe",
+          "model": "gemini-transcribe-1",
           "input": [
             {
-              "type": "file",
-              "file_uri": "YOUR_FILE_URI"
+              "type": "audio",
+              "uri": "YOUR_FILE_URI",
+              "mime_type": "audio/mp3"
             }
           ],
           "generation_config": {
@@ -902,7 +1045,7 @@ Gemini 3.5 Transcribe 透過 `mode` 參數支援兩種轉錄模式：
       audio_file = client.files.upload(file="path/to/edit_command.mp3")
 
       response = client.interactions.create(
-          model="gemini-3.5-transcribe",
+          model="gemini-transcribe-1",
           input=[
               {
                   "type": "audio",
@@ -936,7 +1079,7 @@ Gemini 3.5 Transcribe 透過 `mode` 參數支援兩種轉錄模式：
       });
 
       const response = await ai.interactions.create({
-        model: "gemini-3.5-transcribe",
+        model: "gemini-transcribe-1",
         input: [
           {
             type: "audio",
@@ -986,7 +1129,7 @@ Gemini 3.5 Transcribe 透過 `mode` 參數支援兩種轉錄模式：
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-3.5-transcribe"),
+                  Model: interactions.Model("gemini-transcribe-1"),
                   Input: interactions.NewInteractionsInput([]interactions.Content{
                       interactions.NewContent(interactions.AudioContent{
                           URI:      genai.Ptr(audioFile.URI),
@@ -1019,7 +1162,7 @@ Gemini 3.5 Transcribe 透過 `mode` 參數支援兩種轉錄模式：
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
-          "model": "gemini-3.5-transcribe",
+          "model": "gemini-transcribe-1",
           "input": [
             {
               "type": "audio",
@@ -1070,7 +1213,7 @@ Gemini 3.5 Transcribe 透過 `mode` 參數支援兩種轉錄模式：
       # Turn 1: Spoken instruction "Make it more professional."
       turn1_audio = client.files.upload(file="path/to/turn1_edit.mp3")
       turn1_response = client.interactions.create(
-          model="gemini-3.5-transcribe",
+          model="gemini-transcribe-1",
           input=[
               {
                   "type": "audio",
@@ -1094,7 +1237,7 @@ Gemini 3.5 Transcribe 透過 `mode` 參數支援兩種轉錄模式：
       # Spoken instruction "Add a sentence inviting the team to visit on Friday."
       turn2_audio = client.files.upload(file="path/to/turn2_edit.mp3")
       turn2_response = client.interactions.create(
-          model="gemini-3.5-transcribe",
+          model="gemini-transcribe-1",
           input=[
               {
                   "type": "audio",
@@ -1131,7 +1274,7 @@ Gemini 3.5 Transcribe 透過 `mode` 參數支援兩種轉錄模式：
         config: { mimeType: "audio/mp3" },
       });
       const turn1Response = await ai.interactions.create({
-        model: "gemini-3.5-transcribe",
+        model: "gemini-transcribe-1",
         input: [
           {
             type: "audio",
@@ -1157,7 +1300,7 @@ Gemini 3.5 Transcribe 透過 `mode` 參數支援兩種轉錄模式：
         config: { mimeType: "audio/mp3" },
       });
       const turn2Response = await ai.interactions.create({
-        model: "gemini-3.5-transcribe",
+        model: "gemini-transcribe-1",
         input: [
           {
             type: "audio",
@@ -1188,7 +1331,13 @@ Gemini 3.5 Transcribe 透過 `mode` 參數支援兩種轉錄模式：
 
 完整的轉錄文字會在 `response.output_text` 中回傳。
 
-啟用 `timestamp_granularities` 或 `diarization_mode` 時，API 也會回傳附加在互動內容上的詳細單字層級註解。
+在 `verbatim` 模式下，API 也會回傳附加在互動內容上的 `word_info` 註解。當 `timestamp_granularities` 設為 `["word"]` 時，每個 `word_info` 項目對應單一單字，並帶有 `start_offset` 與 `end_offset`。當省略 `timestamp_granularities`（純逐字模式或僅啟用說話者分離）時，每個 `word_info` 項目涵蓋完整片段（`text` 保存片段文字，並帶有 `speaker` 及／或 `language_code`，且不含時間戳記偏移）。
+
+
+!!! note " "
+
+      `word_info` 上的 `start_index` 與 `end_index` 是 `content.text` 中的 **UTF-8 位元組偏移**，而非字元或 UTF-16 程式碼單位索引。處理非 ASCII 文字時，請先將 `content.text` 編碼為 UTF-8 位元組，再依這些偏移進行切片。
+
 
 以下示範如何擷取並逐一處理單字時間戳記與說話者回合：
 
@@ -1309,14 +1458,16 @@ Gemini 3.5 Transcribe 透過 `mode` 參數支援兩種轉錄模式：
                   {
                     "type": "word_info",
                     "text": "Hello",
-                    "speaker": "spk_1",
+                    "speaker": "spk:0",
+                    "language_code": "en",
                     "start_offset": "0.100s",
                     "end_offset": "0.400s"
                   },
                   {
                     "type": "word_info",
                     "text": "world",
-                    "speaker": "spk_1",
+                    "speaker": "spk:0",
+                    "language_code": "en",
                     "start_offset": "0.500s",
                     "end_offset": "0.800s"
                   }
@@ -1331,9 +1482,9 @@ Gemini 3.5 Transcribe 透過 `mode` 參數支援兩種轉錄模式：
 
 ## 支援的語言 {#supported-languages}
 
-Gemini 3.5 Transcribe 支援下列語言與 BCP-47 語言代碼：
+Gemini Transcribe 1 支援多達 93 種語言的自動語言偵測與語碼轉換，包括下列 BCP-47 地區語言：
 
-| Language | BCP-47 Code | Language | BCP-47 Code |
+| Language | BCP-47 code | Language | BCP-47 code |
 | :--- | :--- | :--- | :--- |
 | Afrikaans | `af-ZA` | Japanese | `ja-JP` |
 | Amharic | `am-ET` | Javanese | `jv-ID` |
@@ -1374,13 +1525,13 @@ Gemini 3.5 Transcribe 支援下列語言與 BCP-47 語言代碼：
 | Hindi | `hi-IN` | Telugu | `te-IN` |
 | Hungarian | `hu-HU` | Thai | `th-TH` |
 | Icelandic | `is-IS` | Turkish | `tr-TR` |
-| Indian English | `en-IN` | Ukrainian | `uk-UA` |
-| Indonesian | `id-ID` | Uzbek | `uz-UZ` |
-| Italian | `it-IT` | Vietnamese | `vi-VN` |
+| Indonesian | `id-ID` | Ukrainian | `uk-UA` |
+| Italian | `it-IT` | Uzbek | `uz-UZ` |
+| Vietnamese | `vi-VN` |  |  |
 
 ## 支援的音訊格式 {#supported-formats}
 
-Gemini 3.5 Transcribe 支援下列音訊格式 MIME 類型：
+Gemini Transcribe 1 支援下列音訊格式 MIME 類型：
 
 * WAV - `audio/wav`
 * MP3 - `audio/mp3`
@@ -1390,13 +1541,11 @@ Gemini 3.5 Transcribe 支援下列音訊格式 MIME 類型：
 * FLAC - `audio/flac`
 * MPEG - `audio/mpeg`
 * M4A - `audio/m4a`
-* L16 - `audio/l16`
+* L16（小端序 PCM）- `audio/l16;rate=<Hz>`（必須明確提供 `;rate=<Hz>` 參數，例如 `audio/l16;rate=16000`；預期為 `s16le` 樣本）
 * Opus - `audio/opus`
-* ALAW - `audio/alaw`
-* MULAW - `audio/mulaw`
 * WebM - `audio/webm`
 
-支援的 MIME 類型與參數結構定義的完整清單，請參閱 [Interactions API 參考文件](/api-reference/interactions-api/#Resource:Content)。
+封裝在容器中的 G.711（WAV 或 AU 內的 A-law／μ-law）可透過其容器 MIME 類型（例如 `audio/wav`）支援；不支援原始無標頭的 `audio/alaw` 與 `audio/mulaw`。支援的 MIME 類型與參數結構定義的完整清單，請參閱 [Interactions API 參考文件](/api-reference/interactions-api/#Resource:Content)。
 
 ## 參數參考 {#parameter-reference}
 
@@ -1405,33 +1554,34 @@ Gemini 3.5 Transcribe 支援下列音訊格式 MIME 類型：
 | 欄位 | 類型 | 說明 |
 | :--- | :--- | :--- |
 | `language_codes` | 字串陣列 | BCP-47 語言代碼（例如 `["en-US"]`）。若省略或為空（`[]`），模型會自動偵測語言並處理語碼轉換。 |
-| `custom_vocabulary` | 字串陣列 | 多達 1,000 個自訂詞彙、縮寫或專有名詞，用來引導語音辨識的偏向。與說話者分離及單字層級時間戳記不相容。 |
+| `custom_vocabulary` | 字串陣列 | 多達 1,000 個自訂詞彙、縮寫或專有名詞，用來引導語音辨識的偏向。 |
 | `mode` | 物件或字串 | 轉錄模式設定。可接受 `"smart"`（預設啟用智慧轉錄與語音編輯）、智慧模式物件（`{"type": "smart", ...}`），或逐字模式物件（`{"type": "verbatim", ...}`）。預設為逐字轉錄。 |
 | `mode.type` | 字串 | `mode` 為物件時的模式識別碼。設為 `"smart"` 或 `"verbatim"`。 |
 | `mode.source_text` | 字串 | *（僅限智慧模式）*選填的既有參考文字（上限 64 KiB），可透過口述語音指令加以編輯、改寫或格式化。 |
-| `mode.timestamp_granularities` | 字串陣列 | *（僅限逐字模式）*要回傳的時間戳記精細程度。傳入 `["word"]` 即可啟用單字的開始與結束偏移。與自訂詞彙不相容。 |
-| `mode.diarization_mode` | 字串 | *（僅限逐字模式）*分離模式。傳入 `"speaker"` 即可識別並標示不同的說話者。與自訂詞彙不相容。 |
+| `mode.timestamp_granularities` | 字串陣列 | *（僅限逐字模式）*要回傳的時間戳記精細程度。傳入 `["word"]` 即可為最長 8 小時的音訊啟用單字的開始與結束偏移。 |
+| `mode.diarization_mode` | 字串 | *（僅限逐字模式）*分離模式。傳入 `"speaker"` 即可在最長 15 分鐘的音訊中識別並標示最多 8 位不同的說話者。 |
 
 ## 最佳做法 {#best-practices}
 
-*   **提供乾淨的音訊**：確保錄音中人聲區分清晰，並避免嚴重的削波失真。
+*   **提供乾淨的音訊**：使用人聲區分清晰的錄音，並避免嚴重的削波失真。
 *   **已知語言時提供語言提示**：若你事先知道音訊的語言，請指定 `language_codes` 以獲得最高的準確度。
-*   **自訂詞彙要精準鎖定**：`custom_vocabulary` 中只放入明確的領域術語、品牌名稱或專有名詞，不要放入日常常見詞彙。
+*   **自訂詞彙要精準鎖定**：`custom_vocabulary` 中放入明確的領域術語、產品名稱或專有名詞，不要放入常見詞彙。
 *   **選擇正確的檔案輸入方式**：使用 `client.files.upload` 上傳本機錄音，或略過上傳步驟，直接傳入[外部 HTTP 或已簽署的 URL](/docs/file-input-methods/#external-urls)（上限 15 MB）、[已註冊的 Google Cloud Storage URI](/docs/file-input-methods/#registration)（上限 2 GB），或[行內 base64 音訊](/docs/file-input-methods/#inline-data)。詳情請參閱[檔案輸入方式](/docs/file-input-methods/)。
+*   **多小時錄音請使用背景模式**：對於長時間錄音（例如 1–8 小時），請在 `client.interactions.create(...)` 中設定 `background=True`，並輪詢 `client.interactions.get(interaction.id)` 直到 `status == "completed"`，以避免同步 HTTP 請求逾時。
 
 ## 限制 {#limitations}
 
-*   **音訊長度**：標準的單次請求支援最長 1 小時的音訊檔案。啟用說話者分離或單字層級時間戳記等功能時，音訊處理上限為 30 分鐘。超過這些上限的音訊會在上限處截斷，但仍回傳 `status: "completed"`，因此送出請求前，請先將較長的錄音切成 30 分鐘或更短的片段。
-*   **單字層級時間戳記**：啟用單字層級時間戳記可能會降低整體轉錄準確度。
-*   **說話者分離**：說話者分離最多支援 8 位說話者。3 位以上說話者的歸屬判定仍屬實驗性質。
-*   **自訂詞彙**：你可以在 `custom_vocabulary` 中提供多達 1,000 個詞彙，但通常以不超過 100 個詞彙時效果最佳。`custom_vocabulary` 無法與說話者分離或單字層級時間戳記併用；若請求同時指定 `custom_vocabulary` 與其中任一功能，API 會拒絕該請求。
+*   **音訊長度**：轉錄與單字層級時間戳記支援每個請求最長 8 小時的錄音。
+*   **說話者分離**：在最長 15 分鐘的錄音中，最多支援 8 位說話者。對於更長的錄音，請停用說話者分離，或將音訊切成 15 分鐘或更短的片段。
+*   **自訂詞彙**：`custom_vocabulary` 最多支援 1,000 個詞彙。
 *   **模式相容性**：智慧轉錄（`"smart"`）無法與 `timestamp_granularities` 或 `diarization_mode` 併用。
 *   **語音編輯（`source_text`）**：在 `"smart"` 模式下，語音編輯預設為啟用。傳入既有的 `source_text` 時，須將 `mode` 設為智慧模式物件（`{"type": "smart", "source_text": "..."}`），`source_text` 大小上限為 64 KiB（65,536 位元組）。
 
 ## 後續步驟 {#whats-next}
 
-*   運用 Live API，透過[即時轉錄指南](/docs/live-api/live-transcribe/)串流即時音訊。
+*   查看 [Gemini Transcribe 1 模型頁面](/docs/models/gemini-transcribe-1/)，瞭解 token 上限與從 `gemini-3.5-transcribe` 遷移的指南。
+*   使用 `gemini-transcribe-live-1`，透過[即時轉錄指南](/docs/live-api/live-transcribe/)串流即時音訊。
 *   探索[音訊理解](/docs/audio/)，分析、摘要或查詢音訊內容。
 *   瞭解如何使用[文字轉語音](/docs/speech-generation/)，將文字合成為音訊。
-*   查看[定價頁面](/docs/pricing/#gemini-3.5-transcribe)，瞭解模型定價與 token 上限。
+*   查看[定價頁面](/docs/pricing/#gemini-transcribe-1)，瞭解模型定價。
 *   比較[檔案輸入方式](/docs/file-input-methods/)與 [Files API](/docs/files/) 指南，瞭解如何傳遞與管理音訊檔案。

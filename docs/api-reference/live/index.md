@@ -135,7 +135,7 @@ Live API 是一個有狀態的 API，使用 [WebSockets](https://en.wikipedia.or
 
   **prefixPaddingMs**: `integer`
 
-  選用。確認語音開始前所需的偵測語音長度。此值越低，語音開始的偵測越靈敏，能辨識的語音越短；不過，這也會提高誤判的機率。
+  選用。偵測到語音之前要納入的音訊時長（毫秒）。這種回溯可確保模型擷取語音的完整起始段，包括可能在語音活動偵測觸發之前就開始的第一個音節。此值較小可能會導致字詞開頭被截斷。
 
   
 
@@ -908,7 +908,9 @@ SlidingWindow 方法的運作方式是捨棄上下文視窗開頭的內容。產
 
 ### TranslationConfig {#TranslationConfig}
 
-翻譯功能的設定。
+即時語音對語音翻譯的設定。
+
+僅支援 Live API（透過 WebSockets 的 `BidiGenerateContent`／`BidiGenerateContentConstrained`）搭配 `gemini-4-live-translate` 等 Live Translate 模型。不支援一元 `generateContent`、`streamGenerateContent` 或 Batch API。
 
 **屬性**：
 
@@ -970,6 +972,24 @@ SlidingWindow 方法的運作方式是捨棄上下文視窗開頭的內容。產
 臨時驗證 token 可以呼叫 `AuthTokenService.CreateToken` 取得，然後用於 `GenerativeService.BidiGenerateContentConstrained`：可以將 token 以 `access_token` 查詢參數傳入，或放在 HTTP `Authorization` 標頭中，並在 token 前加上「`Token `」前綴。
 
 要求的內容請參閱[建立臨時驗證 token](/api-reference/generate-content/create-token/)，token 的欄位請參閱 [`AuthToken`](/api-reference/generate-content/#Resource:AuthToken)。
+
+## WebSocket 關閉代碼與閒置逾時 {#websocket-close-codes}
+
+Live API 會將後端 HTTP/gRPC 狀態對應到標準的 RFC 6455 WebSocket 關閉代碼。
+
+| 關閉代碼 | 名稱 | 對應的 HTTP／gRPC 狀態 | 常見原因 |
+| :--- | :--- | :--- | :--- |
+| `1000` | 正常關閉 | `200 OK`、`499 CANCELLED` | 用戶端正常關閉（`session.close()`、`websocket.close(1000)`），或伺服器乾淨地結束。 |
+| `1006` | 異常關閉 | 傳輸中斷（無關閉框架） | 網路中斷、proxy 逾時，或未經關閉交握就突然關閉 TCP。 |
+| `1007` | 無效的框架承載資料 | `400 INVALID_ARGUMENT`、`400 FAILED_PRECONDITION` | JSON 格式錯誤、不支援的設定參數、無效的 BCP-47 語言代碼、不支援的語音 ID，或在 `gemini-4-live-translate` 等僅支援音訊的模型上輸入文字。 |
+| `1008` | 政策違規 | `401`、`403`、`404`、`409 ABORTED`、`409 ALREADY_EXISTS`、`412 Precondition Failed`、`501` | **120 秒用戶端閒置逾時**（`"Session closed due to client inactivity."`、`409 ABORTED`、無 [`GoAway`](/api-reference/live/#GoAway)）、在 `gemini-4-live-translate` 與 `gemini-3.1-flash-live-preview` 等模型上未理會 `GoAway` 且超過排空期限（`409 ABORTED`）、憑證無效或過期、不支援的模型／區域，或在同一個恢復控制代碼上有重複的工作階段（`409 ALREADY_EXISTS`）。 |
+| `1011` | 內部錯誤 | `429 RESOURCE_EXHAUSTED`、`500 INTERNAL`、`503 UNAVAILABLE`、`504 DEADLINE_EXCEEDED` | 工作階段超過最長時長，或在 `gemini-4-live` 等模型上未理會 `GoAway` 且超過排空期限（`504 DEADLINE_EXCEEDED`）、超過速率／配額限制，或暫時性的伺服器錯誤。 |
+
+
+!!! note " "
+
+      **120 秒用戶端閒置逾時**：若設定完成後 120 秒內沒有用戶端訊息（或用戶端輸入後沒有進行中的模型回合輸出），伺服器會以代碼 `1008`（`409 ABORTED`）關閉 WebSocket，且**不**傳送 `GoAway` 訊息。通訊協定層級的 WebSocket Ping/Pong 框架不會重設此計時器。暫停時請乾淨地關閉閒置工作階段，並在需要時重新連線。工作階段存續時間上限（包括 `gemini-4-live-translate` 的 60 分鐘連續工作階段上限）請參閱[工作階段管理](/docs/live-api/session-management/)與 [API 錯誤](/docs/api-errors/?generate-content=true)。
+
 
 ## 常見類型詳細資訊 {#more-info}
 

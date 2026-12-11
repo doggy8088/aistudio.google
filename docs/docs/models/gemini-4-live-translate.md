@@ -4,6 +4,15 @@ Gemini 4 Live Translate（`gemini-4-live-translate`）是 [Gemini Live API](/doc
 
 預設情況下，模型會使用即時語音複製來模仿每位說話者的音調、節奏與音高。您也可以改在 `speechConfig` 中從擴充語音庫（超過 2,000 種預設語音）選擇預設語音，讓長時間工作階段的輸出語音固定不變。透過 Voices API（`POST /v1beta/voices`）建立的語音不受支援。改善後的說話者回音處理也有助於模型在喇叭與穿戴式裝置上忽略自身翻譯後的音訊。
 
+!!! note " "
+
+      **Live API (WebSocket) 與僅接受音訊輸入**：`gemini-4-live-translate` 僅能
+      透過 [Live API](/docs/live-api/)（經由 WebSocket 的 `BidiGenerateContent` /
+      `BidiGenerateContentConstrained`）使用，且**僅接受音訊輸入**。一元
+      `generateContent`、`streamGenerateContent` 與 Interactions API
+      **均不支援**，會回傳 `400`。
+
+
 [在 Google AI Studio 中試用](https://aistudio.google.com/live?model=gemini-4-live-translate)
 
 ## 文件 {#documentation}
@@ -17,8 +26,8 @@ Gemini 4 Live Translate（`gemini-4-live-translate`）是 [Gemini Live API](/doc
 | --- | --- |
 | 模型代碼 | `gemini-4-live-translate` |
 | 支援的資料類型 | **輸入** 音訊（語音） **輸出** 音訊（翻譯後的語音）與文字（轉錄稿） |
-| token 上限[[*]](/docs/tokens/) | **輸入 token 上限** 16,384 **輸出 token 上限** 32,768 |
-| 功能 | [**語音生成**](/docs/speech-generation/) 支援 [**程式碼執行**](/docs/code-execution/) 不支援 [**上下文快取**](/docs/caching/) 不支援 [**檔案搜尋**](/docs/file-search/) 不支援 [**函式呼叫**](/docs/function-calling/) 不支援 [**使用 Google Maps 接地**](/docs/maps-grounding/) 不支援 [**使用 Google 搜尋接地**](/docs/google-search/) 不支援 [**圖片生成**](/docs/image-generation/) 不支援 [**Live API**](/docs/live-api/) 支援 [**即時翻譯**](/docs/live-api/live-translate/) 支援 [**結構化輸出**](/docs/structured-output/) 不支援 [**推理**](/docs/thinking/) 不支援 [**URL 上下文**](/docs/url-context/) 不支援 |
+| token 與工作階段上限[[*]](/docs/tokens/) | **輸入 token 上限** 16,384 **輸出 token 上限** 32,768 **工作階段最長持續時間** 60 分鐘（在中斷連線前約 50 秒傳送 [`GoAway`](/docs/live-api/session-management/#goaway-message)） **用戶端閒置逾時** 120 秒（以 WebSocket `1008` / HTTP `409 ABORTED` 關閉，不傳送 `GoAway`；請參閱[工作階段生命週期](/docs/live-api/live-translate/#session-lifecycle)） |
+| 功能 | [**語音生成**](/docs/speech-generation/) 支援 [**程式碼執行**](/docs/code-execution/) 不支援 [**上下文快取**](/docs/caching/) 不支援 [**檔案搜尋**](/docs/file-search/) 不支援 [**函式呼叫**](/docs/function-calling/) 不支援 [**`generateContent`**](/api-reference/generate-content/) 不支援 [**使用 Google Maps 接地**](/docs/maps-grounding/) 不支援 [**使用 Google 搜尋接地**](/docs/google-search/) 不支援 [**圖片生成**](/docs/image-generation/) 不支援 [**Interactions API**](/docs/interactions-overview/) 不支援 [**Live API**](/docs/live-api/) 支援 [**即時翻譯**](/docs/live-api/live-translate/) 支援 [**結構化輸出**](/docs/structured-output/) 不支援 [**推理**](/docs/thinking/) 不支援 [**URL 上下文**](/docs/url-context/) 不支援 |
 | 使用選項 | [**Batch API**](/docs/batch-api/) 不支援 [**Flex 推論**](/docs/flex-inference/) 不支援 [**優先推論**](/docs/priority-inference/) 不支援 |
 | 版本 | 詳情請參閱[模型版本模式](/docs/models/#model-versions)。 | 穩定版：`gemini-4-live-translate` |
 | 最近更新 | 2026 年 12 月 |

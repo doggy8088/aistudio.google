@@ -506,7 +506,7 @@
 
 
 
-    ??? note "**translationConfig**：`TranslationConfig` 選填。翻譯設定。"
+    ??? note "**translationConfig**：`TranslationConfig` 選填。即時語音對語音翻譯的設定。僅支援 Live API（透過 WebSockets 的 `BidiGenerateContent`／`BidiGenerateContentConstrained`）搭配 `gemini-4-live-translate` 等 Live Translate 模型。不支援一元 `generateContent`、`streamGenerateContent` 或 Batch API。"
 
         **targetLanguageCode**：必填 `string`
 
@@ -4605,6 +4605,11 @@
 
 
 
+
+
+        **languageCode**: `string`
+
+        選填。代表此音訊片段所偵測語言的 [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) 語言代碼（例如 "en"、"es"）。在 `VERBATIM` 轉錄模式下會自動填入。
 
 
     ??? note "**speechMetadata**：`SpeechMetadata` 選填。套用於文字部分的中繼資料，用於自訂其朗讀或合成方式，例如指定說話者身分或說話風格。"

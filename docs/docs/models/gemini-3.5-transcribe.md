@@ -1,5 +1,16 @@
 # Gemini 3.5 Transcribe
 
+
+!!! note " "
+
+      [Gemini Transcribe 1](/docs/models/gemini-transcribe-1/)（`gemini-transcribe-1`）
+      與 [Gemini Transcribe Live 1](/docs/models/gemini-transcribe-live-1/)
+      （`gemini-transcribe-live-1`）現已推出。升級方式請參閱
+      [Gemini Transcribe 1](/docs/models/gemini-transcribe-1/#migrating) 與
+      [Gemini Transcribe Live 1](/docs/models/gemini-transcribe-live-1/#migrating)
+      移轉指南。
+
+
 Gemini 3.5 Transcribe 是以 Gemini 音訊理解能力為基礎的語音轉文字模型。它提供低延遲、準確的轉錄功能，具備依語句偵測語言、說話者分離、單字層級時間戳記、智慧轉錄（包含語音編輯），以及自訂詞彙的語音偏置等能力。
 
 [在 Google AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-3.5-transcribe)

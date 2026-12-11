@@ -4,9 +4,33 @@
 
 ## 工作階段存續時間 {#maximum-session-duration}
 
-未啟用壓縮時，僅音訊的工作階段上限為 15 分鐘，音訊加視訊的工作階段上限為 2 分鐘。超過這些上限，工作階段（連同連線）將被終止；不過，你可以透過[上下文視窗壓縮](/docs/live-api/session-management/#context-window-compression)，將工作階段延長至不限時間。
+未啟用壓縮時，一般僅音訊的工作階段（例如 `gemini-4-live`）上限為 15 分鐘，音訊加視訊的工作階段上限為 2 分鐘。超過這些上限，工作階段（連同連線）將被終止；不過，你可以透過[上下文視窗壓縮](/docs/live-api/session-management/#context-window-compression)，將工作階段延長至不限時間。
 
-連線的存續時間同樣有限，約為 10 分鐘。連線終止時，工作階段也會隨之結束。此時，你可以透過[工作階段恢復](/docs/live-api/session-management/#session-resumption)，讓單一工作階段跨越多條連線持續運作。你也會在連線結束前收到一則 [GoAway 訊息](/docs/live-api/session-management/#goaway-message)，以便採取後續行動。
+單一 WebSocket 連線的存續時間同樣有限，對於對話式 Live 模型約為 10 分鐘。連線終止時，工作階段也會隨之結束。此時，你可以透過[工作階段恢復](/docs/live-api/session-management/#session-resumption)，讓單一工作階段跨越多條連線持續運作。你也會在連線結束前收到一則 [GoAway 訊息](/docs/live-api/session-management/#goaway-message)，以便採取後續行動。
+
+
+!!! note " "
+
+      **Gemini 4 Live Translate（`gemini-4-live-translate`）**：Live Translate
+      工作階段支援最長 **60 分鐘**的連續串流，伺服器端會在工作階段期間透明地
+      重新整理連線，無需手動設定 `sessionResumption` 與
+      `contextWindowCompression`。在達到 60 分鐘上限前（或伺服器維護期間），
+      伺服器會傳送附有 `timeLeft`（通常約 50 秒）的
+      [`GoAway`](/docs/live-api/session-management/#goaway-message) 訊息，讓你能
+      乾淨地開啟新工作階段。請參閱
+      [即時翻譯工作階段生命週期](/docs/live-api/live-translate/#session-lifecycle)。
+
+
+## 用戶端閒置逾時 {#inactivity-timeout}
+
+Live API 工作階段會強制執行**用戶端 120 秒閒置逾時**。若伺服器在 120 秒內未收到設定完成後的用戶端訊息（或用戶端輸入後進行中的模型回合輸出），會自動關閉工作階段：
+
+*   **關閉代碼與狀態**：伺服器會以關閉代碼 **`1008`**（`POLICY_VIOLATION`，原因為 `"Session closed due to client inactivity."`）終止 WebSocket，並在 API 記錄與伺服器錯誤中記為 HTTP **`409 ABORTED`**。
+*   **沒有 `GoAway` 訊息**：與時長上限或維護造成的斷線不同，閒置逾時會立即關閉，不會事先傳送 `GoAway` 訊息。
+*   **WebSocket Ping/Pong 不會重設計時器**：協定層級的 WebSocket Ping/Pong 控制訊框不算工作階段活動，無法讓閒置工作階段保持存活。
+*   **設定完成後立即開始**：開啟工作階段後若未傳送任何設定完成後的輸入（`realtimeInput` 或 `clientContent`），會在 120 秒後逾時。不要預熱閒置連線池，也不要在使用者媒體權限（例如麥克風存取）授予前開啟工作階段。
+*   **暫停與靜音指引**：傳送 `audio_stream_end=True`（`audioStreamEnd: true`）表示語音結束，但之後若讓工作階段閒置超過 120 秒，仍會觸發 `1008` 關閉。長時間暫停或靜音時，請乾淨地關閉工作階段（`session.close()`／`websocket.close(1000)`），待輸入恢復時再重新連線；若必須保持連線開啟，則串流 16kHz PCM 靜音區塊（以標準音訊輸入 token 費率計費）。
+*   **用戶端斷線時關閉上游工作階段**：在伺服器代理的設定中，下游用戶端 WebSocket 一關閉，就務必立即關閉上游的 Gemini Live 工作階段，避免閒置工作階段一直留到 120 秒逾時。
 
 ## 上下文視窗壓縮 {#context-window-compression}
 
@@ -186,16 +210,17 @@
 
 ## 在工作階段中斷前接收訊息 {#goaway-message}
 
-伺服器會傳送一則 [GoAway](/api-reference/live/#GoAway) 訊息，表示目前的連線即將終止。這則訊息包含 [timeLeft](/api-reference/live/#GoAway)，指出剩餘時間，讓你能在連線以 ABORTED 終止前採取進一步行動。
+伺服器會在計畫性斷線（例如即將達到工作階段時長上限或伺服器維護）前，傳送一則 [GoAway](/api-reference/live/#GoAway) 訊息。這則訊息包含 [`timeLeft`](/api-reference/live/#GoAway)，指出剩餘時間，讓你能在連線終止前妥善收尾或開啟新工作階段。請注意，[用戶端 120 秒閒置逾時](/docs/live-api/session-management/#inactivity-timeout)會以 WebSocket `1008`（`409 ABORTED`）立即關閉，且**不會**傳送 `GoAway` 訊息。
 
 
 === "Python"
 
       ```python
-      async for response in session.receive():
-          if response.go_away is not None:
-              # The connection will soon be terminated
-              print(response.go_away.time_left)
+      while True:
+          async for response in session.receive():
+              if response.go_away is not None:
+                  # The connection will soon be terminated; reconnect before time_left expires
+                  print(response.go_away.time_left)
       ```
 
 === "JavaScript"

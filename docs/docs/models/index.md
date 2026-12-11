@@ -63,6 +63,7 @@
 即時多模態音訊模型，具備快速預設回應、可選的可設定思考層級、超過 2,000 種富有表現力的語音，以及 Proactive Video。
 
 *   *Model code* **gemini-4-live**
+  *   *API* **Live API (WebSocket) only**
   *   *Context* **128K tokens**
   *   *Max output* **64K tokens**
   *   *Modalities* **Audio, Video, Image, Text**
@@ -80,9 +81,10 @@
 跨 70 多種語言的即時語音對語音翻譯，不到兩秒即可開始，並提供即時語音複製或超過 2,000 種預設語音。
 
 *   *Model code* **gemini-4-live-translate**
+  *   *API* **Live API (WebSocket) only**
   *   *Context* **16K tokens**
   *   *Max output* **32K tokens**
-  *   *Modalities* **Audio (speech), Text (transcript)**
+  *   *Modalities* **Audio input (speech); Audio & Text (transcript) output**
 
   
 
@@ -104,8 +106,8 @@
 | [Gemini 4 Neon](/docs/models/gemini-4-neon/) | `gemini-4-neon` |
 | [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen/) | `gemini-4-hydrogen` |
 | [Gemini 4 Argon](/docs/models/gemini-4-argon/)（已淘汰） | `gemini-4-argon` |
-| [Gemini 4 Live](/docs/models/gemini-4-live/) | `gemini-4-live` |
-| [Gemini 4 Live Translate](/docs/models/gemini-4-live-translate/) | `gemini-4-live-translate` |
+| [Gemini 4 Live](/docs/models/gemini-4-live/)（僅限 Live API / WebSocket） | `gemini-4-live` |
+| [Gemini 4 Live Translate](/docs/models/gemini-4-live-translate/)（僅限 Live API / WebSocket；音訊輸入） | `gemini-4-live-translate` |
 
 
 ## Gemini 3 {#gemini-3}
@@ -204,9 +206,23 @@
 
   
 
+**[Gemini Transcribe 1](/docs/models/gemini-transcribe-1/)**
+
+適用於最長 8 小時預錄音訊的語音轉文字模型，具備單字層級時間戳記、說話者分離、1,000 個詞彙的自訂詞彙與智慧轉錄。
+
+
+  
+
+**[Gemini Transcribe Live 1](/docs/models/gemini-transcribe-live-1/)**
+
+Live API 上的低延遲即時串流語音轉文字模型，支援 8 kHz 電話音訊、自訂詞彙與智慧轉錄。
+
+
+  
+
 **[Gemini 3.5 Transcribe](/docs/models/gemini-3.5-transcribe/)**
 
-低延遲的語音轉文字模型，具備以語句為單位的語言偵測、說話者分離與逐詞時間戳記。
+上一代語音轉文字模型。建議更新至 Gemini Transcribe 1 或 Gemini Transcribe Live 1。
 
 
   
@@ -270,7 +286,7 @@
 | [Nano Banana 2 Lite](/docs/models/gemini-3.1-flash-lite-image/) | `gemini-3.1-flash-lite-image` |
 | [Nano Banana Pro](/docs/models/gemini-3-pro-image/) | `gemini-3-pro-image` |
 | [Gemini 3.5 Transcribe](/docs/models/gemini-3.5-transcribe/) | `gemini-3.5-transcribe` `gemini-3.5-transcribe-live` |
-| [Gemini Omni Flash](/docs/models/gemini-omni-flash/) | `gemini-omni-1.2-flash` `gemini-omni-1.1-flash` |
+| [Gemini Omni Flash](/docs/models/gemini-omni-flash/) | `gemini-omni-1.2-flash` |
 | [Gemini 3.1 Pro](/docs/models/gemini-3.1-pro-preview/) | `gemini-3.1-pro-preview` |
 | [Gemini 3 Flash](/docs/models/gemini-3-flash-preview/) | `gemini-3-flash-preview` |
 | [Gemini 3.5 Live Translate](/docs/models/gemini-3.5-live-translate-preview/) | `gemini-3.5-live-translate-preview` |
@@ -327,8 +343,10 @@
 
 | 模型 | 說明 | 端點 |
 | --- | --- | --- |
-| [Gemini 4 Live](/docs/models/gemini-4-live/) | 統一的即時多模態音訊模型，具備快速預設回應、可設定的思考層級、超過 2,000 種富有表現力的語音，以及 Proactive Video。 | `gemini-4-live` |
-| [Gemini 4 Live Translate](/docs/models/gemini-4-live-translate/) | 跨 70 多種語言的即時語音對語音翻譯，不到兩秒即可開始，並提供即時語音複製或超過 2,000 種預設語音。 | `gemini-4-live-translate` |
+| [Gemini 4 Live](/docs/models/gemini-4-live/) | 統一的即時多模態音訊模型，具備快速預設回應、可設定的思考層級、超過 2,000 種富有表現力的語音，以及 Proactive Video。**僅限 Live API (WebSocket)**（`BidiGenerateContent`；不支援 `generateContent` 或 Interactions API）。 | `gemini-4-live` |
+| [Gemini 4 Live Translate](/docs/models/gemini-4-live-translate/) | 跨 70 多種語言的即時語音對語音翻譯，不到兩秒即可開始，並提供即時語音複製或超過 2,000 種預設語音。**僅限 Live API (WebSocket)**（`BidiGenerateContent`），且**僅接受音訊輸入**；不支援 `generateContent` 或 Interactions API。 | `gemini-4-live-translate` |
+| [Gemini Transcribe 1](/docs/models/gemini-transcribe-1/) | 適用於最長 8 小時預錄音訊的語音轉文字模型，具備單字層級時間戳記、8 位說話者分離、1,000 個詞彙的自訂詞彙，以及支援最多 93 種語言的智慧轉錄。 | `gemini-transcribe-1` |
+| [Gemini Transcribe Live 1](/docs/models/gemini-transcribe-live-1/) | Live API 上的低延遲串流語音轉文字模型，支援 8 kHz 與 16 kHz PCM 音訊、1,000 個詞彙的自訂詞彙，以及支援 88 種語言的智慧轉錄。 | `gemini-transcribe-live-1` |
 | [Gemini 3.8 Live](/docs/models/gemini-3.8-live/) | 上一代 Live API 模型，適用於低延遲語音代理體驗。建議更新至 Gemini 4 Live。 | `gemini-3.8-live` |
 | [Gemini 3.8 Live Extended Thinking](/docs/models/gemini-3.8-live-extended-thinking/) | 上一代 Live API 模型，具備語音互動的背景推理。建議更新至 Gemini 4 Live。 | `gemini-3.8-live-extended-thinking` |
 | [Gemini 3.8 Flash TTS](/docs/models/gemini-3.8-flash-tts/) | 旗艦級創意文字轉語音模型，具備錄音室等級的語音擬真度、富有表現力的演繹，以及涵蓋 130 種語言的地區方言。 | `gemini-3.8-flash-tts` |
@@ -353,7 +371,7 @@
 | [Nano Banana 2 Lite](/docs/models/gemini-3.1-flash-lite-image/) | 我們速度最快、價格最低的 Gemini 圖片模型，專為速度與規模而設計，適合以速度與成本為主要營運考量的情境。不針對多個參考輸入或多回合連續編輯最佳化。 | `gemini-3.1-flash-lite-image` |
 | [Nano Banana Pro](/docs/models/gemini-3-pro-image/) | 具備推理核心的專業設計引擎，能打造錄音室品質的 4K 視覺內容、複雜版面與精準的文字呈現。 | `gemini-3-pro-image` |
 | [Genie 4](/docs/models/genie-4/) | 即時互動世界生成，串流 24 fps 16:9 影片，並同步 48 kHz 立體聲音訊，透過 WebRTC 與 WebSockets 傳輸。 | `genie-4` |
-| [Gemini Omni Flash](/docs/models/gemini-omni-flash/) | 快速生成與編輯最長 15 秒的影片，具備原生音訊、關鍵影格插值與影片延伸。 | `gemini-omni-1.2-flash` `gemini-omni-1.1-flash` |
+| [Gemini Omni Flash](/docs/models/gemini-omni-flash/) | 快速生成與編輯最長 15 秒的影片，具備原生音訊、關鍵影格插值與影片延伸。 | `gemini-omni-1.2-flash` |
 | [Nano Banana](/docs/models/gemini-2.5-flash-image/) | 頂尖的原生圖片生成與編輯，專為快速、創意的工作流程設計。 | `gemini-2.5-flash-image` |
 | Imagen 4（已關閉） | 文字轉圖片模型，具備快速與超快速生成（已關閉）。 | `imagen-4.0-generate` |
 

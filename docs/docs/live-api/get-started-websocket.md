@@ -47,14 +47,26 @@ wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.G
 若要啟動即時工作階段，請建立與已驗證端點的 WebSocket 連線。透過 WebSocket 傳送的第一則訊息，必須是 [`BidiGenerateContentSetup`](/api-reference/live/#BidiGenerateContentSetup)，其中包含 `config`。如需完整的設定選項，請參閱 [Live API - WebSockets API 參考文件](/api-reference/live/)。
 
 
+!!! warning " "
+
+      **用戶端 120 秒閒置逾時**：不要在不傳送輸入的情況下保持 Live API WebSocket
+      開啟。若伺服器在設定完成後 **120 秒**內未收到用戶端訊息（或進行中的模型
+      輸出），會以代碼 `1008`（`POLICY_VIOLATION`／HTTP `409 ABORTED`）關閉連線，
+      且不會傳送 `GoAway` 訊息。WebSocket Ping/Pong 控制訊框不會重設此計時器。
+      請務必在 `setupComplete` 後立即傳送輸入，並在完成時乾淨地關閉 socket
+      （`1000`）。請參閱
+      [用戶端閒置逾時](/docs/live-api/session-management/#inactivity-timeout)。
+
+
 === "Python"
 
       ```python
       import asyncio
-      import websockets
       import json
+      import os
+      import websockets
 
-      API_KEY = "YOUR_API_KEY"
+      API_KEY = os.environ["GEMINI_API_KEY"]
       MODEL_NAME = "gemini-4-live"
       WS_URL = f"wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key={API_KEY}"
 
@@ -69,6 +81,7 @@ wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.G
                       "generationConfig": {
                           "responseModalities": ["AUDIO"]
                       },
+                      "outputAudioTranscription": {},
                       "systemInstruction": {
                           "parts": [{"text": "You are a helpful assistant."}]
                       }
@@ -77,8 +90,27 @@ wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.G
               await websocket.send(json.dumps(setup_message))
               print("Configuration sent")
 
-              # Keep the session alive for further interactions
-              await asyncio.sleep(3600) # Example: keep open for an hour
+              # 2. Wait for setupComplete before sending input
+              setup_response = json.loads(await websocket.recv())
+              print("Setup response:", setup_response)
+
+              # 3. Send a message so the session does not sit idle
+              await websocket.send(json.dumps({
+                  "realtimeInput": {"text": "Hello! Introduce yourself in one sentence."}
+              }))
+
+              # 4. Read responses until the turn completes, then exit cleanly (WS 1000)
+              async for raw_message in websocket:
+                  response = json.loads(raw_message)
+                  if "goAway" in response:
+                      print("Server GoAway:", response["goAway"])
+                      break
+                  server_content = response.get("serverContent", {})
+                  transcript = server_content.get("outputTranscription", {}).get("text")
+                  if transcript:
+                      print("Gemini:", transcript)
+                  if server_content.get("turnComplete"):
+                      break
 
       async def main():
           await connect_and_configure()
@@ -90,8 +122,8 @@ wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.G
 === "JavaScript"
 
       ```javascript
-      const API_KEY = "YOUR_API_KEY";
-      const MODEL_NAME = "gemini-4-live";
+      const API_KEY = process.env.GEMINI_API_KEY;
+      const MODEL_NAME = 'gemini-4-live';
       const WS_URL = `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=${API_KEY}`;
 
       const websocket = new WebSocket(WS_URL);
@@ -104,29 +136,52 @@ wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.G
           setup: {
             model: `models/${MODEL_NAME}`,
             generationConfig: {
-              responseModalities: ['AUDIO']
+              responseModalities: ['AUDIO'],
             },
+            outputAudioTranscription: {},
             systemInstruction: {
-              parts: [{ text: 'You are a helpful assistant.' }]
-            }
-          }
+              parts: [{ text: 'You are a helpful assistant.' }],
+            },
+          },
         };
         websocket.send(JSON.stringify(setupMessage));
         console.log('Configuration sent');
       };
 
-      websocket.onmessage = (event) => {
-        const response = JSON.parse(event.data);
-        console.log('Received:', response);
-        // Handle different types of responses here
+      websocket.onmessage = async (event) => {
+        const raw = typeof event.data === 'string' ? event.data : await event.data.text();
+        const response = JSON.parse(raw);
+
+        if (response.setupComplete) {
+          // 2. Send input promptly after setup completes
+          websocket.send(JSON.stringify({
+            realtimeInput: { text: 'Hello! Introduce yourself in one sentence.' },
+          }));
+          return;
+        }
+
+        if (response.goAway) {
+          console.warn('Server GoAway:', response.goAway);
+          websocket.close(1000, 'Reconnecting');
+          return;
+        }
+
+        const serverContent = response.serverContent;
+        if (serverContent?.outputTranscription?.text) {
+          console.log('Gemini:', serverContent.outputTranscription.text);
+        }
+        if (serverContent?.turnComplete) {
+          // 3. Close cleanly when done
+          websocket.close(1000, 'Done');
+        }
       };
 
       websocket.onerror = (error) => {
-        console.error('WebSocket Error:', error);
+        console.error('WebSocket Error:', error.message ?? error);
       };
 
-      websocket.onclose = () => {
-        console.log('WebSocket Closed');
+      websocket.onclose = (event) => {
+        console.log(`WebSocket Closed (code=${event.code}, reason=${event.reason})`);
       };
       ```
 

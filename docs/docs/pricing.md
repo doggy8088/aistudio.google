@@ -387,6 +387,70 @@
 
 * 計費依據為輸入與輸出音訊 token 的總消耗量，以每秒音訊 25 個 tokens 的費率計算，相當於每分鐘約 $0.0368 的有效價格。
 
+## Gemini Transcribe 1 {#gemini-transcribe-1}
+
+
+  
+  *[`gemini-transcribe-1`](/docs/models/gemini-transcribe-1/)*
+
+  
+
+  
+  [在 Google AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-transcribe-1)
+
+  
+
+
+---
+
+
+適用於最長 8 小時預錄音訊的語音轉文字模型，具備單字級時間戳記、8 位說話者分離、1,000 個自訂詞彙，以及支援多達 93 種語言的 Smart 轉錄。
+
+
+=== "標準"
+
+
+    | 功能 | 免費級 | 付費級，每 100 萬 tokens（美元） |
+    | --- | --- | --- |
+    | 輸入價格 | 免費 | $1.25 或 $0.0019/分鐘*（音訊） |
+    | 輸出價格 | 免費 | $7.50 或 $0.0013/分鐘*（文字） |
+    | 用於改善我們的產品 | [是](/docs/terms/) | [否](/docs/terms/) |
+
+
+* 估計價格以輸入每秒 25 個音訊 token、輸出每分鐘 175 個文字 token 計算，Gemini Transcribe 1 的有效混合費率約為每分鐘 $0.0032（每小時 $0.19）。
+
+## Gemini Transcribe Live 1 {#gemini-transcribe-live-1}
+
+
+  
+  *[`gemini-transcribe-live-1`](/docs/models/gemini-transcribe-live-1/)*
+
+  
+
+  
+  [在 Google AI Studio 中試用](https://aistudio.google.com/live?model=gemini-transcribe-live-1)
+
+  
+
+
+---
+
+
+Live API 上的低延遲串流語音轉文字模型，支援 8 kHz 與 16 kHz PCM 音訊、1,000 個自訂詞彙，以及支援 88 種語言的 Smart 轉錄。
+
+
+=== "標準"
+
+
+    | 功能 | 免費級 | 付費級，每 100 萬 tokens（美元） |
+    | --- | --- | --- |
+    | 輸入價格 | 免費 | $2.50 或 $0.0038/分鐘*（音訊） |
+    | 輸出價格 | 免費 | $15.00 或 $0.0026/分鐘*（文字） |
+    | 用於改善我們的產品 | [是](/docs/terms/) | [否](/docs/terms/) |
+
+
+* 估計價格以輸入每秒 25 個音訊 token、輸出每分鐘 175 個文字 token 計算，Gemini Transcribe Live 1 的有效混合費率約為每分鐘 $0.0064（每小時 $0.38）。
+
 ## Gemini 4 Argon {#gemini-4-argon}
 
 
@@ -623,39 +687,6 @@ Gemini 4 Argon 是已淘汰的 Gemini 4 前沿推理模型。自 2026 年 12 月
 
 \*\* 可在 Google AI Studio 中測試。
 
-## Gemini 3.5 Transcribe Live {#gemini-3.5-transcribe-live}
-
-
-  
-  *[`gemini-3.5-transcribe-live`](/docs/models/gemini-3.5-transcribe/)*
-
-  
-
-  
-  [在 Google AI Studio 中試用](https://aistudio.google.com?model=gemini-3.5-transcribe-live)
-
-  
-
-
----
-
-
-我們的低延遲即時語音轉文字模型，可透過 WebSocket 進行雙向串流音訊轉錄。
-
-
-=== "標準"
-
-
-    | 功能 | 免費級 | 付費級，每 100 萬 tokens（美元） |
-    | --- | --- | --- |
-    | 輸入價格 | 免費 | $3.50 或 $0.005/分鐘* （音訊） |
-    | 輸出價格（含思考 token） | 免費 | $21.00 或 $0.004/分鐘* （文字） |
-    | 使用 Google 搜尋接地 | 不支援 |  |
-    | 用於改善我們的產品 | [是](/docs/terms/) | [否](/docs/terms/) |
-
-
-* 估計價格以輸入每秒 25 個音訊 token、輸出每分鐘 175 個文字 token 計算，Live Transcribe 的有效混合費率約為每分鐘 $0.009。
-
 ## Gemini 3.5 Transcribe {#gemini-3.5-transcribe}
 
 
@@ -673,7 +704,7 @@ Gemini 4 Argon 是已淘汰的 Gemini 4 前沿推理模型。自 2026 年 12 月
 ---
 
 
-我們的語音轉文字模型，具備自動語言偵測、說話者分離、單字級時間戳記與自訂詞彙偏置。
+上一代語音轉文字模型。我們建議升級至 [Gemini Transcribe 1](/docs/pricing/#gemini-transcribe-1)。
 
 
 === "標準"
@@ -688,6 +719,39 @@ Gemini 4 Argon 是已淘汰的 Gemini 4 前沿推理模型。自 2026 年 12 月
 
 
 * 估計價格以輸入每秒 25 個音訊 token、輸出每分鐘 175 個文字 token 計算，Transcribe 的有效混合費率約為每分鐘 $0.005。
+
+## Gemini 3.5 Transcribe Live {#gemini-3.5-transcribe-live}
+
+
+  
+  *[`gemini-3.5-transcribe-live`](/docs/models/gemini-3.5-transcribe/)*
+
+  
+
+  
+  [在 Google AI Studio 中試用](https://aistudio.google.com?model=gemini-3.5-transcribe-live)
+
+  
+
+
+---
+
+
+上一代串流語音轉文字模型。我們建議升級至 [Gemini Transcribe Live 1](/docs/pricing/#gemini-transcribe-live-1)。
+
+
+=== "標準"
+
+
+    | 功能 | 免費級 | 付費級，每 100 萬 tokens（美元） |
+    | --- | --- | --- |
+    | 輸入價格 | 免費 | $3.50 或 $0.005/分鐘* （音訊） |
+    | 輸出價格（含思考 token） | 免費 | $21.00 或 $0.004/分鐘* （文字） |
+    | 使用 Google 搜尋接地 | 不支援 |  |
+    | 用於改善我們的產品 | [是](/docs/terms/) | [否](/docs/terms/) |
+
+
+* 估計價格以輸入每秒 25 個音訊 token、輸出每分鐘 175 個文字 token 計算，Live Transcribe 的有效混合費率約為每分鐘 $0.009。
 
 ## Gemini 3.5 Flash-Lite {#gemini-3.5-flash-lite}
 
@@ -846,40 +910,6 @@ Gemini 4 Argon 是已淘汰的 Gemini 4 前沿推理模型。自 2026 年 12 月
 
 
 * 計費以輸出 token 總消耗量為準，以每秒 720p 影片 5,792 tokens 計算。在 Standard 定價（每 100 萬 tokens $12.00）下，相當於每秒約 $0.07 的有效價格（10 秒片段約 $0.70，15 秒片段約 $1.04；360p 以 1,931tokens/秒計為 $0.023/秒；1080p 經升頻以 8,688tokens/秒計為 $0.104/秒；4K 經升頻以 17,376tokens/秒計為 $0.209/秒）。
-
-## Gemini Omni 1.1 Flash {#gemini-omni-1.1-flash}
-
-
-  
-  *[`gemini-omni-1.1-flash`](/docs/models/gemini-omni-flash/#gemini-omni-1.1-flash)*
-
-  
-
-  
-  [在 Google AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-omni-1.2-flash)
-
-  
-
-
----
-
-
-上一代影片生成與編輯模型。
-
-自 2026 年 12 月 3 日起，所有對 `gemini-omni-1.1-flash` 的 API 請求都會自動轉送至 [`gemini-omni-1.2-flash`](/docs/models/gemini-omni-flash/#gemini-omni-1.2-flash)，並按 `gemini-omni-1.2-flash` 的費率計費。
-
-
-=== "標準"
-
-
-    | 功能 | 免費級 | 付費級，每 100 萬 tokens（美元） |
-    | --- | --- | --- |
-    | 輸入價格 | 不提供 | $1.50（文字 / 圖片 / 影片） |
-    | 輸出價格（含思考 token） | 不提供 | $9.00（文字） $17.50（影片）* |
-    | 用於改善我們的產品 | [是](/docs/terms/) | [否](/docs/terms/) |
-
-
-* 計費以輸出 token 總消耗量為準，以每秒 720p 影片 5,792 tokens 計算。在 Standard 定價下，相當於每秒約 $0.10 的有效價格。
 
 ## Gemini 3.8 Live、Gemini 3.8 Live Extended Thinking 與 Gemini 3.1 Flash Live Preview {#gemini-3.8-live}
 

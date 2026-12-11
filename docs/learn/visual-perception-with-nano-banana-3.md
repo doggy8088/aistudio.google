@@ -4,7 +4,7 @@
 
 作者：Google DeepMind
 
-閱讀時間 17 分鐘
+閱讀時間 18 分鐘
 
 延續我們先前的 [Vision Banana](https://vision-banana.github.io/) 研究，我們將密集視覺感知直接帶進 **[Nano Banana 3](https://deepmind.google/models/nano-banana/nano-banana-3)**。這款前沿的圖像生成模型如今也能處理 2D 分割、深度估計與 3D 表面法線，並以自然語言零樣本引導，成為代理程式設計管線中用途廣泛的視覺工具，無需另外使用專門模型。
 
@@ -156,11 +156,13 @@ Nano Banana 3 不受固定類別限制，能處理擁擠的微小實例、字體
 
 ### 2.5D 動畫的單次著色器圖表
 
-Nano Banana 3 能在單次呼叫中結合多個紋理通道，降低延遲與成本。例如，它可以在一張圖像輸出中同時生成透明去背圖、深度與表面法線。由於它也理解視覺語意，還能為著色器效果生成任意遮罩，例如角色呼吸時哪些部位會移動。
+Nano Banana 3 能在單次呼叫中結合多個紋理通道，降低延遲與成本。例如，它可以在一張圖像輸出中同時生成透明去背圖、深度與表面法線。由於它也理解視覺語意，還能為著色器效果生成任意遮罩，例如角色呼吸時哪些部位會移動。[試用互動式 2.5D 打光示範](https://aistudio.google.com/apps/bundled/nano_banana_3_25d_lighting_and_animation_demo?fullscreenApplet=true)，即時在這些單次著色器圖表上移動光源。
 
 ![Nano Banana 3 生成的兩張單次著色器圖表：上方在單次呼叫中產出透明去背圖、3D 表面法線與度量深度，下方則是浮現的金屬度、粗糙度與呼吸位移遮罩。](https://www.gstatic.com/aistudio-static/editorial/visual-perception-with-nano-banana-3/f35b15de.webp)
 
 ![動畫呈現 2.5D 角色渲染，結合單次去背圖、深度、表面法線與浮現的呼吸遮罩，實現視差、動態打光與動畫效果。](https://www.gstatic.com/aistudio-static/editorial/visual-perception-with-nano-banana-3/a4cc75e3.webp)
+
+### 2.5D 打光與動畫示範
 
 ## 快速入門：Interactions API 與解碼
 
@@ -208,7 +210,11 @@ v /= np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-6)
 normals = np.stack([-v[..., 0], v[..., 1], v[..., 2]], axis=-1)  # (H, W, 3)
 ```
 
-**關鍵 API 參數 `mime_type="image/png"`：**務必要求無損 PNG，以避免壓縮偽影，讓輸出能夠解碼。探索提示詞範本、RGB 解碼器與 API 詳情：**Python Cookbook：**[可提示視覺感知 Notebook](https://colab.research.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Promptable_visual_perception.ipynb)（遮罩、深度與法線的提示詞範本與 RGB 解碼器）**API 文件：**[Gemini API 圖像生成文件](/docs/image-generation/)
+**關鍵 API 參數 `mime_type="image/png"`**：務必要求無損 PNG，以避免壓縮偽影，讓輸出能夠解碼。探索互動式示範、提示詞範本、RGB 解碼器與 API 詳情：**Interactive Playground**：[Visual Perception Studio](https://aistudio.google.com/apps/bundled/visual_perception_studio?fullscreenApplet=true)（在 AI Studio 中探索 2D 分割、度量深度 3D 點雲與表面法線）**Python Cookbook**：[可提示視覺感知 Notebook](https://colab.research.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Promptable_visual_perception.ipynb)（遮罩、深度與法線的提示詞範本與 RGB 解碼器）**API 文件**：[Gemini API 圖像生成文件](/docs/image-generation/)
+
+### Visual Perception Studio
+
+![Visual Perception Studio 展示 Nano Banana 3 的分割、度量深度與 3D 表面法線。](https://www.gstatic.com/aistudio-static/editorial/visual-perception-with-nano-banana-3/b0a0439e.webp)
 
 ## 參考資料
 

@@ -195,7 +195,7 @@ Gemini 4 Carbon、Neon 與 Hydrogen 共用一個 100 萬 tokens 的統一上下�
 | 即時語音與影片代理 | [`gemini-4-live`](/docs/live-api/) |
 | 即時語音對語音翻譯 | [`gemini-4-live-translate`](/docs/live-api/live-translate/) |
 | 文字轉語音 | [`gemini-3.8-flash-tts`](/docs/speech-generation/) |
-| 語音轉文字 | [`gemini-3.5-transcribe`](/docs/transcribe/) |
+| 語音轉文字 | [`gemini-transcribe-1`](/docs/transcribe/)、[`gemini-transcribe-live-1`](/docs/live-api/live-transcribe/) |
 | 多模態嵌入 | [`gemini-embedding-2`](/docs/embeddings/) |
 | 音樂生成 | [`lyria-3.5`](/docs/music-generation/) |
 | 機器人 | [`gemini-robotics-er-2-preview`](/docs/robotics-overview/) |
@@ -215,6 +215,7 @@ Gemini 4 Carbon、Neon 與 Hydrogen 共用一個 100 萬 tokens 的統一上下�
 | `gemini-3.1-flash-lite` | `gemini-3.5-flash-lite` | [遷移至 Gemini 3.5 Flash-Lite](/docs/whats-new-gemini-3.6/#migrate-to-gemini-3-5-flash-lite) |
 | `gemini-2.5-pro` | `gemini-4-hydrogen`（或 `gemini-4-carbon`，適用於最困難的問題） | [從 Gemini 3.8 Flash 與更早版本遷移](/docs/whats-new-gemini-4-hydrogen/#migrate-from-gemini-3-8-flash) |
 | `gemini-2.5-flash`、`gemini-2.5-flash-lite` | `gemini-4-hydrogen` 或 `gemini-3.5-flash-lite` | [從 Gemini 3.8 Flash 與更早版本遷移](/docs/whats-new-gemini-4-hydrogen/#migrate-from-gemini-3-8-flash) |
+| `gemini-3.5-transcribe`、`gemini-3.5-transcribe-live` | `gemini-transcribe-1` 或 `gemini-transcribe-live-1` | [Gemini Transcribe 1](/docs/models/gemini-transcribe-1/#migrating)、[Gemini Transcribe Live 1](/docs/models/gemini-transcribe-live-1/#migrating) |
 
 ## 後續步驟 {#whats-next}
 

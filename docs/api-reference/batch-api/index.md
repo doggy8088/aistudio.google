@@ -2115,7 +2115,7 @@ Gemini API 支援批次 API，可讓你在單次呼叫中處理多個要求。�
 
 
 
-                        ??? note "**translationConfig**：`TranslationConfig` 選填。翻譯設定。"
+                        ??? note "**translationConfig**：`TranslationConfig` 選填。即時語音對語音翻譯的設定。僅支援 Live API（透過 WebSockets 的 `BidiGenerateContent`／`BidiGenerateContentConstrained`）搭配 `gemini-4-live-translate` 等 Live Translate 模型。不支援一元 `generateContent`、`streamGenerateContent` 或 Batch API。"
 
                             **targetLanguageCode**：必填 `string`
 

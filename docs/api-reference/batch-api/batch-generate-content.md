@@ -4178,7 +4178,7 @@
 
 
 
-                        ??? note "**translationConfig**: `TranslationConfig` 選用。翻譯的設定。"
+                        ??? note "**translationConfig**: `TranslationConfig` 選用。即時語音對語音翻譯的設定。僅支援 Live API（透過 WebSockets 的 `BidiGenerateContent`／`BidiGenerateContentConstrained`）搭配 `gemini-4-live-translate` 等 Live Translate 模型。不支援一元 `generateContent`、`streamGenerateContent` 或 Batch API。"
 
                             **targetLanguageCode**: required `string`
 

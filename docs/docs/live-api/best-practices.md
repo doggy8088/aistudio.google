@@ -96,20 +96,30 @@ RESPOND IN {OUTPUT_LANGUAGE}. YOU MUST RESPOND UNMISTAKABLY IN {OUTPUT_LANGUAGE}
 請遵循以下準則來處理工作階段生命週期，確保可靠的使用者
 體驗：
 
+*   **管理用戶端 120 秒閒置逾時**：Live API 工作階段在設定完成後若 **120 秒**內
+    沒有用戶端活動（或進行中的模型回合輸出），會以 WebSocket 代碼 `1008`
+    （`POLICY_VIOLATION`／HTTP `409 ABORTED`）關閉，且不會傳送 `GoAway` 通知。
+    WebSocket Ping/Pong 控制訊框**不會**重設此計時器。請只在準備好傳送輸入時
+    開啟工作階段（例如已取得麥克風權限後），並避免預熱閒置連線池。暫停、
+    長時間靜音或處理下游用戶端斷線時，請乾淨地關閉工作階段
+    （`session.close()`／`websocket.close(1000)`），待語音恢復時再重新連線。
+    若連線必須在靜音期間保持開啟，請串流 16kHz PCM 靜音區塊（以標準音訊輸入
+    token 費率計費）。請參閱
+    [用戶端閒置逾時](/docs/live-api/session-management/#inactivity-timeout)。
 *   **啟用上下文視窗壓縮**：音訊 token 的累積速度約為
-    每秒 25 tokens。若未壓縮，純音訊工作階段
+    每秒 25 tokens。若未壓縮，一般純音訊工作階段
     上限為 15 分鐘，音訊加視訊工作階段上限為 2 分鐘。啟用
     [上下文視窗壓縮](/docs/live-api/session-management/#context-window-compression)
-    可將工作階段延長至無限時長。
-*   **實作工作階段恢復**：伺服器可能會定期重設
-    WebSocket 連線。請使用
+    可將工作階段延長至無限時長。*（註：`gemini-4-live-translate` 支援最長 60 分鐘的工作階段，後端會自動重新整理連線，無需手動壓縮或恢復。）*
+*   **實作工作階段恢復**：對於對話式 Live 模型，伺服器可能會定期重設
+    WebSocket 連線（約 10 分鐘）。請使用
     [工作階段恢復](/docs/live-api/session-management/#session-resumption)
     在不遺失上下文的情況下無縫重新連線。保留來自 `SessionResumptionUpdate` 訊息的最新恢復
     token，並在重新連線時將其作為控制代碼傳入。恢復 token 在上一個工作階段
     結束後 2 小時內有效。
-*   **處理 GoAway 訊息**：伺服器會在終止連線前傳送
-    [GoAway](/docs/live-api/session-management/#goaway-message) 訊息
-    。請監聽此訊息，並使用
+*   **處理 GoAway 訊息**：伺服器會在因工作階段時長上限（例如
+    `gemini-4-live-translate` 的 60 分鐘上限）或計畫性維護而終止連線前，傳送
+    [GoAway](/docs/live-api/session-management/#goaway-message) 訊息。請監聽此訊息，並使用
     `timeLeft` 欄位，在連線關閉前妥善收尾或重新連線。
 *   **處理 generationComplete 訊號**：使用
     [`generationComplete`](/docs/live-api/session-management/#generation-complete-message)

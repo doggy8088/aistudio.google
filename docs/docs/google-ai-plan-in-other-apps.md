@@ -92,6 +92,11 @@ Earendil
       請只將你的 Google AI Ultra 方案連結到上方正式列出的符合資格應用程式。在未列出的應用程式、非官方外掛程式或 Proxy 中使用你的訂閱，可能導致你永久喪失此功能的存取權限。
 
 
+!!! note " "
+
+      使用 [T3 Code](https://t3.codes) 不需要這項試行。T3 Code 透過 [Agent Client Protocol (ACP)](https://antigravity.google/docs/cli/acp/) 執行官方 [Google Antigravity](https://antigravity.google/) 執行階段。請透過 T3 Code 內建的 Antigravity 提供者登入，即可使用你的 Google Antigravity 上限。其他允許的 Antigravity 整合方式請參閱 [Antigravity FAQ](https://antigravity.google/docs/faq/)。
+
+
 ## 符合資格的方案 {#eligible-plans}
 
 連結符合資格的第三方應用程式，需要由個人訂閱者本人或付費家庭方案管理員直接持有、且綁定個人 Google 帳號（`@gmail.com`）的個人 Google AI Ultra 訂閱。共用的 Google 家庭群組方案在試行期間不符合資格。
@@ -181,7 +186,7 @@ Earendil
 
 你的 Google AI Ultra 方案支援兩種不同的程式設計介面，兩者不共用憑證或配額：
 
-* **Google Antigravity（主要據點）**：你在 Google AI Ultra 上的核心代理程式設計環境，在 Antigravity 自身的應用程式與官方整合（例如受支援編輯器中的 Agent Client Protocol（ACP）或 CLI headless 模式）中，提供我們最高的每週用量上限，以及最深入的 Gemini 4 整合。
+* **Google Antigravity（主要據點）**：你在 Google AI Ultra 上的核心代理程式設計環境，在 Antigravity 自身的應用程式與官方整合（例如受支援編輯器與 [T3 Code](https://t3.codes) 等應用程式中的 [Agent Client Protocol (ACP)](https://antigravity.google/docs/cli/acp/)，或 CLI headless 模式）中，提供我們最高的每週用量上限，以及最深入的 Gemini 4 整合。
 * **符合資格的第三方程式設計代理（30 天試行，至 2027 年 1 月 9 日止）**：一筆透過 Google AI Studio 管理的額外每月額度，讓你能在這段固定的 30 天試行期間，於七個正式列出的符合資格應用程式中試用 Gemini 4 模型。連結符合資格的應用程式使用其自身的授權與 token，且完全不影響你的 Google Antigravity 上限，或試行結束後你的 Google AI Ultra 方案對 Google 應用程式的存取權限。
 
 **請將兩種連結分開**：透過符合資格應用程式內建的 **Google AI Ultra plan** 選項連結你的 Google AI Ultra 方案，是正式支援的做法，且與 Google Antigravity 相互獨立。在官方 Antigravity 執行階段之外重複使用 Google Antigravity 登入、OAuth token，或非官方外掛程式或 Proxy，即使是在符合資格的應用程式中，也違反 [Google Antigravity Additional Terms of Service](https://antigravity.google/terms)。這麼做可能導致你的 Antigravity 存取權限遭到停權。
@@ -195,6 +200,8 @@ Earendil
 ### 我可以在其他程式設計工具或非官方外掛程式中使用我的 Google AI Ultra 方案嗎？ {#faq-unlisted-apps}
 
 不行。請只將你的 Google AI Ultra 方案連結到本頁正式列出的符合資格應用程式（Amp、Vercel 的 fx、Hermes Agent、omp、OpenClaw、OpenCode 與 Pi）。使用未列出的應用程式、非官方外掛程式或 Proxy 違反我們的服務條款，可能導致你永久喪失此功能的存取權限。若要用於任何其他程式設計工具，請連結 [Gemini API 金鑰](https://aistudio.google.com/apikey)。
+
+[T3 Code](https://t3.codes) 等工具不需要這項試行。它們透過 [Agent Client Protocol (ACP)](https://antigravity.google/docs/cli/acp/) 執行官方 [Google Antigravity](https://antigravity.google/) 執行階段。請透過其內建的 Antigravity 整合登入，即可使用你的 Google Antigravity 上限。
 
 請移除任何在官方 Antigravity 執行階段之外重複使用 Antigravity OAuth token 的非官方外掛程式、Proxy 或 token 橋接工具，並登出那些未經授權的整合。
 

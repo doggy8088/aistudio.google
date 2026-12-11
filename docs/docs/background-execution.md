@@ -337,6 +337,8 @@
 
 如果網路中斷導致串流斷線，串流可以從最後收到的事件接續。每個 delta 的酬載中都包含唯一的 `event_id`。將這個 ID 作為 `last_event_id` 傳入，即可從該事件接續串流。
 
+對於標準 Gemini 模型，請在建立要求中將 `stream` 設為 `true`，即可從生成開始就接收事件。以 `stream` 設為 `true` 建立時，會直接回傳 SSE 事件串流，而非 `Interaction` 物件；請取用該串流，若之後需要以 `get`（`GET /interactions/{id}?stream=true`）與 `last_event_id` 重新連線，請從 `interaction.created` 事件讀取 interaction ID。如果建立 interaction 時未將 `stream` 設為 `true`，API 可能會保留事件並分批傳遞，因此之後開啟的串流可能會閒置數分鐘才有事件抵達。
+
 !!! note " "
 
       受管代理的串流（例如 `antigravity-preview-09-2026`）目前尚未發出 `event_id` 續接游標，因此重新連線時會從 `interaction.created` 開始重播。

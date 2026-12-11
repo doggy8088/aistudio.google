@@ -169,10 +169,10 @@
 
 次秒級的雙向語音代理、支援 130 種語言的生動文字轉語音，以及附說話者標記的轉錄。
 
-*   *即時語音代理* **[`gemini-4-live`](/docs/models/gemini-4-live/)**
-  *   *即時語音翻譯* **[`gemini-4-live-translate`](/docs/models/gemini-4-live-translate/)**
+*   *即時語音代理（僅限 Live API / WebSocket）* **[`gemini-4-live`](/docs/models/gemini-4-live/)**
+  *   *即時語音翻譯（僅限 Live API / WebSocket，音訊輸入）* **[`gemini-4-live-translate`](/docs/models/gemini-4-live-translate/)**
   *   *Studio 文字轉語音* **[`gemini-3.8-flash-tts`](/docs/models/gemini-3.8-flash-tts/)**
-  *   *語音轉文字* **[`gemini-3.5-transcribe`](/docs/models/gemini-3.5-transcribe/)**
+  *   *語音轉文字* **[`gemini-transcribe-1`](/docs/models/gemini-transcribe-1/)、[`gemini-transcribe-live-1`](/docs/models/gemini-transcribe-live-1/)**
 
   
 
@@ -182,7 +182,7 @@
 
 ## 快速入門 {#quickstart}
 
-使用 Google GenAI SDK 與 [Interactions API](/docs/interactions-overview/) 送出您的第一個請求。只要更換 `model`，即可測試任何等級的模型。
+使用 Google GenAI SDK 與 [Interactions API](/docs/interactions-overview/) 送出您的第一個請求。只要更換 `model`，即可測試上方任何通用等級的模型（`gemini-4-carbon`、`gemini-4-neon`、`gemini-4-hydrogen` 或 `gemini-3.5-flash-lite`）。Live API 模型（`gemini-4-live` 與 `gemini-4-live-translate`）需要透過 [Live API](/docs/live-api/)（`BidiGenerateContent`）建立 WebSocket 連線，Interactions API 或 `generateContent` 均不支援。
 
 
 === "Python"

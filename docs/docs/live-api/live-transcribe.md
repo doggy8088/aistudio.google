@@ -1,8 +1,8 @@
 # 使用 Gemini Live API 即時轉錄
 
-Gemini Live API 支援以 [`gemini-3.5-transcribe-live`](/docs/models/gemini-3.5-transcribe/) 模型進行低延遲的即時語音轉文字轉錄。你可以透過 WebSockets 連線至 Live API，或使用 Google Gen AI SDK，串流連續的音訊輸入，並在語音發生的同時即時收到逐步更新的文字轉錄結果。
+Gemini Live API 透過 [`gemini-transcribe-live-1`](/docs/models/gemini-transcribe-live-1/) 提供低延遲的串流語音轉文字功能。透過 WebSockets 或 Google Gen AI SDK 串流 8 kHz 或 16 kHz PCM 音訊，即可收到 88 種語言的暫時與定稿轉錄。
 
-[在 AI Studio 中試用](https://aistudio.google.com/live?model=gemini-3.5-transcribe-live)
+[在 AI Studio 中試用](https://aistudio.google.com/live?model=gemini-transcribe-live-1)
 
 [開啟 Colab cookbook](https://github.com/google-gemini/cookbook)
 
@@ -26,12 +26,12 @@ Gemini Live API 支援以 [`gemini-3.5-transcribe-live`](/docs/models/gemini-3.5
 | **主要角色** | 會聆聽、推理並回話的對話助理。 | 即時將輸入音訊轉成文字的語音轉文字管線。 |
 | **回應型態** | 語音與文字（`response_modalities=["AUDIO"]`）。 | 串流文字轉錄（`response_modalities=["TEXT"]`）。 |
 | **互動方式** | 輪流對話，具備停頓偵測與插話處理。 | 說話者講話時即連續處理串流。 |
-| **支援的功能** | 函式呼叫、Google 搜尋、系統指令、在 `gemini-3.8-live` 上支援語音偏置（`custom_vocabulary`）的輸入音訊轉錄。 | 語音偏置（`custom_vocabulary`）、語言偵測、手動與混合 VAD、智慧轉錄、語音編輯（`source_text`）。 |
-| **輸入串流** | 多模態：音訊、影片、圖片、文字。 | 音訊輸入（原始 16 位元 PCM）。 |
+| **支援的功能** | 函式呼叫、Google 搜尋、系統指令、在 `gemini-4-live` 上支援語音偏置（`custom_vocabulary`）的輸入音訊轉錄。 | 語音偏置（`custom_vocabulary`）、語言偵測、自動／手動／混合 VAD、智慧轉錄、語音編輯（`source_text`）。 |
+| **輸入串流** | 多模態：音訊、影片、圖片、文字。 | 音訊輸入（8 kHz 或 16 kHz 的原始 16 位元 PCM）。 |
 
 ## 開始使用 {#get-started}
 
-以下範例示範如何以 `gemini-3.5-transcribe-live` 開啟雙向串流工作階段，並接收即時轉錄結果。
+以下範例示範如何以 `gemini-transcribe-live-1` 開啟雙向串流工作階段，並接收即時轉錄結果。
 
 
 === "Python"
@@ -42,7 +42,7 @@ Gemini Live API 支援以 [`gemini-3.5-transcribe-live`](/docs/models/gemini-3.5
       from google.genai import types
 
       client = genai.Client(http_options={"api_version": "v1beta"})
-      model = "gemini-3.5-transcribe-live"
+      model = "gemini-transcribe-live-1"
 
       config = types.LiveConnectConfig(
           response_modalities=["TEXT"],
@@ -71,7 +71,7 @@ Gemini Live API 支援以 [`gemini-3.5-transcribe-live`](/docs/models/gemini-3.5
       import { GoogleGenAI, Modality } from '@google/genai';
 
       const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-      const model = 'gemini-3.5-transcribe-live';
+      const model = 'gemini-transcribe-live-1';
 
       const config = {
         responseModalities: [Modality.TEXT],
@@ -105,7 +105,7 @@ Gemini Live API 支援以 [`gemini-3.5-transcribe-live`](/docs/models/gemini-3.5
 
       ```javascript
       const API_KEY = "YOUR_API_KEY";
-      const MODEL_NAME = "gemini-3.5-transcribe-live";
+      const MODEL_NAME = "gemini-transcribe-live-1";
       const WS_URL = `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=${API_KEY}`;
 
       const websocket = new WebSocket(WS_URL);
@@ -170,19 +170,21 @@ Gemini Live API 支援以 [`gemini-3.5-transcribe-live`](/docs/models/gemini-3.5
 === "JavaScript"
 
       ```javascript
-      onmessage: (message) => {
-        const content = message.serverContent;
-        if (!content) return;
+      const callbacks = {
+        onmessage: (message) => {
+          const content = message.serverContent;
+          if (!content) return;
 
-        if (content.interimInputTranscription) {
-          // Update live subtitle preview on screen
-          renderInterimPreview(content.interimInputTranscription.text);
-        }
+          if (content.interimInputTranscription) {
+            // Update live subtitle preview on screen
+            renderInterimPreview(content.interimInputTranscription.text);
+          }
 
-        if (content.inputTranscription) {
-          // Replace active transcript buffer in SMART mode, or append in VERBATIM mode
-          commitFinalTranscript(content.inputTranscription.text ?? '');
-        }
+          if (content.inputTranscription) {
+            // Replace active transcript buffer in SMART mode, or append in VERBATIM mode
+            commitFinalTranscript(content.inputTranscription.text ?? '');
+          }
+        },
       };
       ```
 
@@ -204,11 +206,11 @@ Gemini Live API 支援以 [`gemini-3.5-transcribe-live`](/docs/models/gemini-3.5
 
 ## 傳送音訊 {#sending-audio}
 
-透過作用中的連線串流音訊區塊，格式為原始 16 位元 PCM 音訊。
+串流 16 kHz 或 8 kHz（電話語音）的原始 16 位元 PCM 音訊。`gemini-transcribe-live-1` 能處理嘈雜環境、背景交談、簡短回覆與英數字元代碼。
 
-*   **音訊格式**：原始 16 位元 PCM、16kHz（單聲道、小端序）。
-*   **區塊大小**：以 100ms 為單位傳送音訊（1,024 至 2,048 個影格）。
-*   **MIME 類型**：`audio/pcm;rate=16000`（或相符的取樣率）。
+*   **音訊格式**：原始 16 位元 PCM、16 kHz 或 8 kHz（單聲道、小端序）。
+*   **區塊大小**：100 ms 的區塊（16 kHz 時為 1,024 至 2,048 個影格，8 kHz 時為 800 個影格）。
+*   **MIME 類型**：`audio/pcm;rate=16000` 或 `audio/pcm;rate=8000`（與你的取樣率相符）。
 
 
 === "Python"
@@ -269,7 +271,7 @@ Gemini Live API 支援以 [`gemini-3.5-transcribe-live`](/docs/models/gemini-3.5
 
 ### 自動語言偵測 {#automatic-language-detection}
 
-預設情況下，省略 `language_codes` 或將 `language_codes=[]` 設為空，即可啟用自動語言識別。模型會在各段語音之間動態偵測所說的語言，包括多語言對話與語碼轉換的情境。
+省略 `language_codes` 或傳入 `language_codes=[]`，即可在 88 種語言中自動偵測所說的語言，包括多語言語音與語碼轉換的情境。
 
 
 === "Python"
@@ -299,7 +301,7 @@ Gemini Live API 支援以 [`gemini-3.5-transcribe-live`](/docs/models/gemini-3.5
       ```javascript
       const setupMessage = {
         setup: {
-          model: 'models/gemini-3.5-transcribe-live',
+          model: 'models/gemini-transcribe-live-1',
           generationConfig: {
             responseModalities: ['TEXT'],
           },
@@ -344,7 +346,7 @@ Gemini Live API 支援以 [`gemini-3.5-transcribe-live`](/docs/models/gemini-3.5
       ```javascript
       const setupMessage = {
         setup: {
-          model: 'models/gemini-3.5-transcribe-live',
+          model: 'models/gemini-transcribe-live-1',
           generationConfig: {
             responseModalities: ['TEXT'],
           },
@@ -359,7 +361,7 @@ Gemini Live API 支援以 [`gemini-3.5-transcribe-live`](/docs/models/gemini-3.5
 
 ### 自訂詞彙偏置 {#custom-vocabulary-biasing}
 
-在 `custom_vocabulary` 中提供最多 1,000 個片語、專有名詞、品牌名稱或技術術語，讓語音辨識偏向特定用語（通常以最多 100 個詞彙時效果最佳）。
+在 `custom_vocabulary` 中傳入最多 1,000 個領域術語、品牌名稱或專有名詞，提升特定用語的辨識效果。
 
 
 === "Python"
@@ -391,7 +393,7 @@ Gemini Live API 支援以 [`gemini-3.5-transcribe-live`](/docs/models/gemini-3.5
       ```javascript
       const setupMessage = {
         setup: {
-          model: 'models/gemini-3.5-transcribe-live',
+          model: 'models/gemini-transcribe-live-1',
           generationConfig: {
             responseModalities: ['TEXT'],
           },
@@ -445,7 +447,7 @@ Gemini Live API 支援以 [`gemini-3.5-transcribe-live`](/docs/models/gemini-3.5
       ```javascript
       const setupMessage = {
         setup: {
-          model: 'models/gemini-3.5-transcribe-live',
+          model: 'models/gemini-transcribe-live-1',
           generationConfig: {
             responseModalities: ['TEXT'],
           },
@@ -520,7 +522,7 @@ Gemini Live API 支援以 [`gemini-3.5-transcribe-live`](/docs/models/gemini-3.5
       ```javascript
       const setupMessage = {
         setup: {
-          model: 'models/gemini-3.5-transcribe-live',
+          model: 'models/gemini-transcribe-live-1',
           generationConfig: {
             responseModalities: ['TEXT'],
           },
@@ -698,7 +700,7 @@ Gemini Live API 支援以 [`gemini-3.5-transcribe-live`](/docs/models/gemini-3.5
       // 1. Seed initial sourceText once in the setup message
       websocket.send(JSON.stringify({
         setup: {
-          model: 'models/gemini-3.5-transcribe-live',
+          model: 'models/gemini-transcribe-live-1',
           generationConfig: {
             responseModalities: ['TEXT'],
           },
@@ -744,7 +746,7 @@ Gemini Live API 支援以 [`gemini-3.5-transcribe-live`](/docs/models/gemini-3.5
 
 ### 自動 VAD（預設） {#automatic-vad-default}
 
-預設情況下，伺服器端的自動語音活動偵測會偵測說話者開始與停止說話的時機。
+伺服器端的自動語音活動偵測會偵測說話者開始與停止說話的時機，同時過濾背景噪音與交談聲。
 
 ### 混合 VAD {#hybrid-vad}
 
@@ -798,7 +800,7 @@ Gemini Live API 支援以 [`gemini-3.5-transcribe-live`](/docs/models/gemini-3.5
       ```javascript
       const setupMessage = {
         setup: {
-          model: 'models/gemini-3.5-transcribe-live',
+          model: 'models/gemini-transcribe-live-1',
           generationConfig: {
             responseModalities: ['TEXT'],
           },
@@ -879,7 +881,7 @@ Gemini Live API 支援以 [`gemini-3.5-transcribe-live`](/docs/models/gemini-3.5
       ```javascript
       const setupMessage = {
         setup: {
-          model: 'models/gemini-3.5-transcribe-live',
+          model: 'models/gemini-transcribe-live-1',
           generationConfig: {
             responseModalities: ['TEXT'],
           },
@@ -937,7 +939,7 @@ Gemini Live API 支援以 [`gemini-3.5-transcribe-live`](/docs/models/gemini-3.5
               "uses": 1,
               "expire_time": expire_time,
               "live_connect_constraints": {
-                  "model": "gemini-3.5-transcribe-live",
+                  "model": "gemini-transcribe-live-1",
                   "config": {
                       "response_modalities": ["TEXT"],
                       "input_audio_transcription": {
@@ -962,7 +964,7 @@ Gemini Live API 支援以 [`gemini-3.5-transcribe-live`](/docs/models/gemini-3.5
           uses: 1,
           expireTime: expireTime,
           liveConnectConstraints: {
-            model: 'gemini-3.5-transcribe-live',
+            model: 'gemini-transcribe-live-1',
             config: {
               responseModalities: ['TEXT'],
               inputAudioTranscription: {
@@ -983,22 +985,29 @@ Gemini Live API 支援以 [`gemini-3.5-transcribe-live`](/docs/models/gemini-3.5
         -d '{
           "uses": 1,
           "expireTime": "YYYY-MM-DDTHH:MM:SSZ",
-          "liveConnectConstraints": {
-            "model": "models/gemini-3.5-transcribe-live",
-            "config": {
-              "responseModalities": ["TEXT"],
-              "inputAudioTranscription": {
-                "languageCodes": []
-              }
+          "bidiGenerateContentSetup": {
+            "model": "models/gemini-transcribe-live-1",
+            "generationConfig": {
+              "responseModalities": ["TEXT"]
+            },
+            "inputAudioTranscription": {
+              "languageCodes": []
             }
           }
         }'
       ```
 
 
+!!! note " "
+
+      使用短期 token 連線的原始 WebSocket 用戶端，必須使用 `BidiGenerateContentConstrained` 端點（連線至 `BidiGenerateContent` 會以 `WS 1008` 失敗）：
+
+      `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained?access_token=${EPHEMERAL_TOKEN}`
+
+
 ## 支援的語言 {#supported-languages}
 
-Gemini 3.5 Transcribe Live 支援下列語言與 BCP-47 語言代碼：
+Gemini Transcribe Live 1 支援 88 種語言的自動語言偵測與語碼轉換，包括下列 BCP-47 地區設定：
 
 | 語言 | BCP-47 代碼 | 語言 | BCP-47 代碼 |
 | :--- | :--- | :--- | :--- |
@@ -1041,9 +1050,9 @@ Gemini 3.5 Transcribe Live 支援下列語言與 BCP-47 語言代碼：
 | 印地語 | `hi-IN` | 泰盧固語 | `te-IN` |
 | 匈牙利語 | `hu-HU` | 泰語 | `th-TH` |
 | 冰島語 | `is-IS` | 土耳其語 | `tr-TR` |
-| 印度英語 | `en-IN` | 烏克蘭語 | `uk-UA` |
-| 印尼語 | `id-ID` | 烏茲別克語 | `uz-UZ` |
-| 義大利語 | `it-IT` | 越南語 | `vi-VN` |
+| 印尼語 | `id-ID` | 烏克蘭語 | `uk-UA` |
+| 義大利語 | `it-IT` | 烏茲別克語 | `uz-UZ` |
+| 越南語 | `vi-VN` |  |  |
 
 ## 參數參考 {#parameter-reference}
 
@@ -1062,21 +1071,22 @@ Gemini 3.5 Transcribe Live 支援下列語言與 BCP-47 語言代碼：
 | 欄位 | 說明 |
 | :--- | :--- |
 | `server_content.interim_input_transcription` | 低延遲的暫時部分轉錄假設，會在使用者持續說話時不斷送出。在 `"SMART"` 模式下，這裡串流的是口述指令的字面內容，而非編輯後的文件，因此請勿以暫時文字覆寫目前的文件緩衝區。 |
-| `server_content.input_transcription` | 定稿的權威輸入轉錄，會在一輪語音結束時送出。在 `"SMART"` 模式下，這裡包含截至目前為止、完整更新後的替代文字（會取代先前回合的文字；`"VERBATIM"` 則只送出目前語音片段）。若語音編輯清除了全部文字，`text` 會處於未設定狀態（請視為 `""`）。 |
+| `server_content.input_transcription` | 定稿的權威輸入轉錄，會在一輪語音結束時送出，並在可用時附上偵測到的 BCP-47 `language_code`。在 `"SMART"` 模式下，這裡包含截至目前為止、完整更新後的替代文字（會取代先前回合的文字；`"VERBATIM"` 則只送出目前語音片段）。若語音編輯清除了全部文字，`text` 會處於未設定狀態（請視為 `""`）。 |
 
 ## 限制 {#limitations}
 
 *   **工作階段時長**：即時轉錄工作階段支援最長 10 分鐘的連續串流。
 *   **說話者分離**：即時串流工作階段不支援說話者分離。如需說話者分離，請使用非串流的[音訊轉錄](/docs/transcribe/#speaker-diarization)端點。
-*   **單字層級時間戳記**：Live API 不支援單字層級時間戳記。Live API 送出的是語句層級時間戳記（`interim_input_transcription` 與 `input_transcription`）。
-*   **自訂詞彙**：你可以在 `custom_vocabulary` 中提供最多 1,000 個詞彙，但通常以最多 100 個詞彙時效果最佳。
-*   **模式相容性**：智慧轉錄（`"mode": "SMART"`）會移除填充詞並格式化具意圖感知的文字，但無法與單字註記併用。
-*   **語音編輯（`source_text`）**：將 `mode` 設為 `"SMART"` 時，跨回合的語音編輯預設為啟用。僅當 `mode` 明確設為 `"SMART"` 時，才支援在 `input_audio_transcription` 上傳入初始 `source_text`，`source_text` 大小上限為 64 KiB（65,536 位元組）。
+*   **單字層級時間戳記**：Live API 不支援單字層級時間戳記。Live API 串流的是暫時與定稿的語句轉錄（`interim_input_transcription` 與 `input_transcription`），不附時間戳記偏移。如需單字層級時間戳記，請使用 [Gemini Transcribe 1](/docs/transcribe/#word-timestamps)。
+*   **自訂詞彙**：`custom_vocabulary` 支援最多 1,000 個詞彙。
+*   **不支援的參數**：在 Live API 的 `input_audio_transcription` 中設定 `word_timestamp=true` 或 `diarization=true`，在所有模式下都會回傳 `400 INVALID_ARGUMENT`。
+*   **語音編輯（`source_text`）**：將 `mode` 設為 `"SMART"` 時，跨回合的語音編輯預設為啟用。僅當 `mode` 明確設為 `"SMART"` 時，才支援在 `input_audio_transcription` 上傳入初始 `source_text`，`source_text` 大小上限為 64 KiB（65,536 位元組）。即時 `"SMART"` 語音編輯每回合的輸出上限實際為 8,192 tokens，因此編輯長文件（約 30 KiB 以上）可能會無聲地截斷輸出。
 
 ## 後續步驟 {#whats-next}
 
+*   查看 [Gemini Transcribe Live 1 模型頁面](/docs/models/gemini-transcribe-live-1/)，了解規格、定價與遷移說明。
 *   閱讀 [Gemini Transcribe 文件](/docs/transcribe/)，了解非串流音訊檔案的轉錄方式。
 *   閱讀 [Live API 總覽](/docs/live-api/)，了解對話式語音代理。
 *   閱讀[即時翻譯指南](/docs/live-api/live-translate/)，了解即時語音對語音翻譯。
-*   查看[定價頁面](/docs/pricing/#gemini-3.5-transcribe-live)，了解 Live API 串流定價。
+*   查看[定價頁面](/docs/pricing/#gemini-transcribe-live-1)，了解 Live API 串流定價。
 *   探索 [Live API 功能指南](/docs/live-api/capabilities/)。

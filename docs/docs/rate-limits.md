@@ -67,6 +67,40 @@
 
 所列速率限制不保證實際容量，實際容量可能有所差異。
 
+### Gemini Transcribe 1 速率限制 {#gemini-transcribe-1}
+
+以下標準互動式速率限制適用於 [Interactions API](/docs/transcribe/) 與
+[`generateContent`](/docs/transcribe/?generate-content=true) API 上的
+[`gemini-transcribe-1`](/docs/models/gemini-transcribe-1/)：
+
+
+| 使用層級 | 每分鐘要求數（RPM） | 每分鐘 token 數（TPM） | 每日要求數（RPD） |
+| --- | --- | --- | --- |
+| Free | 30 | 100,000 | 300 |
+| Tier 1 | 150 | 1,000,000 | 1,500 |
+| Tier 2 | 1,000 | 2,000,000 | Unlimited |
+| Tier 3 | 4,000 | 5,000,000 | Unlimited |
+
+
+Gemini Transcribe 1 不支援 [Batch API](/docs/batch-api/)、
+[Flex 推論](/docs/flex-inference/) 或
+[優先推論](/docs/priority-inference/)。
+
+### Gemini Transcribe Live 1 速率限制 {#gemini-transcribe-live-1}
+
+以下標準互動式速率限制適用於
+[Gemini Live API](/docs/live-api/live-transcribe/) 上的
+[`gemini-transcribe-live-1`](/docs/models/gemini-transcribe-live-1/)：
+
+
+| 使用層級 | 每分鐘要求數（RPM） | 每分鐘 token 數（TPM） | 每日要求數（RPD） |
+| --- | --- | --- | --- |
+| Free | Not set | 50,000 | Not set |
+| Tier 1 | Not set | 200,000 | Not set |
+| Tier 2 | Not set | 1,000,000 | Not set |
+| Tier 3 | Not set | 2,000,000 | Not set |
+
+
 ### Gemini Nano Banana 3 速率限制 {#gemini-nano-banana-3}
 
 以下標準互動式速率限制適用於

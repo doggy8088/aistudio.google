@@ -134,11 +134,12 @@
 
 | 模型 | 發布日期 | 關閉日期 | 建議替代模型 |
 | --- | --- | --- | --- |
+| `gemini-transcribe-live-1` | 2026 年 12 月 10 日 | 尚未公布關閉日期 |  |
 | `gemini-4-live` | 2026 年 12 月 2 日 | 尚未公布關閉日期 |  |
 | `gemini-4-live-translate` | 2026 年 12 月 2 日 | 尚未公布關閉日期 |  |
 | `gemini-3.8-live` | 2026 年 9 月 15 日 | 尚未公布關閉日期 | `gemini-4-live` |
 | `gemini-3.8-live-extended-thinking` | 2026 年 9 月 15 日 | 尚未公布關閉日期 | `gemini-4-live` |
-| `gemini-3.5-transcribe-live` | 2026 年 8 月 | 尚未公布關閉日期 |  |
+| `gemini-3.5-transcribe-live` | 2026 年 8 月 | 尚未公布關閉日期 | `gemini-transcribe-live-1` |
 
 
 ### 預覽模型 {#live-api-preview-models}
@@ -165,7 +166,8 @@
 
 | 模型 | 發布日期 | 關閉日期 | 建議替代模型 |
 | --- | --- | --- | --- |
-| `gemini-3.5-transcribe` | 2026 年 8 月 | 尚未公布關閉日期 |  |
+| `gemini-transcribe-1` | 2026 年 12 月 10 日 | 尚未公布關閉日期 |  |
+| `gemini-3.5-transcribe` | 2026 年 8 月 | 尚未公布關閉日期 | `gemini-transcribe-1` |
 
 
 ### 預覽模型 {#audio-preview-models}
@@ -261,7 +263,6 @@
 | 模型 | 發布日期 | 關閉日期 | 建議替代模型 |
 | --- | --- | --- | --- |
 | `gemini-omni-1.2-flash` | 2026 年 11 月 5 日 | 尚未公布關閉日期 |  |
-| `gemini-omni-1.1-flash` | 2026 年 8 月 27 日 | 2026 年 12 月 3 日 | `gemini-omni-1.2-flash`（自 2026 年 12 月 3 日起，端點會自動將 API 要求導向 `gemini-omni-1.2-flash`） |
 
 
 ### 已淘汰模型 {#gemini-omni-flash-deprecated-models}
@@ -269,6 +270,7 @@
 
 | 模型 | 發布日期 | 關閉日期 | 建議替代模型 |
 | --- | --- | --- | --- |
+| `gemini-omni-1.1-flash` | 2026 年 8 月 27 日 | 2026 年 12 月 10 日 | `gemini-omni-1.2-flash`（`gemini-omni-1.1-flash` 已不再提供於 Google AI Studio。自 2026 年 12 月 10 日起，傳送至 `gemini-omni-1.1-flash` 的 API 要求會導向 `gemini-omni-1.2-flash`。） |
 | `gemini-omni-flash-preview` | 2026 年 6 月 30 日 | 2026 年 10 月 22 日 | `gemini-omni-1.2-flash` |
 
 

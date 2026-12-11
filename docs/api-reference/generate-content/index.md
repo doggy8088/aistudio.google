@@ -1409,6 +1409,11 @@ Gemini API 支援以圖片、音訊、程式碼、工具等方式產生內容。
 
 
 
+        **languageCode**: `string`
+
+        選填。代表此音訊片段所偵測語言的 [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) 語言代碼（例如 "en"、"es"）。在 `VERBATIM` 轉錄模式下會自動填入。
+
+
     ??? note "**speechMetadata**: `SpeechMetadata` 選填。套用到文字部分的中繼資料，用於自訂文字的朗讀或合成方式，例如指定說話者身分或說話風格。"
 
         **speaker**: `string`
@@ -2515,7 +2520,7 @@ object](https://spec.openapis.org/oas/v3.0.3#schema) 的選定子集。
 
 
 
-            ??? note "**translationConfig**: `TranslationConfig` 選填。翻譯設定。"
+            ??? note "**translationConfig**: `TranslationConfig` 選填。即時語音對語音翻譯的設定。僅支援 Live API（透過 WebSockets 的 `BidiGenerateContent`／`BidiGenerateContentConstrained`）搭配 `gemini-4-live-translate` 等 Live Translate 模型。不支援一元 `generateContent`、`streamGenerateContent` 或 Batch API。"
 
                 **targetLanguageCode**: required `string`
 
@@ -2595,7 +2600,7 @@ object](https://spec.openapis.org/oas/v3.0.3#schema) 的選定子集。
 
                   **prefixPaddingMs**: `integer`
 
-                  選填。在確認語音開始之前，需要偵測到語音的持續時間。此值越低，語音開始偵測越靈敏，能辨識的語音也越短。不過，這也會提高誤判的機率。
+                  選填。偵測到語音之前要納入的音訊時長（毫秒）。這種回溯可確保模型擷取語音的完整起始段，包括可能在語音活動偵測觸發之前就開始的第一個音節。此值較小可能會導致字詞開頭被截斷。
 
 
 

@@ -277,6 +277,7 @@ Interaction 資源。
     - `nano-banana-pro-preview`: Gemini 3 Pro Image Preview
     - `gemini-3.1-flash-image`: Gemini 3.1 Flash Image。
     - `gemini-nano-banana-2.1`: Gemini Nano Banana 2.1。
+    - `gemini-nano-banana-3`：Gemini Nano Banana 3。
     - `gemini-3.1-flash-tts-preview`: Gemini 3.1 Flash TTS：強大、低延遲的語音生成。提供自然的輸出、可引導的提示詞，以及全新富表現力的音訊標記，可精確控制旁白。
     - `gemini-3.5-flash`: Gemini 3.5 Flash：我們較早期的 Flash 模型，為日常、高輸送量工作負載的速度與基礎效能而打造。
     - `gemini-3.6-flash`: Gemini 3.6 Flash：我們前一代的 Flash 模型，在一般代理與日常工作中兼顧速度與多模態能力。
@@ -289,6 +290,7 @@ Interaction 資源。
     - `gemini-3.8-flash-tts`: Gemini 3.8 Flash TTS：旗艦 TTS 模型，支援 Voice Design 與雙講者劇本控制。可提示自訂聲音角色、逐行引導語音呈現，並加入聲音爆發效果。
     - `gemini-3.8-flash-lite-tts`: Gemini 3.8 Flash Lite TTS：高速且具成本效益，適合快速配音、媒體在地化與高輸送量語音代理。可直接取代 gemini-3.1-flash-tts-preview。
     - `gemini-3.5-transcribe`: Gemini 3.5 Transcribe：低延遲的語音轉文字模型，具備以語句為單位的語言偵測、講者分離、單字級時間戳記與自訂詞彙偏置。
+    - `gemini-transcribe-1`：Gemini Transcribe 1——適用於最長 8 小時預錄音訊的語音轉文字模型，具備單字級時間戳記、8 位講者分離、1,000 個詞彙的自訂詞彙與智慧轉錄。
     - `lyria-3-clip-preview`: 我們的低延遲音樂生成模型，針對高傳真音訊片段與精確的節奏控制最佳化。
     - `lyria-3-pro-preview`: 我們先進的完整歌曲生成模型，具備深厚的作曲理解能力，針對精確的結構控制與多元音樂風格間的複雜轉場最佳化。
     - `gemini-robotics-er-1.6-preview`: Gemini Robotics-ER 1.6 Preview
@@ -1892,6 +1894,10 @@ Interaction 資源。
             **speaker**: `string`
 
             可選。此單字的講者標籤（例如「spk_1」、「spk_2」）。當 TranscriptionConfig 中設定了 diarization_mode 時才會出現。
+
+            **language_code**: `string`
+
+            可選。代表此字詞或片段所偵測語言的 [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) 語言代碼（例如 "en"、"es"）。在 `verbatim` 轉錄模式下會自動填入。
 
             **start_index**: `integer`
 
@@ -5033,6 +5039,10 @@ Interaction 資源。
                       **speaker**: `string`
 
                       可選。此單字的講者標籤（例如「spk_1」、「spk_2」）。當 TranscriptionConfig 中設定了 diarization_mode 時才會出現。
+
+                      **language_code**: `string`
+
+                      可選。代表此字詞或片段所偵測語言的 [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) 語言代碼（例如 "en"、"es"）。在 `verbatim` 轉錄模式下會自動填入。
 
                       **start_index**: `integer`
 
@@ -8880,6 +8890,10 @@ Interaction 資源。
         **speaker**: `string`
 
         可選。此單字的講者標籤（例如「spk_1」、「spk_2」）。當 TranscriptionConfig 中設定了 diarization_mode 時才會出現。
+
+        **language_code**: `string`
+
+        可選。代表此字詞或片段所偵測語言的 [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) 語言代碼（例如 "en"、"es"）。在 `verbatim` 轉錄模式下會自動填入。
 
         **start_index**: `integer`
 

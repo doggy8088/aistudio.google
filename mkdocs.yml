@@ -94,6 +94,8 @@ nav:
           - docs/models/gemini-3.5-flash.md
           - docs/models/gemini-3.5-flash-lite.md
           - docs/models/gemini-omni-flash.md
+          - docs/models/gemini-transcribe-1.md
+          - docs/models/gemini-transcribe-live-1.md
           - docs/models/gemini-3.5-transcribe.md
           - docs/models/gemini-3.1-flash-lite-image.md
           - docs/models/gemini-3.5-live-translate-preview.md

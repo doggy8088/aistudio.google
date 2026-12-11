@@ -82,9 +82,17 @@ API 欄位的詳細資訊請參閱 [generationConfig](/api-reference/generate-co
 
 ```python
 async with client.aio.live.connect(model='...', config=config) as session:
-    await session.send(input='Hello world!', end_of_turn=True)
+    await session.send_realtime_input(text='Hello world!')
     async for message in session.receive():
         print(message)
 ```
 
+在 Python 中處理多回合或連續音訊串流時，請將 `async for message in session.receive():` 包在 `while True:` 迴圈內，因為 `session.receive()` 會在每個回合完成後結束。
+
 伺服器訊息可能包含 [`usageMetadata`](/api-reference/live/#LiveUsageMetadata) 欄位，除此之外則包含 [`BidiGenerateContentServerMessage`](/api-reference/live/#BidiGenerateContentServerMessage) 訊息中其他欄位的**恰好一個**。（`messageType` 聯集在 JSON 中不以欄位形式呈現，因此該欄位會出現在訊息的最上層。）
+
+## 工作階段生命週期與關閉代碼 {#session-lifecycle}
+
+* **120 秒用戶端閒置逾時**：設定完成後 120 秒內沒有用戶端訊息（或用戶端輸入後沒有進行中的模型輸出）的工作階段，會立即以 WebSocket 關閉代碼 `1008`（`POLICY_VIOLATION`、HTTP `409 ABORTED`、原因 `"Session closed due to client inactivity."`）關閉，且不傳送 [`GoAway`](/api-reference/live/#GoAway) 訊息。WebSocket Ping/Pong 框架不會重設閒置計時器。
+* **工作階段時長與 `GoAway`**：一般對話型 Live 工作階段的連線存續時間約為 10 分鐘（使用 [`SessionResumptionConfig`](/api-reference/live/#SessionResumptionConfig) 可跨連線恢復）；`gemini-4-live-translate` 工作階段支援最長 60 分鐘的連續串流，伺服器端會透明地重新整理連線，並傳送 [`GoAway`](/api-reference/live/#GoAway)（約在中斷連線前 50 秒）。
+* **乾淨關閉**：完成或暫停時，一律乾淨地關閉工作階段（`session.close()` 或 `websocket.close(1000)`）。請參閱 [WebSocket 關閉代碼](/api-reference/live/#websocket-close-codes)與[工作階段管理](/docs/live-api/session-management/)。

@@ -2,6 +2,41 @@
 
 本頁記錄 Gemini API 的更新內容。
 
+## 2026 年 12 月 10 日 {#12-10-2026}
+
+*   **Gemini Transcribe 1（`gemini-transcribe-1`）**：在
+    [Interactions API](/docs/transcribe/) 與
+    [`generateContent`](/docs/transcribe/?generate-content=true) API 上推出
+    [Gemini Transcribe 1](/docs/models/gemini-transcribe-1/)，作為
+    `gemini-3.5-transcribe` 的直接升級替代品。支援最長 8 小時的音訊與
+    單字層級時間戳記、8 位說話者分離（最長 15 分鐘）、1,000 個詞彙的
+    自訂詞彙、最多 93 種語言，以及附語音編輯（`source_text`）的智慧轉錄。
+    付費層級定價比 `gemini-3.5-transcribe` 低 37%（每 100 萬 tokens
+    音訊輸入 $1.25／文字輸出 $7.50，約 $0.0032/分鐘）。請參閱
+    [音訊轉錄指南](/docs/transcribe/)、[定價](/docs/pricing/#gemini-transcribe-1)
+    與[速率限制](/docs/rate-limits/#gemini-transcribe-1)。
+
+*   **Gemini Transcribe Live 1（`gemini-transcribe-live-1`）**：在
+    [Gemini Live API](/docs/live-api/live-transcribe/) 上推出
+    [Gemini Transcribe Live 1](/docs/models/gemini-transcribe-live-1/)，作為
+    `gemini-3.5-transcribe-live` 的直接升級替代品。具備更低的回合切換延遲、
+    改善的 8 kHz（`audio/pcm;rate=8000`）與 16 kHz（`audio/pcm;rate=16000`）
+    電話與嘈雜環境準確度、1,000 個詞彙的自訂詞彙、88 種語言，
+    以及支援最長 10 分鐘工作階段多回合語音編輯的智慧轉錄。請參閱
+    [即時轉錄指南](/docs/live-api/live-transcribe/)、
+    [定價](/docs/pricing/#gemini-transcribe-live-1) 與
+    [速率限制](/docs/rate-limits/#gemini-transcribe-live-1)。
+
+*   **Gemini Omni 1.1 Flash 淘汰**：`gemini-omni-1.1-flash` 已
+    [淘汰](/docs/deprecations/#gemini-omni-flash-deprecated-models)，且不再能
+    在 Google AI Studio 中選取。自 2026 年 12 月 10 日起，傳送至
+    `gemini-omni-1.1-flash` 的 API 要求會導向
+    [`gemini-omni-1.2-flash`](/docs/models/gemini-omni-flash/)，並按
+    [Gemini Omni 1.2 Flash 費率](/docs/pricing/#gemini-omni-1.2-flash)計費。
+    請將模型字串更新為 `gemini-omni-1.2-flash`，並檢閱
+    [Gemini Omni Flash 指南](/docs/omni/)。
+
+
 ## 2026 年 12 月 8 日 {#12-08-2026}
 
 *   **Google AI Studio 中的 Managed Agents Dashboard**：推出
@@ -234,8 +269,8 @@
     付費層級的[速率限制](/docs/rate-limits/#gemini-omni-flash-rate-limits)提高一倍。
     如需開始使用，請參閱 [Gemini Omni Flash 指南](/docs/omni/)。
 
-*   **Gemini Omni 1.1 Flash 自動導向通知**：自 **2026 年 12 月 3 日**起，
-    傳送至 `gemini-omni-1.1-flash` 的 API 要求將自動導向
+*   **Gemini Omni 1.1 Flash 自動導向通知**：自 **2026 年 12 月 10 日**起，
+    傳送至 `gemini-omni-1.1-flash` 的 API 要求會導向
     `gemini-omni-1.2-flash`，並按
     [Gemini Omni 1.2 Flash 費率](/docs/pricing/#gemini-omni-1.2-flash)計費。
 
