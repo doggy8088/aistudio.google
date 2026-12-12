@@ -3,9 +3,14 @@
 AI 工作流程經常在每次要求中傳送相同的工具結構描述、指令、文件或對話記錄。隱式快取無需設定呼叫或儲存費用，即可重複使用相符的提示詞前綴。Gemini 4 模型的快取輸入 token 費用便宜 95%，Gemini 3 與 2.5 模型則便宜高達 90%。
 
 
+!!! warning " "
+
+      自 2027 年 1 月 12 日起，所有 Gemini 4 模型的快取寫入費用為你的服務層級基本輸入費率的 1.25 倍。作為交換，提示詞快取將變得更可預測：95% 讀取折扣（0.05 倍）享有預設至少 5 分鐘的 TTL。你可以事先選擇退出快取寫入。請參閱[即將推出的 Gemini 4 快取與定價變更](/docs/caching/#gemini-4-caching-pricing-changes)。
+
+
 !!! note " "
 
-      Interactions API 與所有 Gemini 4 模型僅支援隱式快取。若要在 Gemini 3 或 Gemini 2.5 模型上建立顯式快取，請使用 [GenerateContent API](/docs/caching/?generate-content=true#explicit-caching)。
+      所有 Gemini 4 模型僅支援隱式快取。如需在舊模型上使用顯式快取，請參閱[顯式快取](/docs/caching/?generate-content=true#explicit-caching)。
 
 
 若要確認隱式快取已啟用並為你的輸入 token 提供折扣，請檢查回應中的用量中繼資料。以下範例會針對同一份政策手冊連續傳送兩次要求、詢問不同的問題，該手冊超過 Gemini 4 的 4,096 token 下限。第一次呼叫會自動填入快取。第二次呼叫重複使用共用前綴，並讀取 `usage.total_cached_tokens` 來回報快取命中率：
@@ -131,7 +136,7 @@ AI 工作流程經常在每次要求中傳送相同的工具結構描述、指�
 
 ## 隱式快取 {#implicit-caching}
 
-所有 Gemini 2.5 及更新版本的模型都預設啟用隱式快取。當要求符合高於模型 token 下限的快取前綴時，API 會以快取輸入費率計費這些 token。你無需支付儲存費用與快取寫入附加費。
+所有 Gemini 2.5 及更新版本的模型都預設啟用隱式快取。當要求符合高於模型 token 下限的快取前綴時，API 會以快取輸入費率計費這些 token。你無需支付儲存費用。目前快取寫入不收取附加費。自 2027 年 1 月 12 日起，所有 Gemini 4 模型的快取寫入費用為你的服務層級基本輸入費率的 1.25 倍（請參閱[即將推出的 Gemini 4 快取與定價變更](/docs/caching/#gemini-4-caching-pricing-changes)）。
 
 | 模型 | 最低輸入 token 數 | 快取折扣 | 儲存費用 |
 | :--- | :--- | :--- | :--- |
@@ -157,6 +162,88 @@ Gemini 4、Gemini 3.8 Flash 與 Gemini 3.6 Flash 在 Standard、Flex、Batch 與
 !!! note " "
 
       在 Interactions API 上，設定 `store=False` 可選擇退出伺服器端對話儲存，同時仍使用隱式快取，包括 Gemini 4 模型上的持久性儲存空間。
+
+
+## 即將推出的 Gemini 4 快取與定價變更 {#gemini-4-caching-pricing-changes}
+
+自 2027 年 1 月 12 日起，Gemini API 上所有 Gemini 4 模型的提示詞快取行為與定價將有所更新。
+
+### 2027 年 1 月 12 日起的變更 {#caching-changes-jan-2027}
+
+* 更可預測的快取折扣：上下文一旦寫入快取，即可在預設至少 5 分鐘的期間（TTL）內享有 95% 讀取折扣。這能提升重複使用前綴的工作負載（例如代理迴圈）的快取命中可預測性。
+* 快取寫入收費：寫入快取的 token 將以你的服務層級基本輸入費率的 1.25 倍計費。你可以在任何要求中關閉快取寫入。
+
+### 維持不變的部分 {#caching-unchanged-jan-2027}
+
+* 自動快取：快取維持預設啟用。即使不變更任何要求，符合資格的上下文仍會以 5 分鐘 TTL、1.25 倍的寫入費率寫入快取。
+* 快取讀取定價：快取讀取維持 95% 折扣（你的服務層級基本輸入費率的 0.05 倍）。
+* Gemini 3 與更早的模型：Gemini 3 或更早模型的快取行為與定價不變。
+* Batch API：Batch 工作不屬於本次變更範圍，目前繼續使用免費的隱式快取，不收取快取寫入費用。Batch API 對更新後快取模型的支援將在日後的更新中推出。
+
+### 各工作負載的計費影響 {#caching-billing-impact}
+
+* 跨輪次重複使用前綴的工作負載（例如聊天、程式設計助理與代理迴圈），隨著快取存活期間不斷刷新，仍可享有快取讀取的 95% 折扣。
+* 很少重複上下文的單輪或獨特提示詞工作負載，自 2027 年 1 月 12 日起，可快取的輸入 token 將以 1.25 倍計費，除非你關閉快取寫入。
+
+### 選擇退出快取寫入 {#opt-out-cache-writes}
+
+對於無法從快取受益的工作負載，可在要求中停用新的快取寫入，改以你的服務層級基本輸入費率（1.0 倍）計費，而非 1.25 倍。選擇退出會停用該輪次的新快取寫入，但仍允許查詢已在快取中的前綴以進行快取讀取。
+
+你可以事先在要求中加入 `cache_control`。它將自 2027 年 1 月 12 日快取寫入開始收費時生效。
+
+在 Interactions API 上，`cache_control` 僅供輸入，不會儲存，也不會跨 `previous_interaction_id` 輪次繼承。每個想要停用快取寫入的輪次都必須傳入。
+
+
+=== "Python"
+
+      ```python
+      from google import genai
+
+      client = genai.Client()
+
+      # Disable new cache writes for this turn.
+      interaction = client.interactions.create(
+          model="gemini-4-neon",
+          input="Summarize this unique document: ...",
+          cache_control={"mode": "off"},
+      )
+
+      print(interaction.output_text)
+      ```
+
+=== "JavaScript"
+
+      ```javascript
+      import { GoogleGenAI } from "@google/genai";
+
+      const ai = new GoogleGenAI({});
+
+      async function main() {
+        // Disable new cache writes for this turn.
+        const interaction = await ai.interactions.create({
+          model: "gemini-4-neon",
+          input: "Summarize this unique document: ...",
+          cache_control: { mode: "off" },
+        });
+
+        console.log(interaction.output_text);
+      }
+
+      await main();
+      ```
+
+=== "REST"
+
+      ```bash
+      curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+        -H "x-goog-api-key: $GEMINI_API_KEY" \
+        -H "Content-Type: application/json" \
+        -d '{
+          "model": "gemini-4-neon",
+          "input": "Summarize this unique document: ...",
+          "cache_control": { "mode": "off" }
+        }'
+      ```
 
 
 ## Gemini 4 的提示詞前綴設計 {#prompt-prefix-engineering}

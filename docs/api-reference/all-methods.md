@@ -24,8 +24,14 @@ Gemini API 的所有 REST 方法，依參考頁面分組。
 | 方法 | HTTP 要求 |
 | --- | --- |
 | [建立代理](/api-reference/agents/create-agent/) | `POST` `/v1beta/agents` 建立新的代理（SDK 的具型別版本）。 |
+| [建立代理範本](/api-reference/agents/create-agent-template/) | `POST` `/v1beta/agents/templates` 建立新的代理範本。 |
 | [列出代理](/api-reference/agents/list-agents/) | `GET` `/v1beta/agents` 列出所有代理。 |
+| [列出代理範本](/api-reference/agents/list-agent-templates/) | `GET` `/v1beta/agents/templates` 列出所有代理範本。 |
+| [取得代理範本](/api-reference/agents/get-agent-template/) | `GET` `/v1beta/agents/templates/{templatesId}` 取得特定的代理範本。 |
 | [取得代理](/api-reference/agents/get-agent/) | `GET` `/v1beta/agents/{agentsId}` 取得特定的代理。 |
+| [更新代理範本](/api-reference/agents/update-agent-template/) | `PATCH` `/v1beta/agents/templates/{templatesId}` 透過建立新的不可變版本，更新現有的代理範本。 |
+| [更新代理](/api-reference/agents/update-agent/) | `PATCH` `/v1beta/agents/{agentsId}` 更新現有的代理。 |
+| [刪除代理範本](/api-reference/agents/delete-agent-template/) | `DELETE` `/v1beta/agents/templates/{templatesId}` 刪除代理範本及其所有版本。 |
 | [刪除代理](/api-reference/agents/delete-agent/) | `DELETE` `/v1beta/agents/{agentsId}` 刪除代理。 |
 
 
@@ -230,5 +236,4 @@ Gemini API 的所有 REST 方法，依參考頁面分組。
 | [刪除文件](/api-reference/file-search/documents/delete-document/) | `DELETE` `/v1beta/fileSearchStores/{fileSearchStore}/documents/{document}` 刪除 `Document`。 |
 | [取得文件](/api-reference/file-search/documents/get-document/) | `GET` `/v1beta/fileSearchStores/{fileSearchStore}/documents/{document}` 取得特定 `Document` 的資訊。 |
 | [列出文件](/api-reference/file-search/documents/list-documents/) | `GET` `/v1beta/fileSearchStores/{fileSearchStore}/documents` 列出所有 `Document`（位於 `Corpus` 中）。 |
-
 

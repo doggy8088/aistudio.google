@@ -335,6 +335,166 @@
 ---
 
 
+??? note "**environment**: `EnvironmentConfig` or `string` 僅供輸入。要為代理佈建的環境（取代 `base_environment`）。佈建完成的環境會在 `environment_id` 中傳回。"
+
+      **可能的類型：** 
+
+
+
+    ??? note "**EnvironmentConfig**"
+
+          自訂環境的設定。
+
+          **type**: required `object`
+
+          值： `remote`
+
+
+
+        ??? note "**sources**: `Source array`"
+
+            ??? note "**type**: `string enum`"
+
+                可能的值：
+
+                - `gcs`: Cloud Storage 值區。
+                - `inline`: 行內內容。
+                - `repository`: 一般儲存庫。來源 URL 中的通訊協定前置字元可識別提供者（例如 github://、gcs://）。
+
+
+
+              **source**: `string`
+
+              環境的來源。對於 Cloud Storage，這是 Cloud Storage 路徑；對於 GitHub，這是 GitHub 路徑。
+
+              **target**: `string`
+
+              來源在環境中應出現的位置。
+
+              **content**: `string`
+
+              當 `type` 為 `INLINE` 時的行內內容。
+
+              **encoding**: `string`
+
+              行內內容的選用編碼（例如 `base64`）。
+
+
+
+
+
+        ??? note "**network**: `EnvironmentNetworkEgressAllowlist` or `string enum` 環境的網路設定。"
+
+              **可能的類型：** 
+
+
+
+            ??? note "**EnvironmentNetworkEgressAllowlist**"
+
+                  環境的網路輸出設定。
+
+
+
+                ??? note "**allowlist**: `EgressRule array` or `string enum` 允許的網域及其設定清單。設為 `"disabled"` 即可封鎖所有網路輸出。"
+
+                      **可能的類型：** 
+
+
+
+                    ??? note "**EgressRule array**"
+
+                        單一網域允許清單規則，可選擇性注入標頭。
+
+                        **domain**: required `string`
+
+                        允許送出請求的網域。支援萬用字元（例如 '*.googleapis.com'）。使用 '*' 可允許所有網域。
+
+                        **transform**: `object`
+
+                        要注入至符合此規則之請求的標頭。鍵：標頭名稱（例如 "Authorization"）。值：標頭值（例如 "Bearer your-token"）。
+
+                        **credential**: `string`
+
+                        選用。透過 ID 參照由伺服器管理的 Credential 資源。
+
+
+
+
+
+                    ??? note "**string enum**"
+
+                        可能的值：
+
+                        - `disabled`: 所有網路輸出皆被封鎖。
+
+
+
+
+
+            ??? note "**string enum**"
+
+                可能的值：
+
+                - `disabled`: 所有網路輸出皆被封鎖。
+
+
+
+          **environment_id**: `string`
+
+          選用。互動的環境 ID。若有指定，請求將更新現有環境，而非建立新環境；建立時專用的欄位（`env` 和 `sources`）在恢復既有環境時無法更新。
+
+
+
+        ??? note "**env**: `object` or `string` 要在沙箱環境中設定的環境變數。"
+
+              **可能的類型：** 
+
+
+
+            ??? note "**string**"
+
+                直接的字串值。
+
+
+
+
+
+        ??? note "**mode**: `string enum` 此環境的運算生命週期模式。"
+
+            可能的值：
+
+            - `on_demand`: 此環境的運算生命週期模式。
+            - `self_hosted`: 此環境的運算生命週期模式。
+
+
+
+          **custom_config**: `object`
+
+          選用。傳遞至自行託管環境輪詢器的任意客戶自訂 JSON 設定。僅在 `mode` 為 `SELF_HOSTED` 時支援。
+
+
+
+
+
+    ??? note "**string**"
+
+        直接的字串值。
+
+
+  
+
+---
+
+
+  **environment_id**: `string`
+
+  僅供輸出。建立時為此代理佈建的環境 ID。與代理的互動會在此環境中執行。
+
+  
+
+---
+
+
   
 
 ??? note "**tools**: `AgentTool array` 代理可使用的工具。"
@@ -465,6 +625,17 @@
         **type**: required `object`
 
         值： `url_context`
+
+  
+
+---
+
+
+  **template**: `string`
+
+  選用的範本版本，代理即由此範本版本建立（例如 "video-agent@v1" 或 "video-agent@latest"）。
+
+  
 
 
 

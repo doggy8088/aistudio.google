@@ -326,8 +326,14 @@ nav:
       - Agents:
           - api-reference/agents/index.md
           - api-reference/agents/create-agent.md
+          - api-reference/agents/create-agent-template.md
           - api-reference/agents/list-agents.md
+          - api-reference/agents/list-agent-templates.md
+          - api-reference/agents/get-agent-template.md
           - api-reference/agents/get-agent.md
+          - api-reference/agents/update-agent-template.md
+          - api-reference/agents/update-agent.md
+          - api-reference/agents/delete-agent-template.md
           - api-reference/agents/delete-agent.md
       - Environments:
           - api-reference/environments/index.md
@@ -459,6 +465,7 @@ nav:
   - learn/introducing-the-gemini-api-cli.md
   - learn/managed-agents-updated-harness-files-credentials.md
   - learn/multimodal-rag-file-search.md
+  - learn/nano-banana-3-developer-guide.md
   - learn/partner-cua-computer-use-gemini.md
   - learn/partner-litellm-gemini-api.md
   - learn/rebuilding-the-gemini-api-docs-for-agents.md

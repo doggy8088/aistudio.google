@@ -688,6 +688,11 @@
 
 
 
+                                              **languageCode**:`string`
+
+                                              選填。代表此音訊片段所偵測語言的 [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) 語言代碼（例如 "en"、"es"）。在 `VERBATIM` 轉錄模式下會自動填入。
+
+
                                         ??? note "**speechMetadata**: `SpeechMetadata` 選用。套用於文字部分的中繼資料，用來客製化其朗讀或合成方式，例如指定說話者身分或說話風格。"
 
                                             **speaker**: `string`
@@ -1412,6 +1417,11 @@
 
 
 
+
+
+                                                  **languageCode**:`string`
+
+                                                  選填。代表此音訊片段所偵測語言的 [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) 語言代碼（例如 "en"、"es"）。在 `VERBATIM` 轉錄模式下會自動填入。
 
 
                                             ??? note "**speechMetadata**: `SpeechMetadata` 選用。套用於文字部分的中繼資料，用來客製化其朗讀或合成方式，例如指定說話者身分或說話風格。"
@@ -2688,6 +2698,11 @@
 
 
 
+                                  **languageCode**:`string`
+
+                                  選填。代表此音訊片段所偵測語言的 [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) 語言代碼（例如 "en"、"es"）。在 `VERBATIM` 轉錄模式下會自動填入。
+
+
                             ??? note "**speechMetadata**: `SpeechMetadata` 選用。套用於文字部分的中繼資料，用來客製化其朗讀或合成方式，例如指定說話者身分或說話風格。"
 
                                 **speaker**: `string`
@@ -3273,6 +3288,11 @@
 
 
 
+
+
+                                  **languageCode**:`string`
+
+                                  選填。代表此音訊片段所偵測語言的 [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) 語言代碼（例如 "en"、"es"）。在 `VERBATIM` 轉錄模式下會自動填入。
 
 
                             ??? note "**speechMetadata**: `SpeechMetadata` 選用。套用於文字部分的中繼資料，用來客製化其朗讀或合成方式，例如指定說話者身分或說話風格。"
@@ -4264,6 +4284,18 @@
                       - 來自聚合器的安全識別符：使用鍵 `safety_identifier`（例如 `{"safety_identifier": "user_session_123"}`）
 
 
+                    ??? note "**cacheControl**:`RequestCacheControl` 選填。請求層級的前綴快取控制。省略時套用專案或平台預設值。除非 `mode` 為 `OFF`，否則不能與 `cached_content` 併用（會傳回 `INVALID_ARGUMENT`）。"
+
+
+                        ??? note "**mode**:必填 `string enum` 請求層級的前綴快取模式。省略 `cache_control` 時套用專案或平台預設值。"
+
+
+                              可能的值：
+
+                              - `MODE_UNSPECIFIED`：未指定的快取模式。在請求中提供 `cache_control` 時，請明確設定 `mode`。
+                              - `OFF`：停用此請求的所有快取寫入，同時仍允許快取讀取查詢。
+
+
 
                   **metadata**: `object`
 
@@ -4890,6 +4922,11 @@
 
 
 
+
+
+                                          **languageCode**:`string`
+
+                                          選填。代表此音訊片段所偵測語言的 [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) 語言代碼（例如 "en"、"es"）。在 `VERBATIM` 轉錄模式下會自動填入。
 
 
                                     ??? note "**speechMetadata**: `SpeechMetadata` 選用。套用於文字部分的中繼資料，用來客製化其朗讀或合成方式，例如指定說話者身分或說話風格。"
@@ -5616,6 +5653,11 @@
 
 
 
+
+
+                                              **languageCode**:`string`
+
+                                              選填。代表此音訊片段所偵測語言的 [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) 語言代碼（例如 "en"、"es"）。在 `VERBATIM` 轉錄模式下會自動填入。
 
 
                                         ??? note "**speechMetadata**: `SpeechMetadata` 選用。套用於文字部分的中繼資料，用來客製化其朗讀或合成方式，例如指定說話者身分或說話風格。"

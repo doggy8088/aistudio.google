@@ -148,6 +148,7 @@ Earendil
 * **Google Antigravity 仍是你程式設計的主要據點**：[Google Antigravity](https://antigravity.google/) 仍是你在 Google AI Ultra 方案上進行大量、日常程式設計的主要據點，提供我們最高的每週用量上限，以及最深入的 Gemini 4 整合。
 * **符合資格應用程式的額外每月額度**：在這段固定的 30 天試行期間（至 2027 年 1 月 9 日止），Ultra 訂閱者會獲得額外的每月額度，可在符合資格的應用程式中試用 Gemini 4 模型，且完全不影響 Gemini 應用程式（[gemini.google.com](https://gemini.google.com)）、Google AI Studio 或 Google Antigravity 中既有的用量上限。
 * **所有符合資格應用程式與模型共用同一個額度池**：所有可用模型與已連結的符合資格應用程式，都會從同一個共用的每月第三方配額額度中扣用。
+* **查看你的用量**：符合資格的應用程式可以顯示你剩餘的每月額度，以及依模型拆分的用量明細（例如透過終端機工具中的 `/usage` 或 `/status` 指令，或應用程式內的用量指示器）。確切的指令或 UI 位置請參閱各符合資格應用程式的文件。
 * **達到配額後或試行結束後繼續使用**：若想在用完每月額度後或試行結束後繼續使用第三方應用程式，可隨時連結 [Gemini API 金鑰](https://aistudio.google.com/apikey)。你也可以領取[個人 Google AI Ultra 訂閱所含的每月 API 點數](/docs/google-ai-plans/#claim-api-credits)。你的 Google AI Ultra 方案對 Google 應用程式（包括 [Google Antigravity](https://antigravity.google/)、Gemini 應用程式與 Google AI Studio）的存取權限，在試行期間與試行結束後都不受影響。
 
 連結你的 Google AI Ultra 方案，可解鎖針對代理工作流程不同階段量身打造的 Gemini 模型：
@@ -238,7 +239,7 @@ Earendil
 
 ### 我可以在哪裡查看剩餘配額？ {#faq-quota-meter}
 
-用量計量表即將推出。所有可用模型與已連結的符合資格應用程式共用同一個每月第三方配額額度。如果用完額度，可隨時連結 [Gemini API 金鑰](https://aistudio.google.com/apikey) 以繼續使用。你也可以領取[個人 Google AI Ultra 訂閱所含的每月 API 點數](/docs/google-ai-plans/#claim-api-credits)。你在 [Google Antigravity](https://antigravity.google/) 中的完整每週用量上限不受影響。
+符合資格的應用程式可以顯示你剩餘的每月額度與依模型拆分的用量明細（例如使用 `/usage`、`/status`，或應用程式內的用量指示器）。確切的指令與 UI 細節請參閱你所用符合資格應用程式的文件；若尚未看到用量讀數，請更新至最新版本。所有可用模型與已連結的符合資格應用程式共用同一個每月第三方配額額度。如果用完額度，可隨時連結 [Gemini API 金鑰](https://aistudio.google.com/apikey) 以繼續使用。你也可以領取[個人 Google AI Ultra 訂閱所含的每月 API 點數](/docs/google-ai-plans/#claim-api-credits)。你在 [Google Antigravity](https://antigravity.google/) 中的完整每週用量上限不受影響。
 
 ### 這段試行有候補名單嗎？ {#faq-waitlist}
 

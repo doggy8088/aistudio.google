@@ -75,6 +75,11 @@
   [聯絡銷售團隊](https://cloud.google.com/contact)
 
 
+!!! warning " "
+
+      自 2027 年 1 月 12 日起，所有 Gemini 4 模型的快取寫入費用為你的服務層級基本輸入費率的 1.25 倍。作為交換，提示詞快取將變得更可預測：95% 讀取折扣（0.05 倍）享有預設至少 5 分鐘的 TTL。你可以事先選擇退出快取寫入。請參閱[即將推出的 Gemini 4 快取與定價變更](/docs/caching/#gemini-4-caching-pricing-changes)。
+
+
 ## Gemini 4 Carbon {#gemini-4-carbon}
 
 

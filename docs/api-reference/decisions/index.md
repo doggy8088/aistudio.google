@@ -371,6 +371,10 @@ Decisions API 會在單一請求中，針對一份共用輸入評估一批結構
 
                     URL 的標題。
 
+                    **image_url**: `string`
+
+                    用於接地的來源圖片 URL。
+
                     **start_index**: `integer`
 
                     回應中歸屬此來源的區段起點。索引表示區段的開始位置，以位元組為單位。
@@ -406,6 +410,10 @@ Decisions API 會在單一請求中，針對一份共用輸入評估一批結構
                     **speaker**: `string`
 
                     選填。此單字的說話者標籤（例如 "spk_1"、"spk_2"）。在 TranscriptionConfig 中設定了 diarization_mode 時才會出現。
+
+                    **language_code**: `string`
+
+                    選填。代表此單字或片段所偵測語言的 [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) 語言代碼（例如 "en"、"es"）。在 `verbatim` 轉錄模式下會自動填入。
 
                     **start_index**: `integer`
 
@@ -577,6 +585,10 @@ Decisions API 會在單一請求中，針對一份共用輸入評估一批結構
 
                     URL 的標題。
 
+                    **image_url**: `string`
+
+                    用於接地的來源圖片 URL。
+
                     **start_index**: `integer`
 
                     回應中歸屬此來源的區段起點。索引表示區段的開始位置，以位元組為單位。
@@ -612,6 +624,10 @@ Decisions API 會在單一請求中，針對一份共用輸入評估一批結構
                     **speaker**: `string`
 
                     選填。此單字的說話者標籤（例如 "spk_1"、"spk_2"）。在 TranscriptionConfig 中設定了 diarization_mode 時才會出現。
+
+                    **language_code**: `string`
+
+                    選填。代表此單字或片段所偵測語言的 [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) 語言代碼（例如 "en"、"es"）。在 `verbatim` 轉錄模式下會自動填入。
 
                     **start_index**: `integer`
 
@@ -813,6 +829,10 @@ Decisions API 會在單一請求中，針對一份共用輸入評估一批結構
 
                     URL 的標題。
 
+                    **image_url**: `string`
+
+                    用於接地的來源圖片 URL。
+
                     **start_index**: `integer`
 
                     回應中歸屬此來源的區段起點。索引表示區段的開始位置，以位元組為單位。
@@ -848,6 +868,10 @@ Decisions API 會在單一請求中，針對一份共用輸入評估一批結構
                     **speaker**: `string`
 
                     選填。此單字的說話者標籤（例如 "spk_1"、"spk_2"）。在 TranscriptionConfig 中設定了 diarization_mode 時才會出現。
+
+                    **language_code**: `string`
+
+                    選填。代表此單字或片段所偵測語言的 [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) 語言代碼（例如 "en"、"es"）。在 `verbatim` 轉錄模式下會自動填入。
 
                     **start_index**: `integer`
 
@@ -1019,6 +1043,10 @@ Decisions API 會在單一請求中，針對一份共用輸入評估一批結構
 
                     URL 的標題。
 
+                    **image_url**: `string`
+
+                    用於接地的來源圖片 URL。
+
                     **start_index**: `integer`
 
                     回應中歸屬此來源的區段起點。索引表示區段的開始位置，以位元組為單位。
@@ -1054,6 +1082,10 @@ Decisions API 會在單一請求中，針對一份共用輸入評估一批結構
                     **speaker**: `string`
 
                     選填。此單字的說話者標籤（例如 "spk_1"、"spk_2"）。在 TranscriptionConfig 中設定了 diarization_mode 時才會出現。
+
+                    **language_code**: `string`
+
+                    選填。代表此單字或片段所偵測語言的 [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) 語言代碼（例如 "en"、"es"）。在 `verbatim` 轉錄模式下會自動填入。
 
                     **start_index**: `integer`
 
@@ -1281,6 +1313,10 @@ Decisions API 會在單一請求中，針對一份共用輸入評估一批結構
 
                     URL 的標題。
 
+                    **image_url**: `string`
+
+                    用於接地的來源圖片 URL。
+
                     **start_index**: `integer`
 
                     回應中歸屬此來源的區段起點。索引表示區段的開始位置，以位元組為單位。
@@ -1316,6 +1352,10 @@ Decisions API 會在單一請求中，針對一份共用輸入評估一批結構
                     **speaker**: `string`
 
                     選填。此單字的說話者標籤（例如 "spk_1"、"spk_2"）。在 TranscriptionConfig 中設定了 diarization_mode 時才會出現。
+
+                    **language_code**: `string`
+
+                    選填。代表此單字或片段所偵測語言的 [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) 語言代碼（例如 "en"、"es"）。在 `verbatim` 轉錄模式下會自動填入。
 
                     **start_index**: `integer`
 
@@ -1487,6 +1527,10 @@ Decisions API 會在單一請求中，針對一份共用輸入評估一批結構
 
                     URL 的標題。
 
+                    **image_url**: `string`
+
+                    用於接地的來源圖片 URL。
+
                     **start_index**: `integer`
 
                     回應中歸屬此來源的區段起點。索引表示區段的開始位置，以位元組為單位。
@@ -1522,6 +1566,10 @@ Decisions API 會在單一請求中，針對一份共用輸入評估一批結構
                     **speaker**: `string`
 
                     選填。此單字的說話者標籤（例如 "spk_1"、"spk_2"）。在 TranscriptionConfig 中設定了 diarization_mode 時才會出現。
+
+                    **language_code**: `string`
+
+                    選填。代表此單字或片段所偵測語言的 [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) 語言代碼（例如 "en"、"es"）。在 `verbatim` 轉錄模式下會自動填入。
 
                     **start_index**: `integer`
 
@@ -1725,6 +1773,10 @@ Decisions API 會在單一請求中，針對一份共用輸入評估一批結構
 
                 URL 的標題。
 
+                **image_url**: `string`
+
+                用於接地的來源圖片 URL。
+
                 **start_index**: `integer`
 
                 回應中歸屬此來源的區段起點。索引表示區段的開始位置，以位元組為單位。
@@ -1760,6 +1812,10 @@ Decisions API 會在單一請求中，針對一份共用輸入評估一批結構
                 **speaker**: `string`
 
                 選填。此單字的說話者標籤（例如 "spk_1"、"spk_2"）。在 TranscriptionConfig 中設定了 diarization_mode 時才會出現。
+
+                **language_code**: `string`
+
+                選填。代表此單字或片段所偵測語言的 [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) 語言代碼（例如 "en"、"es"）。在 `verbatim` 轉錄模式下會自動填入。
 
                 **start_index**: `integer`
 
@@ -1931,6 +1987,10 @@ Decisions API 會在單一請求中，針對一份共用輸入評估一批結構
 
                 URL 的標題。
 
+                **image_url**: `string`
+
+                用於接地的來源圖片 URL。
+
                 **start_index**: `integer`
 
                 回應中歸屬此來源的區段起點。索引表示區段的開始位置，以位元組為單位。
@@ -1966,6 +2026,10 @@ Decisions API 會在單一請求中，針對一份共用輸入評估一批結構
                 **speaker**: `string`
 
                 選填。此單字的說話者標籤（例如 "spk_1"、"spk_2"）。在 TranscriptionConfig 中設定了 diarization_mode 時才會出現。
+
+                **language_code**: `string`
+
+                選填。代表此單字或片段所偵測語言的 [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) 語言代碼（例如 "en"、"es"）。在 `verbatim` 轉錄模式下會自動填入。
 
                 **start_index**: `integer`
 
@@ -2196,6 +2260,10 @@ Decisions API 會在單一請求中，針對一份共用輸入評估一批結構
 
                 URL 的標題。
 
+                **image_url**: `string`
+
+                用於接地的來源圖片 URL。
+
                 **start_index**: `integer`
 
                 回應中歸屬此來源的區段起點。索引表示區段的開始位置，以位元組為單位。
@@ -2231,6 +2299,10 @@ Decisions API 會在單一請求中，針對一份共用輸入評估一批結構
                 **speaker**: `string`
 
                 選填。此單字的說話者標籤（例如 "spk_1"、"spk_2"）。在 TranscriptionConfig 中設定了 diarization_mode 時才會出現。
+
+                **language_code**: `string`
+
+                選填。代表此單字或片段所偵測語言的 [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) 語言代碼（例如 "en"、"es"）。在 `verbatim` 轉錄模式下會自動填入。
 
                 **start_index**: `integer`
 
@@ -2402,6 +2474,10 @@ Decisions API 會在單一請求中，針對一份共用輸入評估一批結構
 
                 URL 的標題。
 
+                **image_url**: `string`
+
+                用於接地的來源圖片 URL。
+
                 **start_index**: `integer`
 
                 回應中歸屬此來源的區段起點。索引表示區段的開始位置，以位元組為單位。
@@ -2437,6 +2513,10 @@ Decisions API 會在單一請求中，針對一份共用輸入評估一批結構
                 **speaker**: `string`
 
                 選填。此單字的說話者標籤（例如 "spk_1"、"spk_2"）。在 TranscriptionConfig 中設定了 diarization_mode 時才會出現。
+
+                **language_code**: `string`
+
+                選填。代表此單字或片段所偵測語言的 [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) 語言代碼（例如 "en"、"es"）。在 `verbatim` 轉錄模式下會自動填入。
 
                 **start_index**: `integer`
 
@@ -2648,6 +2728,10 @@ Decisions API 會在單一請求中，針對一份共用輸入評估一批結構
 
                 URL 的標題。
 
+                **image_url**: `string`
+
+                用於接地的來源圖片 URL。
+
                 **start_index**: `integer`
 
                 回應中歸屬此來源的區段起點。索引表示區段的開始位置，以位元組為單位。
@@ -2683,6 +2767,10 @@ Decisions API 會在單一請求中，針對一份共用輸入評估一批結構
                 **speaker**: `string`
 
                 選填。此單字的說話者標籤（例如 "spk_1"、"spk_2"）。在 TranscriptionConfig 中設定了 diarization_mode 時才會出現。
+
+                **language_code**: `string`
+
+                選填。代表此單字或片段所偵測語言的 [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) 語言代碼（例如 "en"、"es"）。在 `verbatim` 轉錄模式下會自動填入。
 
                 **start_index**: `integer`
 
@@ -2854,6 +2942,10 @@ Decisions API 會在單一請求中，針對一份共用輸入評估一批結構
 
                 URL 的標題。
 
+                **image_url**: `string`
+
+                用於接地的來源圖片 URL。
+
                 **start_index**: `integer`
 
                 回應中歸屬此來源的區段起點。索引表示區段的開始位置，以位元組為單位。
@@ -2889,6 +2981,10 @@ Decisions API 會在單一請求中，針對一份共用輸入評估一批結構
                 **speaker**: `string`
 
                 選填。此單字的說話者標籤（例如 "spk_1"、"spk_2"）。在 TranscriptionConfig 中設定了 diarization_mode 時才會出現。
+
+                **language_code**: `string`
+
+                選填。代表此單字或片段所偵測語言的 [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) 語言代碼（例如 "en"、"es"）。在 `verbatim` 轉錄模式下會自動填入。
 
                 **start_index**: `integer`
 

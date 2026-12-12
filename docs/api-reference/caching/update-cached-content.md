@@ -298,7 +298,7 @@
                               聯合欄位 `value` 只能為下列其中之一：
 
 
-                            ??? note "**level**: `string enum` 用於指定媒體的 Tokenizer 品質。適用於 Gemini API 支援。"
+                            ??? note "**level**: `string enum` 用於指定媒體的 Tokenizer 品質。"
 
 
                                   可能的值：
@@ -567,7 +567,7 @@
 
 
 
-                ??? note "**level**: `string enum` 用於指定媒體的 Tokenizer 品質。適用於 Gemini API 支援。"
+                ??? note "**level**: `string enum` 用於指定媒體的 Tokenizer 品質。"
 
                     可能的值：
 
@@ -623,6 +623,11 @@
 
 
 
+              **languageCode**:`string`
+
+              選填。代表此音訊片段所偵測語言的 [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) 語言代碼（例如 "en"、"es"）。在 `VERBATIM` 轉錄模式下會自動填入。
+
+
         ??? note "**speechMetadata**: `SpeechMetadata` 選用。套用至文字部分的中繼資料，用來客製化朗讀或合成方式，例如指定說話者身分或說話風格。"
 
             **speaker**: `string`
@@ -633,6 +638,19 @@
 
             選用。語音合成的風格指令。
 
+
+
+        ??? note "**imageMetadata**:`ImageMetadata` 選填。描述模型如何使用輸入圖片的中繼資料。僅對包含圖片的部分有效。"
+
+
+            ??? note "**referenceType**:`string enum` 選填。模型如何使用這張圖片。"
+
+
+                  可能的值：
+
+                  - `REFERENCE_TYPE_UNSPECIFIED`：預設值。不為圖片指派遮罩編輯角色。
+                  - `BASE_IMAGE`：要編輯的圖片；遮罩會套用到這張圖片上。每一輪最多一張。若未標記任何圖片，模型會自行選擇要編輯的圖片。
+                  - `MASK`：覆蓋在基礎圖片上的遮罩。白色像素標示要編輯的區域。每次遮罩編輯恰好一張；大小必須與基礎圖片相同。
 
 
       **role**: `string`
@@ -878,7 +896,7 @@
                               聯合欄位 `value` 只能為下列其中之一：
 
 
-                            ??? note "**level**: `string enum` 用於指定媒體的 Tokenizer 品質。適用於 Gemini API 支援。"
+                            ??? note "**level**: `string enum` 用於指定媒體的 Tokenizer 品質。"
 
 
                                   可能的值：
@@ -1147,7 +1165,7 @@
 
 
 
-                ??? note "**level**: `string enum` 用於指定媒體的 Tokenizer 品質。適用於 Gemini API 支援。"
+                ??? note "**level**: `string enum` 用於指定媒體的 Tokenizer 品質。"
 
                     可能的值：
 
@@ -1203,6 +1221,11 @@
 
 
 
+              **languageCode**:`string`
+
+              選填。代表此音訊片段所偵測語言的 [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) 語言代碼（例如 "en"、"es"）。在 `VERBATIM` 轉錄模式下會自動填入。
+
+
         ??? note "**speechMetadata**: `SpeechMetadata` 選用。套用至文字部分的中繼資料，用來客製化朗讀或合成方式，例如指定說話者身分或說話風格。"
 
             **speaker**: `string`
@@ -1213,6 +1236,19 @@
 
             選用。語音合成的風格指令。
 
+
+
+        ??? note "**imageMetadata**:`ImageMetadata` 選填。描述模型如何使用輸入圖片的中繼資料。僅對包含圖片的部分有效。"
+
+
+            ??? note "**referenceType**:`string enum` 選填。模型如何使用這張圖片。"
+
+
+                  可能的值：
+
+                  - `REFERENCE_TYPE_UNSPECIFIED`：預設值。不為圖片指派遮罩編輯角色。
+                  - `BASE_IMAGE`：要編輯的圖片；遮罩會套用到這張圖片上。每一輪最多一張。若未標記任何圖片，模型會自行選擇要編輯的圖片。
+                  - `MASK`：覆蓋在基礎圖片上的遮罩。白色像素標示要編輯的區域。每次遮罩編輯恰好一張；大小必須與基礎圖片相同。
 
 
       **role**: `string`

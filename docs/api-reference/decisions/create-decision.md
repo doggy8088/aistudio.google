@@ -258,6 +258,53 @@
 
 
 
+        ??? note "**annotations**: `ImageAnnotation array` 此圖片的中繼資料與註記。"
+
+
+              **可能的類型**：
+
+
+            ??? note "**ImageMetadata**"
+
+
+                  描述模型如何使用輸入圖片的中繼資料。
+
+                  **type**: required `object`
+
+                  值：`image_metadata`
+
+
+                ??? note "**reference_type**: `string enum` 模型如何使用這張圖片。"
+
+
+                      可能的值：
+
+                      - `base_image`：要編輯的圖片；遮罩會套用到這張圖片上。每一輪最多一張。若未標記任何圖片，模型會自行選擇要編輯的圖片。
+                      - `mask`：覆蓋在基礎圖片上的遮罩。白色像素標示要編輯的區域。每次遮罩編輯恰好一張；大小必須與基礎圖片相同。
+
+
+            ??? note "**ImageUrlCitation**"
+
+
+                  URL 引用註記。
+
+                  **type**: required `object`
+
+                  值：`url_citation`
+
+                  **url**: `string`
+
+                  URL。
+
+                  **title**: `string`
+
+                  URL 的標題。
+
+                  **image_url**: `string`
+
+                  用於接地的來源圖片 URL。
+
+
         ??? note "**mime_type**: `string enum` 圖片的 MIME 類型。"
 
             可能的值：
@@ -433,6 +480,10 @@
 
                 URL 的標題。
 
+                **image_url**: `string`
+
+                用於接地的來源圖片 URL。
+
                 **start_index**: `integer`
 
                 回應中歸屬此來源的區段起點。索引表示區段的開始位置，以位元組為單位。
@@ -468,6 +519,10 @@
                 **speaker**: `string`
 
                 選填。此單字的說話者標籤（例如 "spk_1"、"spk_2"）。在 TranscriptionConfig 中設定了 diarization_mode 時才會出現。
+
+                **language_code**: `string`
+
+                選填。代表此單字或片段所偵測語言的 [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) 語言代碼（例如 "en"、"es"）。在 `verbatim` 轉錄模式下會自動填入。
 
                 **start_index**: `integer`
 
