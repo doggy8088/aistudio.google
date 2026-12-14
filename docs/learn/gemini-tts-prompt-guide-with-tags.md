@@ -16,6 +16,19 @@ Gemini 3.1 Flash 文字轉語音（TTS）是一個新模型，你可以透過指
 
 為了展示光靠標籤就能得到多大的變化，這裡有一組範例，每個範例說的都是同一句話、使用同一個聲音，但唸法會依我所用的標籤而改變。我選了 Algenib 語音，一個略帶沙啞的男聲。
 
+“Hey there, I'm a new text to speech model, and I can say things in many different ways. How can I help you today?”
+
+“Hey there, I'm a new text to speech model, and I can say things in many different ways. How can I help you today?”
+
+“Hey there, I'm a new text to speech model, and I can say things in many different ways. How can I help you today?”
+
+Hey there, I'm a new text to speech model,
+
+and I can say things in many different ways.
+
+How can I help you today?
+
+“Hey there, I'm a new text to speech model, and I can say things in many different ways. How can I help you today?”
 
 更多你可以試試的標籤：[amazed] [crying] [curious] [gasp] [giggles] [mischievously] [panicked] [sarcastic] [serious] [sighs] [snorts] [tired] [trembling]
 

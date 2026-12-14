@@ -55,9 +55,9 @@ gemini-api video "A slow camera move through a sunlit workshop" --out ./assets/
 
 上述 gemini-api image 與 gemini-api video CLI 指令寫入磁碟的實際輸出。
 
-![由 gemini-api CLI 生成的等距分佈式資料庫圖示](https://www.gstatic.com/aistudio-static/editorial/introducing-the-gemini-api-cli/f84fe2f6.jpg)
+![由 gemini-api CLI 生成的等距分散式資料庫圖示](https://www.gstatic.com/aistudio-static/editorial/introducing-the-gemini-api-cli/f84fe2f6.jpg)
 
-### 等距分佈式資料庫圖示
+### 等距分散式資料庫圖示
 
 ![由 gemini-api CLI 生成的陽光工作室影片畫面](https://www.gstatic.com/aistudio-static/editorial/introducing-the-gemini-api-cli/295afcc6.webp)
 
@@ -72,6 +72,13 @@ gemini-api tts "Alice: Deployment succeeded! Bob: Let's ship it." \
 gemini-api music "Lo-fi ambient background track for a focus app" --out ./assets/
 ```
 
+### 聆聽多講者 TTS、音樂與轉錄音訊範例
+
+gemini-api tts --multi-speaker "Alice=Kore,Bob=Puck"
+
+gemini-api music "Lo-fi ambient background track"
+
+輸入音訊已轉錄為 earnings_call.srt
 
 使用 `-i` 傳入本機 PDF、圖片或音訊檔，摘要文件或把音訊轉錄為附時間戳記的 SRT 字幕：
 
