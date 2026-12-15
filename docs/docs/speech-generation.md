@@ -10,6 +10,10 @@ Gemini API 能運用 Gemini 的文字轉語音（TTS）生成功能，將文字�
 
 請確認你使用的是[支援的模型](/docs/speech-generation/#supported-models)一節所列的 Gemini TTS 模型，並升級至最新版 Google GenAI SDK（Python 版為 `google-genai >= 2.25.0`，JavaScript/TypeScript 版為 `@google/genai >= 2.24.0`），或改用 REST API。為獲得最佳效果，建議先參閱[何時該用哪個模型](/docs/speech-generation/#when-to-use-which-model)，為你的工作負載挑選最合適的模型。
 
+!!! note " "
+
+      `google-genai >= 3.0.0`（Python）與 `@google/genai >= 3.0.0`（JavaScript/TypeScript）預設使用 API 版本 `v1`，但 Gemini TTS 需要 `v1beta`。初始化用戶端時請一律固定 `v1beta`（`genai.Client(http_options={"api_version": "v1beta"})` 或 `new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } })`）。若省略 `v1beta`，TTS 模型會回傳 `404` `not_found`（例如 `Model 'gemini-3.8-flash-tts' not found. If this model or capability is only available in v1beta, set the API version to 'v1beta'`），而僅限 `v1beta` 的欄位則會回傳 `400` `invalid_request`（例如 `The field 'speech_config' at 'generation_config' is only available in v1beta`）。
+
 在動手開發之前，你可能會想先[在 AI Studio 中測試 Gemini TTS 模型](https://aistudio.google.com/generate-speech)。
 
 !!! note " "

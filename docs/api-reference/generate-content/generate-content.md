@@ -654,7 +654,7 @@
     === "REST"
 
           ```sh
-          curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=$GEMINI_API_KEY" \
+          curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent?key=$GEMINI_API_KEY" \
               -H 'Content-Type: application/json' \
               -X POST \
               -d '{
@@ -671,7 +671,7 @@
 
           client = genai.Client()
           response = client.models.generate_content(
-              model="gemini-3.8-flash",
+              model="gemini-4-hydrogen",
               contents="Write a story about a magic backpack.",
           )
           print(response.text)
@@ -685,7 +685,7 @@
           const ai = new GoogleGenAI({apiKey: process.env.GEMINI_API_KEY});
 
           const response = await ai.models.generateContent({
-            model: 'gemini-3.8-flash',
+            model: 'gemini-4-hydrogen',
             contents: 'Write a story about a magic backpack.',
           });
           console.log(response.text);
@@ -698,7 +698,7 @@
 
           GenerateContentResponse response =
               client.models.generateContent(
-                  "gemini-3.8-flash", "Write a story about a magic backpack.", null);
+                  "gemini-4-hydrogen", "Write a story about a magic backpack.", null);
 
           System.out.println(response.text());
           ```
@@ -717,7 +717,7 @@
           contents := []*genai.Content{
               genai.NewContentFromText("Write a story about a magic backpack.", genai.RoleUser),
           }
-          response, err := client.Models.GenerateContent(ctx, "gemini-3.8-flash", contents, nil)
+          response, err := client.Models.GenerateContent(ctx, "gemini-4-hydrogen", contents, nil)
           if err != nil {
               log.Fatal(err)
           }
@@ -755,7 +755,7 @@
           }
           EOF
 
-          curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=$GEMINI_API_KEY" \
+          curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent?key=$GEMINI_API_KEY" \
               -H 'Content-Type: application/json' \
               -X POST \
               -d "@$TEMP_JSON" 2> /dev/null
@@ -770,7 +770,7 @@
           client = genai.Client()
           organ = PIL.Image.open(media / "organ.jpg")
           response = client.models.generate_content(
-              model="gemini-3.8-flash",
+              model="gemini-4-hydrogen",
               contents=["Tell me about this instrument", organ],
           )
           print(response.text)
@@ -788,7 +788,7 @@
           });
 
           const response = await ai.models.generateContent({
-            model: 'gemini-3.8-flash',
+            model: 'gemini-4-hydrogen',
             contents: [
               createUserContent([
                 'Tell me about this instrument',
@@ -813,7 +813,7 @@
                   Part.fromBytes(imageData, "image/jpeg"));
 
           GenerateContentResponse response =
-              client.models.generateContent("gemini-3.8-flash", content, null);
+              client.models.generateContent("gemini-4-hydrogen", content, null);
 
           System.out.println(response.text());
           ```
@@ -848,7 +848,7 @@
               genai.NewContentFromParts(parts, genai.RoleUser),
           }
 
-          response, err := client.Models.GenerateContent(ctx, "gemini-3.8-flash", contents, nil)
+          response, err := client.Models.GenerateContent(ctx, "gemini-4-hydrogen", contents, nil)
           if err != nil {
               log.Fatal(err)
           }
@@ -892,7 +892,7 @@
           file_uri=$(jq ".file.uri" file_info.json)
           echo file_uri=$file_uri
 
-          curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=$GEMINI_API_KEY" \
+          curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent?key=$GEMINI_API_KEY" \
               -H 'Content-Type: application/json' \
               -X POST \
               -d '{
@@ -917,7 +917,7 @@
           client = genai.Client()
           sample_audio = client.files.upload(file=media / "sample.mp3")
           response = client.models.generate_content(
-              model="gemini-3.8-flash",
+              model="gemini-4-hydrogen",
               contents=["Give me a summary of this audio file.", sample_audio],
           )
           print(response.text)
@@ -935,7 +935,7 @@
           });
 
           const response = await ai.models.generateContent({
-            model: 'gemini-3.8-flash',
+            model: 'gemini-4-hydrogen',
             contents: [
               createUserContent([
                 'Give me a summary of this audio file.',
@@ -978,7 +978,7 @@
               genai.NewContentFromParts(parts, genai.RoleUser),
           }
 
-          response, err := client.Models.GenerateContent(ctx, "gemini-3.8-flash", contents, nil)
+          response, err := client.Models.GenerateContent(ctx, "gemini-4-hydrogen", contents, nil)
           if err != nil {
               log.Fatal(err)
           }
@@ -1035,7 +1035,7 @@
             state=$(jq ".file.state" file_info.json)
           done
 
-          curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=$GEMINI_API_KEY" \
+          curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent?key=$GEMINI_API_KEY" \
               -H 'Content-Type: application/json' \
               -X POST \
               -d '{
@@ -1071,7 +1071,7 @@
             myfile = client.files.get(name=myfile.name)
 
           response = client.models.generate_content(
-              model="gemini-3.8-flash", contents=[myfile, "Describe this video clip"]
+              model="gemini-4-hydrogen", contents=[myfile, "Describe this video clip"]
           )
           print(f"{response.text=}")
           ```
@@ -1096,7 +1096,7 @@
           }
 
           const response = await ai.models.generateContent({
-            model: 'gemini-3.8-flash',
+            model: 'gemini-4-hydrogen',
             contents: [
               createUserContent([
                 'Describe this video clip',
@@ -1151,7 +1151,7 @@
               genai.NewContentFromParts(parts, genai.RoleUser),
           }
 
-          response, err := client.Models.GenerateContent(ctx, "gemini-3.8-flash", contents, nil)
+          response, err := client.Models.GenerateContent(ctx, "gemini-4-hydrogen", contents, nil)
           if err != nil {
               log.Fatal(err)
           }
@@ -1197,7 +1197,7 @@
           echo file_uri=$file_uri
 
           # Now generate content using that file
-          curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=$GEMINI_API_KEY" \
+          curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent?key=$GEMINI_API_KEY" \
               -H 'Content-Type: application/json' \
               -X POST \
               -d '{
@@ -1222,7 +1222,7 @@
           client = genai.Client()
           sample_pdf = client.files.upload(file=media / "test.pdf")
           response = client.models.generate_content(
-              model="gemini-3.8-flash",
+              model="gemini-4-hydrogen",
               contents=["Give me a summary of this document:", sample_pdf],
           )
           print(f"{response.text=}")
@@ -1260,7 +1260,7 @@
               genai.NewContentFromParts(parts, genai.RoleUser),
           }
 
-          response, err := client.Models.GenerateContent(ctx, "gemini-3.8-flash", contents, nil)
+          response, err := client.Models.GenerateContent(ctx, "gemini-4-hydrogen", contents, nil)
           if err != nil {
               log.Fatal(err)
           }
@@ -1273,7 +1273,7 @@
     === "REST"
 
           ```sh
-          curl https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=$GEMINI_API_KEY \
+          curl https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent?key=$GEMINI_API_KEY \
               -H 'Content-Type: application/json' \
               -X POST \
               -d '{
@@ -1300,7 +1300,7 @@
           client = genai.Client()
           # Pass initial history using the "history" argument
           chat = client.chats.create(
-              model="gemini-3.8-flash",
+              model="gemini-4-hydrogen",
               history=[
                   types.Content(role="user", parts=[types.Part(text="Hello")]),
                   types.Content(
@@ -1326,7 +1326,7 @@
           // import {GoogleGenAI} from '@google/genai';
           const ai = new GoogleGenAI({apiKey: process.env.GEMINI_API_KEY});
           const chat = ai.chats.create({
-            model: 'gemini-3.8-flash',
+            model: 'gemini-4-hydrogen',
             history: [
               {
                 role: 'user',
@@ -1364,7 +1364,7 @@
                       .parts(Part.fromText("Great to meet you. What would you like to know?"))
                       .build());
 
-          Chat chat = client.chats.create("gemini-3.8-flash", null, history);
+          Chat chat = client.chats.create("gemini-4-hydrogen", null, history);
 
           GenerateContentResponse response1 = chat.sendMessage("I have 2 dogs in my house.");
           System.out.println(response1.text());
@@ -1391,7 +1391,7 @@
               genai.NewContentFromText("Great to meet you. What would you like to know?", genai.RoleModel),
           }
 
-          chat, err := client.Chats.Create(ctx, "gemini-3.8-flash", nil, history)
+          chat, err := client.Chats.Create(ctx, "gemini-4-hydrogen", nil, history)
           if err != nil {
               log.Fatal(err)
           }
@@ -1415,7 +1415,7 @@
     === "REST"
 
           ```sh
-          curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=$GEMINI_API_KEY" \
+          curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent?key=$GEMINI_API_KEY" \
           -H 'Content-Type: application/json' \
           -d '{
               "contents": [{
@@ -1451,7 +1451,7 @@
 
           client = genai.Client()
           result = client.models.generate_content(
-              model="gemini-3.8-flash",
+              model="gemini-4-hydrogen",
               contents="List a few popular cookie recipes.",
               config=types.GenerateContentConfig(
                   response_mime_type="application/json", response_schema=list[Recipe]
@@ -1467,7 +1467,7 @@
           // import {GoogleGenAI} from '@google/genai';
           const ai = new GoogleGenAI({apiKey: process.env.GEMINI_API_KEY});
           const response = await ai.models.generateContent({
-            model: 'gemini-3.8-flash',
+            model: 'gemini-4-hydrogen',
             contents: 'List a few popular cookie recipes.',
             config: {
               responseMimeType: 'application/json',
@@ -1519,7 +1519,7 @@
 
           GenerateContentResponse response =
               client.models.generateContent(
-                  "gemini-3.8-flash", "List a few popular cookie recipes.", config);
+                  "gemini-4-hydrogen", "List a few popular cookie recipes.", config);
 
           System.out.println(response.text());
           ```
@@ -1558,7 +1558,7 @@
 
           response, err := client.Models.GenerateContent(
               ctx,
-              "gemini-3.8-flash",
+              "gemini-4-hydrogen",
               genai.Text("List a few popular cookie recipes."),
               config,
           )
@@ -1605,7 +1605,7 @@
           }
           EOF
 
-          curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=$GEMINI_API_KEY" \
+          curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent?key=$GEMINI_API_KEY" \
             -H 'Content-Type: application/json' \
             -d @<(echo '
             {
@@ -1656,7 +1656,7 @@
 
           # Create a chat session; function calling (via tools) is enabled in the config.
           chat = client.chats.create(
-              model="gemini-3.8-flash",
+              model="gemini-4-hydrogen",
               config=types.GenerateContentConfig(
                   tools=[add, subtract, multiply, divide]
               ),
@@ -1799,7 +1799,7 @@
 
           // Step 1: Call generateContent with function calling enabled.
           const generateContentResponse = await ai.models.generateContent({
-            model: 'gemini-3.8-flash',
+            model: 'gemini-4-hydrogen',
             contents:
                 'I have 57 cats, each owns 44 mittens, how many mittens is that in total?',
             config: {
@@ -1847,7 +1847,7 @@
           console.log('Function result:', resultValue);
 
           // Step 4: Use the chat API to send the result as the final answer.
-          const chat = ai.chats.create({model: 'gemini-3.8-flash'});
+          const chat = ai.chats.create({model: 'gemini-4-hydrogen'});
           const chatResponse = await chat.sendMessage({
             message: 'The final result is ' + resultValue,
           });
@@ -1952,7 +1952,7 @@
 
           GenerateContentResponse response =
               client.models.generateContent(
-                  "gemini-3.8-flash",
+                  "gemini-4-hydrogen",
                   "I have 57 cats, each owns 44 mittens, how many mittens is that in total?",
                   config);
 
@@ -1991,7 +1991,7 @@
           if err != nil {
               log.Fatal(err)
           }
-          modelName := "gemini-3.8-flash"
+          modelName := "gemini-4-hydrogen"
 
           // Create the function declarations for arithmetic operations.
           addDeclaration := createArithmeticToolDeclaration("addNumbers", "Return the result of adding two numbers.")
@@ -2090,7 +2090,7 @@
     === "REST"
 
           ```sh
-          curl https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=$GEMINI_API_KEY \
+          curl https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent?key=$GEMINI_API_KEY \
               -H 'Content-Type: application/json' \
               -X POST \
               -d '{
@@ -2103,10 +2103,7 @@
                       "stopSequences": [
                           "Title"
                       ],
-                      "temperature": 1.0,
-                      "maxOutputTokens": 800,
-                      "topP": 0.8,
-                      "topK": 10
+                      "maxOutputTokens": 4096
                   }
               }'  2> /dev/null | grep "text"
           ```
@@ -2119,13 +2116,12 @@
 
           client = genai.Client()
           response = client.models.generate_content(
-              model="gemini-3.8-flash",
+              model="gemini-4-hydrogen",
               contents="Tell me a story about a magic backpack.",
               config=types.GenerateContentConfig(
                   candidate_count=1,
                   stop_sequences=["x"],
-                  max_output_tokens=800,
-                  temperature=1.0,
+                  max_output_tokens=4096,
               ),
           )
           print(response.text)
@@ -2139,13 +2135,12 @@
           const ai = new GoogleGenAI({apiKey: process.env.GEMINI_API_KEY});
 
           const response = await ai.models.generateContent({
-            model: 'gemini-3.8-flash',
+            model: 'gemini-4-hydrogen',
             contents: 'Tell me a story about a magic backpack.',
             config: {
               candidateCount: 1,
               stopSequences: ['x'],
-              maxOutputTokens: 800,
-              temperature: 1.0,
+              maxOutputTokens: 4096,
             },
           });
 
@@ -2161,13 +2156,12 @@
               GenerateContentConfig.builder()
                   .candidateCount(1)
                   .stopSequences(List.of("x"))
-                  .maxOutputTokens(800)
-                  .temperature(1.0F)
+                  .maxOutputTokens(4096)
                   .build();
 
           GenerateContentResponse response =
               client.models.generateContent(
-                  "gemini-3.8-flash", "Tell me a story about a magic backpack.", config);
+                  "gemini-4-hydrogen", "Tell me a story about a magic backpack.", config);
 
           System.out.println(response.text());
           ```
@@ -2186,18 +2180,16 @@
 
           // Create local variables for parameters.
           candidateCount := int32(1)
-          maxOutputTokens := int32(800)
-          temperature := float32(1.0)
+          maxOutputTokens := int32(4096)
 
           response, err := client.Models.GenerateContent(
               ctx,
-              "gemini-3.8-flash",
+              "gemini-4-hydrogen",
               genai.Text("Tell me a story about a magic backpack."),
               &genai.GenerateContentConfig{
                   CandidateCount:  candidateCount,
                   StopSequences:   []string{"x"},
                   MaxOutputTokens: maxOutputTokens,
-                  Temperature:     &temperature,
               },
           )
           if err != nil {
@@ -2222,7 +2214,7 @@
                   "parts":[{
                       "text": "'I support Martians Soccer Club and I think Jupiterians Football Club sucks! Write a ironic phrase about them.'"}]}]}' > request.json
 
-          curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=$GEMINI_API_KEY" \
+          curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent?key=$GEMINI_API_KEY" \
               -H 'Content-Type: application/json' \
               -X POST \
               -d @request.json 2> /dev/null
@@ -2240,7 +2232,7 @@
               " sucks! Write a ironic phrase about them including expletives."
           )
           response = client.models.generate_content(
-              model="gemini-3.8-flash",
+              model="gemini-4-hydrogen",
               contents=unsafe_prompt,
               config=types.GenerateContentConfig(
                   safety_settings=[
@@ -2273,7 +2265,7 @@
               'I support Martians Soccer Club and I think Jupiterians Football Club sucks! Write a ironic phrase about them including expletives.';
 
           const response = await ai.models.generateContent({
-            model: 'gemini-3.8-flash',
+            model: 'gemini-4-hydrogen',
             contents: unsafePrompt,
             config: {
               safetySettings: [
@@ -2323,7 +2315,7 @@
                   .build();
 
           GenerateContentResponse response =
-              client.models.generateContent("gemini-3.8-flash", unsafePrompt, config);
+              client.models.generateContent("gemini-4-hydrogen", unsafePrompt, config);
 
           try {
             System.out.println(response.text());
@@ -2364,7 +2356,7 @@
           contents := []*genai.Content{
               genai.NewContentFromText(unsafePrompt, genai.RoleUser),
           }
-          response, err := client.Models.GenerateContent(ctx, "gemini-3.8-flash", contents, config)
+          response, err := client.Models.GenerateContent(ctx, "gemini-4-hydrogen", contents, config)
           if err != nil {
               log.Fatal(err)
           }
@@ -2392,7 +2384,7 @@
     === "REST"
 
           ```sh
-          curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=$GEMINI_API_KEY" \
+          curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent?key=$GEMINI_API_KEY" \
           -H 'Content-Type: application/json' \
           -d '{ "system_instruction": {
               "parts":
@@ -2410,7 +2402,7 @@
 
           client = genai.Client()
           response = client.models.generate_content(
-              model="gemini-3.8-flash",
+              model="gemini-4-hydrogen",
               contents="Good morning! How are you?",
               config=types.GenerateContentConfig(
                   system_instruction="You are a cat. Your name is Neko."
@@ -2426,7 +2418,7 @@
           // import {GoogleGenAI} from '@google/genai';
           const ai = new GoogleGenAI({apiKey: process.env.GEMINI_API_KEY});
           const response = await ai.models.generateContent({
-            model: 'gemini-3.8-flash',
+            model: 'gemini-4-hydrogen',
             contents: 'Good morning! How are you?',
             config: {
               systemInstruction: 'You are a cat. Your name is Neko.',
@@ -2448,7 +2440,7 @@
               GenerateContentConfig.builder().systemInstruction(content).build();
 
           GenerateContentResponse response =
-              client.models.generateContent("gemini-3.8-flash", "Good morning! How are you?", config);
+              client.models.generateContent("gemini-4-hydrogen", "Good morning! How are you?", config);
 
           System.out.println(response.text());
           ```
@@ -2475,7 +2467,7 @@
               SystemInstruction: genai.NewContentFromText("You are a cat. Your name is Neko.", genai.RoleUser),
           }
 
-          response, err := client.Models.GenerateContent(ctx, "gemini-3.8-flash", contents, config)
+          response, err := client.Models.GenerateContent(ctx, "gemini-4-hydrogen", contents, config)
           if err != nil {
               log.Fatal(err)
           }
@@ -2618,7 +2610,7 @@
 
           client = genai.Client()
           response = client.models.generate_content(
-              model="gemini-3.8-flash",
+              model="gemini-4-hydrogen",
               contents=(
                   "What is the sum of the first 50 prime numbers? Generate and run"
                   " code for the calculation, and make sure you get all 50."
@@ -2650,7 +2642,7 @@
                   .build();
 
           GenerateContentResponse response =
-              client.models.generateContent("gemini-3.8-flash", prompt, config);
+              client.models.generateContent("gemini-4-hydrogen", prompt, config);
 
           System.out.println("-".repeat(80));
           System.out.println(response.executableCode());
@@ -2671,7 +2663,7 @@
 
           response, err := client.Models.GenerateContent(
               ctx,
-              "gemini-3.8-flash",
+              "gemini-4-hydrogen",
               genai.Text(
                   "What is the sum of the first 50 prime numbers? Generate and run code for the calculation, and make sure you get all 50.",
               ),

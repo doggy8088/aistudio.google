@@ -798,7 +798,7 @@
             -H "x-goog-api-key: $GEMINI_API_KEY" \
             -H "Content-Type: application/json" \
             -d '{
-              "model": "gemini-3.8-flash",
+              "model": "gemini-4-hydrogen",
               "input": "Hello, how are you?"
             }'
           ```
@@ -810,7 +810,7 @@
 
           client = genai.Client()
           interaction = client.interactions.create(
-              model="gemini-3.8-flash",
+              model="gemini-4-hydrogen",
               input="Hello, how are you?",
           )
           print(interaction.output_text)
@@ -823,7 +823,7 @@
 
           const ai = new GoogleGenAI({});
           const interaction = await ai.interactions.create({
-            model: 'gemini-3.8-flash',
+            model: 'gemini-4-hydrogen',
             input: 'Hello, how are you?',
           });
           console.log(interaction.output_text);
@@ -842,7 +842,7 @@
           Client client = new Client();
           CreateModelInteraction params =
               CreateModelInteraction.builder()
-                  .model("gemini-3.8-flash")
+                  .model("gemini-4-hydrogen")
                   .input(InteractionsInput.of("Hello, how are you?"))
                   .build();
           CreateInteractionResponse response =
@@ -874,7 +874,7 @@
               }
 
               body := operations.NewCreateInteractionRequestBody(gaos_interactions.CreateModelInteraction{
-                  Model: gaos_interactions.Model("gemini-3.8-flash"),
+                  Model: gaos_interactions.Model("gemini-4-hydrogen"),
                   Input: genai.Ptr(gaos_interactions.NewInteractionsInput("Hello, how are you?")),
               })
 
@@ -899,7 +899,7 @@
             -H "x-goog-api-key: $GEMINI_API_KEY" \
             -H "Content-Type: application/json" \
             -d '{
-              "model": "gemini-3.8-flash",
+              "model": "gemini-4-hydrogen",
               "input": [
                 { "type": "user_input", "content": [{ "type": "text", "text": "Hello!" }] },
                 { "type": "model_output", "content": [{ "type": "text", "text": "Hi there! How can I help you today?" }] },
@@ -915,7 +915,7 @@
 
           client = genai.Client()
           response = client.interactions.create(
-              model="gemini-3.8-flash",
+              model="gemini-4-hydrogen",
               input=[
                   {
                       "type": "user_input",
@@ -946,7 +946,7 @@
 
           const ai = new GoogleGenAI({});
           const interaction = await ai.interactions.create({
-            model: 'gemini-3.8-flash',
+            model: 'gemini-4-hydrogen',
             input: [
               {type: 'user_input', content: [{type: 'text', text: 'Hello'}]},
               {
@@ -996,7 +996,7 @@
                       .build());
           CreateModelInteraction params =
               CreateModelInteraction.builder()
-                  .model("gemini-3.8-flash")
+                  .model("gemini-4-hydrogen")
                   .input(InteractionsInput.ofStep(conversation))
                   .build();
           CreateInteractionResponse response =
@@ -1052,7 +1052,7 @@
               }
 
               body := operations.NewCreateInteractionRequestBody(gaos_interactions.CreateModelInteraction{
-                  Model: gaos_interactions.Model("gemini-3.8-flash"),
+                  Model: gaos_interactions.Model("gemini-4-hydrogen"),
                   Input: genai.Ptr(gaos_interactions.NewInteractionsInput(history)),
               })
 
@@ -1077,7 +1077,7 @@
             -H "x-goog-api-key: $GEMINI_API_KEY" \
             -H "Content-Type: application/json" \
             -d '{
-              "model": "gemini-3.8-flash",
+              "model": "gemini-4-hydrogen",
               "input": [
                 {
                   "type": "text",
@@ -1099,7 +1099,7 @@
 
           client = genai.Client()
           response = client.interactions.create(
-              model="gemini-3.8-flash",
+              model="gemini-4-hydrogen",
               input=[
                   {"type": "text", "text": "What is in this picture?"},
                   {
@@ -1119,7 +1119,7 @@
 
           const ai = new GoogleGenAI({});
           const interaction = await ai.interactions.create({
-            model: 'gemini-3.8-flash',
+            model: 'gemini-4-hydrogen',
             input: [
               {type: 'text', text: 'What is in this picture?'},
               {type: 'image', data: 'BASE64_ENCODED_IMAGE', mime_type: 'image/png'},
@@ -1153,7 +1153,7 @@
                       .build());
           CreateModelInteraction params =
               CreateModelInteraction.builder()
-                  .model("gemini-3.8-flash")
+                  .model("gemini-4-hydrogen")
                   .input(InteractionsInput.ofContent(content))
                   .build();
           CreateInteractionResponse response =
@@ -1195,7 +1195,7 @@
               }
 
               body := operations.NewCreateInteractionRequestBody(gaos_interactions.CreateModelInteraction{
-                  Model: gaos_interactions.Model("gemini-3.8-flash"),
+                  Model: gaos_interactions.Model("gemini-4-hydrogen"),
                   Input: genai.Ptr(gaos_interactions.NewInteractionsInput(contents)),
               })
 
@@ -1220,7 +1220,7 @@
             -H "x-goog-api-key: $GEMINI_API_KEY" \
             -H "Content-Type: application/json" \
             -d '{
-              "model": "gemini-3.8-flash",
+              "model": "gemini-4-hydrogen",
               "tools": [
                 {
                   "type": "function",
@@ -1251,7 +1251,7 @@
 
           client = genai.Client()
           response = client.interactions.create(
-              model="gemini-3.8-flash",
+              model="gemini-4-hydrogen",
               tools=[{
                   "type": "function",
                   "name": "get_weather",
@@ -1281,7 +1281,7 @@
 
           const ai = new GoogleGenAI({});
           const interaction = await ai.interactions.create({
-            model: 'gemini-3.8-flash',
+            model: 'gemini-4-hydrogen',
             tools: [
               {
                 type: 'function',
@@ -1337,7 +1337,7 @@
                   .build();
           CreateModelInteraction params =
               CreateModelInteraction.builder()
-                  .model("gemini-3.8-flash")
+                  .model("gemini-4-hydrogen")
                   .tools(List.of(functionTool))
                   .input(InteractionsInput.of("What is the weather like in Boston, MA?"))
                   .build();
@@ -1390,7 +1390,7 @@
               tool := gaos_interactions.NewTool(function)
 
               body := operations.NewCreateInteractionRequestBody(gaos_interactions.CreateModelInteraction{
-                  Model: gaos_interactions.Model("gemini-3.8-flash"),
+                  Model: gaos_interactions.Model("gemini-4-hydrogen"),
                   Input: genai.Ptr(gaos_interactions.NewInteractionsInput("What is the weather like in Boston, MA?")),
                   Tools: []gaos_interactions.Tool{tool},
               })
@@ -3518,7 +3518,7 @@
       {
         "created": "2025-11-26T12:25:15Z",
         "id": "v1_ChdPU0F4YWFtNkFwS2kxZThQZ05lbXdROBIXT1NBeGFhbTZBcEtpMWU4UGdOZW13UTg",
-        "model": "gemini-3.8-flash",
+        "model": "gemini-4-hydrogen",
         "object": "interaction",
         "status": "completed",
         "steps": [
@@ -3556,7 +3556,7 @@
       {
         "created": "2025-11-26T12:22:47Z",
         "id": "v1_ChdPU0F4YWFtNkFwS2kxZThQZ05lbXdROBIXT1NBeGFhbTZBcEtpMWU4UGdOZW13UTg",
-        "model": "gemini-3.8-flash",
+        "model": "gemini-4-hydrogen",
         "object": "interaction",
         "status": "completed",
         "steps": [
@@ -3594,7 +3594,7 @@
       {
         "created": "2025-11-26T12:22:47Z",
         "id": "v1_ChdPU0F4YWFtNkFwS2kxZThQZ05lbXdROBIXT1NBeGFhbTZBcEtpMWU4UGdOZW13UTg",
-        "model": "gemini-3.8-flash",
+        "model": "gemini-4-hydrogen",
         "object": "interaction",
         "status": "completed",
         "steps": [
@@ -3636,7 +3636,7 @@
       {
         "created": "2025-11-26T12:22:47Z",
         "id": "v1_ChdPU0F4YWFtNkFwS2kxZThQZ05lbXdROBIXT1NBeGFhbTZBcEtpMWU4UGdOZW13UTg",
-        "model": "gemini-3.8-flash",
+        "model": "gemini-4-hydrogen",
         "object": "interaction",
         "status": "requires_action",
         "steps": [
@@ -4819,7 +4819,7 @@ Interaction 資源。
   {
     "created": "2025-12-04T15:01:45Z",
     "id": "v1_ChdXS0l4YWZXTk9xbk0xZThQczhEcmlROBIXV0tJeGFmV05PcW5NMWU4UHM4RHJpUTg",
-    "model": "gemini-3.8-flash",
+    "model": "gemini-4-hydrogen",
     "object": "interaction",
     "status": "completed",
     "steps": [
@@ -5736,7 +5736,7 @@ Interaction 資源。
             -H "x-goog-api-key: $GEMINI_API_KEY" \
             -H "Content-Type: application/json" \
             -d '{
-              "model": "gemini-3.8-flash",
+              "model": "gemini-4-hydrogen",
               "tools": [{
                 "type": "code_execution"
               }],
@@ -5751,7 +5751,7 @@ Interaction 資源。
 
           client = genai.Client()
           response = client.interactions.create(
-              model="gemini-3.8-flash",
+              model="gemini-4-hydrogen",
               tools=[{"type": "code_execution"}],
               input="Calculate the first 10 Fibonacci numbers",
           )
@@ -5765,7 +5765,7 @@ Interaction 資源。
 
           const ai = new GoogleGenAI({});
           const interaction = await ai.interactions.create({
-            model: 'gemini-3.8-flash',
+            model: 'gemini-4-hydrogen',
             tools: [{type: 'code_execution'}],
             input: 'Calculate the first 10 Fibonacci numbers',
           });
@@ -5787,7 +5787,7 @@ Interaction 資源。
           Client client = new Client();
           CreateModelInteraction params =
               CreateModelInteraction.builder()
-                  .model("gemini-3.8-flash")
+                  .model("gemini-4-hydrogen")
                   .tools(List.of(new CodeExecution()))
                   .input(InteractionsInput.of("Calculate the first 10 Fibonacci numbers"))
                   .build();
@@ -5822,7 +5822,7 @@ Interaction 資源。
               tool := gaos_interactions.NewTool(gaos_interactions.CodeExecution{})
 
               body := operations.NewCreateInteractionRequestBody(gaos_interactions.CreateModelInteraction{
-                  Model: gaos_interactions.Model("gemini-3.8-flash"),
+                  Model: gaos_interactions.Model("gemini-4-hydrogen"),
                   Input: genai.Ptr(gaos_interactions.NewInteractionsInput("Calculate the first 10 Fibonacci numbers")),
                   Tools: []gaos_interactions.Tool{tool},
               })
@@ -5930,7 +5930,7 @@ Interaction 資源。
             -H "x-goog-api-key: $GEMINI_API_KEY" \
             -H "Content-Type: application/json" \
             -d '{
-              "model": "gemini-3.8-flash",
+              "model": "gemini-4-hydrogen",
               "tools": [{
                 "type": "computer_use"
               }],
@@ -5945,7 +5945,7 @@ Interaction 資源。
 
           client = genai.Client()
           response = client.interactions.create(
-              model="gemini-3.8-flash",
+              model="gemini-4-hydrogen",
               tools=[{"type": "computer_use"}],
               input="Find a flight to Tokyo",
           )
@@ -5959,7 +5959,7 @@ Interaction 資源。
 
           const ai = new GoogleGenAI({});
           const interaction = await ai.interactions.create({
-            model: 'gemini-3.8-flash',
+            model: 'gemini-4-hydrogen',
             tools: [{type: 'computer_use'}],
             input: 'Find a flight to Tokyo',
           });
@@ -5981,7 +5981,7 @@ Interaction 資源。
           Client client = new Client();
           CreateModelInteraction params =
               CreateModelInteraction.builder()
-                  .model("gemini-3.8-flash")
+                  .model("gemini-4-hydrogen")
                   .tools(List.of(new ComputerUse()))
                   .input(InteractionsInput.of("Find a flight to Tokyo"))
                   .build();
@@ -6016,7 +6016,7 @@ Interaction 資源。
               tool := gaos_interactions.NewTool(gaos_interactions.ComputerUse{})
 
               body := operations.NewCreateInteractionRequestBody(gaos_interactions.CreateModelInteraction{
-                  Model: gaos_interactions.Model("gemini-3.8-flash"),
+                  Model: gaos_interactions.Model("gemini-4-hydrogen"),
                   Input: genai.Ptr(gaos_interactions.NewInteractionsInput("Find a flight to Tokyo")),
                   Tools: []gaos_interactions.Tool{tool},
               })
@@ -6095,7 +6095,7 @@ Interaction 資源。
             -H "x-goog-api-key: $GEMINI_API_KEY" \
             -H "Content-Type: application/json" \
             -d '{
-              "model": "gemini-3.8-flash",
+              "model": "gemini-4-hydrogen",
               "tools": [{
                 "type": "file_search",
                 "file_search_store_names": ["fileSearchStores/m64d1sevsr4y-xfyawui3fxqg"]
@@ -6115,7 +6115,7 @@ Interaction 資源。
           store = client.file_search_stores.create()
 
           response = client.interactions.create(
-              model="gemini-3.8-flash",
+              model="gemini-4-hydrogen",
               tools=[
                   {"type": "file_search", "file_search_store_names": [store.name]}
               ],
@@ -6138,7 +6138,7 @@ Interaction 資源。
           }
 
           const interaction = await ai.interactions.create({
-            model: 'gemini-3.8-flash',
+            model: 'gemini-4-hydrogen',
             tools: [
               {
                 type: 'file_search',
@@ -6174,7 +6174,7 @@ Interaction 資源。
           FileSearch tool = FileSearch.builder().fileSearchStoreNames(List.of(storeName)).build();
           CreateModelInteraction params =
               CreateModelInteraction.builder()
-                  .model("gemini-3.8-flash")
+                  .model("gemini-4-hydrogen")
                   .tools(List.of(tool))
                   .input(InteractionsInput.of("What documents are available?"))
                   .build();
@@ -6212,7 +6212,7 @@ Interaction 資源。
               })
 
               body := operations.NewCreateInteractionRequestBody(gaos_interactions.CreateModelInteraction{
-                  Model: gaos_interactions.Model("gemini-3.8-flash"),
+                  Model: gaos_interactions.Model("gemini-4-hydrogen"),
                   Input: genai.Ptr(gaos_interactions.NewInteractionsInput("What documents are available?")),
                   Tools: []gaos_interactions.Tool{tool},
               })
@@ -6307,7 +6307,7 @@ Interaction 資源。
             -H "x-goog-api-key: $GEMINI_API_KEY" \
             -H "Content-Type: application/json" \
             -d '{
-              "model": "gemini-3.8-flash",
+              "model": "gemini-4-hydrogen",
               "tools": [{
                 "type": "function",
                 "name": "get_weather",
@@ -6334,7 +6334,7 @@ Interaction 資源。
 
           client = genai.Client()
           response = client.interactions.create(
-              model="gemini-3.8-flash",
+              model="gemini-4-hydrogen",
               tools=[{
                   "type": "function",
                   "name": "get_weather",
@@ -6364,7 +6364,7 @@ Interaction 資源。
 
           const ai = new GoogleGenAI({});
           const interaction = await ai.interactions.create({
-            model: 'gemini-3.8-flash',
+            model: 'gemini-4-hydrogen',
             tools: [
               {
                 type: 'function',
@@ -6420,7 +6420,7 @@ Interaction 資源。
                   .build();
           CreateModelInteraction params =
               CreateModelInteraction.builder()
-                  .model("gemini-3.8-flash")
+                  .model("gemini-4-hydrogen")
                   .tools(List.of(functionTool))
                   .input(InteractionsInput.of("What is the weather like in Boston?"))
                   .build();
@@ -6473,7 +6473,7 @@ Interaction 資源。
               tool := gaos_interactions.NewTool(function)
 
               body := operations.NewCreateInteractionRequestBody(gaos_interactions.CreateModelInteraction{
-                  Model: gaos_interactions.Model("gemini-3.8-flash"),
+                  Model: gaos_interactions.Model("gemini-4-hydrogen"),
                   Input: genai.Ptr(gaos_interactions.NewInteractionsInput("What is the weather like in Boston, MA?")),
                   Tools: []gaos_interactions.Tool{tool},
               })
@@ -6557,7 +6557,7 @@ Interaction 資源。
             -H "x-goog-api-key: $GEMINI_API_KEY" \
             -H "Content-Type: application/json" \
             -d '{
-              "model": "gemini-3.8-flash",
+              "model": "gemini-4-hydrogen",
               "tools": [{
                 "type": "google_maps",
                 "latitude": 37.7749,
@@ -6574,7 +6574,7 @@ Interaction 資源。
 
           client = genai.Client()
           response = client.interactions.create(
-              model="gemini-3.8-flash",
+              model="gemini-4-hydrogen",
               tools=[
                   {"type": "google_maps", "latitude": 37.7749, "longitude": -122.4194}
               ],
@@ -6590,7 +6590,7 @@ Interaction 資源。
 
           const ai = new GoogleGenAI({});
           const interaction = await ai.interactions.create({
-            model: 'gemini-3.8-flash',
+            model: 'gemini-4-hydrogen',
             tools: [
               {
                 type: 'google_maps',
@@ -6619,7 +6619,7 @@ Interaction 資源。
           GoogleMaps tool = GoogleMaps.builder().latitude(37.7749).longitude(-122.4194).build();
           CreateModelInteraction params =
               CreateModelInteraction.builder()
-                  .model("gemini-3.8-flash")
+                  .model("gemini-4-hydrogen")
                   .tools(List.of(tool))
                   .input(InteractionsInput.of("What is the best food near me?"))
                   .build();
@@ -6657,7 +6657,7 @@ Interaction 資源。
               })
 
               body := operations.NewCreateInteractionRequestBody(gaos_interactions.CreateModelInteraction{
-                  Model: gaos_interactions.Model("gemini-3.8-flash"),
+                  Model: gaos_interactions.Model("gemini-4-hydrogen"),
                   Input: genai.Ptr(gaos_interactions.NewInteractionsInput("What is the best food near me?")),
                   Tools: []gaos_interactions.Tool{tool},
               })
@@ -6725,7 +6725,7 @@ Interaction 資源。
             -H "x-goog-api-key: $GEMINI_API_KEY" \
             -H "Content-Type: application/json" \
             -d '{
-              "model": "gemini-3.8-flash",
+              "model": "gemini-4-hydrogen",
               "tools": [{
                 "type": "google_search"
               }],
@@ -6740,7 +6740,7 @@ Interaction 資源。
 
           client = genai.Client()
           response = client.interactions.create(
-              model="gemini-3.8-flash",
+              model="gemini-4-hydrogen",
               tools=[{"type": "google_search"}],
               input="Who is the current president of France?",
           )
@@ -6754,7 +6754,7 @@ Interaction 資源。
 
           const ai = new GoogleGenAI({});
           const interaction = await ai.interactions.create({
-            model: 'gemini-3.8-flash',
+            model: 'gemini-4-hydrogen',
             tools: [{type: 'google_search'}],
             input: 'Who is the current president of France?',
           });
@@ -6776,7 +6776,7 @@ Interaction 資源。
           Client client = new Client();
           CreateModelInteraction params =
               CreateModelInteraction.builder()
-                  .model("gemini-3.8-flash")
+                  .model("gemini-4-hydrogen")
                   .tools(List.of(new GoogleSearch()))
                   .input(InteractionsInput.of("Who is the current president of France?"))
                   .build();
@@ -6811,7 +6811,7 @@ Interaction 資源。
               tool := gaos_interactions.NewTool(gaos_interactions.GoogleSearch{})
 
               body := operations.NewCreateInteractionRequestBody(gaos_interactions.CreateModelInteraction{
-                  Model: gaos_interactions.Model("gemini-3.8-flash"),
+                  Model: gaos_interactions.Model("gemini-4-hydrogen"),
                   Input: genai.Ptr(gaos_interactions.NewInteractionsInput("Who is the current president of France?")),
                   Tools: []gaos_interactions.Tool{tool},
               })
@@ -6930,7 +6930,7 @@ Interaction 資源。
             -H "x-goog-api-key: $GEMINI_API_KEY" \
             -H "Content-Type: application/json" \
             -d '{
-              "model": "gemini-3.8-flash",
+              "model": "gemini-4-hydrogen",
               "tools": [{
                 "type": "mcp_server",
                 "name": "weather_service",
@@ -6949,7 +6949,7 @@ Interaction 資源。
 
           client = genai.Client()
           response = client.interactions.create(
-              model="gemini-3.8-flash",
+              model="gemini-4-hydrogen",
               tools=[{
                   "type": "mcp_server",
                   "name": "weather_service",
@@ -6967,7 +6967,7 @@ Interaction 資源。
 
           const ai = new GoogleGenAI({});
           const interaction = await ai.interactions.create({
-            model: 'gemini-3.8-flash',
+            model: 'gemini-4-hydrogen',
             tools: [
               {
                 type: 'mcp_server',
@@ -7000,7 +7000,7 @@ Interaction 資源。
                   .build();
           CreateModelInteraction params =
               CreateModelInteraction.builder()
-                  .model("gemini-3.8-flash")
+                  .model("gemini-4-hydrogen")
                   .tools(List.of(mcpTool))
                   .input(
                       InteractionsInput.of(
@@ -7042,7 +7042,7 @@ Interaction 資源。
               tool := gaos_interactions.NewTool(mcpServer)
 
               body := operations.NewCreateInteractionRequestBody(gaos_interactions.CreateModelInteraction{
-                  Model: gaos_interactions.Model("gemini-3.8-flash"),
+                  Model: gaos_interactions.Model("gemini-4-hydrogen"),
                   Input: genai.Ptr(gaos_interactions.NewInteractionsInput("Today is 12-05-2025, what is the temperature today in London?")),
                   Tools: []gaos_interactions.Tool{tool},
               })
@@ -7140,7 +7140,7 @@ Interaction 資源。
             -H "x-goog-api-key: $GEMINI_API_KEY" \
             -H "Content-Type: application/json" \
             -d '{
-              "model": "gemini-3.8-flash",
+              "model": "gemini-4-hydrogen",
               "tools": [{
                 "type": "url_context"
               }],
@@ -7155,7 +7155,7 @@ Interaction 資源。
 
           client = genai.Client()
           response = client.interactions.create(
-              model="gemini-3.8-flash",
+              model="gemini-4-hydrogen",
               tools=[{"type": "url_context"}],
               input="Summarize https://www.example.com",
           )
@@ -7169,7 +7169,7 @@ Interaction 資源。
 
           const ai = new GoogleGenAI({});
           const interaction = await ai.interactions.create({
-            model: 'gemini-3.8-flash',
+            model: 'gemini-4-hydrogen',
             tools: [{type: 'url_context'}],
             input: 'Summarize https://www.example.com',
           });
@@ -7191,7 +7191,7 @@ Interaction 資源。
           Client client = new Client();
           CreateModelInteraction params =
               CreateModelInteraction.builder()
-                  .model("gemini-3.8-flash")
+                  .model("gemini-4-hydrogen")
                   .tools(List.of(new URLContext()))
                   .input(InteractionsInput.of("Summarize https://www.example.com"))
                   .build();
@@ -7226,7 +7226,7 @@ Interaction 資源。
               tool := gaos_interactions.NewTool(gaos_interactions.URLContext{})
 
               body := operations.NewCreateInteractionRequestBody(gaos_interactions.CreateModelInteraction{
-                  Model: gaos_interactions.Model("gemini-3.8-flash"),
+                  Model: gaos_interactions.Model("gemini-4-hydrogen"),
                   Input: genai.Ptr(gaos_interactions.NewInteractionsInput("Summarize https://www.example.com")),
                   Tools: []gaos_interactions.Tool{tool},
               })
@@ -7533,7 +7533,7 @@ Interaction 資源。
         "interaction": {
           "created": "2025-12-04T15:01:45Z",
           "id": "v1_ChdXS0l4YWZXTk9xbk0xZThQczhEcmlROBIXV0tJeGFmV05PcW5NMWU4UHM4RHJpUTg",
-          "model": "gemini-3.8-flash",
+          "model": "gemini-4-hydrogen",
           "status": "completed",
           "updated": "2025-12-04T15:01:45Z"
         }
@@ -7772,7 +7772,7 @@ Interaction 資源。
         "interaction": {
           "created": "2025-12-04T15:01:45Z",
           "id": "v1_ChdXS0l4YWZXTk9xbk0xZThQczhEcmlROBIXV0tJeGFmV05PcW5NMWU4UHM4RHJpUTg",
-          "model": "gemini-3.8-flash",
+          "model": "gemini-4-hydrogen",
           "status": "in_progress",
           "updated": "2025-12-04T15:01:45Z"
         }
@@ -11946,7 +11946,7 @@ Interaction 資源。
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
-          "model": "gemini-3.8-flash",
+          "model": "gemini-4-hydrogen",
           "tools": [{
             "type": "function",
             "name": "get_weather",
@@ -11973,7 +11973,7 @@ Interaction 資源。
 
       client = genai.Client()
       response = client.interactions.create(
-          model="gemini-3.8-flash",
+          model="gemini-4-hydrogen",
           tools=[{
               "type": "function",
               "name": "get_weather",
@@ -12003,7 +12003,7 @@ Interaction 資源。
 
       const ai = new GoogleGenAI({});
       const interaction = await ai.interactions.create({
-        model: 'gemini-3.8-flash',
+        model: 'gemini-4-hydrogen',
         tools: [
           {
             type: 'function',
@@ -12059,7 +12059,7 @@ Interaction 資源。
               .build();
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model("gemini-3.8-flash")
+              .model("gemini-4-hydrogen")
               .tools(List.of(functionTool))
               .input(InteractionsInput.of("What is the weather like in Boston?"))
               .build();
@@ -12112,7 +12112,7 @@ Interaction 資源。
           tool := gaos_interactions.NewTool(function)
 
           body := operations.NewCreateInteractionRequestBody(gaos_interactions.CreateModelInteraction{
-              Model: gaos_interactions.Model("gemini-3.8-flash"),
+              Model: gaos_interactions.Model("gemini-4-hydrogen"),
               Input: genai.Ptr(gaos_interactions.NewInteractionsInput("What is the weather like in Boston, MA?")),
               Tools: []gaos_interactions.Tool{tool},
           })

@@ -638,21 +638,21 @@
 === "REST"
 
       ```sh
-      curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:batchEmbedContents" \
+      curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-2:batchEmbedContents" \
       -H "x-goog-api-key: $GEMINI_API_KEY" \
       -H 'Content-Type: application/json' \
       -d '{"requests": [{
-            "model": "models/gemini-embedding-001",
+            "model": "models/gemini-embedding-2",
             "content": {
             "parts":[{
               "text": "What is the meaning of life?"}]}, },
             {
-            "model": "models/gemini-embedding-001",
+            "model": "models/gemini-embedding-2",
             "content": {
             "parts":[{
               "text": "How much wood would a woodchuck chuck?"}]}, },
             {
-            "model": "models/gemini-embedding-001",
+            "model": "models/gemini-embedding-2",
             "content": {
             "parts":[{
               "text": "How does the brain work?"}]}, }, ]}' 2> /dev/null | grep -C 5 values
@@ -671,9 +671,9 @@
           "How does the brain work?",
       ]
       result = client.models.embed_content(
-          model="gemini-embedding-001",
+          model="gemini-embedding-2",
           contents=texts,
-          config=types.EmbedContentConfig(output_dimensionality=10),
+          config=types.EmbedContentConfig(output_dimensionality=768),
       )
       print(result.embeddings)
       ```
@@ -690,9 +690,9 @@
         'How does the brain work?',
       ];
       const result = await ai.models.embedContent({
-        model: 'gemini-embedding-001',
+        model: 'gemini-embedding-2',
         contents: texts,
-        config: {outputDimensionality: 10},
+        config: {outputDimensionality: 768},
       });
       console.log(result.embeddings);
       ```
@@ -715,8 +715,8 @@
           genai.NewContentFromText("How does the brain work?", genai.RoleUser),
       }
 
-      outputDim := int32(10)
-      result, err := client.Models.EmbedContent(ctx, "gemini-embedding-001", contents, &genai.EmbedContentConfig{
+      outputDim := int32(768)
+      result, err := client.Models.EmbedContent(ctx, "gemini-embedding-2", contents, &genai.EmbedContentConfig{
           OutputDimensionality: &outputDim,
       })
       if err != nil {

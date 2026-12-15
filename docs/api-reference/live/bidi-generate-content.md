@@ -81,7 +81,7 @@ API 欄位的詳細資訊請參閱 [generationConfig](/api-reference/generate-co
 範例如下：
 
 ```python
-async with client.aio.live.connect(model='...', config=config) as session:
+async with client.aio.live.connect(model='gemini-3.8-live', config=config) as session:
     await session.send_realtime_input(text='Hello world!')
     async for message in session.receive():
         print(message)

@@ -40,7 +40,7 @@
 
       try:
         result = client.models.generate_content(
-            model="gemini-3.8-flash", contents=[myfile, "Describe this file."]
+            model="gemini-4-hydrogen", contents=[myfile, "Describe this file."]
         )
         print(result)
       except genai.errors.ClientError:
@@ -83,7 +83,7 @@
           genai.NewContentFromParts(parts, genai.RoleUser),
       }
 
-      _, err = client.Models.GenerateContent(ctx, "gemini-3.8-flash", contents, nil)
+      _, err = client.Models.GenerateContent(ctx, "gemini-4-hydrogen", contents, nil)
       // Expect an error when using a deleted file.
       if err != nil {
           return nil

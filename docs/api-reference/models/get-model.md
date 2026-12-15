@@ -25,7 +25,7 @@
 === "REST"
 
       ```sh
-      curl https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash?key=$GEMINI_API_KEY
+      curl https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen?key=$GEMINI_API_KEY
       ```
 
 === "Python"
@@ -34,7 +34,7 @@
       from google import genai
 
       client = genai.Client()
-      model_info = client.models.get(model="gemini-3.8-flash")
+      model_info = client.models.get(model="gemini-4-hydrogen")
       print(model_info)
       ```
 
@@ -50,7 +50,7 @@
           log.Fatal(err)
       }
 
-      modelInfo, err := client.Models.Get(ctx, "gemini-3.8-flash", nil)
+      modelInfo, err := client.Models.Get(ctx, "gemini-4-hydrogen", nil)
       if err != nil {
           log.Fatal(err)
       }

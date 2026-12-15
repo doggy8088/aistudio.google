@@ -59,7 +59,7 @@
           echo file_uri=$file_uri
 
           # Now generate content using that file
-          curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=$GEMINI_API_KEY" \
+          curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent?key=$GEMINI_API_KEY" \
               -H 'Content-Type: application/json' \
               -X POST \
               -d '{
@@ -89,7 +89,7 @@
           print(f"{myfile=}")
 
           result = client.models.generate_content(
-              model="gemini-3.8-flash",
+              model="gemini-4-hydrogen",
               contents=[
                   myfile,
                   "\n\n",
@@ -112,7 +112,7 @@
           console.log('Uploaded file:', myfile);
 
           const result = await ai.models.generateContent({
-            model: 'gemini-3.8-flash',
+            model: 'gemini-4-hydrogen',
             contents: createUserContent([
               createPartFromUri(myfile.uri, myfile.mimeType),
               '\n\n',
@@ -155,7 +155,7 @@
               genai.NewContentFromParts(parts, genai.RoleUser),
           }
 
-          response, err := client.Models.GenerateContent(ctx, "gemini-3.8-flash", contents, nil)
+          response, err := client.Models.GenerateContent(ctx, "gemini-4-hydrogen", contents, nil)
           if err != nil {
               log.Fatal(err)
           }
@@ -200,7 +200,7 @@
           echo file_uri=$file_uri
 
           # Now generate content using that file
-          curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=$GEMINI_API_KEY" \
+          curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent?key=$GEMINI_API_KEY" \
               -H 'Content-Type: application/json' \
               -X POST \
               -d '{
@@ -227,7 +227,7 @@
           print(f"{myfile=}")
 
           result = client.models.generate_content(
-              model="gemini-3.8-flash", contents=[myfile, "Describe this audio clip"]
+              model="gemini-4-hydrogen", contents=[myfile, "Describe this audio clip"]
           )
           print(f"{result.text=}")
           ```
@@ -245,7 +245,7 @@
           console.log('Uploaded file:', myfile);
 
           const result = await ai.models.generateContent({
-            model: 'gemini-3.8-flash',
+            model: 'gemini-4-hydrogen',
             contents: createUserContent([
               createPartFromUri(myfile.uri, myfile.mimeType),
               'Describe this audio clip',
@@ -286,7 +286,7 @@
               genai.NewContentFromParts(parts, genai.RoleUser),
           }
 
-          response, err := client.Models.GenerateContent(ctx, "gemini-3.8-flash", contents, nil)
+          response, err := client.Models.GenerateContent(ctx, "gemini-4-hydrogen", contents, nil)
           if err != nil {
               log.Fatal(err)
           }
@@ -331,7 +331,7 @@
           echo file_uri=$file_uri
 
           # Now generate content using that file
-          curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=$GEMINI_API_KEY" \
+          curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent?key=$GEMINI_API_KEY" \
               -H 'Content-Type: application/json' \
               -X POST \
               -d '{
@@ -369,7 +369,7 @@
           print(f"{myfile=}")
 
           result = client.models.generate_content(
-              model="gemini-3.8-flash",
+              model="gemini-4-hydrogen",
               contents=[myfile, "\n\n", "Can you add a few more lines to this poem?"],
           )
           print(f"{result.text=}")
@@ -387,7 +387,7 @@
           console.log('Uploaded file:', myfile);
 
           const result = await ai.models.generateContent({
-            model: 'gemini-3.8-flash',
+            model: 'gemini-4-hydrogen',
             contents: createUserContent([
               createPartFromUri(myfile.uri, myfile.mimeType),
               '\n\n',
@@ -431,7 +431,7 @@
               genai.NewContentFromParts(parts, genai.RoleUser),
           }
 
-          response, err := client.Models.GenerateContent(ctx, "gemini-3.8-flash", contents, nil)
+          response, err := client.Models.GenerateContent(ctx, "gemini-4-hydrogen", contents, nil)
           if err != nil {
               log.Fatal(err)
           }
@@ -487,7 +487,7 @@
           done
 
           # Now generate content using that file
-          curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=$GEMINI_API_KEY" \
+          curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent?key=$GEMINI_API_KEY" \
               -H 'Content-Type: application/json' \
               -X POST \
               -d '{
@@ -523,7 +523,7 @@
             myfile = client.files.get(name=myfile.name)
 
           result = client.models.generate_content(
-              model="gemini-3.8-flash", contents=[myfile, "Describe this video clip"]
+              model="gemini-4-hydrogen", contents=[myfile, "Describe this video clip"]
           )
           print(f"{result.text=}")
           ```
@@ -549,7 +549,7 @@
           }
 
           const result = await ai.models.generateContent({
-            model: 'gemini-3.8-flash',
+            model: 'gemini-4-hydrogen',
             contents: createUserContent([
               createPartFromUri(myfile.uri, myfile.mimeType),
               'Describe this video clip',
@@ -602,7 +602,7 @@
               genai.NewContentFromParts(parts, genai.RoleUser),
           }
 
-          response, err := client.Models.GenerateContent(ctx, "gemini-3.8-flash", contents, nil)
+          response, err := client.Models.GenerateContent(ctx, "gemini-4-hydrogen", contents, nil)
           if err != nil {
               log.Fatal(err)
           }
@@ -621,7 +621,7 @@
           client = genai.Client()
           sample_pdf = client.files.upload(file=media / "test.pdf")
           response = client.models.generate_content(
-              model="gemini-3.8-flash",
+              model="gemini-4-hydrogen",
               contents=["Give me a summary of this pdf file.", sample_pdf],
           )
           print(response.text)
@@ -658,7 +658,7 @@
               genai.NewContentFromParts(parts, genai.RoleUser),
           }
 
-          response, err := client.Models.GenerateContent(ctx, "gemini-3.8-flash", contents, nil)
+          response, err := client.Models.GenerateContent(ctx, "gemini-4-hydrogen", contents, nil)
           if err != nil {
               log.Fatal(err)
           }

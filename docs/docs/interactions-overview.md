@@ -377,6 +377,7 @@ Interaction 物件會依照[條款](/docs/terms/)處理。
 | Gemini 3 Flash Preview | Model | `gemini-3-flash-preview` |
 | Gemini 2.5 Flash-lite | Model | `gemini-2.5-flash-lite` |
 | Gemini Nano Banana 3 | Model | `gemini-nano-banana-3` |
+| Gemini Nano Banana 2.1 | Model | `gemini-nano-banana-2.1` |
 | Gemini 3 Pro Image | Model | `gemini-3-pro-image` |
 | Gemini 3.1 Flash Image | Model | `gemini-3.1-flash-image` |
 | Gemini 3.1 Flash TTS Preview | Model | `gemini-3.1-flash-tts-preview` |

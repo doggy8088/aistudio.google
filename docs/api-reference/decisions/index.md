@@ -3046,11 +3046,11 @@ Decisions API 會在單一請求中，針對一份共用輸入評估一批結構
 
       **confidence**: required `number`
 
-      僅供輸出。`[0, 1]` 範圍內的封閉世界信心分數，等於獲勝結果的校準機率：
+      僅供輸出。`[0, 1]` 範圍內的封閉世界信心分數：
 
       - [`NoulAnswer`](/api-reference/decisions/#Resource:NoulAnswer): `max(noul, 1 - noul)`
       - [`ChoiceAnswer`](/api-reference/decisions/#Resource:ChoiceAnswer)：`p_max`（`choice` 的機率）
-      - [`ScoreAnswer`](/api-reference/decisions/#Resource:ScoreAnswer)：`p_max`（`probabilities` 中的最高機率）。
+      - [`ScoreAnswer`](/api-reference/decisions/#Resource:ScoreAnswer)：視模型而定，為預測圍繞 `score` 的聚集緊密程度，或 `p_max`（`probabilities` 中的最高機率）。
 
 
 
@@ -3070,7 +3070,7 @@ Decisions API 會在單一請求中，針對一份共用輸入評估一批結構
 
       **noul**: required `number`
 
-      僅供輸出。經過校準的機率 `P(true)`，介於 `[0.01, 0.99]` 範圍內。
+      僅供輸出。經過校準的機率 `P(true)`，介於 `[0, 1]` 範圍內。
 
 
 
@@ -3079,11 +3079,11 @@ Decisions API 會在單一請求中，針對一份共用輸入評估一批結構
 
       **confidence**: required `number`
 
-      僅供輸出。`[0, 1]` 範圍內的封閉世界信心分數，等於獲勝結果的校準機率：
+      僅供輸出。`[0, 1]` 範圍內的封閉世界信心分數：
 
       - [`NoulAnswer`](/api-reference/decisions/#Resource:NoulAnswer): `max(noul, 1 - noul)`
       - [`ChoiceAnswer`](/api-reference/decisions/#Resource:ChoiceAnswer)：`p_max`（`choice` 的機率）
-      - [`ScoreAnswer`](/api-reference/decisions/#Resource:ScoreAnswer)：`p_max`（`probabilities` 中的最高機率）。
+      - [`ScoreAnswer`](/api-reference/decisions/#Resource:ScoreAnswer)：視模型而定，為預測圍繞 `score` 的聚集緊密程度，或 `p_max`（`probabilities` 中的最高機率）。
 
 
 
@@ -3130,11 +3130,11 @@ Decisions API 會在單一請求中，針對一份共用輸入評估一批結構
 
       **confidence**: required `number`
 
-      僅供輸出。`[0, 1]` 範圍內的封閉世界信心分數，等於獲勝結果的校準機率：
+      僅供輸出。`[0, 1]` 範圍內的封閉世界信心分數：
 
       - [`NoulAnswer`](/api-reference/decisions/#Resource:NoulAnswer): `max(noul, 1 - noul)`
       - [`ChoiceAnswer`](/api-reference/decisions/#Resource:ChoiceAnswer)：`p_max`（`choice` 的機率）
-      - [`ScoreAnswer`](/api-reference/decisions/#Resource:ScoreAnswer)：`p_max`（`probabilities` 中的最高機率）。
+      - [`ScoreAnswer`](/api-reference/decisions/#Resource:ScoreAnswer)：視模型而定，為預測圍繞 `score` 的聚集緊密程度，或 `p_max`（`probabilities` 中的最高機率）。
 
 
 
@@ -3156,7 +3156,7 @@ Decisions API 會在單一請求中，針對一份共用輸入評估一批結構
 
   **noul**: required `number`
 
-  僅供輸出。經過校準的機率 `P(true)`，介於 `[0.01, 0.99]` 範圍內。
+  僅供輸出。經過校準的機率 `P(true)`，介於 `[0, 1]` 範圍內。
 
   
 
@@ -3165,11 +3165,11 @@ Decisions API 會在單一請求中，針對一份共用輸入評估一批結構
 
   **confidence**: required `number`
 
-  僅供輸出。`[0, 1]` 範圍內的封閉世界信心分數，等於獲勝結果的校準機率：
+  僅供輸出。`[0, 1]` 範圍內的封閉世界信心分數：
 
   - [`NoulAnswer`](/api-reference/decisions/#Resource:NoulAnswer): `max(noul, 1 - noul)`
   - [`ChoiceAnswer`](/api-reference/decisions/#Resource:ChoiceAnswer)：`p_max`（`choice` 的機率）
-  - [`ScoreAnswer`](/api-reference/decisions/#Resource:ScoreAnswer)：`p_max`（`probabilities` 中的最高機率）。
+  - [`ScoreAnswer`](/api-reference/decisions/#Resource:ScoreAnswer)：視模型而定，為預測圍繞 `score` 的聚集緊密程度，或 `p_max`（`probabilities` 中的最高機率）。
 
   
 
@@ -3208,11 +3208,11 @@ Decisions API 會在單一請求中，針對一份共用輸入評估一批結構
 
   **confidence**: required `number`
 
-  僅供輸出。`[0, 1]` 範圍內的封閉世界信心分數，等於獲勝結果的校準機率：
+  僅供輸出。`[0, 1]` 範圍內的封閉世界信心分數：
 
   - [`NoulAnswer`](/api-reference/decisions/#Resource:NoulAnswer): `max(noul, 1 - noul)`
   - [`ChoiceAnswer`](/api-reference/decisions/#Resource:ChoiceAnswer)：`p_max`（`choice` 的機率）
-  - [`ScoreAnswer`](/api-reference/decisions/#Resource:ScoreAnswer)：`p_max`（`probabilities` 中的最高機率）。
+  - [`ScoreAnswer`](/api-reference/decisions/#Resource:ScoreAnswer)：視模型而定，為預測圍繞 `score` 的聚集緊密程度，或 `p_max`（`probabilities` 中的最高機率）。
 
   
 
@@ -3260,11 +3260,11 @@ Decisions API 會在單一請求中，針對一份共用輸入評估一批結構
 
   **confidence**: required `number`
 
-  僅供輸出。`[0, 1]` 範圍內的封閉世界信心分數，等於獲勝結果的校準機率：
+  僅供輸出。`[0, 1]` 範圍內的封閉世界信心分數：
 
   - [`NoulAnswer`](/api-reference/decisions/#Resource:NoulAnswer): `max(noul, 1 - noul)`
   - [`ChoiceAnswer`](/api-reference/decisions/#Resource:ChoiceAnswer)：`p_max`（`choice` 的機率）
-  - [`ScoreAnswer`](/api-reference/decisions/#Resource:ScoreAnswer)：`p_max`（`probabilities` 中的最高機率）。
+  - [`ScoreAnswer`](/api-reference/decisions/#Resource:ScoreAnswer)：視模型而定，為預測圍繞 `score` 的聚集緊密程度，或 `p_max`（`probabilities` 中的最高機率）。
 
   
 

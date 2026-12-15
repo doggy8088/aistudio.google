@@ -2793,7 +2793,7 @@
     === "REST"
 
           ```sh
-          curl https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:countTokens?key=$GEMINI_API_KEY \
+          curl https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:countTokens?key=$GEMINI_API_KEY \
               -H 'Content-Type: application/json' \
               -X POST \
               -d '{
@@ -2815,13 +2815,13 @@
 
           # Count tokens using the new client method.
           total_tokens = client.models.count_tokens(
-              model="gemini-3.8-flash", contents=prompt
+              model="gemini-4-hydrogen", contents=prompt
           )
           print("total_tokens: ", total_tokens)
           # ( e.g., total_tokens: 10 )
 
           response = client.models.generate_content(
-              model="gemini-3.8-flash", contents=prompt
+              model="gemini-4-hydrogen", contents=prompt
           )
 
           # The usage_metadata provides detailed token counts.
@@ -2837,13 +2837,13 @@
           const ai = new GoogleGenAI({apiKey: process.env.GEMINI_API_KEY});
           const prompt = 'The quick brown fox jumps over the lazy dog.';
           const countTokensResponse = await ai.models.countTokens({
-            model: 'gemini-3.8-flash',
+            model: 'gemini-4-hydrogen',
             contents: prompt,
           });
           console.log(countTokensResponse.totalTokens);
 
           const generateResponse = await ai.models.generateContent({
-            model: 'gemini-3.8-flash',
+            model: 'gemini-4-hydrogen',
             contents: prompt,
           });
           console.log(generateResponse.usageMetadata);
@@ -2866,13 +2866,13 @@
           contents := []*genai.Content{
               genai.NewContentFromText(prompt, genai.RoleUser),
           }
-          countResp, err := client.Models.CountTokens(ctx, "gemini-3.8-flash", contents, nil)
+          countResp, err := client.Models.CountTokens(ctx, "gemini-4-hydrogen", contents, nil)
           if err != nil {
               return err
           }
           fmt.Println("total_tokens:", countResp.TotalTokens)
 
-          response, err := client.Models.GenerateContent(ctx, "gemini-3.8-flash", contents, nil)
+          response, err := client.Models.GenerateContent(ctx, "gemini-4-hydrogen", contents, nil)
           if err != nil {
               log.Fatal(err)
           }
@@ -2889,7 +2889,7 @@
     === "REST"
 
           ```sh
-          curl https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:countTokens?key=$GEMINI_API_KEY \
+          curl https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:countTokens?key=$GEMINI_API_KEY \
               -H 'Content-Type: application/json' \
               -X POST \
               -d '{
@@ -2913,7 +2913,7 @@
           client = genai.Client()
 
           chat = client.chats.create(
-              model="gemini-3.8-flash",
+              model="gemini-4-hydrogen",
               history=[
                   types.Content(
                       role="user", parts=[types.Part(text="Hi my name is Bob")]
@@ -2924,7 +2924,7 @@
           # Count tokens for the chat history.
           print(
               client.models.count_tokens(
-                  model="gemini-3.8-flash", contents=chat.get_history()
+                  model="gemini-4-hydrogen", contents=chat.get_history()
               )
           )
           # ( e.g., total_tokens: 10 )
@@ -2948,7 +2948,7 @@
           history = chat.get_history()
           history.append(extra)
           print(
-              client.models.count_tokens(model="gemini-3.8-flash", contents=history)
+              client.models.count_tokens(model="gemini-4-hydrogen", contents=history)
           )
           # ( e.g., total_tokens: 56 )
           ```
@@ -2965,13 +2965,13 @@
             {role: 'model', parts: [{text: 'Hi Bob!'}]},
           ];
           const chat = ai.chats.create({
-            model: 'gemini-3.8-flash',
+            model: 'gemini-4-hydrogen',
             history: history,
           });
 
           // Count tokens for the current chat history.
           const countTokensResponse = await ai.models.countTokens({
-            model: 'gemini-3.8-flash',
+            model: 'gemini-4-hydrogen',
             contents: chat.getHistory(),
           });
           console.log(countTokensResponse.totalTokens);
@@ -2989,7 +2989,7 @@
           const combinedHistory = chat.getHistory();
           combinedHistory.push(extraMessage);
           const combinedCountTokensResponse = await ai.models.countTokens({
-            model: 'gemini-3.8-flash',
+            model: 'gemini-4-hydrogen',
             contents: combinedHistory,
           });
           console.log(
@@ -3015,12 +3015,12 @@
               {Role: genai.RoleUser, Parts: []*genai.Part{{Text: "Hi my name is Bob"}}},
               {Role: genai.RoleModel, Parts: []*genai.Part{{Text: "Hi Bob!"}}},
           }
-          chat, err := client.Chats.Create(ctx, "gemini-3.8-flash", nil, history)
+          chat, err := client.Chats.Create(ctx, "gemini-4-hydrogen", nil, history)
           if err != nil {
               log.Fatal(err)
           }
 
-          firstTokenResp, err := client.Models.CountTokens(ctx, "gemini-3.8-flash", chat.History(false), nil)
+          firstTokenResp, err := client.Models.CountTokens(ctx, "gemini-4-hydrogen", chat.History(false), nil)
           if err != nil {
               log.Fatal(err)
           }
@@ -3039,7 +3039,7 @@
           hist := chat.History(false)
           hist = append(hist, extra)
 
-          secondTokenResp, err := client.Models.CountTokens(ctx, "gemini-3.8-flash", hist, nil)
+          secondTokenResp, err := client.Models.CountTokens(ctx, "gemini-4-hydrogen", hist, nil)
           if err != nil {
               log.Fatal(err)
           }
@@ -3052,7 +3052,7 @@
     === "REST"
 
           ```sh
-          curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:countTokens?key=$GEMINI_API_KEY" \
+          curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:countTokens?key=$GEMINI_API_KEY" \
               -H 'Content-Type: application/json' \
               -X POST \
               -d '{
@@ -3083,13 +3083,13 @@
           # Count tokens for combined text and inline image.
           print(
               client.models.count_tokens(
-                  model="gemini-3.8-flash", contents=[prompt, your_image_file]
+                  model="gemini-4-hydrogen", contents=[prompt, your_image_file]
               )
           )
           # ( e.g., total_tokens: 263 )
 
           response = client.models.generate_content(
-              model="gemini-3.8-flash", contents=[prompt, your_image_file]
+              model="gemini-4-hydrogen", contents=[prompt, your_image_file]
           )
           print(response.usage_metadata)
           # ( e.g., prompt_token_count: 264, candidates_token_count: 80, total_token_count: 345 )
@@ -3114,13 +3114,13 @@
           ]);
 
           const countTokensResponse = await ai.models.countTokens({
-            model: 'gemini-3.8-flash',
+            model: 'gemini-4-hydrogen',
             contents: contents,
           });
           console.log(countTokensResponse.totalTokens);
 
           const generateResponse = await ai.models.generateContent({
-            model: 'gemini-3.8-flash',
+            model: 'gemini-4-hydrogen',
             contents: contents,
           });
           console.log(generateResponse.usageMetadata);
@@ -3172,7 +3172,7 @@
             state=$(jq ".file.state" file_info.json)
           done
 
-          curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:countTokens?key=$GEMINI_API_KEY" \
+          curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:countTokens?key=$GEMINI_API_KEY" \
               -H 'Content-Type: application/json' \
               -X POST \
               -d '{
@@ -3203,13 +3203,13 @@
 
           print(
               client.models.count_tokens(
-                  model="gemini-3.8-flash", contents=[prompt, your_file]
+                  model="gemini-4-hydrogen", contents=[prompt, your_file]
               )
           )
           # ( e.g., total_tokens: 300 )
 
           response = client.models.generate_content(
-              model="gemini-3.8-flash", contents=[prompt, your_file]
+              model="gemini-4-hydrogen", contents=[prompt, your_file]
           )
           print(response.usage_metadata)
           # ( e.g., prompt_token_count: 301, candidates_token_count: 60, total_token_count: 361 )
@@ -3236,7 +3236,7 @@
           }
 
           const countTokensResponse = await ai.models.countTokens({
-            model: 'gemini-3.8-flash',
+            model: 'gemini-4-hydrogen',
             contents: createUserContent([
               prompt,
               createPartFromUri(videoFile.uri, videoFile.mimeType),
@@ -3245,7 +3245,7 @@
           console.log(countTokensResponse.totalTokens);
 
           const generateResponse = await ai.models.generateContent({
-            model: 'gemini-3.8-flash',
+            model: 'gemini-4-hydrogen',
             contents: createUserContent([
               prompt,
               createPartFromUri(videoFile.uri, videoFile.mimeType),
@@ -3297,12 +3297,12 @@
               genai.NewContentFromParts(parts, genai.RoleUser),
           }
 
-          tokenResp, err := client.Models.CountTokens(ctx, "gemini-3.8-flash", contents, nil)
+          tokenResp, err := client.Models.CountTokens(ctx, "gemini-4-hydrogen", contents, nil)
           if err != nil {
               log.Fatal(err)
           }
           fmt.Println("Multimodal video/audio token count:", tokenResp.TotalTokens)
-          response, err := client.Models.GenerateContent(ctx, "gemini-3.8-flash", contents, nil)
+          response, err := client.Models.GenerateContent(ctx, "gemini-4-hydrogen", contents, nil)
           if err != nil {
               log.Fatal(err)
           }
@@ -3324,13 +3324,13 @@
           client = genai.Client()
           sample_pdf = client.files.upload(file=media / "test.pdf")
           token_count = client.models.count_tokens(
-              model="gemini-3.8-flash",
+              model="gemini-4-hydrogen",
               contents=["Give me a summary of this document.", sample_pdf],
           )
           print(f"{token_count=}")
 
           response = client.models.generate_content(
-              model="gemini-3.8-flash",
+              model="gemini-4-hydrogen",
               contents=["Give me a summary of this document.", sample_pdf],
           )
           print(response.usage_metadata)
@@ -3510,7 +3510,7 @@
               SystemInstruction: genai.NewContentFromText("You are a cat. Your name is Neko.", genai.RoleUser),
           }
 
-          response, err := client.Models.GenerateContent(ctx, "gemini-3.8-flash", contents, config)
+          response, err := client.Models.GenerateContent(ctx, "gemini-4-hydrogen", contents, config)
           if err != nil {
               log.Fatal(err)
           }

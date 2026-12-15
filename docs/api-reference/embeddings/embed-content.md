@@ -643,10 +643,10 @@
 === "REST"
 
       ```sh
-      curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:embedContent" \
+      curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-2:embedContent" \
       -H "x-goog-api-key: $GEMINI_API_KEY" \
       -H 'Content-Type: application/json' \
-      -d '{"model": "models/gemini-embedding-001",
+      -d '{"model": "models/gemini-embedding-2",
            "content": {
            "parts":[{
            "text": "What is the meaning of life?"}]}
@@ -662,9 +662,9 @@
       client = genai.Client()
       text = "Hello World!"
       result = client.models.embed_content(
-          model="gemini-embedding-001",
+          model="gemini-embedding-2",
           contents=text,
-          config=types.EmbedContentConfig(output_dimensionality=10),
+          config=types.EmbedContentConfig(output_dimensionality=768),
       )
       print(result.embeddings)
       ```
@@ -677,9 +677,9 @@
       const ai = new GoogleGenAI({apiKey: process.env.GEMINI_API_KEY});
       const text = 'Hello World!';
       const result = await ai.models.embedContent({
-        model: 'gemini-embedding-001',
+        model: 'gemini-embedding-2',
         contents: text,
-        config: {outputDimensionality: 10},
+        config: {outputDimensionality: 768},
       });
       console.log(result.embeddings);
       ```
@@ -697,11 +697,11 @@
       }
 
       text := "Hello World!"
-      outputDim := int32(10)
+      outputDim := int32(768)
       contents := []*genai.Content{
           genai.NewContentFromText(text, genai.RoleUser),
       }
-      result, err := client.Models.EmbedContent(ctx, "gemini-embedding-001",
+      result, err := client.Models.EmbedContent(ctx, "gemini-embedding-2",
           contents, &genai.EmbedContentConfig{
               OutputDimensionality: &outputDim,
           })

@@ -133,6 +133,27 @@ Create
 
   
 
+**[Agora](https://docs.agora.io/en/conversational-ai/models/mllm/gemini)**
+
+使用 Agora 打造即時對話式 AI 應用程式。
+
+
+  
+
+**[Stream Agents](https://getstream.io/agents/with/gemini)**
+
+使用 Stream Agents 打造即時語音與影片 AI 應用程式。
+
+
+  
+
+**[Vercel](https://vercel.com/docs/ai-gateway/modalities/realtime)**
+
+使用 Gemini Live 與 Vercel AI Gateway 打造即時語音代理。
+
+
+  
+
 **[Fishjam by Software Mansion](https://docs.fishjam.io/tutorials/gemini-live-integration)**
 
 使用 Fishjam 建立即時影片與音訊串流應用程式。
@@ -140,23 +161,9 @@ Create
 
   
 
-**[Vision Agents by Stream](https://visionagents.ai/integrations/gemini)**
-
-使用 Vision Agents 打造即時語音與影片 AI 應用程式。
-
-
-  
-
 **[Voximplant](https://voximplant.com/products/gemini-client)**
 
 透過 Voximplant 將來電與去電連接到 Live API。
-
-
-  
-
-**[Agora](https://docs.agora.io/en/conversational-ai/models/mllm/gemini)**
-
-使用 Agora 打造即時對話式 AI 應用程式。
 
 
   

@@ -76,6 +76,7 @@ RESPOND IN {OUTPUT_LANGUAGE}. YOU MUST RESPOND UNMISTAKABLY IN {OUTPUT_LANGUAGE}
     伺服器會傳送 `server_content` 訊息，其中 `"interrupted": true`。您
     必須立即捨棄用戶端的音訊緩衝區，避免代理
     繼續蓋過使用者的聲音說話。
+*   **開頭的零位元組／極小 PCM 區塊**：在真正的 24kHz PCM 語音開始之前，一個輪次偶爾會先送出一個極小的全零音訊區塊（例如 4 個位元組或更少）。將音訊餵入重新取樣器（例如 24kHz 轉 8kHz 電話語音）或記錄首音訊時間（Time to First Audio，TTFA）指標之前，請先濾除空的或 `<= 4` 位元組的全零開頭 PCM 區塊，以免產生喀噠聲並扭曲延遲量測結果。
 
 ## 上下文管理 {#context-management}
 

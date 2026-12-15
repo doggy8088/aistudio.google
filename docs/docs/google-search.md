@@ -464,6 +464,8 @@ API](/docs/google-search/?generate-content=true#counting-billed-search-queries) 
 | Gemini 3.8 Flash | ✔️ |
 | Gemini 3.6 Flash | ✔️ |
 | Gemini 3.5 Flash-Lite | ✔️ |
+| Gemini Nano Banana 3 | ✔️ |
+| Gemini Nano Banana 2.1 | ✔️ |
 | Gemini 3.1 Flash Image Preview | ✔️ |
 | Gemini 3.1 Pro Preview | ✔️ |
 | Gemini 3 Pro Image Preview | ✔️ |

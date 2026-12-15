@@ -42,7 +42,7 @@ WebSocket 端點。新專案建議從
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
-          "model": "gemini-3.8-flash",
+          "model": "gemini-4-hydrogen",
           "input": "Explain how TCP congestion control works in two sentences."
         }'
       ```

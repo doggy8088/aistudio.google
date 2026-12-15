@@ -20,6 +20,10 @@ Gemini Live API 使用 WebSockets 進行即時通訊。`google-genai` SDK 提供
 
 ## 連線至 Live API {#connecting-to-the-live-api}
 
+!!! note " "
+
+      `google-genai >= 3.0.0`（Python）與 `@google/genai >= 3.0.0`（JavaScript/TypeScript）預設使用 API 版本 `v1`，但 Live API 需要 `v1beta`。請一律在**用戶端**層級固定 `v1beta`（`genai.Client(http_options={"api_version": "v1beta"})` 或 `new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } })`）。若省略 `v1beta`，連線時會回傳 `404`。將 `http_options`／`httpOptions` 設定在用戶端而非 `LiveConnectConfig` 內，也能避免 `google-genai <= 2.33.0`（Python 3.10，`ValueError`）以及目前所有版本的 `@google/genai` 發生錯誤，因為它們尚不支援請求層級的 `LiveConnectConfig.httpOptions`。
+
 使用 API 金鑰啟動 Live API 工作階段：
 
 

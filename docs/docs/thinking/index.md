@@ -631,6 +631,7 @@ Gemini 模型預設會進行動態思考，依請求的複雜程度自動調整�
 | gemini-3.1-pro-preview | On (high) | low, medium, high |
 | gemini-3.1-flash-lite | On (minimal) | minimal, low, medium, high |
 | gemini-nano-banana-3 | On (medium) | minimal, medium, high |
+| gemini-nano-banana-2.1 | On (medium) | minimal, medium, high |
 | gemini-3.1-flash-lite-image | On (minimal) | minimal, high |
 | gemini-3-flash-preview | On (high) | minimal, low, medium, high |
 | gemini-3-pro-preview | On (high) | low, high |
@@ -644,10 +645,10 @@ Gemini 模型預設會進行動態思考，依請求的複雜程度自動調整�
 | 思考等級 | token 用量 | 適用時機 |
 | :--- | :--- | :--- |
 | `low` | token 最少、延遲最低 | 對成本與延遲敏感的工作負載，例如快速聊天與高輸送量處理。在代理任務上仍具備不錯的能力。 |
-| `medium` | token 用量較低、回應較快 | 互動式程式設計、即時 UI 原型製作、反應靈敏的聊天，以及對延遲敏感的工具呼叫。（`gemini-4-carbon`、`gemini-4-argon`、`gemini-3.8-flash` 與 `gemini-3.6-flash` 的預設值。） |
+| `medium` | token 用量較低、回應較快 | 互動式程式設計、即時 UI 原型製作、反應靈敏的聊天，以及對延遲敏感的工具呼叫。（`gemini-4-carbon`、`gemini-4-argon`、`gemini-3.8-flash`、`gemini-3.6-flash`、`gemini-nano-banana-3` 與 `gemini-nano-banana-2.1` 的預設值。） |
 | `high`（`gemini-4-neon` 與 `gemini-4-hydrogen` 的預設值） | 在智慧與速度之間取得平衡 | 在 `gemini-4-neon` 與 `gemini-4-hydrogen` 上是大多數任務的建議預設值，包括複雜程式設計、代理執行、工具呼叫與多模態知識工作。在 `gemini-4-carbon`、`gemini-4-argon` 與 Gemini 3 模型上為最大推理深度。 |
 | `xhigh` | token 最多、推理最深入 | 保留給 `high` 仍不足以應付的困難多步驟程式設計與代理問題，且你願意以較高的延遲與 token 用量交換（僅 `gemini-4-neon` 與 `gemini-4-hydrogen` 支援）。 |
-| `minimal` | 接近關閉思考、延遲最低 | 在 `gemini-3.6-flash`、`gemini-3.5-flash-lite`（預設）、`gemini-3.1-flash-lite`、`gemini-3-flash-preview` 與 `gemini-robotics-er-2-preview` 上，大多數查詢都接近關閉設定。Gemini 4 模型與 `gemini-3.8-flash` 不支援。 |
+| `minimal` | 接近關閉思考、延遲最低 | 在 `gemini-3.6-flash`、`gemini-3.5-flash-lite`（預設）、`gemini-3.1-flash-lite`、`gemini-nano-banana-3`、`gemini-nano-banana-2.1`、`gemini-3-flash-preview` 與 `gemini-robotics-er-2-preview` 上，大多數查詢都接近關閉設定。Gemini 4 模型與 `gemini-3.8-flash` 不支援。 |
 
 大多數複雜任務可先從 `high` 開始，`xhigh` 則保留給 `high` 仍不足以應付的困難多步驟問題。使用 `xhigh` 會增加延遲與 token 用量，在文字或 JSON 擷取等較簡單的提示詞上，可能導致過度思考或耗盡 `max_output_tokens`。請在四個等級下都以較高的 `max_output_tokens` 執行評估，確保上限不會截斷答案，再挑選能達到品質標準的最低 `thinking_level`。
 
