@@ -1274,7 +1274,7 @@ GenerativeService 的要求。
 
 ??? note "**tools**：`Tool array`，選填。僅供輸入。不可變更。模型可用來產生下一個回應的 `Tools` 清單"
 
-    ??? note "**functionDeclarations**：`FunctionDeclaration array`，選填。提供給模型、可供函式呼叫使用的 `FunctionDeclarations` 清單。模型或系統不會執行函式。相反地，已定義的函式可能會以 FunctionCall 的形式連同參數回傳至用戶端執行。模型可能會在回應中填入 FunctionCall，決定呼叫這些函式的子集。下一個對話回合可能包含 FunctionResponse，帶有 Content.role 為 'function' 的生成上下文，供下一個模型回合使用。"
+    ??? note "**functionDeclarations**：`FunctionDeclaration array`，選填。提供給模型、可供函式呼叫使用的 `FunctionDeclarations` 清單。模型或系統不會執行函式。相反地，已定義的函式可能會以 FunctionCall 的形式連同參數回傳至用戶端執行。模型可能會在回應中填入 FunctionCall，決定呼叫這些函式的子集。下一個對話回合可能包含 FunctionResponse，帶有 Content.role 為 「function」 的生成上下文，供下一個模型回合使用。"
 
           **name**：必填 `string`
 

@@ -10,7 +10,7 @@
 
 ### 模型 {#model}
 
-  * gemini-nano-banana-3 (`gemini-nano-banana-3`) - 透過 Interactions API 提供統一的圖像生成、編輯與可提示視覺感知（付費層級）。
+  * `gemini-nano-banana-3` (`gemini-nano-banana-3`) - 透過 Interactions API 提供統一的圖像生成、編輯與可提示視覺感知（付費層級）。
 
 ### 你需要的東西 {#what-you-need}
 
@@ -52,7 +52,9 @@ token 費率、每張圖像成本與 Batch 節省額度
 
 Nano Banana 3 以真正的 RGBA 透明度、像素對齊圖層、像素鎖定硬遮罩與直接放大為核心，同時在同一個端點新增可編輯的分層 SVG 輸出，以及可提示的密集 3D 視覺感知。本指南涵蓋圖像生成、編輯與理解的每一項新能力，並附可直接執行的 Python 與 JavaScript 程式碼片段。
 
-![Nano Banana 3 一覽：原生 RGBA 透明度、多圖層生成、可編輯分層 SVG、8K 微距細節、像素鎖定硬遮罩，以及密集 3D 視覺感知](https://www.gstatic.com/cloud-cms/b169b5b17ac3d3de0a6e98e2eefd9683.webp)## 定價與規格  
+![Nano Banana 3 一覽：原生 RGBA 透明度、多圖層生成、可編輯分層 SVG、8K 微距細節、像素鎖定硬遮罩，以及密集 3D 視覺感知](https://www.gstatic.com/cloud-cms/b169b5b17ac3d3de0a6e98e2eefd9683.webp)
+
+## 定價與規格 {#pricing-and-specifications}
 
 Nano Banana 3 的 token 費率與 Nano Banana 2.1 完全相同：輸入 tokens 每 1M 為 `$1.50`，文字與思考輸出 tokens 每 1M 為 `$7.50`，圖像輸出 tokens 每 1M 為 `$30.00`。原生 `8K`、`task="upscale"` 與 `task="svg_layering"` 全都適用相同的 token 費率。
 
@@ -65,11 +67,13 @@ Nano Banana 3 的 token 費率與 Nano Banana 2.1 完全相同：輸入 tokens �
 | **8K**（新推出） | `8192×8192` / `10880×6120` | `~$0.340` | `~$0.170` |
 
 
-![Nano Banana 3 定價與解析度圖表：1K 每張約 $0.034、2K 約 $0.050、4K 約 $0.113，新推出的 8K 約 $0.340，透過 Batch API 可享五折](https://www.gstatic.com/cloud-cms/75470a10dcceef849075a6827380b65b.webp)* **模型 ID**：`gemini-nano-banana-3`（僅限付費層級；請參閱[定價](/docs/pricing/#gemini-nano-banana-3)與[速率限制](/docs/rate-limits/#gemini-nano-banana-3)）。
+![Nano Banana 3 定價與解析度圖表：1K 每張約 $0.034、2K 約 $0.050、4K 約 $0.113，新推出的 8K 約 $0.340，透過 Batch API 可享五折](https://www.gstatic.com/cloud-cms/75470a10dcceef849075a6827380b65b.webp)
+
+* **模型 ID**：`gemini-nano-banana-3`（僅限付費層級；請參閱[定價](/docs/pricing/#gemini-nano-banana-3)與[速率限制](/docs/rate-limits/#gemini-nano-banana-3)）。
 * **思考等級**：`"minimal"` 延遲最低，`"medium"` 為預設，`"high"` 適用於多圖層版面、硬遮罩與密集視覺感知。
 
 
-!!! info " "
+!!! info "以 Batch API 省下 50%"
 
       將非同步產品目錄、大量資產、sprite sheet 或離線標註透過 [Batch API](/docs/batch-api/) 處理，即可讓每張圖像的價格減半。
 
@@ -106,7 +110,7 @@ Nano Banana 3 的 token 費率與 Nano Banana 2.1 完全相同：輸入 tokens �
       ```
 
 
-!!! info " "
+!!! info "以互動方式執行每個範例"
 
       在 [Nano Banana 3 Colab Cookbook](https://colab.research.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Get_Started_Nano_Banana.ipynb) 中執行這些工作流程，以及另外 11 個範例。
 
@@ -168,13 +172,17 @@ Nano Banana 3 的 token 費率與 Nano Banana 2.1 完全相同：輸入 tokens �
       ```
 
 
-![以原生 4 通道 RGBA 透明 PNG 生成的黃銅蒸汽龐克指南針圖示](https://www.gstatic.com/cloud-cms/d04f99bf4bdc3d1f456ce6ed91036245.webp)Nano Banana 3 也能產生真正的**半透明**效果，alpha 值以 `0` 到 `255` 分級。半透明玻璃、薄霧與柔和煙霧能透過 `Image.alpha_composite`，讓後方的場景自然透出來。
+![以原生 4 通道 RGBA 透明 PNG 生成的黃銅蒸汽龐克指南針圖示](https://www.gstatic.com/cloud-cms/d04f99bf4bdc3d1f456ce6ed91036245.webp)
 
-![單只半透明水晶酒杯 RGBA PNG，顯示於棋盤格上，並合成到暖色與冷色背景上](https://www.gstatic.com/cloud-cms/290a1b36164628120c385087f02311b8.webp)製作 2D 遊戲時，傳入一張 `3×2` 對齊格線參考圖，並指示模型移除格線，即可得到置中、透明、可直接以程式切割的 sprite sheet（[在 Colab 開啟 sprite sheet 切割工具](https://colab.research.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Get_Started_Nano_Banana.ipynb#scrollTo=4514ab10c256)）。
+Nano Banana 3 也能產生真正的**半透明**效果，alpha 值以 `0` 到 `255` 分級。半透明玻璃、薄霧與柔和煙霧能透過 `Image.alpha_composite`，讓後方的場景自然透出來。
+
+![單只半透明水晶酒杯 RGBA PNG，顯示於棋盤格上，並合成到暖色與冷色背景上](https://www.gstatic.com/cloud-cms/290a1b36164628120c385087f02311b8.webp)
+
+製作 2D 遊戲時，傳入一張 `3×2` 對齊格線參考圖，並指示模型移除格線，即可得到置中、透明、可直接以程式切割的 sprite sheet（[在 Colab 開啟 sprite sheet 切割工具](https://colab.research.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Get_Started_Nano_Banana.ipynb#scrollTo=4514ab10c256)）。
 
 ![以原生 RGBA 透明度生成的 6 影格蒸汽龐克發條騎士跑步循環 sprite sheet](https://www.gstatic.com/cloud-cms/eb34098bb9b4c9430ee8284ff4f8cdbd.webp)
 
-!!! warning " "
+!!! warning "避免在提示詞中使用棋盤格字眼"
 
       當 `background` 為 `"transparent"` 時，切勿寫入 `"checkerboard"` 或 `"white background"`；切勿將透明背景與 `image/jpeg` 搭配；切割 sprite 時，將 `alpha < 16` 視為空白。
 
@@ -215,7 +223,9 @@ for step in layers_resp.steps or []:
             layer_idx += 1
 ```
 
-![以 4 個全畫布像素對齊 PNG 圖層生成的京都旅遊海報：背景、鳥居、白貓與標題字體排印](https://www.gstatic.com/cloud-cms/2515627e93c89c2fb7d89f98db88bcb5.webp)### 可編輯的分層 SVG  
+![以 4 個全畫布像素對齊 PNG 圖層生成的京都旅遊海報：背景、鳥居、白貓與標題字體排印](https://www.gstatic.com/cloud-cms/2515627e93c89c2fb7d89f98db88bcb5.webp)
+
+### 可編輯的分層 SVG {#editable-layered-svg}
 
 當圖形需要即時編輯文字、在地化、更換品牌色票，或無限向量縮放時，在同一個 Interactions 端點傳入 `image_config={"task": "svg_layering"}`。Nano Banana 3 會回傳自包含的 **`image/svg+xml`**，內含具名的 `<g>` 群組、即時 `<text>` 節點與向量路徑，並在 `interaction.steps` 中附上一張扁平化的 PNG 預覽圖。
 
@@ -248,11 +258,13 @@ for step in svg_resp.steps or []:
                 f.write(base64.b64decode(item.data))
 ```
 
-![以可編輯分層 SVG 生成的 PARIS JAZZ 2026 中世紀現代海報](https://www.gstatic.com/cloud-cms/f33b5543fa27ddd1a56a7ab61483acc4.webp)對於較密集的構圖，美術圖形、幾何圓環、徽章與標題會組織成具名的 `<g>` 群組，可直接在 Figma、Illustrator 或 VS Code 中使用。直接檢視 `ORBITAL EXPO 2026` 海報生成的原始 SVG：[nano_banana_3_orbital_expo_layered.svg](https://storage.googleapis.com/generativeai-downloads/images/nano_banana_3_orbital_expo_layered.svg)。
+![以可編輯分層 SVG 生成的 PARIS JAZZ 2026 中世紀現代海報](https://www.gstatic.com/cloud-cms/f33b5543fa27ddd1a56a7ab61483acc4.webp)
+
+對於較密集的構圖，美術圖形、幾何圓環、徽章與標題會組織成具名的 `<g>` 群組，可直接在 Figma、Illustrator 或 VS Code 中使用。直接檢視 `ORBITAL EXPO 2026` 海報生成的原始 SVG：[nano_banana_3_orbital_expo_layered.svg](https://storage.googleapis.com/generativeai-downloads/images/nano_banana_3_orbital_expo_layered.svg)。
 
 ![ORBITAL EXPO 2026 復古未來主義海報，含六個可編輯 SVG 群組與即時文字節點](https://www.gstatic.com/cloud-cms/b06fc4cc65b011aa8a0aa39bbf9dd525.webp)
 
-!!! info " "
+!!! info "SVG 分層為單輪操作"
 
       省略 `previous_interaction_id`，不要將 `task="svg_layering"` 與搜尋或程式碼執行工具組合，並保持用戶端逾時為 `300_000` 毫秒。
 
@@ -284,7 +296,9 @@ with open("portrait_8k.png", "wb") as f:
     f.write(base64.b64decode(portrait.output_image.data))
 ```
 
-![完整 8K 肖像（9984x6656），旁邊是未經處理的 1:1 原生像素裁切，顯示皮膚毛孔、眼睛中的窗戶倒影，以及一根散出的棉線](https://www.gstatic.com/cloud-cms/caee212ae9346c7272afb41b812e7e7e.webp)![從 1 倍逐步放大到 4 倍、10 倍，深入 8K 高級訂製禮服，解析出個別的薄紗網格與金線刺繡](https://www.gstatic.com/cloud-cms/593e007b71a4843e7972df1478fcab76.webp)### 以 `previous_interaction_id` 直接放大 
+![完整 8K 肖像（9984x6656），旁邊是未經處理的 1:1 原生像素裁切，顯示皮膚毛孔、眼睛中的窗戶倒影，以及一根散出的棉線](https://www.gstatic.com/cloud-cms/caee212ae9346c7272afb41b812e7e7e.webp)![從 1 倍逐步放大到 4 倍、10 倍，深入 8K 高級訂製禮服，解析出個別的薄紗網格與金線刺繡](https://www.gstatic.com/cloud-cms/593e007b71a4843e7972df1478fcab76.webp)
+
+### 以 `previous_interaction_id` 直接放大 {#direct-upscaling}
 
 **直接放大**（`image_config={"task": "upscale"}`）能在保留構圖、姿勢與光線的同時，放大並銳利化圖像。先以 `1K`（`~$0.034`）製作原型，再傳入 `previous_interaction_id`，不需輸入文字、也不必重新上傳圖像，即可直接放大到 `"2K"`、`"4K"` 或 `"8K"`。若要改為放大本機檔案，請省略 `previous_interaction_id`，直接在 `input` 中傳入 1 到 14 張圖像。
 
@@ -313,7 +327,7 @@ with open("gown_4k.png", "wb") as f:
 
 ![並排的 1:1 裁切比較，左為 1K 來源草稿，右為其 4K 直接放大版本，姿勢與布料摺痕保持鎖定](https://www.gstatic.com/cloud-cms/6ccaab088ffc638b33a4510285ce97d3.webp)
 
-!!! warning " "
+!!! warning "直接放大的限制"
 
       在放大回合中不要傳入任何文字提示詞，省略 `aspect_ratio` 以鎖定來源比例，並在放大到 `8K` 之前使用 `2K` 或更大的輸入圖像。
 
@@ -344,7 +358,9 @@ with open("compass_verdigris.png", "wb") as f:
     f.write(base64.b64decode(verdigris.output_image.data))
 ```
 
-![有狀態的多輪編輯，將透明黃銅指南針變成風化的銅綠銅材，同時保持 RGBA alpha 通道完整](https://www.gstatic.com/cloud-cms/cd20786c76153773834076e93a8c2525.webp)### 像素鎖定硬遮罩編輯  
+![有狀態的多輪編輯，將透明黃銅指南針變成風化的銅綠銅材，同時保持 RGBA alpha 通道完整](https://www.gstatic.com/cloud-cms/cd20786c76153773834076e93a8c2525.webp)
+
+### 像素鎖定硬遮罩編輯 {#hard-mask-editing}
 
 當未遮罩區域必須保持像素鎖定時，用 `annotations` 為兩張圖像加上標記（`reference_type="base_image"` 與 `"mask"`）。白色像素（`> 127`）可編輯，黑色像素（`<= 127`）保持不變，即使是非矩形、多區域的遮罩，內含未遮罩的孤島也一樣。
 
@@ -392,7 +408,7 @@ with open("wet_cardboard_result.png", "wb") as f:
 
 ![三格硬遮罩比較：乾淨乾燥的紙箱底圖照片、含三塊有機形狀區塊與一處乾燥孤島孔洞的二值 PNG 遮罩，以及沾濕紙箱的輸出結果](https://www.gstatic.com/cloud-cms/caafbf26229b0096b3b9c5e10e5d0e4d.webp)
 
-!!! warning " "
+!!! warning "避免硬遮罩的 HTTP 400 錯誤"
 
       傳送一張無損 PNG 遮罩，尺寸須與 EXIF 旋轉後的 `base_image` 一致；至少包含一個白色像素（`> 127`）；並讓 `base_image` 介於 `512×512` 與 `2K` 之間（長寬比上限 `8:1`）。
 
@@ -436,13 +452,19 @@ with open("coffee_machine_cutout.png", "wb") as f:
     f.write(base64.b64decode(cutout.output_image.data))
 ```
 
-![雜亂的陽光廚房檯面，以及擷取出的透明 RGBA 義式濃縮咖啡機，頂部欄杆可透視](https://www.gstatic.com/cloud-cms/99ef25c61ef45c4843308c2284130bc3.webp)你也可以在單一 API 呼叫中，將多個不同的物件擷取成各自獨立的透明 PNG 檔案。
+![雜亂的陽光廚房檯面，以及擷取出的透明 RGBA 義式濃縮咖啡機，頂部欄杆可透視](https://www.gstatic.com/cloud-cms/99ef25c61ef45c4843308c2284130bc3.webp)
 
-![單次呼叫的多物件擷取，將一桌九個杯子蛋糕變成三張各自獨立的透明 RGBA PNG 去背圖](https://www.gstatic.com/cloud-cms/1b4418388ef99ad791d4c0bdade027c7.webp)### 將相片分解成圖層  
+你也可以在單一 API 呼叫中，將多個不同的物件擷取成各自獨立的透明 PNG 檔案。
+
+![單次呼叫的多物件擷取，將一桌九個杯子蛋糕變成三張各自獨立的透明 RGBA PNG 去背圖](https://www.gstatic.com/cloud-cms/1b4418388ef99ad791d4c0bdade027c7.webp)
+
+### 將相片分解成圖層 {#photo-to-layers}
 
 傳入一張現有相片，要求模型生成一張經修補的乾淨背景（`Layer 0`），並附上全畫布的透明前景圖層（`Layers 1..N`）。
 
-![現有的 Cappadocia 日出相片，分解成乾淨修補過的山谷 Layer 0 與兩層透明 RGBA 熱氣球圖層](https://www.gstatic.com/cloud-cms/a53fe349b5eb7ce6e5ea1b9c32030941.webp)### 視覺標記選取  
+![現有的 Cappadocia 日出相片，分解成乾淨修補過的山谷 Layer 0 與兩層透明 RGBA 熱氣球圖層](https://www.gstatic.com/cloud-cms/a53fe349b5eb7ce6e5ea1b9c32030941.webp)
+
+### 視覺標記選取 {#visual-markup}
 
 當相似的物件並排在一起時，在相片副本上畫一個粗紅框，並同時傳入乾淨的原圖（Image 1）與標記過的副本（Image 2），這樣紅色墨跡就不會滲到去背圖上。
 
@@ -483,7 +505,7 @@ if (interaction.output_image?.data) {
 
 ![五瓶並排的架子上以紅框做視覺標記，以及擷取出的中央瓶子透明 RGBA 去背圖](https://www.gstatic.com/cloud-cms/46a70433095b6e48dfaf0565a7d3266e.webp)
 
-!!! info " "
+!!! info "快速的非正式編輯遮罩"
 
       在副本上以紅色圈選一個區域，同時傳入乾淨與標記過的相片，即可快速試作局部編輯。只要正式環境需要嚴格的像素鎖定邊界，就改用[像素鎖定硬遮罩](/learn/nano-banana-3-developer-guide/#hard-mask-editing)。
 
@@ -496,9 +518,13 @@ if (interaction.output_image?.data) {
 
 * **密集實例分割**：在 DIS-VD 上以零樣本達到 `88.7%` mBIoU，在 ReasonSeg 上達到 `81.9%` gIoU。
 
-![原始溫室長椅上有 9 盆重疊的盆栽，以及解碼出的密集實例分割遮罩 #1 到 #9](https://www.gstatic.com/cloud-cms/cb208b086541ae89fa865e3cc5c7b403.webp)* **可引導的度量深度**：沿著連續的 RGB 曲線編碼以公尺為單位的真實世界物理距離，可依提示詞穿透玻璃，或停在玻璃表面。
+![原始溫室長椅上有 9 盆重疊的盆栽，以及解碼出的密集實例分割遮罩 #1 到 #9](https://www.gstatic.com/cloud-cms/cb208b086541ae89fa865e3cc5c7b403.webp)
 
-![原始的陽光維多利亞式玻璃溫室走廊，以及解碼出的度量深度熱圖，範圍從 1.4 公尺處的澆水壺到 13.5 公尺處的門口](https://www.gstatic.com/cloud-cms/4f7043d2b26336d42139dab744aed8fa.webp)* **相機空間 3D 表面法線**：將像素對齊的 OpenGL 表面方向向量直接對應到 RGB 通道，同時去除光線、陰影與表面紋理。
+* **可引導的度量深度**：沿著連續的 RGB 曲線編碼以公尺為單位的真實世界物理距離，可依提示詞穿透玻璃，或停在玻璃表面。
+
+![原始的陽光維多利亞式玻璃溫室走廊，以及解碼出的度量深度熱圖，範圍從 1.4 公尺處的澆水壺到 13.5 公尺處的門口](https://www.gstatic.com/cloud-cms/4f7043d2b26336d42139dab744aed8fa.webp)
+
+* **相機空間 3D 表面法線**：將像素對齊的 OpenGL 表面方向向量直接對應到 RGB 通道，同時去除光線、陰影與表面紋理。
 
 ```python
 from io import BytesIO
@@ -537,7 +563,9 @@ v /= np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-6)
 normals = np.stack([-v[..., 0], v[..., 1], v[..., 2]], axis=-1)
 ```
 
-![原始雕塑工作室桌面場景，以及解碼出的相機空間 3D 表面法線圖](https://www.gstatic.com/cloud-cms/0914220fb72d2bfe5cb4c61a07b12f25.webp)## 後續步驟  
+![原始雕塑工作室桌面場景，以及解碼出的相機空間 3D 表面法線圖](https://www.gstatic.com/cloud-cms/0914220fb72d2bfe5cb4c61a07b12f25.webp)
+
+## 後續步驟 {#next-steps}
 
 由於密集視覺感知運行在前沿生成模型上，它非常適合離線管線、3D 與遊戲資產工具、自動化資料集標註與開放式查詢，而不是即時的 60 FPS 影片串流。
 

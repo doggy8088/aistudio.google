@@ -15,7 +15,7 @@ Gemini API 的計費級別取決於你的付款紀錄。
 
 新帳號一開始屬於 Free Tier，可在 Gemini API 與 AI Studio 中使用[特定模型](/docs/pricing/)，上限為各模型的免費級別[速率限制](https://aistudio.google.com/rate-limit)。
 
-若要直接從 Build mode 發布應用程式，符合資格的帳號可使用 **Google Cloud Starter Tier**。這個級別可讓你發布最多 2 個全端應用程式，無須設定 Google Cloud 專案或計費帳戶。資格詳情請參閱[在 Google AI Studio 中發布應用程式](/docs/aistudio-deploying/#starter-tier-eligibility)，更多資訊請參閱 [Google Cloud Starter Tier 文件](https://docs.cloud.google.com/docs/starter-tier)。
+若要直接從 Build mode 發布應用程式，符合資格的帳號可使用 **Google Cloud Starter Tier**。這個級別可讓你發布最多 10 個全端應用程式，無須設定 Google Cloud 專案或計費帳戶。資格詳情請參閱[在 Google AI Studio 中發布應用程式](/docs/aistudio-deploying/#starter-tier-eligibility)，更多資訊請參閱 [Google Cloud Starter Tier 文件](https://docs.cloud.google.com/docs/starter-tier)。
 
 若要取得更高的速率限制、使用進階模型，並確保你的提示詞與回應**不會**被用來改善 Google 產品*，你可以[連結計費帳戶](/docs/billing/#setup-billing)並透過 [Prepay](/docs/billing/#prepay) 進入付費級別。在 Prepay 方案下，升級至 Tier 2 與 Tier 3 是依加入你的 Prepay 餘額的點數總額而定（手動購買與自動儲值，扣除任何退單或付款撤銷）。付款結清後，點數即會計入；你無須先消費這些點數，也沒有等待期。在 Postpay 方案下，系統會依累計的 Google Cloud 付款金額與自首次成功付款起經過的時間，將你升級到更高的級別。如要申請無上限或自訂級別以取得更高上限，請[提交申請](https://docs.google.com/forms/d/e/1FAIpQLSdiP6BWJyNNN65lnwnlOr-5Kv0MOFp0jLQyqi_ixVCfddqWBw/viewform)。
 

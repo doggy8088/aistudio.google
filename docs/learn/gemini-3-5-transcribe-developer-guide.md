@@ -40,7 +40,7 @@
 
 你今天就可以在 [Google AI Studio](/) 中試用 Gemini 3.5 Transcribe，並運用我們的快速入門資源開始打造應用。
 
-[觀看影片](https://www.youtube.com/watch?v=PWPsZssgfDo)
+[Gemini 3.5 Transcribe 開發者總覽](https://www.youtube.com/watch?v=PWPsZssgfDo)
 
 ## 先進的準確率與效能 {#state-of-the-art-accuracy-and-performance}
 

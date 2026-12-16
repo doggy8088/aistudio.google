@@ -429,7 +429,6 @@ Suggest a recipe for a pie.
 Version 3:
 What's a good pie recipe?
 ```
-```
 
 1.  **Switch to an analogous task:** If you can't get the model to follow your
     instructions for a task, try giving it instructions for an analogous task

@@ -1314,7 +1314,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
 
 **[音樂生成](/docs/music-generation/)**
 
-使用 Lyria 3.5 創作音樂片段與完整歌曲。
+使用 Lyria 4 創作與編輯完整歌曲。
 
 
 ## 7. 使用結構化輸出 {#7-use-structured-output}

@@ -742,18 +742,13 @@ Interactions API 支援在單一請求中同時搭配用戶端工具（函式呼
           ]
         }'
       ```
-      ```
 
-      {% /tab %}
+### 搭配多個工具使用串流 {#streaming-with-multiple-tools}
 
-      {% /tabs %}
+以下範例在同一個要求中同時使用 `function` 工具與 `google_search`：
 
-      ### Streaming with multiple tools  {% id="streaming-with-multiple-tools" %}
+=== "Python"
 
-      The following example uses both a `function` tool and `google_search` in one request:
-
-      {% tabs %}
-      {% tab label="Python" %}
       ```python
       from google import genai
 

@@ -155,7 +155,9 @@ I am currently running on google/gemini-3.8-flash.
 What would you like to call me?
 ```
 
-![在終端機中執行 Gemini 的 OpenClaw CLI 設定](https://www.gstatic.com/cloud-cms/844907bd58c4e555a74696c4c4a8c380.webp)## 5. 啟動 gateway 並開啟 Control UI  
+![在終端機中執行 Gemini 的 OpenClaw CLI 設定](https://www.gstatic.com/cloud-cms/844907bd58c4e555a74696c4c4a8c380.webp)
+
+## 5. 啟動 gateway 並開啟 Control UI {#5-start-the-gateway-launch-control-ui}
 
 將 gateway 設為本機模式並啟動它。接著在 `http://127.0.0.1:18789/` 開啟瀏覽器 Control UI 儀表板，並以你的本機工作階段 token 進行驗證：
 
@@ -168,7 +170,9 @@ openclaw gateway run
 openclaw dashboard
 ```
 
-![連接到 Gemini 的 OpenClaw Control UI](https://www.gstatic.com/cloud-cms/52072f79186fdb69b7c380d46f3f0de9.png)## Google 搜尋接地（預設啟用）  
+![連接到 Gemini 的 OpenClaw Control UI](https://www.gstatic.com/cloud-cms/52072f79186fdb69b7c380d46f3f0de9.png)
+
+## Google 搜尋接地（預設啟用） {#google-search-grounding-enabled-by-default}
 
 只要存在 `GEMINI_API_KEY`，Google 搜尋接地就會預設啟用。你不需要額外的設定或搜尋金鑰。在聊天工作階段中，Gemini 會在需要最新上下文時，自主執行附引用的網路搜尋。詳情請參閱 [OpenClaw 搜尋工具文件](https://docs.openclaw.ai/tools/gemini-search) 與 Google 的[搜尋接地指南](/docs/grounding/?mode=search)。
 
@@ -178,7 +182,9 @@ openclaw dashboard
 openclaw capability web search --query "Latest gemini models"
 ```
 
-![在 OpenClaw Control UI 中附引用的 Google 搜尋接地](https://www.gstatic.com/cloud-cms/817ff603f82ee5873ff344a59461af9b.webp)## 使用其他 Gemini 功能  
+![在 OpenClaw Control UI 中附引用的 Google 搜尋接地](https://www.gstatic.com/cloud-cms/817ff603f82ee5873ff344a59461af9b.webp)
+
+## 使用其他 Gemini 功能 {#using-other-gemini-capabilities}
 
 OpenClaw 也連接 Google 的專門多模態模型。你可以為圖片、影片與音訊任務設定專用模型：
 

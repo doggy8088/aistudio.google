@@ -384,6 +384,7 @@ Interaction 物件會依照[條款](/docs/terms/)處理。
 | Gemini Transcribe 1 | Model | `gemini-transcribe-1` |
 | Gemma 4 31B IT | Model | `gemma-4-31b-it` |
 | Gemma 4 26B MoE IT | Model | `gemma-4-26b-a4b-it` |
+| Lyria 4 | Model | `lyria-4` |
 | Lyria 3.5 | Model | `lyria-3.5` |
 | Lyria 3 Clip Preview | Model | `lyria-3-clip-preview` |
 | Lyria 3 Pro Preview | Model | `lyria-3-pro-preview` |

@@ -1,6 +1,6 @@
 # Lyria 3.5
 
-Lyria 3.5 是 Google 的旗艦音樂生成模型，專為生成結構連貫複雜的完整歌曲而最佳化，包含多段主歌、副歌與橋段。它可從文字提示詞或圖片輸入生成高品質的 44.1 kHz 立體聲音訊。
+Lyria 3.5 是上一代音樂生成模型，專為生成結構連貫複雜的完整歌曲而最佳化，包含多段主歌、副歌與橋段。它可從文字提示詞或圖片輸入生成 44.1 kHz 立體聲音訊。如需 48 kHz 音訊、器樂音訊參考，以及多輪歌曲與分軌編輯，請參閱 [Lyria 4](/docs/models/lyria-4/)。
 
 [在 Google AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=lyria-3.5)
 

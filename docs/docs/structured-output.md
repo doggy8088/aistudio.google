@@ -20,7 +20,7 @@ JSON Schema。這能確保結果可預測且具備型別安全，也讓從非結
 
       如果你需要是／否機率、單選選項，或附帶
       校準後信賴度且不耗用輸出 tokens 的評分量表分數，請使用
-      [Gemini Decision 1](/docs/models/gemini-decision-1/) 模型搭配
+      [Gemini Decision 2](/docs/models/gemini-decision-2/) 模型搭配
       [Decisions API](/docs/decisions-api/).
 
 

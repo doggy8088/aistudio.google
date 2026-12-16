@@ -18,8 +18,8 @@
 
 ### 模型 {#models}
 
-  * gemini-3.8-flash-tts（`gemini-3.8-flash-tts`）- 最適合錄音室等級的細膩表現、聲音設計、帶附和回應的雙說話者場景，以及長篇敘事的穩定性。
-  * gemini-3.8-flash-lite-tts（`gemini-3.8-flash-lite-tts`）- 高輸送量，可直接取代 gemini-3.1-flash-tts-preview。針對速度、成本與語音代理最佳化。
+  * `gemini-3.8-flash-tts`（`gemini-3.8-flash-tts`）- 最適合錄音室等級的細膩表現、聲音設計、帶附和回應的雙說話者場景，以及長篇敘事的穩定性。
+  * `gemini-3.8-flash-lite-tts`（`gemini-3.8-flash-lite-tts`）- 高輸送量，可直接取代 gemini-3.1-flash-tts-preview。針對速度、成本與語音代理最佳化。
 
   
 
@@ -65,6 +65,8 @@ TTS 入門食譜
 
 
 !!! info " "
+
+      **Info：經驗法則**
 
       一般而言，請將 Gemini 3.8 Flash-Lite TTS 作為 gemini-3.1-flash-tts-preview 的預設直接替代選擇。當你的應用程式需要錄音室等級的演出細膩度、帶附和回應的多說話者對話、方言演出，或長篇敘事的穩定性時，再改用 Gemini 3.8 Flash TTS。
 
@@ -128,6 +130,8 @@ TTS 入門食譜
 
 
 !!! info " "
+
+      **Info：需要立刻有特定口音嗎？**
 
       在從零設計聲音之前，我們建議你先瀏覽或篩選 **Extended Voice Library**（`client.voices.list()`），其中包含超過 2,000 個現成聲音，涵蓋墨西哥西班牙語、巴西葡萄牙語、埃及阿拉伯語與蘇格蘭英語等地區變體。
 
@@ -266,6 +270,8 @@ TTS 入門食譜
 
 
 !!! info " "
+
+      **Info：行內標籤的語言規則**
 
       即使生成西班牙語、日語或印地語等非英語語言的語音，也務必讓 `<laugh>` 或 `<sigh>` 等行內標籤保持英文。
 

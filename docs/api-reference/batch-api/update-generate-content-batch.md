@@ -1257,7 +1257,7 @@
 
                     ??? note "**tools**: `Tool array` 選用。`Tools` 清單，`Model` 可用來生成下一個回應。`Tool` 是一段程式碼，讓系統能與外部系統互動，以執行 `Model` 知識與範圍之外的動作或一組動作。支援的 `Tool` 有 `Function` 與 `code_execution`。詳情請參閱 [Function calling](/docs/function-calling/) 與 [Code execution](/docs/code-execution/) 指南。"
 
-                        ??? note "**functionDeclarations**: `FunctionDeclaration array` 選用。可供模型用於函式呼叫的 `FunctionDeclarations` 清單。模型或系統不會執行函式。相反地，定義的函式可能會以 FunctionCall 的形式連同引數傳回至用戶端執行。模型可能會決定呼叫這些函式的子集，方式是在回應中填入 FunctionCall。下一個對話回合可能包含 FunctionResponse，作為下一個模型回合的 Content.role 'function' 生成上下文。"
+                        ??? note "**functionDeclarations**: `FunctionDeclaration array` 選用。可供模型用於函式呼叫的 `FunctionDeclarations` 清單。模型或系統不會執行函式。相反地，定義的函式可能會以 FunctionCall 的形式連同引數傳回至用戶端執行。模型可能會決定呼叫這些函式的子集，方式是在回應中填入 FunctionCall。下一個對話回合可能包含 FunctionResponse，作為下一個模型回合的 Content.role 「function」 生成上下文。"
 
                               **name**: required `string`
 
@@ -3502,7 +3502,7 @@
 
                     ??? note "**tools**: `Tool array` 選用。`Tools` 清單，`Model` 可用來生成下一個回應。`Tool` 是一段程式碼，讓系統能與外部系統互動，以執行 `Model` 知識與範圍之外的動作或一組動作。支援的 `Tool` 有 `Function` 與 `code_execution`。詳情請參閱 [Function calling](/docs/function-calling/) 與 [Code execution](/docs/code-execution/) 指南。"
 
-                        ??? note "**functionDeclarations**: `FunctionDeclaration array` 選用。可供模型用於函式呼叫的 `FunctionDeclarations` 清單。模型或系統不會執行函式。相反地，定義的函式可能會以 FunctionCall 的形式連同引數傳回至用戶端執行。模型可能會決定呼叫這些函式的子集，方式是在回應中填入 FunctionCall。下一個對話回合可能包含 FunctionResponse，作為下一個模型回合的 Content.role 'function' 生成上下文。"
+                        ??? note "**functionDeclarations**: `FunctionDeclaration array` 選用。可供模型用於函式呼叫的 `FunctionDeclarations` 清單。模型或系統不會執行函式。相反地，定義的函式可能會以 FunctionCall 的形式連同引數傳回至用戶端執行。模型可能會決定呼叫這些函式的子集，方式是在回應中填入 FunctionCall。下一個對話回合可能包含 FunctionResponse，作為下一個模型回合的 Content.role 「function」 生成上下文。"
 
                               **name**: required `string`
 

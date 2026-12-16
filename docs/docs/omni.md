@@ -166,7 +166,7 @@ Gemini Omni 1.2 Flash（`gemini-omni-1.2-flash`）是為快速影片生成、對
       ```
 
 
-[觀看影片](https://www.youtube.com/watch?v=6DRkXO9nM7g)
+[觀看影片（參考）](https://www.youtube.com/watch?v=6DRkXO9nM7g)
 
 ### REST 回應結構 {#rest-response-schema}
 
@@ -537,7 +537,7 @@ Gemini Omni 1.2 Flash（`gemini-omni-1.2-flash`）是為快速影片生成、對
       ```
 
 
-[影片](https://storage.googleapis.com/generativeai-downloads/videos/omni_misty_mountains_1080p.mp4)
+[https://storage.googleapis.com/generativeai-downloads/videos/omni_misty_mountains_1080p.mp4](https://storage.googleapis.com/generativeai-downloads/videos/omni_misty_mountains_1080p.mp4)
 
 ### 控制影片長度 {#control-video-duration}
 
@@ -918,7 +918,7 @@ turn this into realistic footage, using the drawing only as a guide for movement
       ```
 
 
-[觀看影片](https://www.youtube.com/watch?v=zTNIIZ0X7mA)
+[觀看影片（參考）](https://www.youtube.com/watch?v=zTNIIZ0X7mA)
 
 
 !!! note " "
@@ -1150,7 +1150,7 @@ Gemini Omni Flash 支援影片插值，可讓你生成一段在起始圖片（�
       ```
 
 
-[影片](https://storage.googleapis.com/generativeai-downloads/videos/omni_keyframe_interpolation.mp4)
+[https://storage.googleapis.com/generativeai-downloads/videos/omni_keyframe_interpolation.mp4](https://storage.googleapis.com/generativeai-downloads/videos/omni_keyframe_interpolation.mp4)
 
 ### 主體參考 {#subject-reference}
 
@@ -1791,11 +1791,11 @@ Gemini Omni Flash 支援影片插值，可讓你生成一段在起始圖片（�
 
 初始影片範例：
 
-[觀看影片](https://www.youtube.com/watch?v=9yk4HuZmF0g)
+[觀看影片（參考）](https://www.youtube.com/watch?v=9yk4HuZmF0g)
 
 編輯後影片範例：
 
-[觀看影片](https://www.youtube.com/watch?v=U5GXcvq6GZY)
+[觀看影片（參考）](https://www.youtube.com/watch?v=U5GXcvq6GZY)
 
 對話的每一回合都會產生一部新影片。模型能理解先前回合的上下文，
 讓你逐步微調，例如調整光線、更換背景，而無需重新描述
@@ -1815,7 +1815,7 @@ Gemini Omni Flash 支援影片插值，可讓你生成一段在起始圖片（�
 
 下例示範如何編輯以下原始影片：
 
-[觀看影片](https://www.youtube.com/watch?v=lw9MJDx9Zas)
+[觀看影片（參考）](https://www.youtube.com/watch?v=lw9MJDx9Zas)
 
 
 === "Python"
@@ -2078,7 +2078,7 @@ Gemini Omni Flash 支援影片插值，可讓你生成一段在起始圖片（�
 
 編輯後影片範例：
 
-[觀看影片](https://www.youtube.com/watch?v=Bn-6vCl1wgQ)
+[觀看影片（參考）](https://www.youtube.com/watch?v=Bn-6vCl1wgQ)
 
 
 !!! note " "
@@ -2575,9 +2575,9 @@ Gemini Omni Flash 支援影片插值，可讓你生成一段在起始圖片（�
       ```
 
 
-[影片](https://storage.googleapis.com/generativeai-downloads/videos/omni_scene_extension_base.mp4)
+[https://storage.googleapis.com/generativeai-downloads/videos/omni_scene_extension_base.mp4](https://storage.googleapis.com/generativeai-downloads/videos/omni_scene_extension_base.mp4)
 
-[影片](https://storage.googleapis.com/generativeai-downloads/videos/omni_scene_extension_extended.mp4)
+[https://storage.googleapis.com/generativeai-downloads/videos/omni_scene_extension_extended.mp4](https://storage.googleapis.com/generativeai-downloads/videos/omni_scene_extension_extended.mp4)
 
 ### 使用參考媒體延伸 {#extending-with-reference-media}
 
@@ -2797,7 +2797,7 @@ Gemini Omni Flash 支援影片插值，可讓你生成一段在起始圖片（�
       ```
 
 
-[影片](https://storage.googleapis.com/generativeai-downloads/videos/omni_traveler_extension.mp4)
+[https://storage.googleapis.com/generativeai-downloads/videos/omni_traveler_extension.mp4](https://storage.googleapis.com/generativeai-downloads/videos/omni_traveler_extension.mp4)
 
 
 !!! note " "

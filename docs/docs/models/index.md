@@ -19,7 +19,7 @@
   
 
   
-  [在 AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-4-carbon) [查看模型](/docs/models/gemini-4-carbon/)
+  [在 AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-4-carbon) [/docs/models/gemini-4-carbon](/docs/models/gemini-4-carbon/)
 
 
   
@@ -36,7 +36,7 @@
   
 
   
-  [在 AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-4-neon) [查看模型](/docs/models/gemini-4-neon/)
+  [在 AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-4-neon) [/docs/models/gemini-4-neon](/docs/models/gemini-4-neon/)
 
 
   
@@ -53,7 +53,7 @@
   
 
   
-  [在 AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-4-hydrogen) [查看模型](/docs/models/gemini-4-hydrogen/)
+  [在 AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-4-hydrogen) [/docs/models/gemini-4-hydrogen](/docs/models/gemini-4-hydrogen/)
 
 
   
@@ -71,7 +71,7 @@
   
 
   
-  [在 AI Studio 中試用](https://aistudio.google.com/live?model=gemini-4-live) [查看模型](/docs/models/gemini-4-live/)
+  [在 AI Studio 中試用](https://aistudio.google.com/live?model=gemini-4-live) [/docs/models/gemini-4-live](/docs/models/gemini-4-live/)
 
 
   
@@ -89,7 +89,7 @@
   
 
   
-  [在 AI Studio 中試用](https://aistudio.google.com/live?model=gemini-4-live-translate) [查看模型](/docs/models/gemini-4-live-translate/)
+  [在 AI Studio 中試用](https://aistudio.google.com/live?model=gemini-4-live-translate) [/docs/models/gemini-4-live-translate](/docs/models/gemini-4-live-translate/)
 
 
 ## 所有 Gemini 4 模型 {#all-gemini-4-models}
@@ -115,154 +115,161 @@
 
   
 
-**[Gemini 3.8 Flash](/docs/models/gemini-3.8-flash/)**
+**[Gemini 3.8 Flash](/docs/models/gemini-3.8-flash/)** — Stable
 
 我們上一代的 Flash 模型，適用於軟體工程、自主代理與複雜的企業工作流程。
 
 
   
 
-**[Gemini 3.8 Live](/docs/models/gemini-3.8-live/)**
+**[Gemini 3.8 Live](/docs/models/gemini-3.8-live/)** — Stable
 
 上一代 Live API 模型，適用於低延遲語音代理體驗。
 
 
   
 
-**[Gemini 3.8 Live Extended Thinking](/docs/models/gemini-3.8-live-extended-thinking/)**
+**[Gemini 3.8 Live Extended Thinking](/docs/models/gemini-3.8-live-extended-thinking/)** — Stable
 
 上一代 Live API 模型，具備語音互動的背景推理。
 
 
   
 
-**[Gemini 3.8 Flash TTS](/docs/models/gemini-3.8-flash-tts/)**
+**[Gemini 3.8 Flash TTS](/docs/models/gemini-3.8-flash-tts/)** — New
 
 旗艦級創意文字轉語音模型，具備錄音室等級的語音擬真度、富有表現力的演繹、Voice design 與 Voice replication。
 
 
   
 
-**[Gemini 3.8 Flash-Lite TTS](/docs/models/gemini-3.8-flash-lite-tts/)**
+**[Gemini 3.8 Flash-Lite TTS](/docs/models/gemini-3.8-flash-lite-tts/)** — New
 
 快速且具成本效益的文字轉語音模型，適用於大量製作、即時語音代理串聯，以及 Voice replication。
 
 
   
 
-**[Gemini 3.6 Flash](/docs/models/gemini-3.6-flash/)**
+**[Gemini 3.6 Flash](/docs/models/gemini-3.6-flash/)** — Stable
 
 我們上一代的 Flash 模型，在一般代理與日常任務中兼顧速度與多模態能力。
 
 
   
 
-**[Gemini 3.5 Flash-Lite](/docs/models/gemini-3.5-flash-lite/)**
+**[Gemini 3.5 Flash-Lite](/docs/models/gemini-3.5-flash-lite/)** — Stable
 
 我們速度最快、最具成本效益的 3.5 模型，專為高輸送量執行而設計。
 
 
   
 
-**[Gemini 3.1 Flash-Lite](/docs/models/gemini-3.1-flash-lite/)**
+**[Gemini 3.1 Flash-Lite](/docs/models/gemini-3.1-flash-lite/)** — Stable
 
 以遠低於大型模型的成本，提供足以媲美前沿等級的效能。
 
 
   
 
-**[Nano Banana 3](/docs/models/gemini-nano-banana-3/)**
+**[Nano Banana 3](/docs/models/gemini-nano-banana-3/)** — New
 
 具備原生 alpha 透明度、圖層分解與物件分割的圖片生成與編輯模型，支援 1K、2K、4K 與 8K 解析度。
 
 
   
 
-**[Nano Banana 2.1](/docs/models/gemini-nano-banana-2.1/)**
+**[Nano Banana 2.1](/docs/models/gemini-nano-banana-2.1/)** — Stable
 
 高效率的圖片生成與編輯模型，視覺品質、排版與多回合一致性皆有所提升。
 
 
   
 
-**[Nano Banana 2](/docs/models/gemini-3.1-flash-image/)**
+**[Nano Banana 2](/docs/models/gemini-3.1-flash-image/)** — Stable
 
 強大且高效率的圖片生成與編輯，專為速度與大量使用情境最佳化。
 
 
   
 
-**[Nano Banana 2 Lite](/docs/models/gemini-3.1-flash-lite-image/)**
+**[Nano Banana 2 Lite](/docs/models/gemini-3.1-flash-lite-image/)** — Stable
 
 延遲極低且具成本效益的圖片生成與編輯，專為大量互動式使用情境設計。
 
 
   
 
-**[Nano Banana Pro](/docs/models/gemini-3-pro-image/)**
+**[Nano Banana Pro](/docs/models/gemini-3-pro-image/)** — Stable
 
 頂尖的圖片生成與編輯模型，能以高度情境化的方式原生創作圖片。
 
 
   
 
-**[Gemini Transcribe 1](/docs/models/gemini-transcribe-1/)**
+**[Gemini Transcribe 1](/docs/models/gemini-transcribe-1/)** — New
 
 適用於最長 8 小時預錄音訊的語音轉文字模型，具備單字層級時間戳記、說話者分離、1,000 個詞彙的自訂詞彙與智慧轉錄。
 
 
   
 
-**[Gemini Transcribe Live 1](/docs/models/gemini-transcribe-live-1/)**
+**[Gemini Transcribe Live 1](/docs/models/gemini-transcribe-live-1/)** — New
 
 Live API 上的低延遲即時串流語音轉文字模型，支援 8 kHz 電話音訊、自訂詞彙與智慧轉錄。
 
 
   
 
-**[Gemini 3.5 Transcribe](/docs/models/gemini-3.5-transcribe/)**
+**[Gemini 3.5 Transcribe](/docs/models/gemini-3.5-transcribe/)** — Stable
 
 上一代語音轉文字模型。建議更新至 Gemini Transcribe 1 或 Gemini Transcribe Live 1。
 
 
   
 
-**[Gemini Omni Flash](/docs/models/gemini-omni-flash/)**
+**[Gemini Omni Flash](/docs/models/gemini-omni-flash/)** — New
 
 生成並編輯最長 15 秒的影片，具備原生音訊、關鍵影格插值、影片延伸與角色一致性。
 
 
   
 
-**[Genie 4](/docs/models/genie-4/)**
+**[Genie 4](/docs/models/genie-4/)** — New
 
 即時串流可操控的 24 fps 互動世界，並同步 48 kHz 立體聲音訊，透過 WebRTC 與 WebSockets 傳輸。
 
 
   
 
-**[Gemini 3 Flash](/docs/models/gemini-3-flash-preview/)**
+**[Lyria 4](/docs/models/lyria-4/)** — New
+
+生成 48 kHz 立體聲歌曲，最長 5 分鐘，來源可為文字或器樂音訊參考，並可反覆編輯曲目與單一分軌。
+
+
+  
+
+**[Gemini 3 Flash](/docs/models/gemini-3-flash-preview/)** — Preview
 
 以遠低於大型模型的成本，提供足以媲美前沿等級的效能。
 
 
   
 
-**[Gemini 3.5 Live Translate](/docs/models/gemini-3.5-live-translate-preview/)**
+**[Gemini 3.5 Live Translate](/docs/models/gemini-3.5-live-translate-preview/)** — Preview
 
 上一代即時語音對語音翻譯模型。建議更新至 Gemini 4 Live Translate。
 
 
   
 
-**[Gemini 3.1 Flash Live](/docs/models/gemini-3.1-flash-live-preview/)**
+**[Gemini 3.1 Flash Live](/docs/models/gemini-3.1-flash-live-preview/)** — Preview
 
 舊版 Live API 預覽模型。建議更新至 Gemini 4 Live。
 
 
   
 
-**[Gemini 3.1 Flash TTS](/docs/models/gemini-3.1-flash-tts-preview/)**
+**[Gemini 3.1 Flash TTS](/docs/models/gemini-3.1-flash-tts-preview/)** — Preview
 
 舊版 TTS 預覽模型。建議更新至 Gemini 3.8 Flash TTS 或 Gemini 3.8 Flash-Lite TTS。
 
@@ -382,19 +389,12 @@ Live API 上的低延遲即時串流語音轉文字模型，支援 8 kHz 電話�
 *本節收錄所有音樂生成模型，包含可能已列於其他章節的模型*
 
 
-!!! note " "
-
-      `lyria-realtime-exp` 與 [Live Music API](/api-reference/live-music/)（`BidiGenerateMusic` 端點）已[淘汰](/docs/deprecations/#lyria-preview-models)，將於 2026 年 12 月 15 日關閉。自該日起，`lyria-realtime-exp` 將不再提供於 Gemini API 或 Google AI Studio。傳送至 `lyria-realtime-exp` 的 API 要求將失敗，且不會自動轉向。
-
-      請在 2026 年 12 月 15 日前移除或停用對 `lyria-realtime-exp` 與 Live Music API 的呼叫。如需非即時音樂生成，請使用 [`lyria-3.5`](/docs/models/lyria-3.5/) 或 [`lyria-3-clip-preview`](/docs/models/lyria-3-clip-preview/) 模型。請參閱[使用 Lyria 3.5 生成音樂](/docs/music-generation/)。
-
-
 | 模型 | 說明 | 端點 |
 | --- | --- | --- |
-| [Lyria 3.5](/docs/models/lyria-3.5/) | 我們的旗艦音樂生成模型，專為結構連貫複雜的完整歌曲最佳化。 | `lyria-3.5` |
+| [Lyria 4](/docs/models/lyria-4/) | 生成 48 kHz 立體聲歌曲（約 45 秒至 5 分鐘），來源可為文字或純器樂音訊參考，並可反覆編輯歌曲與單一分軌。 | `lyria-4` |
+| [Lyria 3.5](/docs/models/lyria-3.5/) | 上一代音樂生成模型，支援以文字或圖片輸入生成完整歌曲。 | `lyria-3.5` |
 | [Lyria 3 Clip](/docs/models/lyria-3-clip-preview/) | 專為生成最長 30 秒的短篇音樂片段、循環樂段與預覽最佳化。 | `lyria-3-clip-preview` |
 | [Lyria 3 Pro](/docs/models/lyria-3-pro-preview/) | 上一代的音樂生成模型，適用於完整歌曲。 | `lyria-3-pro-preview` |
-| [Lyria RealTime](/docs/models/lyria-realtime-exp/)（已淘汰） | 已淘汰的實驗性即時串流音樂生成模型。此模型將於 2026 年 12 月 15 日關閉，不會自動轉向。 | `lyria-realtime-exp` |
 
 
 ## 工具與代理模型 {#tool-and-agent-models}
@@ -412,6 +412,7 @@ Live API 上的低延遲即時串流語音轉文字模型，支援 8 kHz 電話�
 
 | 模型 | 說明 | 端點 |
 | --- | --- | --- |
+| [Gemini Decision 2](/docs/models/gemini-decision-2/) | 最新多模態決策模型，能透過 [Decisions API](/docs/decisions-api/) 以零輸出 tokens 做出經過校準的是/否、選擇與評分決策。 | `gemini-decision-2` |
 | [Gemini Decision 1](/docs/models/gemini-decision-1/) | 快速且經過校準的多模態是/否、選擇與評分決策，透過 [Decisions API](/docs/decisions-api/) 以零輸出 tokens 完成。 | `gemini-decision-1` |
 | [Gemini Embedding 2](/docs/models/gemini-embedding-2/) | 我們的第一個多模態嵌入模型，將文字、圖片、影片、音訊與 PDF 對映至統一的嵌入空間，適用於進階語意搜尋與 RAG 系統。 | `gemini-embedding-2` |
 | [Gemini Embedding](/docs/models/gemini-embedding-001/) | 高維度向量表示，適用於進階語意搜尋、文字分類與 RAG 系統。 | `gemini-embedding-001` |
@@ -423,11 +424,12 @@ Live API 上的低延遲即時串流語音轉文字模型，支援 8 kHz 電話�
 
 !!! warning " "
 
-      這些模型已[淘汰](/docs/deprecations/)，即將關閉；請移轉至較新的模型，以免服務中斷。
+      這些模型已[淘汰](/docs/deprecations/)，且已關閉。請移轉至受支援的模型，或參閱[淘汰頁面](/docs/deprecations/)瞭解建議替代模型。
 
 
 | 模型 | 說明 | 端點 |
 | --- | --- | --- |
+| [Lyria RealTime](/docs/models/lyria-realtime-exp/)（已關閉） | 實驗性即時串流音樂生成模型（已於 2026 年 12 月 15 日關閉，不會自動轉向）。 | `lyria-realtime-exp` |
 | [Gemini Robotics ER 1.6](/docs/models/gemini-robotics-er-1.6-preview/)（已關閉） | 進階的具身推理模型，能理解實體空間並為機器人代理規劃多步驟任務，並具備儀器讀取、更強的空間與物理推理等新能力。 | `gemini-robotics-er-1.6-preview` |
 | [Computer Use](/docs/models/gemini-2.5-computer-use-preview-10-2025/)（已關閉） | 專門模型，能「看見」數位螢幕並執行點選、輸入與導覽等 UI 動作，以自動化複雜的瀏覽器任務。 | `gemini-2.5-computer-use-preview-10-2025` |
 | [Gemini 2.0 Flash](/docs/models/gemini-2.0-flash/)（已關閉） | 我們的第二代主力模型，具備新一代功能與更強的能力，包括更快的速度、原生工具使用與 1Mtokens上下文視窗。 | `gemini-2.0-flash` |

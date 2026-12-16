@@ -661,13 +661,13 @@ Gemini 模型可接受多個輸入，並將其作為範例來理解你想要的�
 | ![](https://www.gstatic.com/cloud-cms/7dad070133c3c7ffb409a80bd2e17f92.png) 將這張圖片中的表格解析為 Markdown 格式 |  |
 
 ```none
-    | Subject | Status | Time | Start date | Due on |
-    | ------- | ------ | ---- | ---------- | ------ |
-    | Math | Done | 1.5 hrs | 11/29/2023 | 12/1/2023 |
-    | Geography | Done | 30 min | 12/2/2023 | 12/4/2023 |
-    | Physics | In progress | 2 hrs | 12/3/2023 | 12/5/2023 |
-    | Biology | Not started | 6 hrs | 11/2/2016 | 12/6/2023 |
-  ```
+  | Subject | Status | Time | Start date | Due on |
+  | ------- | ------ | ---- | ---------- | ------ |
+  | Math | Done | 1.5 hrs | 11/29/2023 | 12/1/2023 |
+  | Geography | Done | 30 min | 12/2/2023 | 12/4/2023 |
+  | Physics | In progress | 2 hrs | 12/3/2023 | 12/5/2023 |
+  | Biology | Not started | 6 hrs | 11/2/2016 | 12/6/2023 |
+```
 
 
 | **提示詞** | **模型回應** |
@@ -675,25 +675,25 @@ Gemini 模型可接受多個輸入，並將其作為範例來理解你想要的�
 | ![](https://www.gstatic.com/cloud-cms/09e773a60f61717072e458669e53119e.png) 以 JSON 格式列出以下所有屬性：食材、料理類型、是否為素食 |  |
 
 ```json
-    {
-    "ingredients": [
-    "rice",
-    "shrimp",
-    "clams",
-    "mussels",
-    "peas",
-    "tomatoes",
-    "onions",
-    "garlic",
-    "olive oil",
-    "paprika",
-    "salt",
-    "pepper"
-    ],
-    "type of cuisine": "Spanish",
-    "vegetarian": false
-    }
-  ```
+  {
+  "ingredients": [
+  "rice",
+  "shrimp",
+  "clams",
+  "mussels",
+  "peas",
+  "tomatoes",
+  "onions",
+  "garlic",
+  "olive oil",
+  "paprika",
+  "salt",
+  "pepper"
+  ],
+  "type of cuisine": "Spanish",
+  "vegetarian": false
+  }
+```
 
 
 ### 單張圖片的提示詞將圖片放在最前面 {#single-image-prompts}

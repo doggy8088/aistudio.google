@@ -3329,7 +3329,7 @@
 
                     ??? note "**tools**: `Tool array` 選用。`Tools` 清單，供 `Model` 用來生成下一個回應。`Tool` 是一段程式碼，使系統能與外部系統互動，以執行 `Model` 知識與範圍之外的一個或一組動作。支援的 `Tool` 為 `Function` 與 `code_execution`。如需了解更多，請參閱 [函式呼叫](/docs/function-calling/) 與 [程式碼執行](/docs/code-execution/) 指南。"
 
-                        ??? note "**functionDeclarations**: `FunctionDeclaration array` 選用。模型可用於函式呼叫的 `FunctionDeclarations` 清單。模型或系統不會執行該函式。相反地，已定義的函式可能以帶有引數的 FunctionCall 形式回傳至用戶端執行。模型可能決定呼叫這些函式的子集，方式是在回應中填入 FunctionCall。下一個對話輪次可能包含帶有 Content.role 'function' 的 FunctionResponse，作為下一個模型輪次的生成上下文。"
+                        ??? note "**functionDeclarations**: `FunctionDeclaration array` 選用。模型可用於函式呼叫的 `FunctionDeclarations` 清單。模型或系統不會執行該函式。相反地，已定義的函式可能以帶有引數的 FunctionCall 形式回傳至用戶端執行。模型可能決定呼叫這些函式的子集，方式是在回應中填入 FunctionCall。下一個對話輪次可能包含帶有 Content.role 「function」 的 FunctionResponse，作為下一個模型輪次的生成上下文。"
 
                               **name**: required `string`
 

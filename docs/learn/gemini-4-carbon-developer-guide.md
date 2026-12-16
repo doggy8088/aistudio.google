@@ -259,7 +259,6 @@ print("Usage:", interaction.usage)
 
 運用 Gemini 受管理代理追溯你的家族歷史與根源。代理會搜尋網路與公開紀錄，並在 3D 地球儀上建立你的家族歷史。
 
-![Family Historian：Gemini 受管理代理](https://www.gstatic.com/aistudio-static/editorial/gemini-4-carbon-showcase/27e725f6.webp)
 
 
 ## 使用 Gemini 4 Carbon 建構的 5 個實用技巧 {#5-practical-tips-for-building-with-gemini-4-carbon}

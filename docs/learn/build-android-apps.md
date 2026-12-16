@@ -47,12 +47,14 @@
 
 現在不用了，我們做了許多改進，讓你現在可以用 [Google AI Studio](/apps?features=build_android_app)，在幾分鐘內從提示詞做出全端 Android 應用程式並裝到自己的手機上。用你自己的話描述一個 Android 應用程式，讓 Gemini 幫你建立，在瀏覽器中即時測試語音與 UI、連接 Firebase，並免費從 Google Play 的個人書庫安裝你的應用程式。
 
-[影片](https://www.gstatic.com/aistudio-static/editorial/build-android-apps/3c2ff626.mp4)
+[從 Google AI Studio 打造、設計 Wayword 旅遊會話手冊，並透過 Google Play 安裝到 Android 手機](https://www.gstatic.com/aistudio-static/editorial/build-android-apps/3c2ff626.mp4)
+
+打造應用程式、在瀏覽器中測試、加入 Firebase 與 Gemini 整合，並透過 Google Play 直接安裝到你的手機。
 
 ## 五個步驟，從提示詞到你的手機 {#go-from-prompt-to-your-phone-in-five-steps}
 
 
-**描述你的 Android 應用程式**
+1. **描述你的 Android 應用程式**
 
 在 AI Studio 中開啟 [Android 的 Build 模式](/apps?features=build_android_app)，選取 **Build an Android app**，並用你自己的話描述你希望應用程式做什麼。你可以直接在開場提示詞中指定視覺方向、版面結構與互動方式。
 
@@ -63,21 +65,21 @@
 
   
 
-**在 Android 模擬器中建立與預覽**
+2. **在 Android 模擬器中建立與預覽**
 
 ![AI Studio 工作區：左側顯示生成的 Kotlin 與 Compose 檔案，右側顯示在雲端 Android 模擬器中執行的 Wayword](https://www.gstatic.com/cloud-cms/d6a2d619b2467d2c1b72d53466361ea6.webp)
 
 
   
 
-**使用 Firebase 連接登入、儲存空間與 AI 邏輯**
+3. **使用 Firebase 連接登入、儲存空間與 AI 邏輯**
 
 ![放大檢視對話內的 Enable Firebase 設定卡，正在佈建 Cloud Firestore 與 Gemini 整合](https://www.gstatic.com/cloud-cms/b62a42b059146d5693b2aa924424fcf9.webp)
 
 
   
 
-**以 HD 測試，並用螢幕截圖精修**
+4. **以 HD 測試，並用螢幕截圖精修**
 
 在浮動模擬器工具列中開啟 **HD**，以高品質解析度檢視字體與間距。發現想調整的版面細節？點按右上角預覽列中的相機按鈕，把即時模擬器螢幕截圖直接附加進對話。
 
@@ -86,7 +88,7 @@
 
   
 
-**發布並掃描 Google Play QR code 安裝**
+5. **發布並掃描 Google Play QR code 安裝**
 
 點按右上角工具列中的 **Publish**，並選擇 **Add your app to personal library**。免費將你的個人 Google 帳號（`@gmail.com`）與 Google Play 連接，用 Android 手機掃描生成的 QR code，即可從 Google Play 安裝；之後每當你推出新變更，隨時點按 **Update app**。
 
@@ -145,6 +147,8 @@
 
 **[Wayword 旅遊會話手冊](/apps?features=build_android_app&prompt=Build%20a%20travel%20phrasebook%20called%20Wayword%2C%20always-light%20warm%20paper%20with%20a%20cobalt%20accent%20and%20serif%20headings.%20Center%20a%20spacious%20Tokyo%20flashcard%20with%20single-line%20script%2C%20phonetics%2C%20white-text%20Normal%20and%20Slow%20voice%20buttons%2C%20one%20city%20picker%20pill%20above%2C%20and%20a%20translator%20sheet.%20No%20chip%20rows%20or%20emoji.)**
 
+旅遊 + 語音
+
 翻閱口說城市字卡，包含單行文字、Normal 與 Slow 語音播放，以及快速片語翻譯表單。
 
 
@@ -152,12 +156,16 @@
 
 **[Sunpath 黃金時刻規劃工具](/apps?features=build_android_app&prompt=Build%20a%20golden-hour%20app%20called%20Sunpath%2C%20always-light%20sand%20with%20an%20amber%20accent.%20Draw%20a%20bold%20continuous%20amber%20sun%20arc%20from%20sunrise%20to%20sunset%20with%20the%20sun%20at%20golden%20hour%2C%20sunrise%20and%20sunset%20cards%20below%2C%20city%20picker%2C%20and%20photo-walk%20sheet.%20No%20emoji%20or%20floating%20buttons.)**
 
+地平線 + 散步
+
 追蹤你所在地區的太陽，讓你永遠不會錯過完美的黃金時刻散步機會，包含城市切換與建議的散步行程表單。
 
 
   
 
 **[散步語音腦力傾倒](/apps?features=build_android_app&prompt=Make%20a%20walking%20voice-note%20app.%20Let%20me%20hold%20one%20big%20button%20to%20ramble%20messy%20thoughts%20out%20loud%2C%20turn%20them%20into%20clean%20titled%20notes%20and%20next%20steps%2C%20and%20let%20me%20sign%20in%20so%20everything%20stays%20synced%20across%20my%20phones.)**
+
+語音 + 同步
 
 在散步時按住一個大按鈕，大聲傾倒思緒、整理下一步，並讓筆記在手機之間保持同步。
 

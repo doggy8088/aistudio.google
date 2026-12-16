@@ -77,11 +77,11 @@ POST /v1beta/interactions
 
 文字、多模態提示詞、思考、工具、有狀態輪次與代理的預設端點。
 
-**[Live and Live Music](/api-reference/live/)**
+**[Live API](/api-reference/live/)**
 
-WSS BidiGenerate*
+WSS BidiGenerateContent
 
-低延遲 WebSocket 工作階段，適用於即時語音與影片。Live Music 將於 2026 年 12 月 15 日關閉。
+低延遲 WebSocket 工作階段，適用於即時語音與影片。
 
 **[Agents and automation](/api-reference/agents/)**
 
@@ -102,7 +102,6 @@ POST /v1beta/agents
     | --- | --- | --- |
     | [Interactions API](/api-reference/interactions-api/) | `POST` `/v1beta/interactions` | 文字、多模態提示詞、思考、工具、有狀態輪次、背景工作與 SSE 串流。 |
     | [Live API](/api-reference/live/) | `WSS` `BidiGenerateContent` | 低延遲 WebSocket 工作階段，適用於雙向語音、影片與工具呼叫。 |
-    | [Live Music API](/api-reference/live-music/)（已淘汰） | `WSS` `BidiGenerateMusic` | 已淘汰的 WebSocket 工作階段，用於以 Lyria RealTime 即時生成器樂音樂。Live Music API 將於 2026 年 12 月 15 日關閉，且不會自動轉向。請參閱[淘汰時程](/docs/deprecations/#lyria-preview-models)。 |
     | [Models API](/api-reference/models/) | `GET` `/v1beta/models` | 列出模型、檢視 token 上限，或執行媒體預測（[`predict`](https://aistudio.google.com/api-reference/models/predict)、[`predictLongRunning`](https://aistudio.google.com/api-reference/models/predict-long-running)）。 |
 
 === "代理與自動化"
@@ -129,7 +128,7 @@ POST /v1beta/agents
     | [Embeddings](/api-reference/embeddings/) | `POST` `/v1beta/models/{model}:embedContent` | 產生向量嵌入，用於語意搜尋、分類與分群。 |
     | [Tokens](/api-reference/tokens/) | `POST` `/v1beta/models/{model}:countTokens` | 在送出要求前計算輸入 token 數。 |
 
-=== "舊版"
+=== "舊版（generateContent）"
 
       新專案請使用 [Interactions API](/api-reference/interactions-api/)，或依照
         [遷移指南](/docs/migrate-to-interactions/)。既有的整合仍可使用

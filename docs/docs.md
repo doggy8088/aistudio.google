@@ -163,7 +163,7 @@
   
 
   
-  [在 AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-4-carbon) [查看 Gemini 4 Carbon 模型詳細資訊](/docs/models/gemini-4-carbon/)
+  [在 AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-4-carbon) [/docs/models/gemini-4-carbon](/docs/models/gemini-4-carbon/)
 
 
   
@@ -180,7 +180,7 @@
   
 
   
-  [在 AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-4-neon) [查看 Gemini 4 Neon 模型詳細資訊](/docs/models/gemini-4-neon/)
+  [在 AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-4-neon) [/docs/models/gemini-4-neon](/docs/models/gemini-4-neon/)
 
 
   
@@ -197,16 +197,16 @@
   
 
   
-  [在 AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-4-hydrogen) [查看 Gemini 4 Hydrogen 模型詳細資訊](/docs/models/gemini-4-hydrogen/)
+  [在 AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-4-hydrogen) [/docs/models/gemini-4-hydrogen](/docs/models/gemini-4-hydrogen/)
 
 
   
 
-**Gemini Decision 1**
+**Gemini Decision 2**
 
 專為快速決策設計的多模態模型，能以零輸出 tokens 完成經校準的是／否、選擇與評分量表決策。
 
-*   *模型代碼* **gemini-decision-1**
+*   *模型代碼* **gemini-decision-2**
   *   *上下文* **262Ktokens**
   *   *輸出上限* **0tokens（1,000 個問題）**
   *   *模態* **文字、圖片、音訊、影片、PDF**
@@ -214,7 +214,7 @@
   
 
   
-  [在 AI Studio 中試用](https://aistudio.google.com/apps/bundled/gemini-decisions-api-playground) [查看 Gemini Decision 1 模型詳細資訊](/docs/models/gemini-decision-1/)
+  [在 AI Studio 中試用](https://aistudio.google.com/apps/bundled/gemini-decisions-api-playground) [/docs/models/gemini-decision-2](/docs/models/gemini-decision-2/)
 
 
   
@@ -231,7 +231,7 @@
   
 
   
-  [在 AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-nano-banana-3) [查看 Nano Banana 3 模型詳細資訊](/docs/models/gemini-nano-banana-3/)
+  [在 AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-nano-banana-3) [/docs/models/gemini-nano-banana-3](/docs/models/gemini-nano-banana-3/)
 
 
   
@@ -509,7 +509,7 @@
           client = genai.Client(http_options={"api_version": "v1beta"})
 
           result = client.decisions.create(
-              model="gemini-decision-1",
+              model="gemini-decision-2",
               input="The blue mug I ordered on Monday arrived cracked on Wednesday.",
               questions={
                   "is_damaged": {
@@ -531,7 +531,7 @@
           const ai = new GoogleGenAI({ apiVersion: "v1beta" });
 
           const result = await ai.decisions.create({
-            model: "gemini-decision-1",
+            model: "gemini-decision-2",
             input: "The blue mug I ordered on Monday arrived cracked on Wednesday.",
             questions: {
               is_damaged: {
@@ -550,7 +550,7 @@
 
     ### 經校準的決策
 
-      針對文字、圖片、影片、音訊與 PDF，評估具型別的是／否、單選與評分量表問題，透過 [Gemini Decision 1](/docs/models/gemini-decision-1/) 以零輸出 tokens 完成。
+      針對文字、圖片、影片、音訊與 PDF，評估具型別的是／否、單選與評分量表問題，透過 [Gemini Decision 2](/docs/models/gemini-decision-2/) 以零輸出 tokens 完成。
 
 
       *    **經校準的機率**，涵蓋是／否、選擇與有序評分量表

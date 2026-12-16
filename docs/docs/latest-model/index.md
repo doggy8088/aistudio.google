@@ -23,7 +23,7 @@
   
 
   
-  [在 AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-4-carbon) [查看 Gemini 4 Carbon 模型規格](/docs/models/gemini-4-carbon/)
+  [在 AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-4-carbon) [/docs/models/gemini-4-carbon](/docs/models/gemini-4-carbon/)
 
 
   
@@ -40,7 +40,7 @@
   
 
   
-  [在 AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-4-neon) [查看 Gemini 4 Neon 模型規格](/docs/models/gemini-4-neon/)
+  [在 AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-4-neon) [/docs/models/gemini-4-neon](/docs/models/gemini-4-neon/)
 
 
   
@@ -57,7 +57,7 @@
   
 
   
-  [在 AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-4-hydrogen) [查看 Gemini 4 Hydrogen 模型規格](/docs/models/gemini-4-hydrogen/)
+  [在 AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-4-hydrogen) [/docs/models/gemini-4-hydrogen](/docs/models/gemini-4-hydrogen/)
 
 
   
@@ -74,7 +74,7 @@
   
 
   
-  [在 AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-3.5-flash-lite) [查看 Gemini 3.5 Flash-Lite 模型規格](/docs/models/gemini-3.5-flash-lite/)
+  [在 AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-3.5-flash-lite) [/docs/models/gemini-3.5-flash-lite](/docs/models/gemini-3.5-flash-lite/)
 
 
 ## 新功能指南 {#whats-new-guides}
@@ -128,7 +128,7 @@
   
 
   
-  [在 AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-4-hydrogen) [閱讀文字生成指南](/docs/text-generation/)
+  [在 AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-4-hydrogen) [/docs/text-generation](/docs/text-generation/)
 
 
   
@@ -144,7 +144,7 @@
   
 
   
-  [在 AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-nano-banana-3) [閱讀圖片生成指南](/docs/image-generation/)
+  [在 AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-nano-banana-3) [/docs/image-generation](/docs/image-generation/)
 
 
   
@@ -160,7 +160,7 @@
   
 
   
-  [在 AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-omni-1.2-flash) [閱讀 Gemini Omni Flash 指南](/docs/omni/)
+  [在 AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-omni-1.2-flash) [/docs/omni](/docs/omni/)
 
 
   
@@ -177,7 +177,7 @@
   
 
   
-  [在 AI Studio 中試用](https://aistudio.google.com/live) [閱讀 Live API 指南](/docs/live-api/)
+  [在 AI Studio 中試用](https://aistudio.google.com/live) [/docs/live-api](/docs/live-api/)
 
 
 ## 快速入門 {#quickstart}
@@ -250,9 +250,9 @@ agy plugin install https://github.com/google-gemini/gemini-skills
 除了上述通用與媒體模型，Gemini API 還包含專用端點：
 
 * **[Managed Agents](/docs/agents/)**：用於程式設計與工具編排的 [`antigravity-preview-09-2026`](/docs/antigravity-agent/)，以及用於自主多步驟研究的 [`deep-research-preview-04-2026`](/docs/deep-research/)。
-* **[Decisions](/docs/decisions-api/)**：[`gemini-decision-1`](/docs/models/gemini-decision-1/)，以零輸出 tokens 快速做出經過校準的多模態是／否、選項與評分量表決策。
+* **[Decisions](/docs/decisions-api/)**：[`gemini-decision-2`](/docs/models/gemini-decision-2/)，以零輸出 tokens 快速做出經過校準的多模態是／否、選項與評分量表決策。
 * **[Embeddings](/docs/embeddings/)**：[`gemini-embedding-2`](/docs/models/gemini-embedding-2/)，用於多模態文字、圖片、音訊、影片與 PDF 的搜尋及 RAG。
-* **[音樂生成](/docs/music-generation/)**：[`lyria-3.5`](/docs/models/lyria-3.5/)，用於錄音室等級的器樂與人聲曲目。
+* **[音樂生成](/docs/music-generation/)**：[`lyria-4`](/docs/models/lyria-4/)，用於 48 kHz 立體聲歌曲、器樂音訊參考，以及反覆編輯歌曲與分軌（[`lyria-3.5`](/docs/models/lyria-3.5/) 仍可用於圖片轉音樂）。
 * **[機器人技術](/docs/robotics-overview/)**：[`gemini-robotics-er-2-preview`](/docs/models/gemini-robotics-er-2-preview/)，用於空間推理與具身規劃。
 
 ## 後續步驟 {#whats-next}

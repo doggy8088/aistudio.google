@@ -62,7 +62,9 @@
 
 從這裡開始，AI Studio 網頁應用程式只是其中一個用戶端。網站從語法樹渲染互動式 HTML，代理則從同一來源取得對應的 Markdown。例如，推出 Gemini 4 Neon 時，一次發佈就同時更新了網站、每一個 Markdown URL、`/llms.txt`、`/llms-full.txt`，以及我們的內部知識 API。由於內容與網頁版面脫鉤，我們日後還能新增渲染器，例如結構化 JSON 或具型別的工具結構描述，而不必重寫任何頁面。
 
-![圖表顯示從舊版 ai.google.dev 的轉變：過去各代理輸出管道各自獨立、逐漸失同步，現在改為單一無頭 CMS 來源，同時更新網站與代理格式，服務 Gemini 4 Neon。](https://www.gstatic.com/cloud-cms/1ceaf0579bbb3353efc7d11facecd18c.gif)### 自動提供 Markdown，必要時附上指引  
+![圖表顯示從舊版 ai.google.dev 的轉變：過去各代理輸出管道各自獨立、逐漸失同步，現在改為單一無頭 CMS 來源，同時更新網站與代理格式，服務 Gemini 4 Neon。](https://www.gstatic.com/cloud-cms/1ceaf0579bbb3353efc7d11facecd18c.gif)
+
+### 自動提供 Markdown，必要時附上指引 {#automatic-markdown-with-signposts-just-in-case}
 
 只有當你的代理真的收到 Markdown，Markdown 才有幫助。我們不想等代理在 URL 後面加上 `.md`，或送出 `text/markdown` 標頭，因為它們往往只是擷取一般連結，然後卡在臃腫的 HTML 裡。因此現在，當代理 CLI、`curl` 或程式碼程式庫要求標準文件 URL 時，我們的伺服器會自動回傳 Markdown，而瀏覽器與 `Googlebot` 仍可獲得完整的 HTML 體驗。
 
@@ -71,7 +73,9 @@
 * **每個 Markdown 頁面的頂端**：一段簡短的標頭會直接指引代理前往完整的文件索引（`/llms.txt`）、我們的 MCP 伺服器，以及程式設計代理設定指南。請親自到 [aistudio.google.com/docs/pricing.md](/docs/pricing/) 看看。
 * **每個 HTML 頁面內部**：文件 `<head>` 中的連結探索標籤與 HTTP 回應標頭，會指向該頁面的 `.md` 版本與 `/llms.txt`。
 
-![並排 HTTP 回應圖表，比較 aistudio.google.com/docs/function-calling：瀏覽器與 Googlebot 收到附有 head 探索標籤的 text/html，代理 CLI、curl 與 Accept: text/markdown 要求則自動收到附有 AI Agent Context 區塊的 text/markdown，體積大約小 70%。](https://www.gstatic.com/cloud-cms/2eecaf1bc0809060e5595efde80b0c91.png)我們在 `aistudio.google.com/docs` 上線後的第一個完整流量週，說明了自動提供 Markdown 為何重要。代理 CLI 的擷取中近 97%、`curl` 要求中三分之二，都是直接命中不含 `.md` 的一般瀏覽器 URL。整週下來，所有 HTTP 文件回應中有 57% 以 Markdown 或 `/llms.txt` 提供。省去 HTML 外殼後，平均回應大小減少了約 70%，token 數量也減少到三分之一以下。
+![並排 HTTP 回應圖表，比較 aistudio.google.com/docs/function-calling：瀏覽器與 Googlebot 收到附有 head 探索標籤的 text/html，代理 CLI、curl 與 Accept: text/markdown 要求則自動收到附有 AI Agent Context 區塊的 text/markdown，體積大約小 70%。](https://www.gstatic.com/cloud-cms/2eecaf1bc0809060e5595efde80b0c91.png)
+
+我們在 `aistudio.google.com/docs` 上線後的第一個完整流量週，說明了自動提供 Markdown 為何重要。代理 CLI 的擷取中近 97%、`curl` 要求中三分之二，都是直接命中不含 `.md` 的一般瀏覽器 URL。整週下來，所有 HTTP 文件回應中有 57% 以 Markdown 或 `/llms.txt` 提供。省去 HTML 外殼後，平均回應大小減少了約 70%，token 數量也減少到三分之一以下。
 
 ### 超越原始頁面 {#beyond-raw-pages}
 

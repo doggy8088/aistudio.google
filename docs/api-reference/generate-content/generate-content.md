@@ -4869,7 +4869,7 @@
 
 
 
-??? note "**functionDeclarations**：`FunctionDeclaration array` 選填。模型可用於函式呼叫的 `FunctionDeclarations` 清單。模型或系統不會執行函式。相反地，定義的函式可能會以 FunctionCall 的形式連同引數一起傳回給用戶端執行。模型可能決定呼叫這些函式的子集，方法是將 FunctionCall 填入回應中。下一個對話輪次可能包含 FunctionResponse，其 Content.role 為 'function'，作為下一個模型輪次的產生上下文。"
+??? note "**functionDeclarations**：`FunctionDeclaration array` 選填。模型可用於函式呼叫的 `FunctionDeclarations` 清單。模型或系統不會執行函式。相反地，定義的函式可能會以 FunctionCall 的形式連同引數一起傳回給用戶端執行。模型可能決定呼叫這些函式的子集，方法是將 FunctionCall 填入回應中。下一個對話輪次可能包含 FunctionResponse，其 Content.role 為 「function」，作為下一個模型輪次的產生上下文。"
 
       **name**：必填 `string`
 

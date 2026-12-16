@@ -2,23 +2,24 @@
 
 生成式模型產出的文字是供人閱讀的。當程式碼需要一個可據以分支的判斷時，生成再解析文字的做法會增加延遲，也會讓解析邏輯變得脆弱。
 
-Decisions API 能針對文字、PDF、音訊、圖片與影片，評估具型別的問題。它使用 [Gemini Decision 1](/docs/models/gemini-decision-1/)，並回傳經校準的機率。它不產生任何文字 token，因此輸出 token 用量永遠為 0。你的程式碼可以直接依據回應進行分支、排序與路由。
+Decisions API 能針對文字、PDF、音訊、圖片與影片，評估具型別的問題。它使用 Gemini Decision 模型（[Gemini Decision 2](/docs/models/gemini-decision-2/) 與
+[Gemini Decision 1](/docs/models/gemini-decision-1/)），並回傳經校準的機率。它不產生任何文字 token，因此輸出 token 用量永遠為 0。你的程式碼可以直接依據回應進行分支、排序與路由。
 
 ## How it works {#how-it-works}
 
 每次呼叫都會送出[共用輸入](/docs/decisions-api/#input)與一組問題對應表，並為每個問題回傳一個具型別的答案。共用輸入可以結合文字、JSON、[PDF 文件](/docs/decisions-api/#documents)、[音訊](/docs/decisions-api/#audio)、[圖片](/docs/decisions-api/#media)與[影片](/docs/decisions-api/#video)：
 
-![](https://www.gstatic.com/cloud-cms/55bb56725305bef6dd99ace3e16515c1.png)
+![](https://www.gstatic.com/cloud-cms/cfc0b473d6b53cf7550bc5b80b865884.png)
 
 每個問題都使用三種[問題類型](/docs/decisions-api/#question-types)之一：
 
 | Question type | Goal | Returns |
 | :--- | :--- | :--- |
-| [Yes/no (`noul`)](/docs/decisions-api/#noul) | 檢查某個陳述是否成立 | `noul` (0.01 to 0.99), `confidence` |
+| [Yes/no (`noul`)](/docs/decisions-api/#noul) | 檢查某個陳述是否成立 | `noul` (0 to 1), `confidence` |
 | [Choice (`choice`)](/docs/decisions-api/#choice) | 從固定清單中選出一個選項 | `choice`, `probabilities`, `confidence` |
 | [Score (`score`)](/docs/decisions-api/#score) | 依據有順序的評分等級為輸入評分 | `score`, `probabilities`, `legend`, `confidence` |
 
-使用 Gemini Decision 1 開發時，請牢記三個概念：
+使用 Decisions API 開發時，請牢記三個概念：
 
 *   **平行、隔離的評分：** 每個問題都在一次前向傳遞中針對共用輸入執行。問題之間彼此看不到對方，當你[提出多個問題](/docs/decisions-api/#multiple-questions)時，延遲幾乎不會增加。
 *   **數值加上信心水準：** 答案會告訴你的程式碼適合採取哪個行動。[信心水準](/docs/decisions-api/#confidence)則告訴你的程式碼，應自動執行該行動，還是升級處理。
@@ -38,7 +39,7 @@ Decisions API 能針對文字、PDF、音訊、圖片與影片，評估具型別
       client = genai.Client(http_options={"api_version": "v1beta"})
 
       result = client.decisions.create(
-          model="gemini-decision-1",
+          model="gemini-decision-2",
           input="The blue mug I ordered on Monday arrived cracked on Wednesday.",
           questions={
               "is_damaged": {
@@ -60,7 +61,7 @@ Decisions API 能針對文字、PDF、音訊、圖片與影片，評估具型別
       const ai = new GoogleGenAI({ apiVersion: "v1beta" });
 
       const result = await ai.decisions.create({
-        model: "gemini-decision-1",
+        model: "gemini-decision-2",
         input: "The blue mug I ordered on Monday arrived cracked on Wednesday.",
         questions: {
           is_damaged: {
@@ -83,7 +84,7 @@ Decisions API 能針對文字、PDF、音訊、圖片與影片，評估具型別
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
-          "model": "gemini-decision-1",
+          "model": "gemini-decision-2",
           "input": "The blue mug I ordered on Monday arrived cracked on Wednesday.",
           "questions": {
             "is_damaged": {
@@ -126,7 +127,7 @@ API 會回傳經校準的機率與 token 用量：
       client = genai.Client(http_options={"api_version": "v1beta"})
 
       result = client.decisions.create(
-          model="gemini-decision-1",
+          model="gemini-decision-2",
           input="Customer returned the sweater because they preferred green over blue.",
           questions={
               "is_defect": {
@@ -151,7 +152,7 @@ API 會回傳經校準的機率與 token 用量：
       const ai = new GoogleGenAI({ apiVersion: "v1beta" });
 
       const result = await ai.decisions.create({
-        model: "gemini-decision-1",
+        model: "gemini-decision-2",
         input: "Customer returned the sweater because they preferred green over blue.",
         questions: {
           is_defect: {
@@ -176,7 +177,7 @@ API 會回傳經校準的機率與 token 用量：
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
-          "model": "gemini-decision-1",
+          "model": "gemini-decision-2",
           "input": "Customer returned the sweater because they preferred green over blue.",
           "questions": {
             "is_defect": {
@@ -201,7 +202,10 @@ API 會回傳經校準的機率與 token 用量：
 
 !!! note " "
 
-      是非題的機率永遠介於 0.01 與 0.99 之間。請將門檻設定在這個範圍內，因為高於 0.99 的檢查永遠不會符合。
+      輸出範圍取決於模型版本。Gemini Decision 1 回傳的 `noul` 機率介於 0.01
+      與 0.99 之間，而 Gemini Decision 2 涵蓋完整的 [0, 1] 範圍（例如 0.004
+      或 0.997）。請勿在用戶端解析器中斷言 [0.01, 0.99] 範圍，並在切換版本時
+      重新校準門檻。請參閱[模型校準與遷移](/docs/decisions-api/#calibration-migration)。
 
 
 ### Pick one option (choice) {#choice}
@@ -219,7 +223,7 @@ API 會回傳經校準的機率與 token 用量：
       client = genai.Client(http_options={"api_version": "v1beta"})
 
       result = client.decisions.create(
-          model="gemini-decision-1",
+          model="gemini-decision-2",
           input="I was charged twice for my order.",
           questions={
               "department": {
@@ -247,7 +251,7 @@ API 會回傳經校準的機率與 token 用量：
       const ai = new GoogleGenAI({ apiVersion: "v1beta" });
 
       const result = await ai.decisions.create({
-        model: "gemini-decision-1",
+        model: "gemini-decision-2",
         input: "I was charged twice for my order.",
         questions: {
           department: {
@@ -276,7 +280,7 @@ API 會回傳經校準的機率與 token 用量：
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
-          "model": "gemini-decision-1",
+          "model": "gemini-decision-2",
           "input": "I was charged twice for my order.",
           "questions": {
             "department": {
@@ -326,7 +330,7 @@ API 會回傳經校準的機率與 token 用量：
       client = genai.Client(http_options={"api_version": "v1beta"})
 
       result = client.decisions.create(
-          model="gemini-decision-1",
+          model="gemini-decision-2",
           input="Export fails in Safari but works in Chrome.",
           questions={
               "severity": {
@@ -353,7 +357,7 @@ API 會回傳經校準的機率與 token 用量：
       const ai = new GoogleGenAI({ apiVersion: "v1beta" });
 
       const result = await ai.decisions.create({
-        model: "gemini-decision-1",
+        model: "gemini-decision-2",
         input: "Export fails in Safari but works in Chrome.",
         questions: {
           severity: {
@@ -381,7 +385,7 @@ API 會回傳經校準的機率與 token 用量：
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
-          "model": "gemini-decision-1",
+          "model": "gemini-decision-2",
           "input": "Export fails in Safari but works in Chrome.",
           "questions": {
             "severity": {
@@ -398,7 +402,7 @@ API 會回傳經校準的機率與 token 用量：
       ```
 
 
-答案：
+範例答案：
 
 ```json
 {
@@ -410,11 +414,11 @@ API 會回傳經校準的機率與 token 用量：
     "2": "Fully blocked: a task fails with no workaround."
   },
   "probabilities": { "0": 0.03, "1": 0.83, "2": 0.15 },
-  "confidence": 0.83
+  "confidence": 0.73
 }
 ```
 
-由於不同的機率分布可能產生相同的期望值（此處為 1.12，略高於等級 1），當輸入可能橫跨多個等級時，請連同分數一併檢查各等級的機率與信心水準。
+由於不同的機率分布可能產生相同的期望值（此處為 1.12，略高於等級 1），當輸入可能橫跨多個等級時，請連同分數一併檢查各等級的機率與信心水準。請參閱[答案、機率與信心水準](/docs/decisions-api/#confidence)，瞭解 score 信心水準在 Gemini Decision 1 與 Gemini Decision 2 之間的差異。
 
 你可以用分數依評分標準門檻對輸入排序，或篩選候選結果。當程式碼需要一個離散等級時，請選取機率最高的項目：
 
@@ -442,7 +446,7 @@ print(answer.legend[level])  # "Workaround available: ..."
       message = {"message": "Audio cuts out on the left earcup. Fix it today or I cancel my membership."}
 
       result = client.decisions.create(
-          model="gemini-decision-1",
+          model="gemini-decision-2",
           input=[
               {"type": "text", "text": json.dumps(order) + "\n"},
               {"type": "text", "text": json.dumps(message)},
@@ -495,7 +499,7 @@ print(answer.legend[level])  # "Workaround available: ..."
       const message = { message: "Audio cuts out on the left earcup. Fix it today or I cancel my membership." };
 
       const result = await ai.decisions.create({
-        model: "gemini-decision-1",
+        model: "gemini-decision-2",
         input: [
           { type: "text", text: JSON.stringify(order) + "\n" },
           { type: "text", text: JSON.stringify(message) },
@@ -541,7 +545,7 @@ print(answer.legend[level])  # "Workaround available: ..."
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
-          "model": "gemini-decision-1",
+          "model": "gemini-decision-2",
           "input": [
             { "type": "text", "text": "{\"order\": {\"id\": \"8821\", \"item\": \"headphones\", \"price_usd\": 240}, \"tier\": \"Gold\"}\n" },
             { "type": "text", "text": "{\"message\": \"Audio cuts out on the left earcup. Fix it today or I cancel my membership.\"}" }
@@ -616,11 +620,24 @@ print(answer.legend[level])  # "Workaround available: ..."
 
 每個答案都包含經校準的機率與信心分數：
 
-*   **最佳數值：** 二元問題中「是」的機率、選擇題中最可能的選項，或評分題中經機率加權的期望等級。
-*   **機率：** 在選擇題與評分題答案中，是所有選項或等級的經校準機率對應表（總和為 1）。對於是非題答案，「否」的機率為 1 減去「是」的機率。
-*   **信心水準：** 最佳答案正確的估計機率（從 0 到 1）。其值等於最佳結果的機率；對於是非題，則為 `max(noul, 1 - noul)`。
+*   **最佳數值：** 是非題中「是」的機率（`noul`）（Gemini Decision 1 為
+    0.01 至 0.99；Gemini Decision 2 為 0 至 1）、`choice` 的勝出選項，或
+    `score` 經機率加權的期望等級。
+*   **機率：** `choice` 與 `score` 答案中所有選項或等級的經校準機率
+    （總和為 1）。對於 `noul`，「否」的機率為 `1 - noul`。
+*   **信心水準：** 0 至 1 的確定性分數，涵蓋所提供的選項或等級：
+    *   **是非（`noul`）：** `max(noul, 1 - noul)`（Gemini Decision 1 為
+        0.5 至 0.99；Gemini Decision 2 最高可達 1.0）。
+    *   **選擇（`choice`）：** 勝出選項的機率，從 `1/n`（在 `n` 個選項上
+        均勻分布）到 1.0。
+    *   **Gemini Decision 1 的評分（`score`）：** 最高等級機率
+        （`max(probabilities.values())`），從 `1/K`（在 `K` 個等級上均勻
+        分布）到 1.0。
+    *   **Gemini Decision 2 的評分（`score`）：** 0 至 1 的分布感知信心水準，
+        反映預測圍繞 `score` 的密集程度（當機率集中在單一或相鄰等級時較
+        接近 1.0；當機率分散在相距甚遠的兩極時較低）。
 
-使用答案數值來挑選行動，並以信心水準決定是否自動執行：
+使用答案數值來挑選行動，並以 `confidence` 決定是否自動執行：
 
 ```python
 answer = result.answers["department"]
@@ -631,9 +648,30 @@ else:
 ```
 
 
-!!! note " "
+在 Gemini Decision 1 上，`score` 信心水準僅衡量最高等級機率
+（`max(probabilities.values())`）。在 0 至 5 的量表上，2 與 3 之間的
+50/50 分散，與 0 與 5 之間的 50/50 分散，得到的信心水準同為 0.5，即使
+相鄰評分（2 與 3）反映的一致程度遠強於相反的兩極（0 與 5）。
+Gemini Decision 2 會考量預測圍繞所回傳 `score` 的密集程度。
 
-      請使用來自你自身流量的已標記範例來設定門檻。權衡誤判為正與誤判為負的成本。
+若要從 Gemini Decision 2 的 `score` 答案讀取最高等級機率，請直接檢查
+`probabilities`：
+
+```python
+top_level_prob = max(score_answer.probabilities.values())
+```
+
+### 模型校準與遷移 {#calibration-migration}
+
+從 Gemini Decision 1 升級到 Gemini Decision 2，對於設有門檻的邏輯而言
+並非直接替換即可：
+
+*   **移除 [0.01, 0.99] 用戶端檢查：** Gemini Decision 2 的 `noul` 機率
+    涵蓋完整的 [0, 1] 範圍（包括低於 0.01 與高於 0.99 的數值）。
+*   **重新校準門檻：** 由於 Gemini Decision 2 會指派不同的機率，以及分布
+    感知的 `score` 信心水準（而非 `max(probabilities.values())`），請以來自
+    你流量的已標記範例，依問題類型重新調整截斷值，並權衡誤判為正與誤判
+    為負的成本。
 
 
 ## Input {#input}
@@ -685,7 +723,7 @@ state = json.dumps({"customer": {"tier": "Gold"}, "order": {"id": "8821", "age_d
           pdf_b64 = base64.b64encode(f.read()).decode("utf-8")
 
       result = client.decisions.create(
-          model="gemini-decision-1",
+          model="gemini-decision-2",
           input=[
               {
                   "type": "document",
@@ -726,7 +764,7 @@ state = json.dumps({"customer": {"tier": "Gold"}, "order": {"id": "8821", "age_d
       const pdfB64 = readFileSync("invoice.pdf").toString("base64");
 
       const result = await ai.decisions.create({
-        model: "gemini-decision-1",
+        model: "gemini-decision-2",
         input: [
           {
             type: "document",
@@ -766,7 +804,7 @@ state = json.dumps({"customer": {"tier": "Gold"}, "order": {"id": "8821", "age_d
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
-          "model": "gemini-decision-1",
+          "model": "gemini-decision-2",
           "input": [
             { "type": "document", "data": "<BASE64_PDF_DATA>", "mime_type": "application/pdf" }
           ],
@@ -809,7 +847,7 @@ state = json.dumps({"customer": {"tier": "Gold"}, "order": {"id": "8821", "age_d
           image_b64 = base64.b64encode(f.read()).decode("utf-8")
 
       result = client.decisions.create(
-          model="gemini-decision-1",
+          model="gemini-decision-2",
           input=[
               {"type": "text", "text": "Customer photo for return request #8821."},
               {
@@ -840,7 +878,7 @@ state = json.dumps({"customer": {"tier": "Gold"}, "order": {"id": "8821", "age_d
       const imageB64 = readFileSync("earcup.jpg").toString("base64");
 
       const result = await ai.decisions.create({
-        model: "gemini-decision-1",
+        model: "gemini-decision-2",
         input: [
           { type: "text", text: "Customer photo for return request #8821." },
           {
@@ -869,7 +907,7 @@ state = json.dumps({"customer": {"tier": "Gold"}, "order": {"id": "8821", "age_d
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
-          "model": "gemini-decision-1",
+          "model": "gemini-decision-2",
           "input": [
             { "type": "text", "text": "Customer photo for return request #8821." },
             { "type": "image", "data": "<BASE64_IMAGE_DATA>", "mime_type": "image/jpeg", "resolution": "low" }
@@ -899,7 +937,7 @@ state = json.dumps({"customer": {"tier": "Gold"}, "order": {"id": "8821", "age_d
       client = genai.Client(http_options={"api_version": "v1beta"})
 
       result = client.decisions.create(
-          model="gemini-decision-1",
+          model="gemini-decision-2",
           input=[
               {
                   "type": "audio",
@@ -935,7 +973,7 @@ state = json.dumps({"customer": {"tier": "Gold"}, "order": {"id": "8821", "age_d
       const ai = new GoogleGenAI({ apiVersion: "v1beta" });
 
       const result = await ai.decisions.create({
-        model: "gemini-decision-1",
+        model: "gemini-decision-2",
         input: [
           {
             type: "audio",
@@ -974,7 +1012,7 @@ state = json.dumps({"customer": {"tier": "Gold"}, "order": {"id": "8821", "age_d
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
-          "model": "gemini-decision-1",
+          "model": "gemini-decision-2",
           "input": [
             {
               "type": "audio",
@@ -1023,7 +1061,7 @@ audio_block = {"type": "audio", "uri": uploaded.uri, "mime_type": uploaded.mime_
       client = genai.Client(http_options={"api_version": "v1beta"})
 
       result = client.decisions.create(
-          model="gemini-decision-1",
+          model="gemini-decision-2",
           input=[
               {"type": "text", "text": "Clip A:"},
               {
@@ -1065,7 +1103,7 @@ audio_block = {"type": "audio", "uri": uploaded.uri, "mime_type": uploaded.mime_
       const ai = new GoogleGenAI({ apiVersion: "v1beta" });
 
       const result = await ai.decisions.create({
-        model: "gemini-decision-1",
+        model: "gemini-decision-2",
         input: [
           { type: "text", text: "Clip A:" },
           {
@@ -1107,7 +1145,7 @@ audio_block = {"type": "audio", "uri": uploaded.uri, "mime_type": uploaded.mime_
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
-          "model": "gemini-decision-1",
+          "model": "gemini-decision-2",
           "input": [
             {"type": "text", "text": "Clip A:"},
             {
@@ -1142,7 +1180,12 @@ audio_block = {"type": "audio", "uri": uploaded.uri, "mime_type": uploaded.mime_
 
 ### Media resolution {#media-resolution}
 
-在圖片、影片與文件區塊上設定[媒體解析度](/docs/media-resolution/)（`low`、`medium`、`high` 或 `ultra_high`），以控制 token 成本與視覺細節。超高解析度僅適用於圖片；音訊區塊不使用解析度設定。
+設定[媒體解析度](/docs/media-resolution/)，以控制 token 成本與視覺細節：
+
+*   **圖片：** `low`、`medium`、`high` 或 `ultra_high`。
+*   **影片與 PDF 文件：** `low`、`medium` 或 `high`。在影片或 PDF 區塊上
+    傳入 `ultra_high` 會回傳 HTTP 400 無效引數錯誤。
+*   **音訊：** 不支援解析度設定。
 
 ## Best practices {#best-practices}
 
@@ -1176,7 +1219,7 @@ audio_block = {"type": "audio", "uri": uploaded.uri, "mime_type": uploaded.mime_
 
 | 欄位 | 類型 | 必填 | 說明 |
 | :--- | :--- | :--- | :--- |
-| `model` | string | yes | 模型 ID：`gemini-decision-1`。參見 [Gemini Decision 1](/docs/models/gemini-decision-1/)。 |
+| `model` | string | yes | 模型 ID（`gemini-decision-2` 或 `gemini-decision-1`）。參見 [Gemini Decision 2](/docs/models/gemini-decision-2/) 與 [Gemini Decision 1](/docs/models/gemini-decision-1/)。 |
 | `input` | string, `Content`, or `Content[]` | yes | 所有問題的共用上下文（文字、圖片、音訊、影片或 PDF 文件）。參見 [Input](/docs/decisions-api/#input)。 |
 | `questions` | map of string to `Question` | yes | 1 至 1,000 個問題。鍵由你自行選擇（`[A-Za-z0-9_-]+`，上限 64 個字元）。答案會以相同的鍵回傳。 |
 
@@ -1195,7 +1238,7 @@ API 會針對共用輸入獨立評估每個問題。問題之間彼此看不到�
 | 欄位 | 類型 | 說明 |
 | :--- | :--- | :--- |
 | `answers` | map of string to `Answer` | 每個問題一個答案，使用與 `questions` 相同的鍵。每個答案的類型都與其問題相符。 |
-| `usage` | `Usage` | 依模態區分的輸入 token 數量（文字、圖片與音訊，其中影片畫面與 PDF 頁面圖片計為圖片 token），以及 0 個輸出 tokens。僅輸入 tokens 計費；參見 [Pricing](/docs/pricing/#gemini-decision)。 |
+| `usage` | `Usage` | 依模態區分的輸入 token 數量（文字、圖片與音訊，其中影片畫面與 PDF 頁面圖片計為圖片 token），以及 0 個輸出 tokens。僅輸入 tokens 計費；參見 [Pricing](/docs/pricing/#gemini-decision-2)。 |
 
 當輸入安全篩選器封鎖要求時，API 會回傳 HTTP
 `400 Bad Request` 錯誤，而不是 `answers`。JSON `error` 物件包含
@@ -1229,8 +1272,10 @@ API 會針對共用輸入獨立評估每個問題。問題之間彼此看不到�
 
 ## Limitations {#limitations}
 
-*   僅在 Gemini Developer API（v1beta）上搭配
-    [Gemini Decision 1](/docs/models/gemini-decision-1/) 提供。
+*   僅在 Gemini Developer API（v1beta）上搭配 Gemini Decision 模型
+    （[Gemini Decision 2](/docs/models/gemini-decision-2/) 與
+    [Gemini Decision 1](/docs/models/gemini-decision-1/)）提供；不支援
+    通用型 Gemini 文字生成模型。
 *   問題指令僅接受文字。不支援在問題中放入媒體。
 *   Decisions API 不支援直接的 Cloud Storage（`gs://`）URI。請使用 [Files API](/docs/files/) URI、公開 YouTube URL（適用於影片）、公開或已簽署的 HTTPS URL，或行內 base64 位元組傳入媒體。
 *   不支援將對話記錄、thought 與 tool-call 區塊作為輸入區塊。請將多輪上下文序列化為文字。
@@ -1241,11 +1286,11 @@ API 會針對共用輸入獨立評估每個問題。問題之間彼此看不到�
 
 *   在 [Decisions Playground](https://aistudio.google.com/apps/f6cbef57-8bad-443a-813f-4d4c8f9750af?fullscreenApplet=true) 中，以自訂文字與媒體互動測試是非題、選擇題與評分題，
     然後匯出可執行的程式碼。
-*   探索在 Google AI Studio 中以 Gemini Decision 1 建構的範例應用程式，
+*   探索在 Google AI Studio 中以 Decisions API 建構的範例應用程式，
     包括 [Doorstep Parcels](https://aistudio.google.com/apps/bdca3fee-8d0a-4663-b30e-73828a55c1e8?fullscreenApplet=true)
     與 [Find the Zookeeper](https://aistudio.google.com/apps/b86d2f3b-c1d4-4d44-9198-5303a0cb65c1?fullscreenApplet=true)。
-*   在
-    [Gemini Decision 1](/docs/models/gemini-decision-1/) 模型頁面查看模型規格，以及
-    [Pricing](/docs/pricing/#gemini-decision) 與
-    [Rate limits](/docs/rate-limits/#gemini-decision)。
+*   在 [Gemini Decision 2](/docs/models/gemini-decision-2/) 與
+    [Gemini Decision 1](/docs/models/gemini-decision-1/) 模型頁面查看模型規格，
+    以及 [Pricing](/docs/pricing/#gemini-decision-2) 與
+    [Rate limits](/docs/rate-limits/#gemini-decision-2)。
 *   在 Gemini API 上以 [Managed agents](/docs/agents/) 建構自主工作流程。

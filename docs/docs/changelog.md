@@ -2,6 +2,59 @@
 
 本頁記錄 Gemini API 的更新內容。
 
+## 2026 年 12 月 15 日 {#12-15-2026}
+
+*   **Gemini Decision 2（`gemini-decision-2`）**：在
+    [Decisions API](/docs/decisions-api/)（`v1beta`）上推出
+    [Gemini Decision 2](/docs/models/gemini-decision-2/)，與
+    [Gemini Decision 1](/docs/models/gemini-decision-1/) 並行。Gemini Decision 2
+    以零輸出 token 評估文字、圖片、影片、音訊與 PDF，回傳 [0, 1] 範圍內的
+    是／否（`noul`）機率，以及反映預測圍繞 `score` 密集程度的 `score`
+    信心。請參閱
+    [模型校準與遷移](/docs/decisions-api/#calibration-migration)、
+    [定價](/docs/pricing/#gemini-decision-2)與
+    [速率限制](/docs/rate-limits/#gemini-decision-2)。
+
+*   **Lyria 4（`lyria-4`）正式推出（GA）**：在[付費層級](/docs/billing/)
+    （無免費層級）推出 [Lyria 4](/docs/models/lyria-4/)（`lyria-4`），
+    每個要求 $0.10，包含每個編輯回合。Lyria 4
+    可生成 48 kHz 立體聲完整長度歌曲（約 45 秒至 5 分鐘），預設輸出 MP3，
+    並可選擇輸出未壓縮的 48 kHz WAV，另新增：
+
+    *   **[器樂音訊參考](/docs/music-generation/#audio-reference)**：
+        以純器樂 WAV 或 MP3 片段（最短 3 秒，上傳最長約 5 分鐘，風格視窗約
+        30 秒）為條件生成新歌，或直接編輯上傳的器樂音軌。
+    *   **[迭代式歌曲與分軌編輯](/docs/music-generation/#edit-a-song)**：
+        延長音軌、修補特定時間區間、改變風格或翻唱歌曲、編輯或翻譯歌詞，
+        並跨回合隔離、新增、移除或替換單一分軌，方式是在 Interactions API
+        使用 `previous_interaction_id`，或在 `generateContent` 使用
+        `Part.thought_signature`。
+    *   **自動來源標記**：每項輸出都嵌入 SynthID 音訊浮水印與 C2PA
+        來源中繼資料。
+
+    `lyria-3.5` 與 `lyria-3-clip-preview` 仍可使用（包括圖片轉音樂與
+    30 秒片段）。請參閱[音樂生成指南](/docs/music-generation/)、
+    [Lyria 提示詞指南](/docs/lyria-prompt-guide/)、
+    [定價](/docs/pricing/#lyria-4)與
+    [速率限制](/docs/rate-limits/#lyria-4)。
+
+*   **Lyria RealTime 關閉**：如
+    [2026 年 12 月 8 日](/docs/changelog/#12-08-2026)所宣布，
+    [`lyria-realtime-exp`](/docs/models/lyria-realtime-exp/) 與
+    [Live Music API](/api-reference/live-music/)（`BidiGenerateMusic` 端點）
+    已[關閉](/docs/deprecations/#lyria-deprecated-models)。
+    `lyria-realtime-exp` 模型已無法在 Gemini API 或 Google AI Studio 中使用，
+    且 API 不會自動重新導向要求。Live Music API 工作階段會以 WebSocket
+    關閉錯誤失敗，對 `lyria-realtime-exp` 的 REST 呼叫會回傳 HTTP `4xx`
+    錯誤，Google GenAI SDK 的 `live.music.connect` 方法也已無法運作。
+
+    請移除或停用對 `lyria-realtime-exp`、Live Music API 與
+    `live.music.connect` 的呼叫。如需非即時音樂生成，請使用
+    [`lyria-4`](/docs/models/lyria-4/)、[`lyria-3.5`](/docs/models/lyria-3.5/)
+    或 [`lyria-3-clip-preview`](/docs/models/lyria-3-clip-preview/)。請參閱
+    [使用 Lyria 生成與編輯音樂](/docs/music-generation/)。
+
+
 ## 2026 年 12 月 11 日 {#12-11-2026}
 
 *   **即將推出的 Gemini 4 提示詞快取更新與定價變更（自 2027 年 1 月 12 日起
@@ -92,7 +145,7 @@
 
 *   **Lyria RealTime 已淘汰**：
     [`lyria-realtime-exp`](/docs/models/lyria-realtime-exp/) 已
-    [淘汰](/docs/deprecations/#lyria-preview-models)，將於 2026 年 12 月 15 日
+    [淘汰](/docs/deprecations/#lyria-deprecated-models)，將於 2026 年 12 月 15 日
     關閉。自該日起，Lyria RealTime 將不再提供於 Gemini API 或
     Google AI Studio。API 要求不會自動轉向。Live Music 工作階段將以
     WebSocket 關閉錯誤失敗，傳送至 `lyria-realtime-exp` 的 REST 呼叫將回傳

@@ -1383,7 +1383,9 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
       ```
 
 
-![一張擺有杯子蛋糕的桌子，木製與玻璃物件已被標示出來](https://www.gstatic.com/cloud-cms/86b50800e5bf459eeb2a91d96a5ed82a.jpg)### 使用 Nano Banana 3 進行像素對齊分割與密集視覺感知  
+![一張擺有杯子蛋糕的桌子，木製與玻璃物件已被標示出來](https://www.gstatic.com/cloud-cms/86b50800e5bf459eeb2a91d96a5ed82a.jpg)
+
+### 使用 Nano Banana 3 進行像素對齊分割與密集視覺感知 {#nano-banana-3-segmentation}
 
 依下游管線取用的內容，在結構化 JSON 遮罩與像素對齊的視覺輸出之間做選擇：
 

@@ -1,14 +1,12 @@
 # Gemini Robotics ER 1.5
 
 
-!!! note " "
+!!! warning " "
 
-      附註：此版本預計即將[淘汰](/docs/deprecations/)。最新模型版本請參閱 [models](/docs/models/) 頁面。
+      `gemini-robotics-er-1.5-preview` 已淘汰，並已於 2026 年 4 月 30 日關閉。請遷移至 [Gemini Robotics ER 2](/docs/models/gemini-robotics-er-2-preview/)（`gemini-robotics-er-2-preview`）。詳情請參閱 [deprecations](/docs/deprecations/#robotics-deprecated-models) 頁面。
 
 
 Gemini Robotics ER 1.5 是視覺語言模型（VLM），將 Gemini 的代理能力帶入機器人領域。它專為實體世界中的進階推理而設計，讓機器人能解讀複雜的視覺資料、進行空間推理，並依據自然語言指令規劃動作。
-
-[Try in Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-robotics-er-1.5-preview)
 
 ## 文件 {#documentation}
 
@@ -24,7 +22,7 @@ Gemini Robotics ER 1.5 是視覺語言模型（VLM），將 Gemini 的代理能�
 | token 上限[[*]](/docs/tokens/) | **輸入 token 上限** 1,048,576 **輸出 token 上限** 65,536 |
 | 功能 | [**音訊生成**](/docs/speech-generation/) 不支援 [**程式碼執行**](/docs/code-execution/) 支援 [**上下文快取**](/docs/caching/) 不支援 [**函式呼叫**](/docs/function-calling/) 支援 [**使用 Google Maps 接地**](/docs/maps-grounding/) 不支援 [**使用 Google 搜尋接地**](/docs/google-search/) 支援 [**圖片生成**](/docs/image-generation/) 不支援 [**Live API**](/docs/live-api/) 不支援 [**結構化輸出**](/docs/structured-output/) 支援 [**推理**](/docs/thinking/) 支援 [**URL 上下文**](/docs/url-context/) 支援 |
 | 使用選項 | [**Batch API**](/docs/batch-api/) 不支援 [**Flex 推論**](/docs/flex-inference/) 不支援 [**Priority 推論**](/docs/priority-inference/) 不支援 |
-| 版本 | 詳情請參閱[模型版本模式](/docs/models/#model-versions)。 預覽版：`gemini-robotics-er-1.5-preview` |
+| 版本 | 詳情請參閱[模型版本模式](/docs/models/#model-versions)。 已關閉：`gemini-robotics-er-1.5-preview` |
 | 最近更新 | 2025 年 9 月 |
 | 知識截止日期 | 2025 年 1 月 |
 

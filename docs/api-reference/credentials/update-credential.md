@@ -67,7 +67,7 @@
 
 
 
-    ??? note "**injection_location**：`InjectionLocation` 或 `InjectionLocation array` 選填。可將環境變數注入外送 HTTP 要求的位置。可接受單一位置（例如 'header'）或位置陣列。"
+    ??? note "**injection_location**：`InjectionLocation` 或 `InjectionLocation array` 選填。可將環境變數注入外送 HTTP 要求的位置。可接受單一位置（例如「header」）或位置陣列。"
 
           **可能的類型**：
 

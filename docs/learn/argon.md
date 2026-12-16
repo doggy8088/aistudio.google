@@ -252,14 +252,10 @@ print("Usage:", interaction.usage)
 
 由 Argon 為你的財務打造的個人化互動視覺化工具。放入你過去一年的交易紀錄，讓代理把它們轉成動畫與視覺圖表。
 
-![Finance Story - Gemini 受管理代理](https://www.gstatic.com/aistudio-static/applets/finance-story/image.png)
-
 
 **[Pixel Arcade](/apps/bundled/pixel-arcade?showAssistant=true)**
 
 一台能讓你生成個人化遊戲的街機。選好角色與想要的遊戲風格，受管理代理就會打造、試玩，並把一款能玩的遊戲交回你手上。
-
-![Pixel Arcade - Gemini 受管理代理](https://www.gstatic.com/aistudio-static/applets/pixel-arcade/image.png)
 
 
 ## 使用 Gemini 4 Argon 建構的 5 個實用技巧 {#5-practical-tips-for-building-with-gemini-4-argon}
@@ -303,7 +299,9 @@ Gemini 4 Argon 還具備代理式影片理解能力，能讓模型動態地在�
 * 把平行且範圍明確的任務委派給 **Gemini 3.8 Flash** 子代理（`gemini-3.8-flash`，或在 Antigravity 中使用 `model: flash`），例如快速探索程式碼庫、撰寫樣板測試、遷移個別的葉節點模組，或執行高頻率檢查。
 * 對於豐富的互動式應用程式，讓 Argon 跨模態協調專用模型：以 **Nano Banana** 生成 UI 圖片、紋理與精靈圖，以 **Gemini 3.8 Flash TTS** 或 **Lyria** 生成語音與音樂。
 
-[影片](https://www.gstatic.com/aistudio-static/editorial/gemini-4-argon-developer-guide/7b455e34.mp4)
+[Argon 打造了火星探測車登陸物理模擬器（模擬降落傘撕裂極限、推進器燃料、側風與 18° 隕石坑坡度）](https://www.gstatic.com/aistudio-static/editorial/gemini-4-argon-developer-guide/7b455e34.mp4)
+
+Argon 打造了火星探測車登陸物理模擬器（模擬降落傘撕裂極限、推進器燃料、側風與 18° 隕石坑坡度）。Gemini 4 Argon + Flash 子代理讓探測車登陸得比單用 Argon 更快、更便宜。
 
 ### 5. 讓 Argon 回顧過去的工作 {#5-have-argon-reflect-on-past-work}
 
@@ -322,7 +320,9 @@ Investigate our current session to see where things stalled or required extra st
 
 當 Argon 完成一次橫跨數十個檔案的長時間自主執行時，閱讀原始差異不一定是建立變更全貌心智模型的最快方式。不妨請 Argon 為它的解法生成一份互動式視覺解說，例如即時架構圖、資料流圖，或逐步的管線導覽。這能讓你在合併前快速查核設計是否合理、迅速掌握陌生的數學或渲染邏輯，或以令人滿足的動畫看到 3D 渲染的進度，理解哪些變更影響最大。
 
-[影片](https://www.gstatic.com/aistudio-static/editorial/gemini-4-argon-developer-guide/418340a4.mp4)
+[Argon 撰寫了自己的 100% Python 光線追蹤引擎，附自訂影片工具與音訊混音器，用來建構並記錄一座陽光灑落的圖書館。](https://www.gstatic.com/aistudio-static/editorial/gemini-4-argon-developer-guide/418340a4.mp4)
+
+Argon 撰寫了自己的 100% Python 光線追蹤引擎，附自訂影片工具與音訊混音器，用來建構並記錄一座陽光灑落的圖書館。
 
 ## 開始使用 {#getting-started}
 

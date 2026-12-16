@@ -19,16 +19,16 @@
 
   
 
-**[打造 3D 遊戲與世界](/learn/building-3d-games-and-worlds-with-gemini-4-argon/)**
+**[Gemini 4 Hydrogen 新功能](/docs/whats-new-gemini-4-hydrogen/)**
 
-互動式 3D 場景的實用技巧
+快速程式設計與代理工作流程
 
 
   
 
-**[Gemini 4 Argon 展示](/learn/gemini-4-argon-showcase/)**
+**[與 Gemini 聊天，打造自訂網頁應用程式](/learn/ai-app-builder/)**
 
-探索 3D 遊戲與受管理代理
+把提示詞或草圖變成網頁應用程式
 
 
 Gemini 4 Carbon 現已推出，隨時可以接受考驗，協助你實現應用程式構想。Carbon 為持續性的代理式程式設計、多模態知識工作、網路安全與科學推理而生。模型會花更多時間推理，探索假設、檢查邊界情況，並驗證程式碼與渲染後的 UI 元素。它能把雄心勃勃的提示詞變成完整、可運作的應用程式。
@@ -46,42 +46,30 @@ Gemini 4 Carbon 的前沿推理能力，加上它能建置並驗證自己成果�
 
 在五種山地海拔高度上建置並經營一座等距像素風滑雪度假村，配有十種纜車類型、夜間滑雪與冬季慶典。
 
-![Alpine Peak 等距像素風滑雪度假村，有纜車、滑雪者與熱氣球](https://www.gstatic.com/aistudio-static/applets/alpine-peak/image.png)
-
 
 **[Pelican Campus Quest](/apps/bundled/pelican-campus-quest?showAssistant=true)**
 
 化身為一隻加州褐鵜鶘，騎著校園單車穿越 Mountain View 五個開放世界區域，沿途有特技坡道，並配上 Lyria 原創配樂。
-
-![Pelican Campus Quest 3D 畫面：一隻鵜鶘在 Mountain View 騎著色彩繽紛的校園單車](https://www.gstatic.com/aistudio-static/applets/pelican-campus-quest/image.png)
 
 
 **[Courier Field](/apps/bundled/courier-field?showAssistant=true)**
 
 穿越粉彩 3D 運河島嶼、升起的吊橋與尖峰時段的車流，搶在對手快遞員之前送達易碎與快遞包裹。
 
-![Courier Field 3D 粉彩運河島嶼城市，一輛送貨卡車正穿越木橋](https://www.gstatic.com/aistudio-static/applets/courier-field/image.png)
-
 
 **[Koerner Hall 3D](/apps/bundled/koerner-hall?showAssistant=true)**
 
 走進多倫多 1,135 個座位的 Koerner Hall，演奏一台 1780 年的古鋼琴，並即時比較舞台與陽台座位區的音響效果。
-
-![Koerner Hall 3D 音樂廳內部，從管弦樂座位區望向舞台上的 1780 年古鋼琴](https://www.gstatic.com/aistudio-static/editorial/gemini-4-carbon-showcase/2f059aba.webp)
 
 
 **[Clockwork Sanctum](/apps/bundled/clockwork-sanctum?showAssistant=true)**
 
 讓金色陽光在漂浮的等距廢墟之間反彈，擊碎石像鬼、閃避鐘擺陷阱，並智取尾隨的影子盜賊。
 
-![Clockwork Sanctum 陽光普照的等距漂浮空中島嶼，有黃銅齒輪、陽光與石像鬼](https://www.gstatic.com/aistudio-static/applets/clockwork-sanctum/image.png)
-
 
 **[Sparrow Sim](/apps/bundled/sparrow-sim?showAssistant=true)**
 
 化身為一隻家麻雀，逃離藝術家陽光普照的閣樓，滑翔掠過屋頂、運河碼頭與小酒館露台，穿梭於童話般的街區。
-
-![Sparrow Sim 賽璐珞風格的家麻雀，站在色彩繽紛的歐洲街區街道上](https://www.gstatic.com/aistudio-static/applets/sparrow-sim/image.png)
 
 
 ## 互動式網頁設計與店面 {#interactive-web-design-and-storefronts}
@@ -95,8 +83,6 @@ Gemini 4 Carbon 將視覺設計工藝與自訂著色器及動態效果結合，�
 
 探索互動式商品型錄與店面原型，配有自訂光學著色器、捲動轉場與預覽購物袋。
 
-![Gemini Supply 深色模式店面展示，有發光的藍色光學 Gemini 火花著色器](https://www.gstatic.com/aistudio/starter-apps/thumbnails/gemini_supply.png)
-
 
 ## 以 Gemini Managed Agents 進行知識工作 {#knowledge-work-with-gemini-managed-agents}
 
@@ -107,27 +93,25 @@ Gemini 4 Carbon 透過 [Gemini Managed Agents](https://aistudio.google.com/manag
 
 運用 Gemini Managed Agents 追溯你的家族歷史與根源。代理會搜尋網路與公開紀錄，並在 3D 地球儀上建立你的家族歷史。
 
-![Family Historian 深色模式 3D 地球儀與歷史遷徙時間軸](https://www.gstatic.com/aistudio-static/editorial/gemini-4-carbon-showcase/27e725f6.webp)
-
 
 ## 如何在 AI Studio Build 中自訂任何精選應用程式 {#how-to-customize-any-featured-app-in-ai-studio-build}
 
 
-**在 AI Studio Build 中開啟任何應用程式**
+1. **在 AI Studio Build 中開啟任何應用程式**
 
 點選上方任一卡片上的 **Remix**，即可建立一份可編輯的副本。查看程式碼、檢視即時應用程式預覽，或[同步到 GitHub](/learn/sync-your-ai-studio-apps-with-github/)。
 
 
   
 
-**向 Gemini 4 Carbon 描述變更**
+2. **向 Gemini 4 Carbon 描述變更**
 
 告訴 Gemini 4 Carbon 重新設計外觀與風格、調整物理效果，或新增功能。
 
 
   
 
-**即時測試並發佈你的應用程式**
+3. **即時測試並發佈你的應用程式**
 
 立即預覽你的更新，將應用程式發佈到公開連結，或與隊友分享。
 

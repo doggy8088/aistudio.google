@@ -3,6 +3,8 @@
 
 !!! note " "
 
+      **成功：Google AI Ultra 訂閱已啟用**
+
       你的 Google AI Ultra 訂閱已啟用，可連接至符合資格的應用程式。
 
 

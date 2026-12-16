@@ -4,7 +4,7 @@
 
 ![](https://www.gstatic.com/cloud-cms/6821a266ea67ae8725bd6984479b0625.png)
 
-比較 [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen/)、[Gemini 4 Neon](/docs/models/gemini-4-neon/)、[Gemini 4 Carbon](/docs/models/gemini-4-carbon/) 與 [Gemini 3.5 Flash-Lite](/docs/models/gemini-3.5-flash-lite/)，請參閱[通用模型與推理模型](/docs/choosing-a-model/#reasoning-models)。至於 [`gemini-decision-1`](/docs/decisions-api/)（路由與評分）、[Nano Banana](/docs/image-generation/)（圖片）、[Gemini Omni](/docs/omni/)（影片）與 [Gemini 4 Live](/docs/live-api/)（語音）等專用端點，請參閱[專用模型與媒體模型](/docs/choosing-a-model/#specialized-models)。
+比較 [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen/)、[Gemini 4 Neon](/docs/models/gemini-4-neon/)、[Gemini 4 Carbon](/docs/models/gemini-4-carbon/) 與 [Gemini 3.5 Flash-Lite](/docs/models/gemini-3.5-flash-lite/)，請參閱[通用模型與推理模型](/docs/choosing-a-model/#reasoning-models)。至於 [`gemini-decision-2`](/docs/decisions-api/)（路由與評分）、[Nano Banana](/docs/image-generation/)（圖片）、[Gemini Omni](/docs/omni/)（影片）與 [Gemini 4 Live](/docs/live-api/)（語音）等專用端點，請參閱[專用模型與媒體模型](/docs/choosing-a-model/#specialized-models)。
 
 請使用 [Interactions API](/docs/interactions-overview/) 傳送要求，並切換 `model`，在您的提示詞上測試任何層級：
 
@@ -75,7 +75,7 @@ Gemini 4 Carbon、Neon 與 Hydrogen 共用一個 100 萬 tokens 的統一上下�
 * **Gemini 4 Hydrogen（`gemini-4-hydrogen`）**：速度快且成本效益高，適用於日常程式設計與代理工作流程。相較於 [Gemini 3.8 Flash](/docs/whats-new-gemini-3.8/)，Hydrogen 會標示缺少的上下文而非憑空猜測，將虛構的主張減少 5 倍以上，並以平行方式批次執行讀取與搜尋工具呼叫。互動式 Web 應用程式、例行程式碼編輯、多模態文件管線與平行工作者子代理都適合選用它。
 * **Gemini 4 Neon（`gemini-4-neon`）**：專為複雜的互動式軟體工程、密集的知識工作與科學工作流程而打造。相較於 Hydrogen，它的推理更深入；相較於 Carbon，它的輸出 tokens 更少、完成速度更快。適用於多檔案重構、跨儲存庫除錯，以及開發人員或程式設計代理正等待回應的分析任務。
 * **Gemini 4 Carbon（`gemini-4-carbon`）**：專為長時程非同步工作與深度驗證而打造。Carbon 在每一輪投入更多思考 token，用於測試假設、跨儲存庫隔離根本原因，並以測試驗證修正。適用於多小時的背景執行、深度研究、形式化證明與安全稽核；或在 Neon 以 `high` 或 `xhigh` 思考層級仍卡住時，升級至 Carbon。
-* **Gemini 3.5 Flash-Lite（`gemini-3.5-flash-lite`）**：我們速度最快、成本最低的通用模型，適用於大量任務。大規模翻譯、摘要與結構化 JSON 擷取，或有次秒級延遲目標時，請選用它。如果您的程式碼只需要一個標籤、是／否答案或分數來決定分支（分類、路由或內容審查），請考慮 [`gemini-decision-1`](/docs/decisions-api/)，它會以零輸出 tokens 傳回經過校準的答案。
+* **Gemini 3.5 Flash-Lite（`gemini-3.5-flash-lite`）**：我們速度最快、成本最低的通用模型，適用於大量任務。大規模翻譯、摘要與結構化 JSON 擷取，或有次秒級延遲目標時，請選用它。如果您的程式碼只需要一個標籤、是／否答案或分數來決定分支（分類、路由或內容審查），請考慮 [`gemini-decision-2`](/docs/decisions-api/)，它會以零輸出 tokens 傳回經過校準的答案。
 
 ## 在多步驟工作流程中搭配使用模型 {#pair-models}
 
@@ -189,7 +189,7 @@ Gemini 4 Carbon、Neon 與 Hydrogen 共用一個 100 萬 tokens 的統一上下�
 
 | 工作負載 | 從這裡開始 |
 | :--- | :--- |
-| 分類、路由與評分 | [`gemini-decision-1`](/docs/decisions-api/) |
+| 分類、路由與評分 | [`gemini-decision-2`](/docs/decisions-api/) |
 | 圖片生成與編輯 | [`gemini-nano-banana-3`](/docs/image-generation/) |
 | 影片生成與編輯 | [`gemini-omni-1.2-flash`](/docs/omni/) |
 | 即時語音與影片代理 | [`gemini-4-live`](/docs/live-api/) |
@@ -197,7 +197,7 @@ Gemini 4 Carbon、Neon 與 Hydrogen 共用一個 100 萬 tokens 的統一上下�
 | 文字轉語音 | [`gemini-3.8-flash-tts`](/docs/speech-generation/) |
 | 語音轉文字 | [`gemini-transcribe-1`](/docs/transcribe/)、[`gemini-transcribe-live-1`](/docs/live-api/live-transcribe/) |
 | 多模態嵌入 | [`gemini-embedding-2`](/docs/embeddings/) |
-| 音樂生成 | [`lyria-3.5`](/docs/music-generation/) |
+| 音樂生成與編輯 | [`lyria-4`](/docs/music-generation/)（或 [`lyria-3.5`](/docs/models/lyria-3.5/)，用於圖片轉音樂） |
 | 機器人 | [`gemini-robotics-er-2-preview`](/docs/robotics-overview/) |
 | 受管理的代理 | [Antigravity](/docs/antigravity-agent/)、[Deep Research](/docs/deep-research/) |
 

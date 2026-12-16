@@ -569,7 +569,9 @@ Nano Banana 指的是 Gemini API 中提供的下列模型：
       ```
 
 
-![AI 生成的光合作用資訊圖表](https://www.gstatic.com/cloud-cms/bb7eae3c8034fd8aded280176d387543.png)接著你可以使用 `previous_interaction_id`，將圖表上的語言改為西班牙文。
+![AI 生成的光合作用資訊圖表](https://www.gstatic.com/cloud-cms/bb7eae3c8034fd8aded280176d387543.png)
+
+接著你可以使用 `previous_interaction_id`，將圖表上的語言改為西班牙文。
 
 
 === "Python"
@@ -783,7 +785,9 @@ Nano Banana 指的是 Gemini API 中提供的下列模型：
       ```
 
 
-![AI 生成的西班牙文光合作用資訊圖表](https://www.gstatic.com/cloud-cms/b435b5da9f72aebf268a1d821a46bd3a.png)## Nano Banana 的功能
+![AI 生成的西班牙文光合作用資訊圖表](https://www.gstatic.com/cloud-cms/b435b5da9f72aebf268a1d821a46bd3a.png)
+
+## Nano Banana 的功能 {#gemini-3-capabilities}
 
 Nano Banana 模型提供原生圖像生成與編輯功能。Gemini Nano Banana 3、Gemini Nano Banana 2.1 與 Gemini 3.1 Flash Image 針對速度與高用量情境最佳化，Gemini 3 Pro Image 則針對專業素材製作最佳化。這些模型專為多輪建立與修改任務而設計，結合視覺推理與對輸出格式及構圖的細緻控制。
 
@@ -1041,7 +1045,9 @@ Nano Banana 模型提供原生圖像生成與編輯功能。Gemini Nano Banana 3
       ```
 
 
-![左側為在棋盤格背景上生成的透明 RGBA 蒸汽龐克指南針圖示，右側為編輯成風化銅綠銅材質、保留輪廓與 alpha 通道的版本](https://www.gstatic.com/cloud-cms/904b8b223cfa08cd127ebe4f23b1f97f.png)#### alpha 透明度的提示詞技巧  
+![左側為在棋盤格背景上生成的透明 RGBA 蒸汽龐克指南針圖示，右側為編輯成風化銅綠銅材質、保留輪廓與 alpha 通道的版本](https://www.gstatic.com/cloud-cms/904b8b223cfa08cd127ebe4f23b1f97f.png)
+
+#### alpha 透明度的提示詞技巧 {#transparency-prompting-tips}
 
 即使你設定了 `"background": "transparent"`，提示詞中互相衝突的背景線索仍可能降低邊緣品質：
 
@@ -1210,7 +1216,9 @@ Nano Banana 模型提供原生圖像生成與編輯功能。Gemini Nano Banana 3
       ```
 
 
-![京都旅遊海報分解為 4 個全畫布 PNG 圖層：圖層 0 為局部重繪的不透明 RGB 背景、圖層 1 為透明 RGBA 鳥居中景、圖層 2 為透明 RGBA 坐姿貓咪前景、圖層 3 為透明 RGBA 標題字與邊框](https://www.gstatic.com/cloud-cms/80f33f80eeab4e7f540b0c0d1b141a59.png)#### 分解產品或攝影棚場景  
+![京都旅遊海報分解為 4 個全畫布 PNG 圖層：圖層 0 為局部重繪的不透明 RGB 背景、圖層 1 為透明 RGBA 鳥居中景、圖層 2 為透明 RGBA 坐姿貓咪前景、圖層 3 為透明 RGBA 標題字與邊框](https://www.gstatic.com/cloud-cms/80f33f80eeab4e7f540b0c0d1b141a59.png)
+
+#### 分解產品或攝影棚場景 {#decompose-scene-layers}
 
 對於產品攝影或電子商務場景，可將主打產品與道具拆分到各自的透明 RGBA 圖層上，如此便能更換背景或製作視差效果，而無需重新算繪產品。較簡單的 3 圖層攝影棚場景可使用 `"medium"` 思考搭配 `"2K"`，以加快處理速度。
 
@@ -1613,7 +1621,9 @@ Nano Banana 模型提供原生圖像生成與編輯功能。Gemini Nano Banana 3
       ```
 
 
-![左側為廚房檯面照片，右側為擷取出的紅色濃縮咖啡機，獨立置於原始畫布位置的透明棋盤格 RGBA PNG 上](https://www.gstatic.com/cloud-cms/5f904590ec338c0a7b97d4628a474557.png)如要製作獨立的型錄或圖示去背圖，而非原地合成，請將放置指令改為 `"Center the isolated object on the canvas with even transparent margins and preserve all fine details."`
+![左側為廚房檯面照片，右側為擷取出的紅色濃縮咖啡機，獨立置於原始畫布位置的透明棋盤格 RGBA PNG 上](https://www.gstatic.com/cloud-cms/5f904590ec338c0a7b97d4628a474557.png)
+
+如要製作獨立的型錄或圖示去背圖，而非原地合成，請將放置指令改為 `"Center the isolated object on the canvas with even transparent margins and preserve all fine details."`
 
 #### 在單次呼叫中擷取多個物件 {#segment-multiple-objects}
 
@@ -1748,7 +1758,9 @@ Nano Banana 模型提供原生圖像生成與編輯功能。Gemini Nano Banana 3
       ```
 
 
-![左側為客廳場景，右側為單次 API 呼叫傳回的 3 張全畫布透明 RGBA 去背圖：芥末色天鵝絨扶手椅、陶瓷落地燈與盆栽龜背芋](https://www.gstatic.com/cloud-cms/3e02f68c1251cb7a32708fa8c00549ec.png)#### 以視覺標記區分擁擠場景  
+![左側為客廳場景，右側為單次 API 呼叫傳回的 3 張全畫布透明 RGBA 去背圖：芥末色天鵝絨扶手椅、陶瓷落地燈與盆栽龜背芋](https://www.gstatic.com/cloud-cms/3e02f68c1251cb7a32708fa8c00549ec.png)
+
+#### 以視覺標記區分擁擠場景 {#segment-visual-markup}
 
 當場景中有相似的物件（例如一排排瓶子或一列椅子）時，僅靠文字描述可能會選錯項目。如要分離特定物件：
 
@@ -1871,7 +1883,9 @@ Nano Banana 模型提供原生圖像生成與編輯功能。Gemini Nano Banana 3
       ```
 
 
-![乾淨的層架照片，架上有五個瓶子，另附一張在中央透明玻璃瓶周圍畫上紅框的副本，產出僅含所選瓶子、不帶任何紅色標記的透明 RGBA 去背圖](https://www.gstatic.com/cloud-cms/3a26a3b88d5d8ea3c2b0beb7fe5026c0.png)將乾淨原圖作為圖像 1 傳入，可避免紅色像素滲到擷取物件的邊緣上。
+![乾淨的層架照片，架上有五個瓶子，另附一張在中央透明玻璃瓶周圍畫上紅框的副本，產出僅含所選瓶子、不帶任何紅色標記的透明 RGBA 去背圖](https://www.gstatic.com/cloud-cms/3a26a3b88d5d8ea3c2b0beb7fe5026c0.png)
+
+將乾淨原圖作為圖像 1 傳入，可避免紅色像素滲到擷取物件的邊緣上。
 
 ### 可提示的密集視覺感知 {#promptable-dense-visual-perception}
 
@@ -1987,7 +2001,9 @@ Nano Banana 模型提供原生圖像生成與編輯功能。Gemini Nano Banana 3
       ```
 
 
-![左側為黃色甜玉米穗的俯視照片，右側為數百顆玉米粒在黑色背景上分割成各異的平塗實色](https://www.gstatic.com/cloud-cms/bdf33d3080045c44237fc6077191c8b2.png)#### 單目度量深度估計  
+![左側為黃色甜玉米穗的俯視照片，右側為數百顆玉米粒在黑色背景上分割成各異的平塗實色](https://www.gstatic.com/cloud-cms/bdf33d3080045c44237fc6077191c8b2.png)
+
+#### 單目度量深度估計 {#monocular-metric-depth}
 
 沿著從黑色（0 m）到白色（無限遠）的連續彩虹漸層，編碼以公尺為單位的實際距離。
 
@@ -2102,7 +2118,9 @@ Nano Banana 模型提供原生圖像生成與編輯功能。Gemini Nano Banana 3
       ```
 
 
-![左側為飯店房間的落地玻璃窗輸入圖像，中間為穿透玻璃、顯示戶外露台與河流的度量深度，右側為止於玻璃平面的第一表面度量深度](https://www.gstatic.com/cloud-cms/be397233dcb21ae5c73856e73cf17a67.png)如要量測玻璃表面本身的深度，而非其後方的場景（右側所示），請將最後一句改為 `"For transparent surfaces like glass, treat the glass as opaque and predict the depth of the glass surface itself, ignoring what is behind it."`
+![左側為飯店房間的落地玻璃窗輸入圖像，中間為穿透玻璃、顯示戶外露台與河流的度量深度，右側為止於玻璃平面的第一表面度量深度](https://www.gstatic.com/cloud-cms/be397233dcb21ae5c73856e73cf17a67.png)
+
+如要量測玻璃表面本身的深度，而非其後方的場景（右側所示），請將最後一句改為 `"For transparent surfaces like glass, treat the glass as opaque and predict the depth of the glass surface itself, ignoring what is behind it."`
 
 #### 相機空間 3D 表面法線 {#surface-normals}
 
@@ -2223,7 +2241,9 @@ Nano Banana 模型提供原生圖像生成與編輯功能。Gemini Nano Banana 3
       ```
 
 
-![左側為揉皺破裂的復古肖像照片，中間為所描繪人物的平滑 3D 表面法線，右側為僅有皺褶紙張的平坦淺藍色法線](https://www.gstatic.com/cloud-cms/4d16745b741e160f6c48be0eee6fc8c1.png)如要只預測實際破裂紙張表面的法線，而非所描繪的肖像（右側所示），請將最後一句改為 `"Predict only the surface normals of the crumpled blank paper sheet (flat light blue with only physical cracks and creases), completely erasing all printed portrait, face, hair, and clothing details."`
+![左側為揉皺破裂的復古肖像照片，中間為所描繪人物的平滑 3D 表面法線，右側為僅有皺褶紙張的平坦淺藍色法線](https://www.gstatic.com/cloud-cms/4d16745b741e160f6c48be0eee6fc8c1.png)
+
+如要只預測實際破裂紙張表面的法線，而非所描繪的肖像（右側所示），請將最後一句改為 `"Predict only the surface normals of the crumpled blank paper sheet (flat light blue with only physical cracks and creases), completely erasing all printed portrait, face, hair, and clothing details."`
 
 #### 後處理與延伸閱讀 {#visual-perception-resources}
 
@@ -2473,7 +2493,9 @@ Nano Banana 模型提供原生圖像生成與編輯功能。Gemini Nano Banana 3
       ```
 
 
-![以 svg_layering 任務生成的分層 SVG 海報，呈現陶土色、深藍色與奶油色的中世紀現代幾何薩克斯風，並帶有可編輯的 PARIS JAZZ 2026 向量排版文字](https://www.gstatic.com/cloud-cms/864a5b92ba8d9bfcde718c708473e423.png)**分層 SVG 的規則與計費：**
+![以 svg_layering 任務生成的分層 SVG 海報，呈現陶土色、深藍色與奶油色的中世紀現代幾何薩克斯風，並帶有可編輯的 PARIS JAZZ 2026 向量排版文字](https://www.gstatic.com/cloud-cms/864a5b92ba8d9bfcde718c708473e423.png)
+
+**分層 SVG 的規則與計費：**
 
 * **僅限單輪**：當 `image_config.task` 為 `"svg_layering"` 時，不支援多輪串接（`previous_interaction_id`）。
 * **工具與逾時**：SVG 分層期間不支援工具（例如 Google 搜尋、圖片搜尋與程式碼執行）。請將用戶端逾時設定為 300 秒或以上。
@@ -2626,7 +2648,9 @@ Nano Banana 模型提供原生圖像生成與編輯功能。Gemini Nano Banana 3
       ```
 
 
-![硬遮罩編輯範例：左側為原始的破裂藍色馬克杯，中間為黑底白色的二值 PNG 遮罩，右側為編輯後的霧面陶土色陶瓷馬克杯，未遮罩的像素均保留原樣](https://www.gstatic.com/cloud-cms/72c9611eef878942b98e8dd901462bd0.png)**硬遮罩需求：**
+![硬遮罩編輯範例：左側為原始的破裂藍色馬克杯，中間為黑底白色的二值 PNG 遮罩，右側為編輯後的霧面陶土色陶瓷馬克杯，未遮罩的像素均保留原樣](https://www.gstatic.com/cloud-cms/72c9611eef878942b98e8dd901462bd0.png)
+
+**硬遮罩需求：**
 
 * **尺寸精確的無損 PNG 遮罩**：`mask` 圖像必須是 `image/png`（`image/jpeg` 會傳回 `400 INVALID_ARGUMENT` 錯誤），且須與 `base_image` 經 EXIF 校正方向後的像素寬高相符。如果基底圖像是相機 JPEG，請在生成遮罩前先套用 EXIF 轉置。
 * **遮罩極性**：白色像素（`> 127`）可編輯；黑色像素（`<= 127`）保持原樣。至少需要一個白色像素。
@@ -2927,7 +2951,9 @@ Nano Banana 模型可讓你混合最多 14 張參考圖像。這 14 張圖像可
       ```
 
 
-![AI 生成的辦公室團體照](https://www.gstatic.com/cloud-cms/e4b16a85c6cedde829bc7532c456fe5a.jpeg)### 使用 Google 搜尋接地
+![AI 生成的辦公室團體照](https://www.gstatic.com/cloud-cms/e4b16a85c6cedde829bc7532c456fe5a.jpeg)
+
+### 使用 Google 搜尋接地 {#use-with-grounding}
 
 使用 [Google 搜尋工具](/docs/google-search/)，根據即時資訊（例如天氣預報、股價圖表或近期事件）生成圖像。
 
@@ -3138,7 +3164,9 @@ Nano Banana 模型可讓你混合最多 14 張參考圖像。這 14 張圖像可
       ```
 
 
-![AI 生成的舊金山五日天氣圖表](https://www.gstatic.com/cloud-cms/3444f386f283ac68b9d97cfe37c2f588.png)回應中包含 `google_search_call` 與 `google_search_result` 步驟，以及文字步驟上的行內 `url_citation` 註記：
+![AI 生成的舊金山五日天氣圖表](https://www.gstatic.com/cloud-cms/3444f386f283ac68b9d97cfe37c2f588.png)
+
+回應中包含 `google_search_call` 與 `google_search_result` 步驟，以及文字步驟上的行內 `url_citation` 註記：
 
 - **`google_search_result`**：包含 `search_suggestions`，這是一段 HTML 程式碼片段，用於在你的 UI 中算繪搜尋建議。
 
@@ -3587,7 +3615,9 @@ Nano Banana 模型可讓你混合最多 14 張參考圖像。這 14 張圖像可
       ```
 
 
-![AI 根據 YouTube 影片生成的資訊圖表](https://www.gstatic.com/cloud-cms/f0d79a97f2742cf79b96cc961e8625bb.jpg)### 生成最高 8K 解析度的圖像
+![AI 根據 YouTube 影片生成的資訊圖表](https://www.gstatic.com/cloud-cms/f0d79a97f2742cf79b96cc961e8625bb.jpg)
+
+### 生成最高 8K 解析度的圖像 {#generate-4k-images}
 
 Nano Banana 圖像模型預設生成 1K 圖像，並支援 2K 與 4K 輸出。Gemini Nano Banana 3（`gemini-nano-banana-3`）另外支援 8K 輸出，Gemini 3.1 Flash Image 則支援 512px（0.5K）輸出（Gemini Nano Banana 3 與 Gemini Nano Banana 2.1 不支援）。如要選擇解析度，請在 `response_format` 中設定 `image_size`。
 
@@ -3800,7 +3830,9 @@ Nano Banana 圖像模型預設生成 1K 圖像，並支援 2K 與 4K 輸出。Ge
 
 以下是用這個提示詞生成的範例圖像：
 
-![AI 生成的達文西風格帝王蝶解剖素描](https://www.gstatic.com/cloud-cms/c111455910e372aa2c46d7cb7b0c5d85.png)### 思考流程
+![AI 生成的達文西風格帝王蝶解剖素描](https://www.gstatic.com/cloud-cms/c111455910e372aa2c46d7cb7b0c5d85.png)
+
+### 思考流程 {#thinking-process}
 
 Gemini 3 圖像模型是思考模型，會針對複雜的提示詞運用推理流程（「Thinking」）。這項功能預設啟用，且無法在 API 中停用。如需進一步瞭解思考流程，請參閱 [Gemini Thinking](/docs/thinking/) 指南。
 
@@ -4732,7 +4764,9 @@ Gemini 3 圖像模型是思考模型，會針對複雜的提示詞運用推理�
       ```
 
 
-![A kawaii-style sticker of a happy red...](https://www.gstatic.com/cloud-cms/239971d11d553532aaf0f70ca49f30ef.png)#### 3. 圖像中的精確文字
+![A kawaii-style sticker of a happy red...](https://www.gstatic.com/cloud-cms/239971d11d553532aaf0f70ca49f30ef.png)
+
+#### 3. 圖像中的精確文字 {#3-accurate-text-in-images}
 
 Gemini 擅長算繪文字。請清楚說明文字內容、字體風格（以描述方式呈現）與整體設計。專業素材製作請使用 Gemini 3 Pro Image。
 
@@ -4953,7 +4987,9 @@ Gemini 擅長算繪文字。請清楚說明文字內容、字體風格（以描�
 
 
 ![Create a modern, minimalist logo for a coffee shop called
-'The Daily Grind'...](https://www.gstatic.com/cloud-cms/f501e05c7e3dbb96395eb156fa3faeb4.jpg)#### 4. 產品模型圖與商業攝影
+'The Daily Grind'...](https://www.gstatic.com/cloud-cms/f501e05c7e3dbb96395eb156fa3faeb4.jpg)
+
+#### 4. 產品模型圖與商業攝影 {#4-product-mockups-commercial-photography}
 
 非常適合為電子商務、廣告或品牌製作乾淨、專業的產品照片。
 
@@ -5156,7 +5192,9 @@ Gemini 擅長算繪文字。請清楚說明文字內容、字體風格（以描�
 
 
 ![A high-resolution, studio-lit product photograph of a minimalist
-ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b073b976c2.png)#### 5. 極簡與負空間設計
+ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b073b976c2.png)
+
+#### 5. 極簡與負空間設計 {#5-minimalist-negative-space-design}
 
 非常適合為網站、簡報或行銷素材製作背景，之後可在其上疊加文字。
 
@@ -5355,7 +5393,9 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
       ```
 
 
-![A minimalist composition featuring a single, delicate red maple leaf...](https://www.gstatic.com/cloud-cms/eabdf57912bb9e3412cb7ae92f1e7ce6.png)#### 6. 連環圖像（漫畫格／分鏡）
+![A minimalist composition featuring a single, delicate red maple leaf...](https://www.gstatic.com/cloud-cms/eabdf57912bb9e3412cb7ae92f1e7ce6.png)
+
+#### 6. 連環圖像（漫畫格／分鏡） {#6-sequential-art-comic-panel-storyboard}
 
 以角色一致性與場景描述為基礎，為視覺說故事建立分格。就文字準確度與說故事能力而言，這類提示詞最適合搭配 Gemini 3 Pro 與 Gemini 3.1 Flash Image。
 
@@ -5834,7 +5874,9 @@ ceramic coffee mug...](https://www.gstatic.com/cloud-cms/4c77e8a2b3655d5d94b134b
       ```
 
 
-![AI 生成的兵工廠足球比分圖表](https://www.gstatic.com/cloud-cms/ab8ab85b1d93b1802adeb3ea7c3b8bea.jpg)### 編輯圖像的提示詞
+![AI 生成的兵工廠足球比分圖表](https://www.gstatic.com/cloud-cms/ab8ab85b1d93b1802adeb3ea7c3b8bea.jpg)
+
+### 編輯圖像的提示詞 {#image-editing-prompts}
 
 這些範例示範如何連同文字提示詞一起提供圖像，進行編輯、構圖與風格轉換。
 

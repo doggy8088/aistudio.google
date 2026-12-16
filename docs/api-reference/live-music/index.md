@@ -5,27 +5,27 @@
 
       Live Music API（`BidiGenerateMusic` 端點）及其唯一的模型
       [`lyria-realtime-exp`](/docs/models/lyria-realtime-exp/) 已
-      [淘汰](/docs/deprecations/#lyria-preview-models)，並將於
-      2026 年 12 月 15 日關閉。自該日起，Live Music API 工作階段將以
-      WebSocket 關閉錯誤失敗。該 API 不會自動轉向要求。
+      [淘汰](/docs/deprecations/#lyria-models)，並已於
+      2026 年 12 月 15 日關閉。Live Music API 工作階段會以
+      WebSocket 關閉錯誤失敗，且該 API 不會自動轉向要求。
 
-      請在 2026 年 12 月 15 日之前移除或停用 Live Music API 與 Google GenAI SDK 的 `live.music.connect` 呼叫。
+      請移除或停用 Live Music API 與 Google GenAI SDK 的 `live.music.connect` 呼叫。
       目前沒有可直接替換的即時串流方案。
 
       若要進行非即時音樂生成，請使用
       [`lyria-3.5`](/docs/models/lyria-3.5/) 或
       [`lyria-3-clip-preview`](/docs/models/lyria-3-clip-preview/) 模型。請參閱
-      [使用 Lyria 3.5 生成音樂](/docs/music-generation/)。
+      [音樂生成](/docs/music-generation/)。
 
 
-Lyria RealTime 音樂生成使用 [WebSockets](https://en.wikipedia.org/wiki/WebSocket) 建立持續、雙向、低延遲的串流連線。本節提供 WebSockets API 的進一步細節。
+Lyria RealTime 音樂生成過去透過 [WebSockets](https://en.wikipedia.org/wiki/WebSocket) 使用持續、雙向、低延遲的串流連線。本封存章節記錄已退役的 WebSockets API。
 
 ## 方法 {#methods}
 
 
 | Method | Endpoint |
 | --- | --- |
-| [啟動 Live Music 工作階段](/api-reference/live-music/bidi-generate-music/) | `WSS` `/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateMusic` 開啟 WebSocket 工作階段，依你的提示詞與播放控制即時串流生成的音樂。 |
+| [啟動 Live Music 工作階段](/api-reference/live-music/bidi-generate-music/) | `WSS` `/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateMusic` 已於 2026 年 12 月 15 日關閉。先前可開啟 WebSocket 工作階段，依提示詞與播放控制串流即時音樂。非即時音樂生成請使用 Lyria 3.5 或 Lyria 3 Clip。 |
 
 
 ## 資料模型 {#data-models}

@@ -88,7 +88,9 @@ Gemini 開發人員工具組有 3 層：
 * **[Google Gen AI SDKs](/docs/libraries/)**：適用於正式應用程式與後端服務的 Python、TypeScript、Go 與 Java 用戶端程式庫。
 * **[Gemini API CLI](https://github.com/google-gemini/gemini-api-cli)（`gemini-api`）**：適用於 macOS、Linux 與 Windows 的無狀態零相依性二進位檔，讓開發人員與具備 Shell 存取能力的代理直接存取 API。
 
-![Gemini 開發人員工具組架構圖：Gemini API 基礎層支撐 Google Gen AI SDKs（Python、TypeScript、Go、Java）與 Gemini API CLI](https://www.gstatic.com/cloud-cms/5e625f9351d93a3634174d7ceac3a43c.webp)## 依工作流程選擇合適的層級  
+![Gemini 開發人員工具組架構圖：Gemini API 基礎層支撐 Google Gen AI SDKs（Python、TypeScript、Go、Java）與 Gemini API CLI](https://www.gstatic.com/cloud-cms/5e625f9351d93a3634174d7ceac3a43c.webp)
+
+## 依工作流程選擇合適的層級 {#choose-the-right-layer-for-your-workflow}
 
 使用 gemini-api CLI 處理 Shell 管線與程式設計代理，使用 Gen AI SDKs 處理應用程式後端，或直接使用 REST 與 Interactions API 規格。
 
@@ -97,6 +99,8 @@ Gemini 開發人員工具組有 3 層：
 
 **[Gemini API CLI](https://github.com/google-gemini/gemini-api-cli)**
 
+New · CLI
+
 無狀態、零相依性的 CLI 二進位檔，適用於終端機探索、多模態素材生成與程式設計代理執行軌道。
 
 
@@ -104,12 +108,16 @@ Gemini 開發人員工具組有 3 層：
 
 **[Google Gen AI SDKs](/docs/libraries/)**
 
+用戶端程式庫
+
 具型別的 Python、TypeScript、Go 與 Java 用戶端程式庫，適用於將 Gemini 嵌入正式服務。
 
 
   
 
 **[Gemini API 與 Managed Agents](/docs/)**
+
+基礎層
 
 適用於 Gemini 3.8 Flash、Nano Banana 2.1、Omni 1.1 Flash、Lyria 3.5 與 Deep Research 的統一多模態端點。
 
@@ -141,6 +149,8 @@ gemini-api video "A slow camera move through a sunlit workshop" --out ./assets/
 
 寫入 ./assets/
 
+gemini-api image
+
 以單一 CLI 指令生成並直接寫入 ./assets/，只把檔案路徑印到 stdout。
 
 ![由 gemini-api CLI 生成的等距分散式資料庫圖示](https://www.gstatic.com/cloud-cms/e8b2e8d86474b325b61b37ae69c4453a.jpg)
@@ -151,6 +161,8 @@ gemini-api video "A slow camera move through a sunlit workshop" --out ./assets/
 **[陽光工作室鏡頭移動](https://github.com/google-gemini/gemini-api-cli)**
 
 MP4 輸出
+
+gemini-api video
 
 從終端機生成的影片片段，不需要手動輪詢指令碼或 base64 解碼。
 
@@ -228,7 +240,9 @@ gemini-api agent status "$INTERACTION_ID" --stream=false --output-format json
 
 在 Antigravity 2.0 中，我們請 Gemini 使用 `gemini-api` CLI 為本次發布生成主視覺影片。它在工作區中執行 `gemini-api video` 來建立片段：
 
-![在 Antigravity 2.0 中，Gemini 直接在工作區中執行 gemini-api CLI 來生成發布影片](https://www.gstatic.com/cloud-cms/98075d518f5576a9f77c2107c7bf276b.png)### 在任何程式設計或自主代理中使用  
+![在 Antigravity 2.0 中，Gemini 直接在工作區中執行 gemini-api CLI 來生成發布影片](https://www.gstatic.com/cloud-cms/98075d518f5576a9f77c2107c7bf276b.png)
+
+### 在任何程式設計或自主代理中使用 {#inside-any-coding-or-autonomous-agent}
 
 `gemini-api` CLI 可搭配任何具備 Shell 存取能力的程式設計代理使用，包括 Claude Code、Codex、OpenClaw、Hermes、Cursor，或你自己的自訂迴圈。
 
@@ -260,28 +274,28 @@ Build the landing page. Use the gemini-api CLI to generate an image of "Minimali
 ## 用 4 個步驟開始使用 gemini-api CLI {#get-up-and-running-with-the-gemini-api-cli-in-4-steps}
 
 
-**安裝 gemini-api CLI 二進位檔**
+**1. 安裝 gemini-api CLI 二進位檔**
 
 執行 macOS／Linux 或 Windows PowerShell 的自動安裝程式，或使用 `go install` 從原始碼安裝。
 
 
   
 
-**使用 Gemini API 金鑰進行驗證**
+**2. 使用 Gemini API 金鑰進行驗證**
 
 在 Shell 環境中匯出 `GEMINI_API_KEY`，或使用 `gemini-api configure` 將其儲存到作業系統金鑰鏈。
 
 
   
 
-**離線驗證 CLI 設定**
+**3. 離線驗證 CLI 設定**
 
 執行 `gemini-api whoami` 驗證憑證，並執行 `gemini-api generate "Hello from my agent" --dry-run`，在不發出網路呼叫的情況下驗證請求。
 
 
   
 
-**探索 CLI 指令與結構描述**
+**4. 探索 CLI 指令與結構描述**
 
 使用 `gemini-api explore`、`gemini-api models` 與 `gemini-api image --schema` 檢視可用的指令與模型。
 

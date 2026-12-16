@@ -75,7 +75,7 @@ trycua/cua 開源儲存庫
 ## 設定 Cua Driver {#set-up-cua-driver}
 
 
-**匯出您的 Gemini API 金鑰**
+1. **匯出您的 Gemini API 金鑰**
 
 在 [Google AI Studio](/apikey) 中建立 API 金鑰，並在您打算使用的終端機工作階段中設定 `GEMINI_API_KEY`。本教學使用 macOS 14 或更新版本（Windows 與 Linux 指令請參閱下方的後續步驟）。
 
@@ -84,7 +84,7 @@ trycua/cua 開源儲存庫
 
   
 
-**安裝 Cua Driver**
+2. **安裝 Cua Driver**
 
 執行安裝指令碼，安裝 Cua Driver 0.35.2 或更新版本。
 
@@ -95,7 +95,7 @@ trycua/cua 開源儲存庫
 
   
 
-**授予 macOS 無障礙與螢幕權限**
+3. **授予 macOS 無障礙與螢幕權限**
 
 要求 Cua Driver 檢查與操作背景應用程式所需的權限。當 macOS 提示您時，選擇 **Open System Settings**，並在 **Accessibility** 與 **Screen & System Audio Recording** 下開啟 **CuaDriver**。在 macOS 26 上，當系統詢問是否直接存取您的螢幕時，也請選擇 **Allow**。
 
@@ -104,7 +104,7 @@ trycua/cua 開源儲存庫
 
   
 
-**檢查權限狀態**
+4. **檢查權限狀態**
 
 確認 Accessibility 與 Screen Recording 都回報為已授予。
 
@@ -114,7 +114,7 @@ trycua/cua 開源儲存庫
 ## 在 Antigravity 中連接 Cua Driver {#connect-cua-driver-in-antigravity}
 
 
-**安裝 Antigravity CLI**
+1. **安裝 Antigravity CLI**
 
 [Antigravity](https://antigravity.google/docs/home) 會以本機 MCP 伺服器執行 Gemini 代理，桌面應用程式、IDE 與 CLI 共用同一份 MCP 設定。請安裝 `agy` 1.1.16 或更新版本（`agy mcp` 需要 1.1.16+，`modelProvider` 需要 1.1.13+）。若要改用 Gemini API 金鑰登入，而非 Google 帳號，請在步驟 3 中設定 `"modelProvider": "gemini"`。
 
@@ -125,7 +125,7 @@ trycua/cua 開源儲存庫
 
   
 
-**將 Cua Driver 註冊為本機 MCP 伺服器**
+2. **將 Cua Driver 註冊為本機 MCP 伺服器**
 
 把伺服器項目寫入 `~/.gemini/config/mcp_config.json`，並確認它顯示為 `enabled`。如果您偏好手動編輯該檔案，請執行 `cua-driver mcp-config --client antigravity` 印出 JSON 區塊。
 
@@ -141,7 +141,7 @@ trycua/cua 開源儲存庫
 
   
 
-**自動允許 Cua Driver 工具呼叫**
+3. **自動允許 Cua Driver 工具呼叫**
 
 在 `~/.gemini/antigravity-cli/settings.json` 中加入一條允許規則，讓 Antigravity 不必在每個 Cua Driver 動作之前都詢問。它在執行未核准的 shell 指令之前仍會詢問。
 
@@ -157,7 +157,7 @@ trycua/cua 開源儲存庫
 
   
 
-**啟動 Antigravity 並指派背景任務**
+4. **啟動 Antigravity 並指派背景任務**
 
 以 `--model gemini-4-argon-low` 啟動 `agy`，將它限制為只能使用 `cua-driver` 工具，並註明您正在使用這台電腦。若要非互動式執行，請傳入 `-p`（列印模式會拒絕不在您允許清單上的工具，並在 `stderr` 上說明原因）。
 
@@ -174,7 +174,7 @@ trycua/cua 開源儲存庫
 ## 使用 Interactions API 建立自訂迴圈 {#build-a-custom-loop-with-the-interactions-api}
 
 
-**安裝 Gemini 與 Cua Driver SDK**
+1. **安裝 Gemini 與 Cua Driver SDK**
 
 若要自行控制提示詞、工具組與執行迴圈，請將 Gemini 的 [Interactions API](/docs/interactions/) 與 Cua Driver 的型別化 Python（3.10+）或 TypeScript（Node.js 20+）SDK 搭配使用。在 macOS 上，也請在系統設定中為您的終端機應用程式啟用 Accessibility 與 Screen Recording。
 
@@ -189,14 +189,14 @@ trycua/cua 開源儲存庫
 
   
 
-**儲存下方的桌面代理指令碼**
+2. **儲存下方的桌面代理指令碼**
 
 將這些步驟正下方所示的實作儲存為 `gemini_cua_agent.py`（或 TypeScript 分頁的 `gemini-cua-agent.ts`）。這個迴圈連接三個部分：
 
 
   
 
-**在桌面任務上執行指令碼**
+3. **在桌面任務上執行指令碼**
 
 在目標應用程式開啟的狀態下，於命令列傳入任何以一般語言描述的桌面任務。
 
@@ -466,14 +466,14 @@ trycua/cua 開源儲存庫
 ## 範例：在您打字的同時將報名者加入通訊錄 {#example-add-sign-ups-to-contacts-while-you-type}
 
 
-**開啟「預覽程式」與「通訊錄」**
+1. **開啟「預覽程式」與「通訊錄」**
 
 假設您想在「文字編輯」中撰寫狀態更新的同時，把 PDF 中的攤位報名者加入通訊錄。請下載 [signups.pdf](https://storage.googleapis.com/generativeai-downloads/learn/signups.pdf)，在「預覽程式」中開啟它，並開啟「通訊錄」，讓兩個目標應用程式都在執行中。
 
 
   
 
-**啟動背景通訊錄任務**
+2. **啟動背景通訊錄任務**
 
 執行代理，並指示它在背景工作，讓您繼續在「文字編輯」中打字。
 
@@ -486,7 +486,7 @@ contacts are saved, tell me what you added."`
 
   
 
-**繼續在「文字編輯」中打字並查看摘要**
+3. **繼續在「文字編輯」中打字並查看摘要**
 
 切換到「文字編輯」繼續打字。代理會從「預覽程式」的螢幕截圖與無障礙樹狀結構讀取表格、從「通訊錄」的檔案選單建立每張名片、以元素 token 填寫欄位、在新的快照中驗證每張已儲存的名片，並在完成時印出摘要：
 
@@ -502,7 +502,9 @@ contacts are saved, tell me what you added."`
   3. Priya Shah, Lumen Health (priya.shah@example.com)`
 
 
-[影片](https://storage.googleapis.com/generativeai-downloads/learn/gemini_cua_driver_demo.mp4)
+[Gemini 與 Cua Driver 背景桌面自動化示範](https://storage.googleapis.com/generativeai-downloads/learn/gemini_cua_driver_demo.mp4)
+
+螢幕錄影：Gemini 在背景操作「通訊錄」，使用者同時繼續在「文字編輯」中打字做筆記（52 秒，加速播放）。
 
 ## Gemini 桌面代理的使用訣竅 {#tips-for-gemini-desktop-agents}
 

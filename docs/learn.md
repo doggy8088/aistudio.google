@@ -35,7 +35,7 @@
 ![以 Gemini 4 Carbon 建置的 Family Historian 3D 地球應用程式](https://www.gstatic.com/cloud-cms/710f9bd76674920a12ade4c7d95ebebc.webp)
 
 
-**[Gemini 4 Neon 的新功能](/docs/whats-new-gemini-4-neon/)**
+**[Gemini 4 Neon 的新功能](/docs/whats-new-gemini-4-neon/)** — 新
 
 前沿智慧，在程式設計、研究與科學領域快速完成端到端執行。
 
@@ -44,7 +44,7 @@
 
   
 
-**[Gemini 4 Hydrogen 的新功能](/docs/whats-new-gemini-4-hydrogen/)**
+**[Gemini 4 Hydrogen 的新功能](/docs/whats-new-gemini-4-hydrogen/)** — 新
 
 為日常程式設計與代理式工作流程帶來速度與效率，具 100 萬 token 上下文視窗。
 
@@ -83,9 +83,9 @@
 
   
 
-**[起始範本：幾秒內混搭出真實應用程式](/learn/starter-templates/)**
+**[AI 應用程式與網站範本](/templates)**
 
-從 Google AI Studio 中專業設計的範本開始，並以提示詞自訂。
+瀏覽 Google AI Studio 中網站、SaaS 儀表板與商店的起始範本，並以提示詞自訂它們。
 
 ![以光線連接的漂浮起始範本圖磚](https://www.gstatic.com/cloud-cms/bd7b0488a149b5e66df332055ecff1e2.jpg)
 

@@ -95,12 +95,16 @@ Live API 提供一整套完善的功能，協助打造穩健的語音代理：
 
 **[GenAI SDK tutorial](/docs/live-api/get-started-sdk/)**
 
+Server-to-server
+
 使用 GenAI SDK 連接到 Gemini Live API，打造具備 Python 後端的即時多模態應用程式。
 
 
   
 
 **[WebSocket tutorial](/docs/live-api/get-started-websocket/)**
+
+Client-to-server
 
 使用 WebSockets 連接到 Gemini Live API，打造具備 JavaScript 前端與臨時 token 的即時多模態應用程式。
 
@@ -109,7 +113,9 @@ Live API 提供一整套完善的功能，協助打造穩健的語音代理：
 
 **[ADK tutorial](https://google.github.io/adk-docs/streaming/)**
 
-Create
+Agent Development Kit
+
+建立代理，並使用 Agent Development Kit（ADK）Streaming 啟用語音與影片通訊。
 
 
 ## 合作夥伴整合 {#partner-integrations}

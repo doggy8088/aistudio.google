@@ -27,7 +27,7 @@ Genie 4（`genie-4`）可透過 [Interactions API](/docs/interactions-overview/)
 請安裝最新版 `google-genai`（Python）或 `@google/genai`（JavaScript/TypeScript）SDK：
 
 
-=== "JavaScript"
+=== "JavaScript (WebRTC — Browser)"
 
       WebRTC 是建議的瀏覽器傳輸方式。瀏覽器會將傳入的 Opus 音訊與視訊軌道原生解碼到 `<video autoplay playsinline>` 元素上，並以適應性抖動緩衝播放，而 JSON 控制事件則透過 SCTP 資料通道傳輸。
 
@@ -153,7 +153,7 @@ Genie 4（`genie-4`）可透過 [Interactions API](/docs/interactions-overview/)
       }
       ```
 
-=== "Python"
+=== "Python (WebSocket)"
 
       Python SDK 透過 WebSocket 以非同步方式連接（`client.aio.interactions.connect`），並產生包含 base64 編碼 `JPEG` 視訊影格與 `48 kHz` 16 位元立體聲 PCM 音訊區塊的 `step.delta` 事件。
 
@@ -248,7 +248,7 @@ Genie 4（`genie-4`）可透過 [Interactions API](/docs/interactions-overview/)
       asyncio.run(main())
       ```
 
-=== "JavaScript"
+=== "JavaScript (WebSocket — Node.js)"
 
       在伺服器端 Node.js 指令碼、錄製管線，或沒有 `RTCPeerConnection` 的環境中使用 `{ transport: 'websocket' }`：
 
@@ -376,7 +376,7 @@ Genie 4 在 `interactions.connect` 上支援兩種即時傳輸方式：
           ...
       ```
 
-=== "REST"
+=== "REST (cURL)"
 
       ```bash
       # 1. Create the Genie 4 interaction

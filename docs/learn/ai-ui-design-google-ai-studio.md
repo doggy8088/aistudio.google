@@ -12,6 +12,13 @@
 
 **相關資源**
 
+**[AI 應用程式與網站範本](/templates)**
+
+瀏覽並混搭網站與網頁應用程式的入門範本
+
+
+  
+
 **[Google AI Studio Build](/apps)**
 
 用 Gemini 建立並迭代網頁應用程式
@@ -46,7 +53,9 @@ Analyze this website screenshot and describe its visual design system in 5-6 con
 
 通用的佔位圖片或失效的圖庫圖片連結，會毀掉應用程式的第一印象。別把視覺素材當成事後才想的事，你可以在初始提示詞中直接要求 AI Studio 建立自訂圖片。AI Studio Build 內含 `generate_image` 工具，Gemini 可以呼叫它，使用 **Nano Banana** 為你的應用程式建立一致、高解析度的視覺素材。
 
-[影片](https://www.gstatic.com/aistudio-static/editorial/how-to-design-better-looking-apps-with-google-ai-studio/bd8d9303.mp4)
+[在 AI Studio Build 中用 Nano Banana 產生高解析度 UI 素材](https://www.gstatic.com/aistudio-static/editorial/how-to-design-better-looking-apps-with-google-ai-studio/bd8d9303.mp4)
+
+**在 Build 中產生圖片**：直接在初始提示詞中，使用 Nano Banana 建立自訂的 hero 橫幅與產品卡片。
 
 **範例提示詞**
 
@@ -60,7 +69,9 @@ Build a modern artisanal coffee ordering app with an earthy, warm editorial aest
 
 應用程式建好後需要微調圖片？你不必把素材匯出到外部圖片編輯器，也不必重新產生整個應用程式。點選頂部工具列的 **Edit tool**，選取應用程式中的任一圖片，再點選魔術棒圖示。
 
-[影片](https://www.gstatic.com/aistudio-static/editorial/how-to-design-better-looking-apps-with-google-ai-studio/6ef37a39.mp4)
+[使用 AI Studio Edit 工具修飾並替換 UI 圖片](https://www.gstatic.com/aistudio-static/editorial/how-to-design-better-looking-apps-with-google-ai-studio/6ef37a39.mp4)
+
+**視覺化圖片檢查器**：點選任一圖片，使用魔術棒圖示以 Nano Banana 產生編輯，或換成本機素材。
 
 在圖片檢查器中，你有三個即時選項：
 
@@ -74,7 +85,9 @@ Build a modern artisanal coffee ordering app with an earthy, warm editorial aest
 
 字體排印決定了介面的整體個性。你不必每次想測試新字型就重新產生整個應用程式，可以直接在畫布上即時預覽 Google Fonts。開啟 **Edit tool**，點選任何文字元素。
 
-[影片](https://www.gstatic.com/aistudio-static/editorial/how-to-design-better-looking-apps-with-google-ai-studio/3009bc16.mp4)
+[在 AI Studio 畫布上即時預覽並套用 Google Fonts](https://www.gstatic.com/aistudio-static/editorial/how-to-design-better-looking-apps-with-google-ai-studio/3009bc16.mp4)
+
+**即時字體排印預覽**：直接在畫布上瀏覽並測試標題與內文的 Google Fonts。
 
 使用內建的搜尋列，瀏覽並套用 Google Fonts 目錄中的任何字型（例如技術儀表板用的 Space Grotesk、編輯風格部落格用的 Playfair Display，或簡潔 SaaS 工具用的 DM Sans）。在確定之前，你可以先看看不同字型搭配在真實版面上的效果。若要更新單一標題或段落，選取它並點選 Submit。若要一次更新整個應用程式，只要在聊天中這樣要求：*「把所有字型改成 [字型名稱]。」*
 
@@ -82,7 +95,9 @@ Build a modern artisanal coffee ordering app with an earthy, warm editorial aest
 
 當應用程式功能運作良好，但整體版面感覺平淡無奇時，你不必從頭開始。點選 **Edit tool**，再點選 **Design**。
 
-[影片](https://www.gstatic.com/aistudio-static/editorial/how-to-design-better-looking-apps-with-google-ai-studio/d7fd6a9c.mp4)
+[以 Design Variations 產生並排的 HTML/CSS 重新設計](https://www.gstatic.com/aistudio-static/editorial/how-to-design-better-looking-apps-with-google-ai-studio/d7fd6a9c.mp4)
+
+**Design Variations 引擎**：在保留底層應用程式邏輯的同時，產生完整的 HTML/CSS 重新設計候選方案。
 
 在幕後，AI Studio 的設計引擎會以你現有的程式碼產生一系列完整的 HTML/CSS 重新設計，同時嚴格保留你所有的文字、表單與互動邏輯。你可以讓 AI Studio 自動產生不同的視覺方向，也可以用自訂提示詞引導重新設計：
 
@@ -96,7 +111,9 @@ Build a modern artisanal coffee ordering app with an earthy, warm editorial aest
 
 想修一張太擁擠的卡片或沒置中的按鈕，卻得打字輸入 *「幫左邊第二個容器再加 8 像素的內距」*，既繁瑣又不精確。改為切換 **Edit tool**，直接點選你想調整的個別 DOM 元素。你可以在視覺化檢查器中手動微調內距、邊距、元素尺寸與十六進位色碼，再點選 **Submit** 套用變更。
 
-[影片](https://www.gstatic.com/aistudio-static/editorial/how-to-design-better-looking-apps-with-google-ai-studio/d526b678.mp4)
+[直接在 DOM 檢查器中調整元素的內距、邊距與尺寸](https://www.gstatic.com/aistudio-static/editorial/how-to-design-better-looking-apps-with-google-ai-studio/d526b678.mp4)
+
+**直接檢查元素**：選取任一 DOM 容器，以視覺化方式微調內距、邊距、尺寸與色彩。
 
 在這裡花短短五分鐘調整間距與對齊，就能大幅把應用程式從粗略原型提升為精緻產品。直接檢查元素也很有用，當你想確切告訴 AI Studio 要編輯應用程式的哪個部分時。例如，點選一個元素並這樣要求：*「這個容器應該佔據登陸頁的 70%。請相應調整所有其他元素的大小。」*
 
@@ -106,7 +123,9 @@ Build a modern artisanal coffee ordering app with an earthy, warm editorial aest
 
 接著，與其打一大段文字列出每個想移除的元素，不如用視覺標註來清理：
 
-[影片](https://www.gstatic.com/aistudio-static/editorial/how-to-design-better-looking-apps-with-google-ai-studio/5da249fe.mp4)
+[在 Annotate 模式中圈選元素，為 UI 元件去蕪存菁](https://www.gstatic.com/aistudio-static/editorial/how-to-design-better-looking-apps-with-google-ai-studio/5da249fe.mp4)
+
+**Annotate 模式**：直接在畫布上圈出不需要的小工具或視覺錯誤，並提示 Gemini 乾淨地移除它們。
 
 1. 點選 **Edit tool** 並選取 **Annotate**。
 2. 在每個想刪除的按鈕、標籤或區塊周圍畫一個圈。
@@ -118,7 +137,9 @@ Gemini 會一併讀取你的視覺標記與程式碼，乾淨地移除雜亂元�
 
 最後，如果你面對一片空白的畫布，或不確定如何組織複雜的多模態 UI，可以從經過驗證的基礎開始。[**AI Studio App Gallery**](/apps?source=showcase&showcaseTag=featured) 會持續更新精選的小程式，展示我們最新模型的功能，我們也會盡力讓它們看起來非常出色。
 
-[影片](https://www.gstatic.com/aistudio-static/editorial/how-to-design-better-looking-apps-with-google-ai-studio/bad3f4f5.mp4)
+[從 AI Studio App Gallery 混搭精選入門應用程式](https://www.gstatic.com/aistudio-static/editorial/how-to-design-better-looking-apps-with-google-ai-studio/bad3f4f5.mp4)
+
+**App Gallery 混搭**：把任一精選小程式複製到 Build 模式，檢視其提示詞架構與 UI 樣式。
 
 點進任何吸引你目光的 Gallery 應用程式，按下 Remix 按鈕。你會立即在 Build 模式中得到一份可編輯的應用程式副本，讓你檢視其提示詞與 UI 元件在幕後是如何組織的。接著，你可以提示 AI Studio 把這個應用程式變成你自己的：*「保留這個完全相同的視覺風格與版面配置，但把它變成一個關於 [你的主題] 的小程式。」*
 

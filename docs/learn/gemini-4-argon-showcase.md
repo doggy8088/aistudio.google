@@ -44,63 +44,45 @@ Gemini 4 Argon 為瀏覽器端的 3D 世界帶來空間推理、數學精確度�
 
 以 Three.js 建置的微型書桌過山車計時賽車遊戲，把一位真實 Googler 的書桌變成超大的 3D 賽道。
 
-![Desk Racer 預覽](https://www.gstatic.com/aistudio-static/applets/desk-racer/image.png)
-
 
 **[Wizard Chess 3D](/apps/bundled/wizard-chess-3d?showAssistant=true)**
 
 互動式 3D 哥德式大教堂巫師西洋棋，具雕刻的石質棋子、電影般的近戰吃子、石頭粉碎物理效果，以及單人對手。
 
-![Wizard Chess 3D 預覽](https://www.gstatic.com/aistudio-static/applets/wizard-chess-3d/image.png)
-
 
 **[Chaco Canyon 3D Ruins](/apps/bundled/chaco-canyon-3d?showAssistant=true)**
 
-一個
-
-![Chaco Canyon 3D Ruins 預覽](https://www.gstatic.com/aistudio-static/applets/chaco-canyon-3d/image.png)
+Chaco Canyon 的 Pueblo Bonito（約西元 850–1150 年）的互動式 3D 建築重建，以 0.5m 空載 LiDAR 與 HABS/NPS 檔案調查資料建置。
 
 
 **[Pocket World Terrarium](/apps/bundled/pocket-world-terrarium?showAssistant=true)**
 
 以 Three.js 打造的溫馨微型世界建置工具，特色是懸浮在胡桃木底座玻璃球內的切面生態瓶星球。
 
-![Pocket World Terrarium 預覽](https://www.gstatic.com/aistudio-static/applets/pocket-world-terrarium/image.png)
-
 
 **[3D GPU Fur Simulation](/apps/bundled/gpu-fur-simulation?showAssistant=true)**
 
 互動式 3D 毛皮物理與毛髮著色模擬，呈現風格化生物在攝影棚、自然與即時 AR 相機環境中的樣貌。
-
-![3D GPU Fur Simulation 預覽](https://www.gstatic.com/aistudio-static/applets/3d-gpu-fur-simulation/image.png)
 
 
 **[Island Builder](/apps/bundled/island-builder?showAssistant=true)**
 
 全螢幕的沙、雪與水物理連續體模擬，以及互動式 3D 島嶼建置工具。
 
-![Island Builder 預覽](https://www.gstatic.com/aistudio-static/applets/island-builder/image.png)
-
 
 **[Cozy Plow](/apps/bundled/cozy-plow?showAssistant=true)**
 
 以 Three.js 與程序化 WebAudio 建置的 3D 球面鏟雪與頭目格鬥遊戲。
-
-![Cozy Plow 預覽](https://www.gstatic.com/aistudio-static/applets/cozy-plow/image.png)
 
 
 **[Argon Tennis](/apps/bundled/argon-tennis?showAssistant=true)**
 
 3D 街機網球遊戲，具靈敏的球拍運動學、富有表現力的角色、網路攝影機與手機動作控制，以及 Lyria 3 音訊。
 
-![Argon Tennis 預覽](https://www.gstatic.com/aistudio-static/applets/argon-tennis/image.png)
-
 
 **[Isometric Town Builder](/apps/bundled/isometric-town-builder?showAssistant=true)**
 
 廣闊的全景 2:1 二等角投影城鎮建置工作室，支援平移、縮放、16x16 與 22x22 多生態域格線，以及 256 個像素藝術圖磚。
-
-![Isometric Town Builder 預覽](https://www.gstatic.com/aistudio-static/applets/isometric-town-builder/image.png)
 
 
 ## 以 Gemini Managed Agents 建置的遊戲 {#games-built-with-gemini-managed-agents}
@@ -112,8 +94,6 @@ Gemini 4 Argon 為瀏覽器端的 3D 世界帶來空間推理、數學精確度�
 
 回答四個有趣的問題，在專為你打造外觀的 3D 街機機台上，遊玩你自己的自訂像素藝術遊戲，由 Gemini Managed Agents 建置。
 
-![Pixel Arcade - Managed Agent 預覽](https://www.gstatic.com/aistudio-static/applets/pixel-arcade/image.png)
-
 
 ## 以 Gemini Managed Agents 與 Gemini API 進行知識工作 {#knowledge-work-with-gemini-managed-agents-gemini-api}
 
@@ -122,43 +102,37 @@ Gemini 4 Argon 為瀏覽器端的 3D 世界帶來空間推理、數學精確度�
 
 **[Finance Story - Managed Agent](/apps/bundled/finance-story?showAssistant=true)**
 
-轉換
-
-![Finance Story - Managed Agent 預覽](https://www.gstatic.com/aistudio-static/applets/finance-story/image.png)
+把任何企業 Google Drive 資料夾、Google Sheet、Excel (.xlsx) 活頁簿或 CSV 帳本，轉換成互動式財務故事、探索工具與自然語言查詢工作室。
 
 
 **[Audio Storybooks - Managed Agent](/apps/bundled/audio-storybooks-managed-agent?showAssistant=true)**
 
 五部經典小說的插圖影片有聲書，具同步翻頁、細膩的 Lyria 3.5 音樂、Gemini 3.8 TTS 角色聲音，以及一致的 Nano Banana 2 Lite 美術風格。
 
-![Audio Storybooks - Managed Agent 預覽](https://www.gstatic.com/aistudio-static/applets/audio-storybooks-managed-agent/image.png)
-
 
 **[Shoebox - Receipts Analyzer](/apps/bundled/shoebox-receipts?showAssistant=true)**
 
 上傳收據照片，讓 Gemini 擷取並分類逐項支出、標記異常，並透過互動式 UI 匯出整理好的資料。
 
-![Shoebox - Receipts Analyzer 預覽](https://www.gstatic.com/aistudio-static/applets/shoebox-receipts/image.png)
-
 
 ## 如何在 AI Studio Build 中混搭任何起始應用程式 {#how-to-remix-any-starter-app-in-ai-studio-build}
 
 
-**在 AI Studio Build 中開啟任何應用程式**
+1. **在 AI Studio Build 中開啟任何應用程式**
 
 點選上方任一卡片的 **Remix**，即可開啟其完整的原始檔案、系統指令與即時預覽，旁邊還有 AI Studio 程式碼助理。
 
 
   
 
-**提示 Gemini 4 Argon 自訂應用程式**
+2. **提示 Gemini 4 Argon 自訂應用程式**
 
 用白話請程式碼助理更換視覺主題、調整 3D 物理參數、連接你自己的資料結構定義，或加入新的互動控制。
 
 
   
 
-**即時測試並分享你的作品**
+3. **即時測試並分享你的作品**
 
 立即在瀏覽器中預覽你的變更、與團隊成員分享可混搭的連結，或把專案檔案匯出到你自己的儲存庫。
 

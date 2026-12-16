@@ -51,7 +51,7 @@ Gemini 3.8 Flash 剛剛推出，為 Google AI Studio 的輸出品質與整體建
 
 建置一個能產生你所選風格 SVG 圖示集的應用程式。建立完整、風格一致的圖示集，成為可獨立使用的 SVG 並下載。上傳一張圖片作為風格參考，看 Gemini 3.8 Flash 如何運用它來建立新的圖示集。
 
-[影片](https://www.gstatic.com/aistudio-static/editorial/build-apps-with-gemini/9ee3d31f.mp4)
+[https://www.gstatic.com/aistudio-static/editorial/build-apps-with-gemini/9ee3d31f.mp4](https://www.gstatic.com/aistudio-static/editorial/build-apps-with-gemini/9ee3d31f.mp4)
 
 [在 AI Studio 執行提示詞](/apps?prompt=Build%20an%20SVG%20icon%20studio%20with%20a%20warm%20sketchpad%20aesthetic.%20Let%20me%20type%20any%20theme%20like%20%27smart%20home%27%20or%20%27coffee%20shop%27%20and%20generate%2012%20high%20quality%20matching%20icons%20using%20Gemini%203.8%20Flash.%20Include%20sliders%20to%20adjust%20stroke%20width%20and%20colors,%20plus%20a%20button%20to%20download%20the%20SVGs.%20Minimalist%20design,%20with%20hand%20drawn%20sketch%20animations,%20no%20extra%20buttons.&e=0) 自己從零建置
 
@@ -64,7 +64,7 @@ Build an SVG icon studio with a warm sketchpad aesthetic. Let me type any theme 
 Gemini 3.8 Flash 擅長互動元件與設計遵循。這使它成為從螢幕截圖建立互動式應用程式的絕佳選擇。餵給它一張螢幕截圖或設計圖，看你的想法變成真正能運作的應用程式。
 
 
-**儲存螢幕截圖或設計圖**
+1. **儲存螢幕截圖或設計圖**
 
 在右側圖片上按右鍵並選擇「Copy image」，或使用你自己的圖片。
 
@@ -73,7 +73,7 @@ Gemini 3.8 Flash 擅長互動元件與設計遵循。這使它成為從螢幕截
 
   
 
-**開啟 Build mode 並描述你的應用程式**
+2. **開啟 Build mode 並描述你的應用程式**
 
 前往 [aistudio.google.com/build](/apps)，描述你的應用程式。
 
@@ -84,7 +84,7 @@ Gemini 3.8 Flash 擅長互動元件與設計遵循。這使它成為從螢幕截
 
   
 
-**上傳或貼上參考圖片**
+3. **上傳或貼上參考圖片**
 
 以「+」按鈕上傳圖片，或直接從剪貼簿把圖片貼到提示詞方塊中。
 
@@ -93,7 +93,7 @@ Gemini 3.8 Flash 擅長互動元件與設計遵循。這使它成為從螢幕截
 
   
 
-**Gemini 建置應用程式**
+4. **Gemini 建置應用程式**
 
 點選「Build」，Gemini Flash 3.8 就會根據參考圖片開始建置應用程式。
 
@@ -102,7 +102,7 @@ Gemini 3.8 Flash 擅長互動元件與設計遵循。這使它成為從螢幕截
 
   
 
-**到處點一點試試**
+5. **到處點一點試試**
 
 探索不同的頁面，或把游標停在對話上，查看互動元素。
 
@@ -111,7 +111,7 @@ Gemini 3.8 Flash 擅長互動元件與設計遵循。這使它成為從螢幕截
 
   
 
-**讓它成真**
+6. **讓它成真**
 
 請 Gemini 連接 Google Calendar 與 Google Tasks 等 Workspace 整合，為你的應用程式提供真實資料。
 
@@ -120,7 +120,7 @@ Gemini 3.8 Flash 擅長互動元件與設計遵循。這使它成為從螢幕截
 
   
 
-**發布、分享，在任何地方使用你的應用程式**
+7. **發布、分享，在任何地方使用你的應用程式**
 
 享受使用你的應用程式、與朋友分享，或發布給任何人使用。
 

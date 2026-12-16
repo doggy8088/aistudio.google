@@ -77,28 +77,24 @@ Argon 能在漫長的多步驟專案中保持上下文，深入遵循你的創�
 
 在哥德式大教堂中遊玩互動式 3D 巫師西洋棋，配有雕刻石棋、動畫吃子與碎石物理效果。
 
-![Wizard Chess 3D 預覽](https://www.gstatic.com/aistudio-static/applets/wizard-chess-3d/image.png)
 
 
 **[Island Builder](/apps/bundled/island-builder?showAssistant=true)**
 
 塑造你自己的 3D 島嶼，互動式沙、雪與流動水體模擬會隨著你雕刻地形即時反應。
 
-![Island Builder 預覽](https://www.gstatic.com/aistudio-static/applets/island-builder/image.png)
 
 
 **[Pixel Arcade - Managed Agent](/apps/bundled/pixel-arcade?showAssistant=true)**
 
 回答四個有趣的問題，看著代理在專為你打造外觀的 3D 街機機台中，設計一款自訂像素藝術遊戲。
 
-![Pixel Arcade - Managed Agent 預覽](https://www.gstatic.com/aistudio-static/applets/pixel-arcade/image.png)
 
 
 **[Shoebox - Receipts Analyzer](/apps/bundled/shoebox-receipts?showAssistant=true)**
 
 丟入皺巴巴收據的照片，把它們變成井然有序的互動式支出儀表板，標示問題並匯出乾淨的資料。
 
-![Shoebox - Receipts Analyzer 預覽](https://www.gstatic.com/aistudio-static/applets/shoebox-receipts/image.png)
 
 
 !!! info " "
@@ -164,6 +160,8 @@ Argon 能在漫長的多步驟專案中保持上下文，深入遵循你的創�
 
 零設定瀏覽器對話
 
+零設定
+
 試一個提示詞、上傳照片或檔案，看 Argon 如何一步步思考你的想法。
 
 
@@ -173,6 +171,8 @@ Argon 能在漫長的多步驟專案中保持上下文，深入遵循你的創�
 
 14 個應用程式 AI Studio Build
 
+Vibe code
+
 全螢幕啟動可遊玩的 3D 遊戲與互動工具，或點選 Remix，用白話文自訂它們。
 
 
@@ -181,6 +181,8 @@ Argon 能在漫長的多步驟專案中保持上下文，深入遵循你的創�
 **[閱讀 API 開發者指南](/learn/gemini-4-argon-developer-guide/)**
 
 Gemini API 文件與規格
+
+適合程式設計者
 
 要寫程式嗎？探索 Gemini API 參數、SDK 程式碼片段、token 上限與定價。
 

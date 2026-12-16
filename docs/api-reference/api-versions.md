@@ -63,7 +63,6 @@ Interactions API 與 `generateContent`：
 | [MCP 伺服器工具](/docs/function-calling/#mcp) | 支援 | 支援 |
 | **即時 API** |  |  |
 | [Live API (WebSockets)](/docs/live-api/) |  | 支援 |
-| [Live Music API](/docs/realtime-music-generation/)（[已淘汰](/docs/deprecations/#lyria-preview-models)，將於 2026 年 12 月 15 日關閉） |  | 支援 |
 | [臨時 token（Live API）](/docs/live-api/ephemeral-tokens/) |  | 支援 |
 | **平台 API** |  |  |
 | [Models API](/docs/models/) | 支援 | 支援 |

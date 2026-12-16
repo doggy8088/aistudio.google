@@ -31,7 +31,9 @@
 thinking_level、長解碼與 SDK
 
 
-[影片](https://www.gstatic.com/aistudio-static/editorial/building-3d-games-and-worlds-with-gemini-4-argon/19da87a3.mp4)
+[以 Gemini 4 Argon 用迴圈建置的高度精細寶塔（及周邊環境）模型。](https://www.gstatic.com/aistudio-static/editorial/building-3d-games-and-worlds-with-gemini-4-argon/19da87a3.mp4)
+
+以 Gemini 4 Argon 用迴圈建置的高度精細寶塔（及周邊環境）模型。
 
 在過去幾週裡，Google 各地的工程師與創意技術專家在數百個 3D 作品上全力運用 **Gemini 4 Argon**，從歷史建築重建、物理解謎遊戲到即時 WebGPU 著色器。Argon 之所以擅長 3D，歸結於三件事：
 
@@ -60,7 +62,7 @@ thinking_level、長解碼與 SDK
 
 ### 1. 先對齊創意方向 {#1-align-on-creative-direction-first}
 
-[影片](https://www.gstatic.com/aistudio-static/editorial/building-3d-games-and-worlds-with-gemini-4-argon/489d5ba7.mp4)
+[先與 Gemini 4 Argon 對齊創意方向](https://www.gstatic.com/aistudio-static/editorial/building-3d-games-and-worlds-with-gemini-4-argon/489d5ba7.mp4)
 
 Gemini 4 Argon 聰明到不需要正式計畫就能打造出可運作的 3D 場景。然而，正因為 Argon 能長時間自主運行並以高細節執行，花幾分鐘先對齊創意方向，能確保這些長時間的努力都用在實現你腦海中*確切的*創意願景上。
 
@@ -82,7 +84,9 @@ Do NOT write any 3D code yet:
 
 ### 2. 請 Argon 協調平行子代理 {#2-ask-argon-to-orchestrate-parallel-subagents}
 
-![Gemini 4 Argon 協調平行子代理打造 Desk Racer](https://www.gstatic.com/cloud-cms/ba0b6113c31e834d05269655ff223f47.gif)3D 世界由許多不同的部分組成，地形、建築、植被、道具、光線與物理。與其讓單一代理在一個巨大檔案裡逐一打造每個部分，在 Antigravity 中，你可以請 Argon 協調平行子代理。這能加快任務速度，並幫助你獲得更好的成果。Argon 知道如何乾淨俐落地拆分架構、讓子代理在共享座標上對齊，並將它們的工作成果合併回來。
+![Gemini 4 Argon 協調平行子代理打造 Desk Racer](https://www.gstatic.com/cloud-cms/ba0b6113c31e834d05269655ff223f47.gif)
+
+3D 世界由許多不同的部分組成，地形、建築、植被、道具、光線與物理。與其讓單一代理在一個巨大檔案裡逐一打造每個部分，在 Antigravity 中，你可以請 Argon 協調平行子代理。這能加快任務速度，並幫助你獲得更好的成果。Argon 知道如何乾淨俐落地拆分架構、讓子代理在共享座標上對齊，並將它們的工作成果合併回來。
 
 **協調平行子代理**
 
@@ -92,7 +96,7 @@ Split the work across parallel subagents, so each one builds a separate part of 
 
 ### 3. 告訴 Argon 召喚對抗式評論家子代理 {#3-tell-argon-to-invoke-an-adversarial-critic-subagent}
 
-[影片](https://www.gstatic.com/aistudio-static/editorial/building-3d-games-and-worlds-with-gemini-4-argon/0c2fa69d.mp4)
+[以 Gemini 4 Argon 呼叫對抗式評論子代理](https://www.gstatic.com/aistudio-static/editorial/building-3d-games-and-worlds-with-gemini-4-argon/0c2fa69d.mp4)
 
 告訴 AI 模型*「一直迭代到 3D 場景看起來很棒為止」*，效果往往不如預期，許多模型在第二輪後就會停下來，自鳴得意地宣布大功告成。
 
@@ -117,7 +121,9 @@ Have the Adversarial Critic subagent inspect all 4 screenshots to give thorough 
 
 ### 4. 讓 Argon 打造工具，讓你穩坐藝術總監的位置 {#4-let-argon-build-the-tools-to-keep-you-in-the-art-director-s-seat}
 
-![Gemini 4 Argon 打造的螢幕光線控制面板，用於調整 3D 場景光線](https://www.gstatic.com/cloud-cms/285d880a96012dcd825d70d856f2f708.webp)對抗式評論家子代理很擅長抓出技術缺陷並提升幾何細節，但診斷截圖與即時控制項能讓你親自回饋子代理可能沒注意到的個人創意願景。兩個輕量工具能讓人類藝術指導變得非常容易：
+![Gemini 4 Argon 打造的螢幕光線控制面板，用於調整 3D 場景光線](https://www.gstatic.com/cloud-cms/285d880a96012dcd825d70d856f2f708.webp)
+
+對抗式評論家子代理很擅長抓出技術缺陷並提升幾何細節，但診斷截圖與即時控制項能讓你親自回饋子代理可能沒注意到的個人創意願景。兩個輕量工具能讓人類藝術指導變得非常容易：
 
 * **即時截圖藝廊（`progress.html`）**：請 Argon 在每個里程碑後把截圖存入一個簡單的 HTML 頁面，讓你檢視場景的演變過程，並在發現想調整之處時隨時微調創意方向。
 * **光線、紋理與鏡頭角度的自訂控制項**：我們發現請 Argon 打造精確的螢幕控制項（如太陽角度、光線強度、材質粗糙度與鏡頭距離的滑桿）非常有幫助。這些控制項讓你即時快速微調視覺效果，找出你最理想的偏好。接著你可以把偏好的設定複製為 JSON（或截圖下來），請 Argon 將它們寫死進場景，並在發布成果前移除這些控制項
@@ -131,7 +137,9 @@ Have the Adversarial Critic subagent inspect all 4 screenshots to give thorough 
 
 ### 5. 使用 Nano Banana 提升 3D 渲染品質 {#5-use-nano-banana-to-improve-3d-renders}
 
-![使用 Nano Banana 作為參考目標渲染圖之前與之後的 3D 場景](https://www.gstatic.com/cloud-cms/4aee236f4a20d453c0171cdccc97f086.gif)在黑暗中摸索著調整光線與材質數值，把現有 3D 場景推向寫實主義，可能會陷入停滯，因為模型缺乏與你確切鏡頭取景相符的具體視覺目標。要解決這個問題，你可以用 **Nano Banana** 為目前的場景建立寫實的目標版本，再讓 Argon 升級 3D 程式碼以與之相符
+![使用 Nano Banana 作為參考目標渲染圖之前與之後的 3D 場景](https://www.gstatic.com/cloud-cms/4aee236f4a20d453c0171cdccc97f086.gif)
+
+在黑暗中摸索著調整光線與材質數值，把現有 3D 場景推向寫實主義，可能會陷入停滯，因為模型缺乏與你確切鏡頭取景相符的具體視覺目標。要解決這個問題，你可以用 **Nano Banana** 為目前的場景建立寫實的目標版本，再讓 Argon 升級 3D 程式碼以與之相符
 
 **1. 用 Nano Banana 生成寫實的目標渲染圖**：請 Argon 從幾個關鍵鏡頭角度截取目前 3D 場景的乾淨截圖，務必先隱藏所有 UI 按鈕、滑桿與 HUD 文字，以免圖片模型把它們誤認為漂浮在 3D 世界中的招牌。將每張截圖傳給 Nano Banana，生成 2K 寫實版本，升級光線、表面紋理、水與氛圍，同時保持你確切的鏡頭角度與版面配置不變：
 
@@ -153,7 +161,9 @@ Compare our current 3D screenshots side by side against the new 2K Nano Banana t
 
 ### 6. 對於最複雜的作品，先用 2D 平面圖奠定比例基礎 {#6-for-your-most-complex-builds-ground-proportions-with-a-2d-plan-first}
 
-![Gemini 4 Argon 打造的 2D 平面圖與視覺參考指南](https://www.gstatic.com/cloud-cms/821b730f823f3fbc00b439d16d5c8bf6.webp)最後，大多數 3D 專案不需要這一步。然而，如果你想以高精度渲染真實世界的主題，或打造空間上非常難以執行的作品，請 Argon 在建立 3D 形狀之前先建立 2D 空間指南，可以防止比例漂移。
+![Gemini 4 Argon 打造的 2D 平面圖與視覺參考指南](https://www.gstatic.com/cloud-cms/821b730f823f3fbc00b439d16d5c8bf6.webp)
+
+最後，大多數 3D 專案不需要這一步。然而，如果你想以高精度渲染真實世界的主題，或打造空間上非常難以執行的作品，請 Argon 在建立 3D 形狀之前先建立 2D 空間指南，可以防止比例漂移。
 
 * **適用於多房間室內空間與複雜建築**：請 Argon 先生成附公尺測量值的俯視 2D 平面圖（例如 `.svg` 檔案），確認房間、柱子與通道的配置符合你的想法，再從該平面圖拉伸出 3D 世界。
 * **適用於寫實渲染**：請 Argon 撰寫一個快速指令碼，在你的參考照片上疊加編號的 `X/Y` 網格，讓它在建模前讀取確切的比例與特徵對齊。
@@ -167,7 +177,7 @@ Look at these reference photos. Because this build needs to be spatially exact, 
 
 ## 全部整合起來：我如何打造 Desk Racer {#putting-it-all-together-how-i-built-desk-racer}
 
-[影片](https://www.gstatic.com/aistudio-static/editorial/building-3d-games-and-worlds-with-gemini-4-argon/127dc1c5.mp4)
+[我如何以 Gemini 4 Argon 打造 Desk Racer](https://www.gstatic.com/aistudio-static/editorial/building-3d-games-and-worlds-with-gemini-4-argon/127dc1c5.mp4)
 
 在正式發表前測試 Gemini 4 Argon 時，它的空間推理能力立刻脫穎而出，於是我好奇，能不能把自己的書桌變成一個可玩的卡丁車遊戲。以下是我得到成果的過程：
 

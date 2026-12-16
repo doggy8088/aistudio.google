@@ -104,7 +104,9 @@ gemini-api image "a cute dog" --out dog.jpg
 
 在全部 10 次執行中，Gemini API CLI 每次都勝出，平均使用的 token **減少 85.8%**（50.5k 對 355.9k），速度**提升近 2 倍**（64.9 秒對 126.1 秒）：
 
-![受管理代理執行的總 token 數（CLI 對 SDK）](https://www.gstatic.com/cloud-cms/7a6c1946d7375cc84b12ded37e7dab40.png)![受管理代理執行的花費時間（CLI 對 SDK）](https://www.gstatic.com/cloud-cms/88eee36a70d13efaa759a395d921a935.png)### Token 與延遲明細  
+![受管理代理執行的總 token 數（CLI 對 SDK）](https://www.gstatic.com/cloud-cms/7a6c1946d7375cc84b12ded37e7dab40.png)![受管理代理執行的花費時間（CLI 對 SDK）](https://www.gstatic.com/cloud-cms/88eee36a70d13efaa759a395d921a935.png)
+
+### Token 與延遲明細 {#token-and-latency-breakdown}
 
 代理使用 CLI 時，不必閱讀技能檔案、透過網路擷取文件、安裝 pillow 等相依性，也不必在每次執行時撰寫一次性的 Python 指令碼；它只需在本機查看 `gemini-api --help`，接著用一個指令生成 `dog.jpg`。
 

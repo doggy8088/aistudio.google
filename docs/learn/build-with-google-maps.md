@@ -51,33 +51,35 @@ Build an app that allows me to keep track of all the football (soccer) stadiums 
 ## 從提示詞到即時地圖應用程式，只需 4 個步驟 {#from-prompt-to-live-map-app-in-4-steps}
 
 
-**在 AI Studio Build 中輸入我的提示詞**
+**1. 在 AI Studio Build 中輸入我的提示詞**
 
 開啟 AI Studio Build Mode（[ai.studio/build](https://ai.studio/build)），我在提示詞方塊中輸入我的構想。[點選這裡使用範例提示詞。](/apps?prompt=Build%20an%20app%20that%20allows%20me%20to%20keep%20track%20of%20all%20the%20football%20%28soccer%29%20stadiums%20I%20have%20visited%20in%20my%20life.%20It%20should%20include%20photo%20uploads%2C%20location%20tagging%2C%20and%20a%20checklist%20of%20major%20leagues.%20Also%20allow%20the%20user%20to%20view%203D%20maps%20of%20each%20venue.)
 
 
   
 
-**一鍵啟用 Google Maps**
+**2. 一鍵啟用 Google Maps**
 
 在代理對話中出現提示時，點選 Enable Google Maps。AI Studio 會佈建你的免費級別金鑰，並自動將它注入你的專案密鑰。
 
 
   
 
-**啟用 Firebase，將我的造訪記錄儲存在雲端**
+**3. 啟用 Firebase，將我的造訪記錄儲存在雲端**
 
 出現提示時點選 Firebase 上的 Enable，即可取得免費的 Firestore 資料庫與 Firebase Auth，讓使用者能登入我的應用程式，追蹤他們自己的球場造訪記錄。
 
 
   
 
-**發布或擴充至正式環境**
+**4. 發布或擴充至正式環境**
 
 一鍵將你的應用程式部署到即時的 ai.studio 網址。就這麼簡單！
 
 
-![我完成品的球場追蹤應用程式，具 3D 導覽功能](https://www.gstatic.com/cloud-cms/58256fed9a2448b9e68fede07d10a5b8.webp)## 功能：你可以建置的內容  
+![我完成品的球場追蹤應用程式，具 3D 導覽功能](https://www.gstatic.com/cloud-cms/58256fed9a2448b9e68fede07d10a5b8.webp)
+
+## 功能：你可以建置的內容 {#capabilities-what-you-can-build}
 
 
   
@@ -91,7 +93,7 @@ Build an app that allows me to keep track of all the football (soccer) stadiums 
 
 **地點與在地探索**
 
-驅動
+透過 Places API (New) 驅動對話式搜尋、豐富的地點檔案、已驗證的評論與相片輪播。
 
 
   
@@ -117,14 +119,10 @@ Build an app that allows me to keep track of all the football (soccer) stadiums 
 
 互動式 Google Maps 3D 城市視覺化，具自訂電影式飛往路徑、可調整的速度與互動式註解。
 
-![City Immersive Tour](https://www.gstatic.com/aistudio-static/applets/city-immersive-tour/image.png)
-
 
 **[Pet Grooming Route Optimizer](/apps/bundled/pet-grooming-route-optimizer?showAssistant=true)**
 
 這個路線規劃工具能智慧排程並視覺化寵物美容車隊的多站路線。由 Google Maps Platform Routes API 驅動。
-
-![Pet Grooming Route Optimizer](https://www.gstatic.com/aistudio-static/applets/pet-grooming-route-optimizer/image.png)
 
 
 ## 常見問題 {#faq}

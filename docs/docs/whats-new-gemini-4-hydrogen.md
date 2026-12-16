@@ -452,23 +452,6 @@ Gemini 4 Hydrogen 採用與 Carbon 和 Argon 相同的 Gemini 4 API 設計。從
 
       * 客戶提交給 Gemini 的請求可能會產生一或多個 Google 搜尋查詢。每一次個別搜尋查詢都會向您收費。
 
-=== "貢獻者"
-
-
-    !!! note " "
-
-          Gemini API Contributor Tier 以非公開預覽形式提供，僅限受邀者。速度與可靠性與 [Standard Tier 推論](/docs/optimization/) 相同。符合資格的使用者將收到電子郵件邀請，並在 AI Studio 中看到提示。
-
-
-    | 功能 | 免費級 | 付費級，每 100 萬 tokens（美元）* |
-    | --- | --- | --- |
-    | 輸入價格 | 免費 | $0.75 |
-    | 輸出價格（含思考 token） | 免費 | $3.75 |
-    | 上下文快取價格 | 免費 | $0.0375 僅支援隱含快取（不支援明確快取）。 |
-    | 用於改善我們的產品 | [是](/docs/terms/) | [是](/docs/logs-policy/#contributor-tier) |
-
-      * 折扣與模型供應情況可能變更。
-
 如需了解速率限制，請參閱[速率限制頁面](/docs/rate-limits/)。
 
 ## 其他模型 {#other-models}

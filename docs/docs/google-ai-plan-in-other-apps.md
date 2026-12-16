@@ -12,6 +12,8 @@
 
 !!! note " "
 
+      **注意：固定的 30 天試行（至 2027 年 1 月 9 日止）**
+
       符合資格的應用程式、模型供應情形、配額、符合資格的方案，以及未來試行期間的長短，都可能依我們所學到的經驗而有所調整。在此期間訂閱，不會影響試行結束後你的 Google AI Ultra 方案對 Google 應用程式的存取權限。
 
 
@@ -94,6 +96,8 @@ Earendil
 
 !!! note " "
 
+      **注意：使用 T3 Code**
+
       使用 [T3 Code](https://t3.codes) 不需要這項試行。T3 Code 透過 [Agent Client Protocol (ACP)](https://antigravity.google/docs/cli/acp/) 執行官方 [Google Antigravity](https://antigravity.google/) 執行階段。請透過 T3 Code 內建的 Antigravity 提供者登入，即可使用你的 Google Antigravity 上限。其他允許的 Antigravity 整合方式請參閱 [Antigravity FAQ](https://antigravity.google/docs/faq/)。
 
 
@@ -164,6 +168,8 @@ Earendil
 
 
 !!! note " "
+
+      **注意：需要 Gemini API 金鑰的功能**
 
       在符合資格的應用程式中連結你的 Google AI Ultra 方案，不支援使用 Google 搜尋接地（`google_search`）、伺服器端 Deep Research、File Search、圖片生成或文字轉語音（TTS）。使用這些功能的要求會傳回 `400`、`403` 或零配額的 `429` 錯誤。若要使用這些功能，請連結 [Gemini API 金鑰](https://aistudio.google.com/apikey)。
 

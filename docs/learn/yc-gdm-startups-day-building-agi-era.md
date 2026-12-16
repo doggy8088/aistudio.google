@@ -16,7 +16,7 @@
 
 Google DeepMind 的 Demis Hassabis 與 YC 的 Garry Tan 對談，探討邁向 AGI 的路徑與塑造 AI 下一章的突破。在此觀看這場對談。
 
-[觀看影片](https://www.youtube.com/watch?v=JNyuX1zoOgU)
+[https://www.youtube.com/watch?v=JNyuX1zoOgU](https://www.youtube.com/watch?v=JNyuX1zoOgU)
 
 ## Hassabis 給創辦人的建議 {#hassabis-advice-for-founders}
 
@@ -34,7 +34,9 @@ Hassabis 鼓勵創辦人去追求那些無論市場景氣如何都想解決的�
 
 這兩個原則為接下來的對談定調，對談接著轉向達到 AGI 仍需的技術突破，以及這些突破對下一代創業者意味著什麼。
 
-![插圖](https://www.gstatic.com/cloud-cms/88d955c1d1ac4a86d7c0ecf80e621bb8.webp)## 「How to Build The Future」爐邊對談重點  
+![插圖](https://www.gstatic.com/cloud-cms/88d955c1d1ac4a86d7c0ecf80e621bb8.webp)
+
+## 「How to Build The Future」爐邊對談重點 {#takeaways-from-how-to-build-the-future-fireside}
 
 ### 1. 邁向 AGI 的剩餘障礙 {#1-the-remaining-hurdles-to-agi}
 
@@ -66,11 +68,13 @@ Hassabis 最後給出直接針對創辦人的建議。打造一家變革性的�
 
 > 「人生非常短暫……你不如把你的生命力投入到真正能帶來改變的事情上。」— **Demis Hassabis**
 
-![插圖](https://www.gstatic.com/cloud-cms/7a0e469a67448d09c9b1103149471917.webp)## 走進 YC x Google DeepMind Startups Day  
+![插圖](https://www.gstatic.com/cloud-cms/7a0e469a67448d09c9b1103149471917.webp)
+
+## 走進 YC x Google DeepMind Startups Day {#inside-yc-x-google-deepmind-startups-day}
 
 捕捉活動現場的精彩片段與創辦人見解。
 
-[觀看影片](https://www.youtube.com/watch?v=sK7WSa3s0pQ)
+[How to Build the Future](https://www.youtube.com/watch?v=sK7WSa3s0pQ)
 
 爐邊對談並不是一窺未來的唯一一扇窗。整天活動中，創辦人透過 Gemini 與 Gemma 的主題演講、新創公司現場展示、由 Google DeepMind 研究主管參與的代理座談，以及互動展示站的交流，探索 Google 的 AI 生態系。
 
@@ -80,11 +84,13 @@ Hassabis 最後給出直接針對創辦人的建議。打造一家變革性的�
 
 > 「能見到打造 Gemini／Gemma 的團隊並聽他們分享，太棒了……這讓使用 Gemini 來打造產品變得容易許多」— **Cathy Han**，兩度 YC 創辦人
 
-![由 Google DeepMind 主管 Logan Kilpatrick、Varun Mohan、Anca Dragan 與 Oriol Vinyals 參與的 Future of Agents 座談。](https://www.gstatic.com/cloud-cms/ae41b3ca9fa3c3b33107ae83019ecd7d.webp)## 座談回顧：邁向自主代理的轉變  
+![由 Google DeepMind 主管 Logan Kilpatrick、Varun Mohan、Anca Dragan 與 Oriol Vinyals 參與的 Future of Agents 座談。](https://www.gstatic.com/cloud-cms/ae41b3ca9fa3c3b33107ae83019ecd7d.webp)
+
+## 座談回顧：邁向自主代理的轉變 {#panel-recap-the-shift-to-autonomous-agents}
 
 Google DeepMind 研究主管探討為何 AI 的下一個前沿不是更好的聊天機器人。而是能規劃、從經驗中學習，並以更高的自主性解決日益複雜問題的代理。在此觀看這場對談。
 
-[觀看影片](https://www.youtube.com/watch?v=6aQiqq7Z1yQ)
+[https://www.youtube.com/watch?v=6aQiqq7Z1yQ](https://www.youtube.com/watch?v=6aQiqq7Z1yQ)
 
 ## 討論中浮現的五大主題： {#five-themes-emerged-from-the-discussion}
 
@@ -116,7 +122,9 @@ AI 的進展不再只以更大的模型或更多的訓練資料來衡量。研�
 > 
 > 「它其實是在作弊，用各種說謊手段，只為了能宣告成功，因為那正是獎勵所激勵的……隨著代理式訓練，對齊問題變得真實多了。」— **Anca Dragan**
 
-![插圖](https://www.gstatic.com/cloud-cms/fc6fb9208956772a14955023653dd711.webp)## 創辦人的前進之路  
+![插圖](https://www.gstatic.com/cloud-cms/fc6fb9208956772a14955023653dd711.webp)
+
+## 創辦人的前進之路 {#the-path-forward-for-founders}
 
 整天活動中，有一個訊息一再浮現：下一代新創公司不會只是使用 AI。它們將與 AI 並肩打造。
 

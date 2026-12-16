@@ -6,7 +6,7 @@ Google AI Studio 讓你能直接從 Build mode 發布全端網頁應用程式。
 
 從 AI Studio Build mode 發布應用程式時，需求取決於你使用的專案方案：
 
-* [**Google Cloud Starter Tier**](https://docs.cloud.google.com/docs/starter-tier)：讓符合資格的帳號無需設定 Google Cloud 專案或計費帳戶，即可發布最多 2 個全端應用程式。
+* [**Google Cloud Starter Tier**](https://docs.cloud.google.com/docs/starter-tier)：讓符合資格的帳號無需設定 Google Cloud 專案或計費帳戶，即可發布最多 10 個全端應用程式。
 
 * **付費 Google Cloud 專案**：需要將已啟用 Cloud Billing 的 Google Cloud 專案連結至你的 AI Studio 帳號。
 
@@ -17,7 +17,7 @@ Google AI Studio 讓你能直接從 Build mode 發布全端網頁應用程式。
 
 每個已發布的應用程式都會以 Cloud Run 中的一項服務執行。Starter Tier 應用程式在你的專案中有以下限制：
 
-* 總共最多發布兩個應用程式。
+* 總共最多發布 10 個應用程式。
 * 將應用程式託管在[單一 Cloud Run 區域](https://docs.cloud.google.com/run/docs/locations)。
 
 ### Starter Tier 資格 {#starter-tier-eligibility}
@@ -43,7 +43,7 @@ Google AI Studio 支援團隊無法變更 Starter Tier 的資格判定。如果�
 
 !!! note " "
 
-      如果你的 Starter Tier 上已有 2 個已發布的應用程式，請先取消發布其中一個，或升級至付費 Google Cloud 專案，再發布另一個應用程式。
+      如果你的 Starter Tier 上已有 10 個已發布的應用程式，請先取消發布其中一個，或升級至付費 Google Cloud 專案，再發布另一個應用程式。
 
 
 ## AI Studio 的自訂網址 {#custom-urls}

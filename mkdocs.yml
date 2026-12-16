@@ -529,7 +529,9 @@ nav:
       - docs/models/gemini-4-live.md
       - docs/models/gemini-4-live-translate.md
       - docs/models/gemini-4-neon.md
+      - docs/models/gemini-decision-2.md
       - docs/models/genie-4.md
+      - docs/models/lyria-4.md
   - docs/agent-setup-prompt.md
   - docs/choosing-a-model.md
   - docs/connect-ai-ultra-success.md

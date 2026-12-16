@@ -28,12 +28,12 @@ ai.google.dev
 ai.google.dev
 
 
-Deep Research 會在背景執行，藉此處理長時間運行的任務。它只能透過 Interactions API 使用（不支援 generate_content）。
+Deep Research 會在背景執行，藉此處理長時間運行的任務。它只能透過 Interactions API 使用（不支援 `generate_content`）。
 
 目前提供兩個版本：
 
-* deep-research-preview-04-2026：為速度與效率設計，適合串流回傳至用戶端 UI
-* deep-research-max-preview-04-2026：最大程度的全面性，適合自動化的上下文蒐集與綜整
+* `deep-research-preview-04-2026`：為速度與效率設計，適合串流回傳至用戶端 UI
+* `deep-research-max-preview-04-2026`：最大程度的全面性，適合自動化的上下文蒐集與綜整
 
 ## 設定 {#setup}
 

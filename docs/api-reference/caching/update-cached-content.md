@@ -1266,7 +1266,7 @@
 
 ??? note "**tools**: `Tool array` 選用。僅供輸入。不可變。模型可用來產生下一個回應的 `Tools` 清單"
 
-    ??? note "**functionDeclarations**: `FunctionDeclaration array` 選用。可供模型用於函式呼叫的 `FunctionDeclarations` 清單。模型或系統不會執行函式。已定義的函式可能會以 FunctionCall 形式連同引數傳回至用戶端執行。模型可決定呼叫這些函式的子集，方式是在回應中填入 FunctionCall。下一個對話回合可能包含 FunctionResponse，其 Content.role 為 'function'，作為下一個模型回合的產生上下文。"
+    ??? note "**functionDeclarations**: `FunctionDeclaration array` 選用。可供模型用於函式呼叫的 `FunctionDeclarations` 清單。模型或系統不會執行函式。已定義的函式可能會以 FunctionCall 形式連同引數傳回至用戶端執行。模型可決定呼叫這些函式的子集，方式是在回應中填入 FunctionCall。下一個對話回合可能包含 FunctionResponse，其 Content.role 為 「function」，作為下一個模型回合的產生上下文。"
 
           **name**: required `string`
 

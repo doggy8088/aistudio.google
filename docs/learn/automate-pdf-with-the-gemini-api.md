@@ -58,7 +58,7 @@ Gemini 以圖像 token 計算每個 PDF 頁面（每頁 258 個 token），而�
 **使用 Google GenAI SDK 從 PDF 擷取型別化 JSON**
 
 
-=== "Python"
+=== "Python (inline)"
 
       ```python
       from pathlib import Path
@@ -92,7 +92,7 @@ Gemini 以圖像 token 計算每個 PDF 頁面（每頁 258 個 token），而�
       print(invoice)
       ```
 
-=== "Python"
+=== "Python (Files API)"
 
       ```python
       from google import genai
@@ -166,7 +166,7 @@ Gemini 以圖像 token 計算每個 PDF 頁面（每頁 258 個 token），而�
 ## 使用 Gemini API 自動處理 {#automate-with-the-gemini-api}
 
 
-**取得 API 金鑰**
+**1. 取得 API 金鑰**
 
 在 Google AI Studio 中建立 API 金鑰，並將它設為你環境中的 GEMINI_API_KEY。
 
@@ -175,7 +175,7 @@ Gemini 以圖像 token 計算每個 PDF 頁面（每頁 258 個 token），而�
 
   
 
-**以位元組內嵌傳送，或使用 Files API 上傳**
+**2. 以位元組內嵌傳送，或使用 Files API 上傳**
 
 單次呼叫且小於 20 MB 的 PDF，可直接以原始位元組內嵌傳送，不需額外的上傳請求。PDF 在 20 MB 至 50 MB 之間（最多 1,000 頁），或需要多輪查詢時，使用 Files API 上傳一次，即可在 48 小時內免費重複使用該 URI。
 
@@ -191,14 +191,14 @@ Gemini 以圖像 token 計算每個 PDF 頁面（每頁 258 個 token），而�
 
   
 
-**定義 JSON 輸出結構描述**
+**4. 定義 JSON 輸出結構描述**
 
 在 Python 中傳入 Pydantic 模型，或在 TypeScript 中傳入 Zod 結構描述，讓 Gemini 回傳可預期的 JSON 鍵與型別。
 
 
   
 
-**執行擷取並解析 JSON**
+**5. 執行擷取並解析 JSON**
 
 傳送你的 PDF 與提示詞，即可收到通過結構描述驗證的 JSON，可直接供你的資料庫或下游工作使用。
 

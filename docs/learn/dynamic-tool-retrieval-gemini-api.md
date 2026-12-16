@@ -40,7 +40,9 @@
 * **內建[伺服器端擷取](/docs/tool-retrieval/#server-side)**：加入 `tool_search`，並在函式或[遠端 MCP 伺服器](/docs/tool-retrieval/#mcp)上設定 [`defer_loading: true`](/docs/tool-retrieval/)。Gemini 會將完整的參數結構描述排除在初始提示詞之外，每個工具只看到一行摘要（約 26 個 tokens，或使用[簡短說明](/docs/tool-retrieval/)時更少）。將最常用的 3 到 5 個工具保持載入狀態，其餘工具延遲載入。搜尋、結構描述載入與函式呼叫都在一次 API 請求中完成，因此您的提示詞前綴仍可[跨回合快取](/docs/tool-retrieval/)。
 * **自訂[用戶端擷取](/docs/tool-retrieval/#client-side)**：宣告一個 `execution: "client"` 的 `tool_search` 工具，並將函式保存在外部登錄檔中。當模型呼叫您的搜尋工具時，您可以執行向量搜尋、權限篩選，或使用 [Gemini Decisions API](/docs/decisions-api/) 以零輸出 tokens 進行平行評分，然後在函式結果中傳回相符的結構描述。
 
-![單次 Gemini API 呼叫中內建伺服器端動態工具擷取的順序圖](https://www.gstatic.com/cloud-cms/6d8fd08df435a94e5f63aa7b5af86e3b.png)## 內建伺服器端擷取  
+![單次 Gemini API 呼叫中內建伺服器端動態工具擷取的順序圖](https://www.gstatic.com/cloud-cms/6d8fd08df435a94e5f63aa7b5af86e3b.png)
+
+## 內建伺服器端擷取 {#built-in-server-side-retrieval}
 
 以下是一個代理迴圈範例，示範如何使用內建伺服器端工具擷取。將 `tool_search` 工具加入您的 `tools` 清單，並以 `defer_loading: true` 標記延遲載入的工具。接著，您的迴圈運作方式與一般的函式呼叫相同：Gemini 會在伺服器端搜尋並載入結構描述，您在本機執行傳回的函式呼叫，並在每一回合將完整的[工具清單](/docs/tool-retrieval/#resend-tools)傳回。
 
@@ -161,9 +163,11 @@ console.log(interaction.output_text);
 
 ## 使用 Decisions API 建立自己的擷取器 {#build-your-own-retriever-with-the-decisions-api}
 
-以下是一個代理迴圈範例，示範如何搭配 [Gemini Decisions API](/docs/decisions-api/) 接入自己的擷取器。宣告一個 `execution: "client"` 的 `tool_search` 工具，並將工具目錄保留在請求之外。當模型呼叫您的搜尋工具時，Gemini Decision 1 會以校準機率（0.01 至 0.99）平行為您的工具評分，且不產生輸出 tokens，您的應用程式只會傳回相符的結構描述。
+以下是一個代理迴圈範例，示範如何搭配 [Gemini Decisions API](/docs/decisions-api/) 接入自己的擷取器。宣告一個 `execution: "client"` 的 `tool_search` 工具，並將工具目錄保留在請求之外。當模型呼叫您的搜尋工具時，Gemini Decision 2 會以校準機率（0 至 1）平行為您的工具評分，且不產生輸出 tokens，您的應用程式只會傳回相符的結構描述。
 
-![圖表顯示使用 Gemini Decision 1 為 200 個外部工具評分，並將相符的結構描述注入 function_result 的用戶端工具擷取](https://www.gstatic.com/cloud-cms/dc461ef42ee82b6b3459e1ad6baee8be.png)**使用 Gemini Decision 1 的用戶端擷取器**
+![圖表顯示使用 Gemini Decision 2 為 200 個外部工具評分，並將相符的結構描述注入 function_result 的用戶端工具擷取](https://www.gstatic.com/cloud-cms/66e3da37f738585538e4fffc1dc40cdc.png)
+
+**使用 Gemini Decision 2 的用戶端擷取器**
 
 ```typescript
 import { GoogleGenAI } from "@google/genai";
@@ -206,7 +210,7 @@ async function searchRegistryWithDecisions(query: string, threshold = 0.5) {
   );
 
   const decision = await ai.decisions.create({
-    model: "gemini-decision-1",
+    model: "gemini-decision-2",
     input: query,
     questions,
   });
@@ -334,7 +338,7 @@ console.log(interaction.output_text);
 | --- | --- | --- | --- |
 | **靜態載入** | 工具少於 20 個且穩定、不需要搜尋開銷的情況。 | 無 | ✅ 支援 |
 | **伺服器端擷取** | 大型固定工具程式庫，以及對延遲敏感、且無需撰寫擷取程式碼的代理。 | 無（1 次 API 呼叫） | ✅ 透過 `defer_loading` 支援 |
-| **用戶端擷取** | 外部登錄檔、依使用者篩選、向量搜尋，或 Gemini Decision 1 路由。 | 每次搜尋 1 次 | 在您的應用程式中處理 |
+| **用戶端擷取** | 外部登錄檔、依使用者篩選、向量搜尋，或 Gemini Decision 2 路由。 | 每次搜尋 1 次 | 在您的應用程式中處理 |
 
 
 對於大多數大型工具程式庫，請先使用內建伺服器端擷取；當您需要自訂排名、向量搜尋或依使用者授權時，再改用用戶端擷取。如需錯誤處理、token 計價與無狀態用法的相關資訊，請參閱[工具擷取文件](/docs/tool-retrieval/)。

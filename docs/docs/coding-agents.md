@@ -175,7 +175,7 @@ npx add-mcp "https://gemini-api-docs-mcp.dev"
       url = "https://gemini-api-docs-mcp.dev"
       ```
 
-=== "VS"
+=== "VS Code (Copilot)"
 
       加入工作區中的 `.vscode/mcp.json`：
 

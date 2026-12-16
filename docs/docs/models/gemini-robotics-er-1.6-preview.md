@@ -1,9 +1,9 @@
 # Gemini Robotics ER 1.6
 
 
-!!! note " "
+!!! warning " "
 
-      此版本已淘汰。請遷移至 [Gemini Robotics ER 2](/docs/models/gemini-robotics-er-2-preview/)（`gemini-robotics-er-2-preview`）。詳情請參閱 [deprecations](/docs/deprecations/) 頁面。
+      `gemini-robotics-er-1.6-preview` 已淘汰，並已於 2026 年 8 月 31 日關閉。請遷移至 [Gemini Robotics ER 2](/docs/models/gemini-robotics-er-2-preview/)（`gemini-robotics-er-2-preview`）。詳情請參閱 [deprecations](/docs/deprecations/#robotics-deprecated-models) 頁面。
 
 
 Gemini Robotics ER 1.6 是視覺語言模型（VLM），將 Gemini 的代理能力帶入機器人領域。它專為實體世界中的進階推理而設計，讓機器人能解讀複雜的視覺資料、進行空間推理，並依據自然語言指令規劃動作。

@@ -139,7 +139,9 @@ router_settings:
 
 如果 `gemini-4-neon` 在重試兩次後仍然繁忙，LiteLLM 會把要求傳送給 `gemini-3.8-flash`。你的應用程式不需要變更。請參閱[備援](https://docs.litellm.ai/docs/proxy/reliability)。
 
-![要求 gemini-4-neon 時達到速率限制。LiteLLM 再次嘗試，然後把要求傳送給 gemini-3.8-flash，由它傳回回應](https://www.gstatic.com/cloud-cms/7c2355c0b9a4027efe12b02111641734.png)### 3. 啟動閘道  
+![要求 gemini-4-neon 時達到速率限制。LiteLLM 再次嘗試，然後把要求傳送給 gemini-3.8-flash，由它傳回回應](https://www.gstatic.com/cloud-cms/7c2355c0b9a4027efe12b02111641734.png)
+
+### 3. 啟動閘道 {#3-start-the-gateway}
 
 使用你的 `config.yaml` 啟動閘道。閘道把虛擬金鑰與支出資料保存在 Postgres 中，因此請設定 `DATABASE_URL`。管理員金鑰是你管理閘道的密碼。請務必為管理員金鑰選擇夠強的值。
 
@@ -186,7 +188,9 @@ curl -X POST http://localhost:4000/key/generate \
 
 支援機器人現在只能呼叫 `gemini-4-neon` 及其備援模型。當支出超過 50 美元，LiteLLM 會停止它的要求。支出每 30 天重設。請為每個應用程式執行相同操作。請參閱[虛擬金鑰](https://docs.litellm.ai/docs/proxy/virtual_keys)與[預算](https://docs.litellm.ai/docs/proxy/users)。
 
-![兩把虛擬金鑰。support-bot 在 30 天 50 美元的預算中用了 31.20 美元。docs-search 已達到 20 美元的預算。LiteLLM 記錄每把金鑰的支出，並把要求傳送給 AI Studio 中的 gemini-4-neon](https://www.gstatic.com/cloud-cms/24113483d389ff90aa07d330505a205a.png)### 5. 透過閘道傳送要求  
+![兩把虛擬金鑰。support-bot 在 30 天 50 美元的預算中用了 31.20 美元。docs-search 已達到 20 美元的預算。LiteLLM 記錄每把金鑰的支出，並把要求傳送給 AI Studio 中的 gemini-4-neon](https://www.gstatic.com/cloud-cms/24113483d389ff90aa07d330505a205a.png)
+
+### 5. 透過閘道傳送要求 {#5-send-a-request-through-the-gateway}
 
 將應用程式指向閘道，並使用它的虛擬金鑰：
 

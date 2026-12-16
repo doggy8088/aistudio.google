@@ -96,7 +96,7 @@ gemini-api agent run "Compare WebRTC SFU architectures and cite sources" \
       curl -fsSL https://raw.githubusercontent.com/google-gemini/gemini-api-cli/main/scripts/install.sh | GEMINI_VERSION=<release-tag> bash
       ```
 
-=== "Windows"
+=== "Windows (PowerShell)"
 
       ```powershell
       iwr -useb https://raw.githubusercontent.com/google-gemini/gemini-api-cli/main/scripts/install.ps1 | iex

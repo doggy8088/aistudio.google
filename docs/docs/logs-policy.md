@@ -48,7 +48,7 @@ Interactions API 呼叫預設會開啟日誌記錄；對於在 2026 年 10 月 2
 
 !!! note " "
 
-      **新功能：** Gemini API Contributor Tier 目前以邀請制私人預覽形式提供。符合資格的使用者將透過電子郵件收到邀請，並在 AI Studio 中看到提示訊息。
+      Gemini API Contributor Tier 採邀請制。如果你符合資格，你會收到電子郵件邀請，並在 Google AI Studio 中看到橫幅訊息。
 
 
 Gemini Contributor Tier 讓開發者能以折扣價格使用特定模型的 token，交換條件是允許 Google 使用這些模型的資料，來提供、改進與開發 Google 的產品與服務以及機器學習技術。
@@ -57,9 +57,9 @@ Gemini Contributor Tier 讓開發者能以折扣價格使用特定模型的 toke
 
 | 模型 | Contributor Tier |
 | --- | :---: |
-| [Gemini 4 Argon](/docs/pricing/#gemini-4-argon) | ✔️ |
-| [Gemini 4 Hydrogen](/docs/pricing/#gemini-4-hydrogen) | ✔️ |
+| [Gemini 4 Carbon](/docs/pricing/#gemini-4-carbon) | ✔️ |
+| [Gemini 4 Neon](/docs/pricing/#gemini-4-neon) | ✔️ |
 
-**資料使用：**
-
-*   只要為專案啟用 Contributor Tier，你在該專案中使用參與模型所產生的資料，將依照我們針對「[Unpaid Services](/docs/terms/#unpaid-services)」的條款使用。由於你的資料將用於改進 Google 產品與機器學習技術，請勿提交敏感或個人資訊。
+*   **參與模型與退出：** 對於已加入的專案，Contributor Tier 定價與 [Unpaid Services](/docs/terms/#unpaid-services) 條款僅適用於上方列出的模型。向其他模型提出的要求，會依 Paid Services 條款以標準 Paid Tier 費率計費。你可以隨時在 Google AI Studio 的 [Logs](https://aistudio.google.com/logs) 頁面設定中關閉 Contributor Tier。
+*   **折扣：** 50% 折扣僅適用於 token 費用；工具費用（例如使用 Google 搜尋接地與 Google Maps）以標準費率計費。
+*   **資料使用：** 只要為專案啟用 Contributor Tier，你在該專案中使用參與模型所產生的資料，將依照我們針對「[Unpaid Services](/docs/terms/#unpaid-services)」的條款使用。如果你的 API 用戶端開放給歐洲經濟區、瑞士或英國的終端使用者使用，請勿使用 Contributor Tier，也請勿提交敏感或個人資訊。

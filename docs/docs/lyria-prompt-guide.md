@@ -1,23 +1,24 @@
 # Lyria 提示詞指南
 
-Gemini API 提供兩種使用 Lyria 產生音樂的方式：
+Gemini API 提供以下 Lyria 模型，用於音樂生成與編輯：
 
-* **Lyria 3.5 & Lyria 3 Clip**：非串流產生方式，可產生 30 秒短片，或附歌詞與人聲的完整歌曲。請參閱[使用 Lyria 3.5 產生音樂](/docs/music-generation/)。
-* **Lyria RealTime**（[已淘汰](/docs/deprecations/#lyria-preview-models)）：透過 WebSockets 進行即時、互動式的音樂串流與即時操控。Lyria RealTime 將於 2026 年 12 月 15 日關閉，不會自動重新導向。請參閱[使用 Lyria RealTime 即時產生音樂](/docs/realtime-music-generation/)。
+* **Lyria 4（`lyria-4`）**：48 kHz 立體聲歌曲（約 45 秒至 5 分鐘），支援器樂音訊參考、多輪編輯、局部補繪、外擴生成與單一分軌編輯。請參閱[使用 Lyria 生成與編輯音樂](/docs/music-generation/)。
+* **Lyria 3.5 與 Lyria 3 Clip**：由文字與圖片生成音樂，可產生 30 秒片段或完整歌曲。
+* **Lyria RealTime**（[已關閉](/docs/deprecations/#lyria-deprecated-models)）：透過 WebSockets 進行即時音樂串流的實驗性模型，已於 2026 年 12 月 15 日關閉，且不會自動轉向。請參閱已封存的[使用 Lyria RealTime 即時生成音樂](/docs/realtime-music-generation/)參考文件。
 
-這兩個模型都能理解描述性文字提示詞、音樂術語與結構指示。本指南說明如何為批次產生與即時操控撰寫有效的提示詞。
+在這些模型中，請使用描述性的文字提示詞、音樂術語與結構指示。
 
 ## 提示詞基礎 {#prompt-fundamentals}
 
 提示詞可以是一句簡短的描述：
 
-```none
+```prompt
 A folk song about cute cats avoiding puddles, female vocals, acoustic guitar, sound of rain
 ```
 
 也可以是結構化且細緻的說明：
 
-```none
+```prompt
 A 1980s-style synth-pop track with a driving beat, shimmering synthesizers, and a catchy, anthemic chorus. The song should have a retro-futuristic feel with modern production polish. Upbeat tempo around 120 BPM, clear verse-chorus structure, and a memorable instrumental hook. The lyrics describe getting ready for a party.
 ```
 
@@ -42,7 +43,7 @@ A 1980s-style synth-pop track with a driving beat, shimmering synthesizers, and 
 
 ### 曲風關鍵字 {#genre-keywords}
 
-在 Lyria 3.5 與 Lyria RealTime 的提示詞中，可使用以下公認的曲風詞彙：
+在 Lyria 模型的提示詞中，可使用以下公認的曲風詞彙：
 
 * **Electronic & Dance**：`Acid House, Breakbeat, Chillout, Chiptune, Deep House, Drum & Bass, Dubstep, EDM, Electro Swing, Glitch Hop, Hyperpop, Minimal Techno, Moombahton, Psytrance, Synthpop, Techno, Trance, Trip Hop, Vaporwave`
 * **Hip-Hop & R&B**：`808 Hip Hop, Boom-Bap, Contemporary R&B, G-funk, Grime, Lo-Fi Hip Hop, Neo-Soul, New Jack Swing, Trap Beat`
@@ -55,7 +56,7 @@ A 1980s-style synth-pop track with a driving beat, shimmering synthesizers, and 
 
 Lyria 會依你指定的曲風自動選用合適的樂器編制。若你想要特定樂器或不尋常的組合，請在提示詞中明確寫出：
 
-```none
+```prompt
 A dance track with a driving beat, shimmering synthesizers, and a catchy, anthemic chorus. A saxophone solo enters during the bridge.
 ```
 
@@ -75,7 +76,7 @@ A dance track with a driving beat, shimmering synthesizers, and a catchy, anthem
 
 ## 歌曲結構與時序 {#structure-and-timing}
 
-使用 Lyria 3.5 時，可用標籤或箭頭定義歌曲的進行方式：
+使用 Lyria 4 與 Lyria 3.5 時，可用段落標籤或箭頭定義歌曲的進行方式：
 
 * `[Intro] -> [Verse 1] -> [Chorus] -> [Verse 2] -> [Chorus] -> [Bridge] -> [Outro]`
 * 以安靜的鋼琴前奏開場，逐漸推升為充滿活力的主歌，短暫停頓留白後，再爆發進入副歌。
@@ -94,13 +95,13 @@ A dance track with a driving beat, shimmering synthesizers, and a catchy, anthem
 
 ## 歌詞與人聲 {#lyrics-and-vocals}
 
-Lyria 3.5 預設會產生附歌詞的人聲曲目。你可以提供自己的歌詞、請模型代為創作，或指定產生純器樂曲目。
+Lyria 4 與 Lyria 3.5 預設會產生附歌詞的人聲曲目。你可以提供自己的歌詞、請模型代為創作，或指定產生純器樂曲目。
 
 ### 使用自己的歌詞 {#own-lyrics}
 
 將歌詞直接寫入提示詞，並置於 `Lyrics:` 標題之下。為每個段落加上標籤，以引導人聲的呈現方式：
 
-```none
+```prompt
 Lyrics:
 
 [Intro]
@@ -121,15 +122,15 @@ Everything will be alright
 
 ### 指示模型產生歌詞 {#generated-lyrics}
 
-請 Lyria 3.5 撰寫歌詞時，請概略說明故事、情緒或關鍵詞句：
+請 Lyria 4 或 Lyria 3.5 撰寫歌詞時，請概略說明故事、情緒或關鍵詞句：
 
-```none
+```prompt
 The lyrics describe driving down the Pacific Coast Highway at sunset. The mood is nostalgic and reflective. Include an uplifting, anthemic chorus about second chances and starting over.
 ```
 
 若是電子與舞曲曲風，可要求簡短且重複的人聲 hook：
 
-```none
+```prompt
 An upbeat dance-pop track with a repetitive, high-energy vocal hook: "Feel the rhythm all night long."
 ```
 
@@ -160,25 +161,107 @@ An upbeat dance-pop track with a repetitive, high-energy vocal hook: "Feel the r
 * **Mood and Atmosphere**：使用描繪情緒的形容詞：
   `Ambient, Bright, Chill, Dark, Dreamy, Emotional, Ethereal, Euphoric, Funky, Groovy, Melancholic, Nostalgic, Ominous, Psychedelic, Relaxed, Soulful, Triumphant, Upbeat, Whimsical`
 
-## 為 Lyria RealTime 撰寫提示詞 {#realtime-prompting}
+## 音訊參考、局部補繪、外擴生成與編輯（Lyria 4）{#editing-prompts}
 
+使用 `lyria-4` 時，你的寫法會決定上傳的器樂片段如何被使用。
+請指定寬鬆的風格參考或鎖定時間軸的來源曲目，並寫明要變更的
+確切區間、邊界或分軌。
 
-!!! note " "
+### 引導器樂音訊參考 {#audio-ref-prompts}
 
-      Lyria RealTime（`lyria-realtime-exp`）與
-      [Live Music API](/api-reference/live-music/)（`BidiGenerateMusic` 端點）已
-      [淘汰](/docs/deprecations/#lyria-preview-models)，並將於 2026 年 12 月 15 日
-      關閉。自該日起，對 `lyria-realtime-exp` 的 API 請求將會失敗，且不會自動
-      重新導向。
+*   **以風格為條件生成新歌：** 要求一首受上傳內容的情緒、律動或音色
+    啟發的*新*作品：
 
-      請在 2026 年 12 月 15 日之前移除或停用 Live Music API 與 Google GenAI SDK
-      `live.music.connect` 呼叫。如需非即時音樂生成，請使用
-      [`lyria-3.5`](/docs/models/lyria-3.5/) 或
-      [`lyria-3-clip-preview`](/docs/models/lyria-3-clip-preview/) 模型。請參閱
-      [使用 Lyria 3.5 生成音樂](/docs/music-generation/)。
+    ```prompt
+    Using the warm analog texture and 92 BPM pocket of this instrumental reference, compose a new 2-minute neo-soul track with mellow Fender Rhodes, muted trumpet fills, and smooth male vocals.
+    ```
 
+*   **圍繞草稿編曲（鎖定時間軸）：** 述明上傳的錄音會在其原始時間軸上
+    保持完整：
 
-Lyria RealTime 採用**加權提示詞**，而非單一完整的提示詞字串。這種方式讓你能動態混搭多種音樂影響，並透過 WebSocket 連線持續操控音樂。
+    ```prompt
+    Keep this acoustic guitar riff intact on its exact timeline and build a full indie-folk band around it: brushed snare, warm upright bass, subtle Hammond organ, and intimate female vocals.
+    ```
+
+*   **替換旋律片段的主奏樂器：** 要求替換演奏旋律的
+    樂器：
+
+    ```prompt
+    Re-perform this solo piano melody on a soaring cinematic string quartet with warm hall reverb, removing the piano completely.
+    ```
+
+### 編輯與局部補繪指定區間 {#inpaint-prompts}
+
+指定確切的時間戳記（`M:SS` 至 `M:SS`），或生成歌曲計畫中的段落標題
+（Interactions API 中的 `interaction.output_text`，或 `generateContent` 中的文字
+部分），並述明哪些內容保持不變：
+
+*   **時間戳記視窗局部補繪：**
+
+    ```prompt
+    Between 0:32 and 0:48, replace the synth lead with a gritty blues electric guitar solo while keeping everything before 0:32 and after 0:48 completely unchanged.
+    ```
+
+*   **段落範圍編曲編輯：**
+
+    ```prompt
+    In the second Chorus, keep the lead vocal melody and lyrics identical, drop the drums to half-time, and bring in a punchy brass section.
+    ```
+
+*   **針對性歌詞編輯或翻譯：**
+
+    ```prompt
+    Translate the Chorus into Spanish while keeping the exact same melody, tempo, vocal timbre, and backing arrangement.
+    ```
+
+### 延長、前置與插入段落 {#outpaint-prompts}
+
+*   **延長結尾（接續）：**
+
+    ```prompt
+    Extend the end of this song by 45 seconds: drop into a stripped-back piano bridge, build through a drum roll into one bigger final chorus, and finish with a clean acoustic fade-out.
+    ```
+
+*   **在 `0:00` 之前前置前奏：** 使用 *prepend*（「replace the intro」會
+    在原位置編輯既有前奏）：
+
+    ```prompt
+    Prepend a 15-second atmospheric intro with distant rain and solo electric piano chords before the current track starts, keeping the existing song intact after it.
+    ```
+
+*   **插入段落：**
+
+    ```prompt
+    Insert a 16-second percussive breakdown between the second Chorus and the Outro.
+    ```
+
+### 單一分軌編輯 {#stem-prompts}
+
+每一輪要求一項分軌變更。多分軌工作流程請使用 `previous_interaction_id`
+（或 `generateContent` 上的 `Part.thought_signature`）串接輪次：
+
+*   **隔離：** `Isolate only the drum kit and percussion.`
+*   **移除：** `Remove the lead guitar across the entire song while keeping vocals, bass, and drums unchanged.`
+*   **加入：** `Add a warm cello counter-melody starting in Verse 2 through the final chorus.`
+*   **替換：** `Swap the synth bass for a warm, fingerpicked Motown electric bass.`
+
+## Lyria RealTime 提示詞（已關閉）{#realtime-prompting}
+
+!!! warning " "
+
+    Lyria RealTime（`lyria-realtime-exp`）與
+    [Live Music API](/api-reference/live-music/)（`BidiGenerateMusic` 端點）已
+    [淘汰](/docs/deprecations/#lyria-deprecated-models)，並已於 2026 年 12 月 15 日
+    關閉。對 `lyria-realtime-exp` 的 API 請求會失敗，且 API
+    不會自動轉向請求。
+
+    請移除或停用 Live Music API 與 Google GenAI SDK `live.music.connect`
+    呼叫。如需非即時音樂生成，請使用
+    [`lyria-4`](/docs/models/lyria-4/)、[`lyria-3.5`](/docs/models/lyria-3.5/) 或
+    [`lyria-3-clip-preview`](/docs/models/lyria-3-clip-preview/)。請參閱
+    [使用 Lyria 生成與編輯音樂](/docs/music-generation/)。
+
+Lyria RealTime 使用加權提示詞，而非單一完整的提示詞字串。這種方式能動態混搭多種音樂影響，並透過 WebSocket 連線持續操控音樂。
 
 ### 加權提示詞結構 {#weighted-prompts}
 
@@ -194,44 +277,45 @@ prompts = [
 
 ### 即時操控策略 {#steering-strategies}
 
-* **混搭曲風**：為不同風格分配均衡的權重來加以融合：
+* **混搭曲風**：加權提示詞透過為不同風格分配均衡的權重來加以融合：
   * `ambient synth pads (weight: 0.8)` + `lo-fi hip-hop drums (weight: 0.6)`
   * `flamenco guitar (weight: 0.7)` + `deep house groove (weight: 0.5)`
 
-* **動態轉換**：若要讓音樂平順轉換，請隨時間調整提示詞權重：
+* **動態轉換**：工作階段透過隨時間調整提示詞權重來平順轉換：
   1. 先以 `chill jazz piano (weight: 1.0)` 開始。
   2. 逐漸加入 `electronic breakbeat (weight: 0.3)`。
   3. 將 `electronic breakbeat` 提高至 `0.8`，同時把 `chill jazz piano` 降至 `0.3`。
 
-* **分層堆疊元素**：將樂器標籤與情緒標籤分開，以便獨立調整：
+* **分層堆疊元素**：將樂器標籤與情緒標籤分開，可獨立調整權重：
   * Prompt 1：`bossa nova guitar (weight: 0.9)`
   * Prompt 2：`warm acoustic bass (weight: 0.7)`
   * Prompt 3：`subtle vinyl crackle (weight: 0.3)`
 
-
 ## 提示詞範例 {#example-prompts}
 
-### Lyria 3.5 範例
+### Lyria 4、Lyria 3.5 與 Lyria 3 Clip 範例
 
-* **Lo-Fi Study Beat**：
-  ```none
+* **Lo-Fi Study Beat（`lyria-3-clip-preview`）**：
+
+  ```prompt
   A 30-second lofi hip hop beat with dusty vinyl crackle, mellow Rhodes piano chords, a relaxed boom-bap drum groove at 82 BPM, and a warm upright bassline. Instrumental only.
   ```
 
 * **Pop Anthem**：
-  ```none
+
+  ```prompt
   An upbeat, feel-good indie-pop song in G major at 122 BPM. Bright acoustic guitar strumming, driving kick drum, handclaps, and warm female vocal harmonies. The lyrics describe an unforgettable summer road trip with friends.
   ```
 
 * **Cinematic Cyberpunk**：
-  ```none
+
+  ```prompt
   Dark, cinematic cyberpunk synthwave at 110 BPM in D minor. Heavy distorted bass, ominous arpeggiated analog synthesizers, distant metallic percussion, and an ethereal female vocalise swelling during the climax.
   ```
 
+### Lyria RealTime 操控組合（已關閉）
 
-### Lyria RealTime 操控組合（已淘汰）
-
-此參考範例適用於已淘汰的 Lyria RealTime 模型，該模型將於 2026 年 12 月 15 日關閉。
+此已封存的參考範例適用於 Lyria RealTime，該模型已於 2026 年 12 月 15 日關閉。
 
 ```python
 # Initial high-energy groove
@@ -254,5 +338,6 @@ await session.set_weighted_prompts(
 
 ## 後續步驟 {#whats-next}
 
-* [使用 Lyria 3.5 產生音樂](/docs/music-generation/)：使用 Interactions API 產生完整歌曲與 30 秒短片。
-* [使用 Lyria RealTime 即時產生音樂](/docs/realtime-music-generation/)（[已淘汰](/docs/deprecations/#lyria-preview-models)）：在 2026 年 12 月 15 日關閉前查閱 Lyria RealTime 的參考文件。
+* [使用 Lyria 生成與編輯音樂](/docs/music-generation/)：使用 Interactions API 或 `generateContent` 生成與編輯完整歌曲及 30 秒片段。
+* [使用 Lyria RealTime 即時生成音樂](/docs/realtime-music-generation/)（[已關閉](/docs/deprecations/#lyria-deprecated-models)）：查看 Lyria RealTime 的已封存參考文件，該模型已於 2026 年 12 月 15 日關閉。
+* [使用 Lyria RealTime 即時生成音樂](/docs/realtime-music-generation/)（[已淘汰](/docs/deprecations/#lyria-preview-models)）：在 2026 年 12 月 15 日關閉前查閱 Lyria RealTime 的參考文件。

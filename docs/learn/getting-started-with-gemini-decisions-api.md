@@ -1,7 +1,7 @@
 # 開始使用 Gemini Decisions API
 
 
-**準備好以 Gemini Decision 1 建置了嗎？**
+**準備好以 Gemini Decision 2 建置了嗎？**
 
 在 Google AI Studio 的免費方案中建立 Gemini API 金鑰。
 
@@ -19,7 +19,7 @@
 
   
 
-**[Gemini Decision 1 模型](/docs/models/gemini-decision-1/)**
+**[Gemini Decision 2 模型](/docs/models/gemini-decision-2/)**
 
 功能、計價與速率限制
 
@@ -35,10 +35,10 @@
 
 **[動態工具擷取](/learn/dynamic-tool-retrieval-gemini-api/)**
 
-以 Decision 1 在用戶端篩選工具
+以 Decision 2 在用戶端篩選工具
 
 
-[Gemini Decisions API](/docs/decisions-api/) 由 [Gemini Decision 1](/docs/models/gemini-decision-1/) 驅動，可在單次前向傳遞中評估具型別的問題，並直接回傳經過校準的機率與信心分數。
+[Gemini Decisions API](/docs/decisions-api/) 由 [Gemini Decision 2](/docs/models/gemini-decision-2/) 驅動，可在單次前向傳遞中評估具型別的問題，並直接回傳經過校準的機率與信心分數。
 
 透過 Decisions API，您可以：
 
@@ -50,21 +50,22 @@
 
 每個請求會傳送一個共用的 `input`，以及最多 1,000 個獨立 `questions` 的對映。共用輸入採用與 [Interactions API](/docs/interactions-overview/) 相同的內容區塊格式，可結合文字、序列化 JSON、PDF、圖片、音訊與影片，最高達 262,144 個 token。
 
-![動畫圖表：多模態輸入與具型別的問題流入 Gemini Decision 1，並以零輸出 token 回傳經過校準的答案](https://www.gstatic.com/cloud-cms/178aa4a7b2986e701c87b4c28fa4f129.gif)* 問題會並行執行且彼此隔離。從 1 個問題到 100 個問題，模型運算量幾乎持平，維持在 50 至 100 毫秒（端對端為 150 至 250 毫秒）。
+![動畫圖表：多模態輸入與具型別的問題流入 Gemini Decision，並以零輸出 token 回傳經過校準的答案](https://www.gstatic.com/cloud-cms/dd687a7da9f24e5567d8d87c8ea1cb33.gif)
+* 問題會在單次前向傳遞中並行執行且彼此隔離，輸出 token 為零。
 * 每個答案都會回傳一個值與 0 到 1 之間的 `confidence` 分數。請用該值選擇行動，並用 `confidence` 決定自動處理或升級處理。
 * 請讓每個問題保持原子性，並在程式碼中以一般的 `if` 陳述式組合答案。
 
 
 | 問題類型 | 目標 | 主要輸出 | 限制 |
 | --- | --- | --- | --- |
-| `noul`（是非） | 檢查某項陳述是否成立 | `noul`（0.01 至 0.99）、`confidence` | 可選的 true 與 false 條件 |
+| `noul`（是非） | 檢查某項陳述是否成立 | `noul`（0 至 1）、`confidence` | 可選的 true 與 false 條件 |
 | `choice` | 從固定清單中選擇一個選項 | `choice`、`probabilities`、`confidence` | 2 至 255 個選項 |
 | `score` | 依有序評分量表為輸入評分 | `score`、`probabilities`、`legend`、`confidence` | 2 至 255 個等級（建議 2 至 10 個） |
 
 
 ## 三種問題類型 {#the-three-question-types}
 
-以下每個範例顯示的，都是以 `gemini-decision-1` 呼叫 `POST /v1beta/decisions` 實際記錄到的校準機率與請求結構描述。
+以下每個範例顯示的，都是使用 `gemini-decision-2` 呼叫 `POST /v1beta/decisions` 的校準機率與請求結構描述。
 
 ### 是非題（noul） {#yes-or-no-noul}
 
@@ -98,7 +99,7 @@
           client = genai.Client(http_options={"api_version": "v1beta"})
 
           result = client.decisions.create(
-              model="gemini-decision-1",
+              model="gemini-decision-2",
               input=[
                   {"type": "video", "uri": "https://example.com/robot-place-mug.mp4", "mime_type": "video/mp4", "resolution": "low"},
               ],
@@ -122,7 +123,7 @@
           const ai = new GoogleGenAI({ apiVersion: "v1beta" });
 
           const result = await ai.decisions.create({
-            model: "gemini-decision-1",
+            model: "gemini-decision-2",
             input: [
               { type: "video", uri: "https://example.com/robot-place-mug.mp4", mime_type: "video/mp4", resolution: "low" },
             ],
@@ -145,7 +146,7 @@
             -H "x-goog-api-key: $GEMINI_API_KEY" \
             -H "Content-Type: application/json" \
             -d '{
-              "model": "gemini-decision-1",
+              "model": "gemini-decision-2",
               "input": [
                 {
                   "type": "video",
@@ -190,7 +191,7 @@
           client = genai.Client(http_options={"api_version": "v1beta"})
 
           result = client.decisions.create(
-              model="gemini-decision-1",
+              model="gemini-decision-2",
               input=[
                   {"type": "image", "uri": "https://example.com/delivery-photo.jpg", "mime_type": "image/jpeg", "resolution": "low"},
               ],
@@ -214,7 +215,7 @@
           const ai = new GoogleGenAI({ apiVersion: "v1beta" });
 
           const result = await ai.decisions.create({
-            model: "gemini-decision-1",
+            model: "gemini-decision-2",
             input: [
               { type: "image", uri: "https://example.com/delivery-photo.jpg", mime_type: "image/jpeg", resolution: "low" },
             ],
@@ -237,7 +238,7 @@
             -H "x-goog-api-key: $GEMINI_API_KEY" \
             -H "Content-Type: application/json" \
             -d '{
-              "model": "gemini-decision-1",
+              "model": "gemini-decision-2",
               "input": [
                 {
                   "type": "image",
@@ -284,7 +285,7 @@
           client = genai.Client(http_options={"api_version": "v1beta"})
 
           result = client.decisions.create(
-              model="gemini-decision-1",
+              model="gemini-decision-2",
               input=[
                   {"type": "audio", "uri": "https://example.com/support-call.mp3", "mime_type": "audio/mpeg"},
               ],
@@ -308,7 +309,7 @@
           const ai = new GoogleGenAI({ apiVersion: "v1beta" });
 
           const result = await ai.decisions.create({
-            model: "gemini-decision-1",
+            model: "gemini-decision-2",
             input: [
               { type: "audio", uri: "https://example.com/support-call.mp3", mime_type: "audio/mpeg" },
             ],
@@ -331,7 +332,7 @@
             -H "x-goog-api-key: $GEMINI_API_KEY" \
             -H "Content-Type: application/json" \
             -d '{
-              "model": "gemini-decision-1",
+              "model": "gemini-decision-2",
               "input": [
                 {
                   "type": "audio",
@@ -399,7 +400,7 @@
           client = genai.Client(http_options={"api_version": "v1beta"})
 
           result = client.decisions.create(
-              model="gemini-decision-1",
+              model="gemini-decision-2",
               input=[
                   {"type": "audio", "uri": "https://example.com/inbound-call.mp3", "mime_type": "audio/mpeg"},
               ],
@@ -429,7 +430,7 @@
           const ai = new GoogleGenAI({ apiVersion: "v1beta" });
 
           const result = await ai.decisions.create({
-            model: "gemini-decision-1",
+            model: "gemini-decision-2",
             input: [
               { type: "audio", uri: "https://example.com/inbound-call.mp3", mime_type: "audio/mpeg" },
             ],
@@ -458,7 +459,7 @@
             -H "x-goog-api-key: $GEMINI_API_KEY" \
             -H "Content-Type: application/json" \
             -d '{
-              "model": "gemini-decision-1",
+              "model": "gemini-decision-2",
               "input": [
                 {
                   "type": "audio",
@@ -522,7 +523,7 @@
           client = genai.Client(http_options={"api_version": "v1beta"})
 
           result = client.decisions.create(
-              model="gemini-decision-1",
+              model="gemini-decision-2",
               input=[
                   {"type": "image", "uri": "https://example.com/checkout-screen.png", "mime_type": "image/png", "resolution": "medium"},
               ],
@@ -551,7 +552,7 @@
           const ai = new GoogleGenAI({ apiVersion: "v1beta" });
 
           const result = await ai.decisions.create({
-            model: "gemini-decision-1",
+            model: "gemini-decision-2",
             input: [
               { type: "image", uri: "https://example.com/checkout-screen.png", mime_type: "image/png", resolution: "medium" },
             ],
@@ -580,7 +581,7 @@
             -H "x-goog-api-key: $GEMINI_API_KEY" \
             -H "Content-Type: application/json" \
             -d '{
-              "model": "gemini-decision-1",
+              "model": "gemini-decision-2",
               "input": [
                 {
                   "type": "image",
@@ -645,7 +646,7 @@
           client = genai.Client(http_options={"api_version": "v1beta"})
 
           result = client.decisions.create(
-              model="gemini-decision-1",
+              model="gemini-decision-2",
               input=[
                   {"type": "image", "uri": "https://example.com/claim-photo.jpg", "mime_type": "image/jpeg", "resolution": "low"},
               ],
@@ -675,7 +676,7 @@
           const ai = new GoogleGenAI({ apiVersion: "v1beta" });
 
           const result = await ai.decisions.create({
-            model: "gemini-decision-1",
+            model: "gemini-decision-2",
             input: [
               { type: "image", uri: "https://example.com/claim-photo.jpg", mime_type: "image/jpeg", resolution: "low" },
             ],
@@ -704,7 +705,7 @@
             -H "x-goog-api-key: $GEMINI_API_KEY" \
             -H "Content-Type: application/json" \
             -d '{
-              "model": "gemini-decision-1",
+              "model": "gemini-decision-2",
               "input": [
                 {
                   "type": "image",
@@ -768,7 +769,7 @@
           client = genai.Client(http_options={"api_version": "v1beta"})
 
           result = client.decisions.create(
-              model="gemini-decision-1",
+              model="gemini-decision-2",
               input=[
                   {"type": "text", "text": "Role: Staff Distributed Systems Engineer (Spanner, Go, Kubernetes).\n"},
                   {"type": "document", "uri": "https://example.com/candidate-resume.pdf", "mime_type": "application/pdf"},
@@ -798,7 +799,7 @@
           const ai = new GoogleGenAI({ apiVersion: "v1beta" });
 
           const result = await ai.decisions.create({
-            model: "gemini-decision-1",
+            model: "gemini-decision-2",
             input: [
               { type: "text", text: "Role: Staff Distributed Systems Engineer (Spanner, Go, Kubernetes).\n" },
               { type: "document", uri: "https://example.com/candidate-resume.pdf", mime_type: "application/pdf" },
@@ -823,7 +824,7 @@
             -H "x-goog-api-key: $GEMINI_API_KEY" \
             -H "Content-Type: application/json" \
             -d '{
-              "model": "gemini-decision-1",
+              "model": "gemini-decision-2",
               "input": [
                 {
                   "type": "text",
@@ -883,7 +884,7 @@
           client = genai.Client(http_options={"api_version": "v1beta"})
 
           result = client.decisions.create(
-              model="gemini-decision-1",
+              model="gemini-decision-2",
               input=(
                   "Source: Pro plan includes 500 GB storage; overages bill at $0.08/GB.\n"
                   "Draft: Your Pro plan comes with 500 GB of storage, and extra usage is $0.08 per GB."
@@ -913,7 +914,7 @@
           const ai = new GoogleGenAI({ apiVersion: "v1beta" });
 
           const result = await ai.decisions.create({
-            model: "gemini-decision-1",
+            model: "gemini-decision-2",
             input:
               "Source: Pro plan includes 500 GB storage; overages bill at $0.08/GB.\n" +
               "Draft: Your Pro plan comes with 500 GB of storage, and extra usage is $0.08 per GB.",
@@ -937,7 +938,7 @@
             -H "x-goog-api-key: $GEMINI_API_KEY" \
             -H "Content-Type: application/json" \
             -d '{
-              "model": "gemini-decision-1",
+              "model": "gemini-decision-2",
               "input": "Source: Pro plan includes 500 GB storage; overages bill at $0.08/GB.\nDraft: Your Pro plan comes with 500 GB of storage, and extra usage is $0.08 per GB.",
               "questions": {
                 "grounding": {
@@ -987,7 +988,7 @@
           client = genai.Client(http_options={"api_version": "v1beta"})
 
           result = client.decisions.create(
-              model="gemini-decision-1",
+              model="gemini-decision-2",
               input="Export fails in Safari but works in Chrome.",
               questions={
                   "severity": {
@@ -1014,7 +1015,7 @@
           const ai = new GoogleGenAI({ apiVersion: "v1beta" });
 
           const result = await ai.decisions.create({
-            model: "gemini-decision-1",
+            model: "gemini-decision-2",
             input: "Export fails in Safari but works in Chrome.",
             questions: {
               severity: {
@@ -1036,7 +1037,7 @@
             -H "x-goog-api-key: $GEMINI_API_KEY" \
             -H "Content-Type: application/json" \
             -d '{
-              "model": "gemini-decision-1",
+              "model": "gemini-decision-2",
               "input": "Export fails in Safari but works in Chrome.",
               "questions": {
                 "severity": {
@@ -1066,7 +1067,7 @@
       client = genai.Client(http_options={"api_version": "v1beta"})
 
       result = client.decisions.create(
-          model="gemini-decision-1",
+          model="gemini-decision-2",
           input=[
               {
                   "type": "image",
@@ -1127,7 +1128,7 @@
       const ai = new GoogleGenAI({ apiVersion: "v1beta" });
 
       const result = await ai.decisions.create({
-        model: "gemini-decision-1",
+        model: "gemini-decision-2",
         input: [
           {
             type: "image",
@@ -1184,7 +1185,7 @@
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
-          "model": "gemini-decision-1",
+          "model": "gemini-decision-2",
           "input": [
             {
               "type": "image",
@@ -1232,7 +1233,7 @@
       ```
 
 
-請在圖片、影片與文件區塊上設定 `resolution`（圖片可為 `low`、`medium`、`high` 或 `ultra_high`），以控制 token 用量。完整結構描述參考請見 [Decisions API 文件](/docs/decisions-api/)。
+請設定 `resolution`（圖片、影片與文件區塊可為 `low`、`medium` 或 `high`，`ultra_high` 僅限圖片），以控制 token 用量。完整結構描述參考請見 [Decisions API 文件](/docs/decisions-api/)。
 
 ## 試用使用 Gemini Decisions API 的應用程式 {#try-out-apps-using-the-gemini-decisions-api}
 
@@ -1285,12 +1286,12 @@
 
 ## 功能與計價 {#capabilities-and-pricing}
 
-Gemini Decision 1（`gemini-decision-1`）針對文字、圖片、音訊、影片與 PDF 輸入，每個請求將共用輸入計費一次：每 100 萬個輸入 token 收費 $0.10，輸出 token 免費，Google AI Studio 另提供免費方案。
+Gemini Decision 2（`gemini-decision-2`）針對文字、圖片、音訊、影片與 PDF 輸入，每個請求將共用輸入計費一次：每 100 萬個輸入 token 收費 $0.10，輸出 token 免費，Google AI Studio 另提供免費方案。
 
 
 | 屬性 | 值 |
 | --- | --- |
-| 模型 ID | `gemini-decision-1` |
+| 模型 ID | `gemini-decision-2` |
 | 端點 | `POST /v1beta/decisions` |
 | 上下文視窗 | 262,144 個輸入 token、0 個輸出 token |
 | 批次大小 | 每個請求 1 至 1,000 個獨立問題 |
@@ -1299,10 +1300,10 @@ Gemini Decision 1（`gemini-decision-1`）針對文字、圖片、音訊、影�
 
 ## 後續步驟 {#what-s-next}
 
-請以自身流量的標記範例校準機率與 `confidence` 閾值，並在高風險操作中保留人工審查步驟。
+請依模型版本，以自身流量的標記範例校準機率與 `confidence` 閾值，並在高風險操作中保留人工審查步驟。如果你要從 Gemini Decision 1 升級至 Gemini Decision 2，請參閱[模型校準與遷移](/docs/decisions-api/#calibration-migration)，了解 `noul` 輸出範圍與 `score` 信心分數的變更。
 
 * [Decisions API 文件](/docs/decisions-api/)
-* [Gemini Decision 1 模型頁面](/docs/models/gemini-decision-1/)
+* [Gemini Decision 2 模型頁面](/docs/models/gemini-decision-2/)
 * [Decisions Playground](/apps/bundled/gemini-decisions-api-playground?fullscreenApplet=true)
 * [Gemini Decisions API 入門 Codelab](https://codelabs.developers.google.com/getting-started-with-gemini-decisions-api)
 * [Gemini API 中的動態工具擷取](/learn/dynamic-tool-retrieval-gemini-api/)
@@ -1320,7 +1321,7 @@ Gemini Decision 1（`gemini-decision-1`）針對文字、圖片、音訊、影�
 
   
 
-??? note "**Gemini Decision 1 在請求中可接受哪些類型的檔案與媒體？**"
+??? note "**Gemini Decision 模型在請求中可接受哪些類型的檔案與媒體？**"
 
 
       您可以在同一個共用輸入中傳送純文字、結構化資料、相片、音訊片段、影片檔案與多頁 PDF 文件。請求中的每個問題都會讀取該共用上下文一次，單次呼叫最高達 262,144 個輸入 token。

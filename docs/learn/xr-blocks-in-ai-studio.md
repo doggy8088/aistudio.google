@@ -42,7 +42,7 @@ SDK 文件與互動式 WebXR 範例
 
 **[Vibe Coding XR 研究](https://research.google/blog/vibe-coding-xr-accelerating-ai-xr-prototyping-with-xr-blocks-and-gemini/)**
 
-Google
+Google Research 部落格與論文（AS3、034、045）
 
 
   
@@ -68,7 +68,7 @@ Google
 
 你可以從[這裡](/apps?features=build_xr_blocks_app)開始，在 Google AI Studio 中選取 **“Build an XR Blocks app”** 晶片，或在 Settings 中選擇 **XR Blocks** 框架。接著，你的工作區會自動預先設定最新的 XR Blocks SDK、空間 UI 與全息圖技能，以及相容於 Android XR 的人體工學預設值。在 **Settings** 中，你可以根據 3D 世界的複雜程度，順暢切換不同的 Gemini 模型。
 
-[觀看影片](https://www.youtube.com/watch?v=ZzmWNUtVHB8)
+[https://www.youtube.com/watch?v=ZzmWNUtVHB8](https://www.youtube.com/watch?v=ZzmWNUtVHB8)
 
 ## 組織 XR 提示詞：場景、互動與回饋 {#structuring-an-xr-prompt-stage-interact-and-feedback}
 
@@ -89,12 +89,16 @@ Google
 
 **[設定場景與目標](/apps?features=build_xr_blocks_app)**
 
-定義
+第 01 部分 • 場景
+
+定義實體房間裡有什麼，以及它們生成在哪裡（例如在感測到的桌面、垂直牆面，或漂浮在眼睛高度）。
 
 
   
 
 **[描述空間機制](/apps?features=build_xr_blocks_app)**
+
+第 02 部分 • 互動
 
 詳細說明手部射線、捏合、雙手縮放，或直接手部碰撞如何對虛擬物件施加物理作用力。
 
@@ -102,6 +106,8 @@ Google
   
 
 **[設計空間 UI 與 HUD](/apps?features=build_xr_blocks_app)**
+
+第 03 部分 • 回饋
 
 指定浮動空間卡片、爆炸圖層標示、化學方程式、即時計分板與重設控制項。
 
@@ -117,42 +123,30 @@ Google
 
 以三段式的場景／互動／回饋結構提示，並以 Google 色彩設計樣式。在 Android XR 裝置上，使用者以雙手捏合，在感測到的桌面與地板上放置直立的骨牌，接著親手推動第一張骨牌，觸發連鎖反應。
 
-![Google AI Studio 中的 Spatial Dominoes XR Blocks 應用程式](https://www.gstatic.com/aistudio-static/editorial/xr-blocks-in-ai-studio/f6e37568.png)
-
 
 **[Wall Dart Game](https://ai.studio/apps/e3f37783-475b-4853-8ec8-a665fcc484f1?showPreview=true&showAssistant=true)**
 
 提示詞為：「Wall Darts 讓使用者在感測到的牆面上放置飛鏢靶，並以自然的手部速度投擲虛擬飛鏢。捏合會建立並握住一支飛鏢。張開手掌會將它釋放。命中靶面會黏住並增加分數。重玩會清除飛鏢與分數，不移動靶面。」
-
-![Google AI Studio 中的 Wall Dart Game XR Blocks 應用程式](https://www.gstatic.com/aistudio-static/editorial/xr-blocks-in-ai-studio/1d50f4a4.png)
 
 
 **[XR Chemistry Lab](https://ai.studio/apps/32eb40d6-42c9-4acf-9368-eb4ee0b6a9e5?showPreview=true&showAssistant=true)**
 
 在你的書桌上安全進行燃燒與凝結實驗，不必面對實體實驗室的危害。使用者捏合點燃甲烷，將冰冷乾燥的燒杯舉在火焰上方，觀察水滴凝結，並檢視平衡的化學方程式。完整提示詞 AS3 見我們的 Vibe Coding XR 論文。
 
-![Google AI Studio 中的 XR Chemistry Lab XR Blocks 應用程式](https://www.gstatic.com/aistudio-static/editorial/xr-blocks-in-ai-studio/f127588e.png)
-
 
 **[Solar systems](https://ai.studio/apps/9051dd91-9404-4851-9693-59d5269e7e18?showPreview=true&showAssistant=true)**
 
 像「用 3D 教我太陽系」這樣簡單的提示詞，就產生了一個互動式視覺化，帶來沉浸式教學。
-
-![Google AI Studio 中的 Solar systems XR Blocks 應用程式](https://www.gstatic.com/aistudio-static/editorial/xr-blocks-in-ai-studio/48a2ec21.png)
 
 
 **[Voxel Garden](https://ai.studio/apps/d9db43f1-8961-46c4-85a8-4b2ea62bd45e?showPreview=true&showAssistant=true)**
 
 以程序化生成的體素植物，裝飾你真實的辦公椅、書桌與地板。瞄準任何感測到的房間表面並捏合，就會長出動態的體素向日葵、玫瑰與青草，伴隨音樂鋼琴和弦與嗡嗡作響的體素蜜蜂。完整提示詞 045 見我們的 Vibe Coding XR 論文。
 
-![Google AI Studio 中的 Voxel Garden XR Blocks 應用程式](https://www.gstatic.com/aistudio-static/editorial/xr-blocks-in-ai-studio/ceee6aa9.png)
-
 
 **[Hologram Museum](https://ai.studio/apps/b528d1a4-65a4-4f92-bdec-e36936f5c281?showPreview=true&showAssistant=true)**
 
 接下來我們介紹兩個「全息圖」範例，技術細節將在下一節說明。這個博物館展覽展示兩座浮動的 3D 全息圖：鑲嵌青金石與凸起象形文字的法老金面具，以及帝王龍鳳花瓶。
-
-![Google AI Studio 中的 Hologram Museum XR Blocks 應用程式](https://www.gstatic.com/aistudio-static/editorial/xr-blocks-in-ai-studio/e5470a6c.png)
 
 
 **用來在 Google AI Studio 中生成 Hologram Museum 的提示詞**
@@ -172,14 +166,10 @@ Display the active 360-degree hologram floating in air, no other effect. Include
 
 把兩張附加的 2D 圖片轉換為浮動的 3D 全息圖，懸浮在你房間的半空中，並附有空間控制面板，可切換回憶並從每個觀看角度檢視。提示詞為：「從附加的兩張圖片生成 360 全息影片。全息圖應懸浮在空中，不加額外效果。允許從控制面板切換兩段回憶。」
 
-![Google AI Studio 中的 Hologram Memories XR Blocks 應用程式](https://www.gstatic.com/aistudio-static/editorial/xr-blocks-in-ai-studio/01b5c48b.png)
-
 
 **[Schrödinger's Cat](https://ai.studio/apps/186d2a5b-fee2-4ce6-a304-c02fed3f6df0?showPreview=true&showAssistant=true)**
 
 在你的桌面上視覺化量子疊加與波函數塌縮。開啟腔室之前，半透明的雙態機率雲在其中閃爍；捏合開啟會使狀態塌縮，並顯示即時機率讀數卡片。完整提示詞 034 見我們的 Vibe Coding XR 論文。
-
-![Google AI Studio 中的 Schrödinger's Cat XR Blocks 應用程式](https://www.gstatic.com/aistudio-static/editorial/xr-blocks-in-ai-studio/1bd68a77.png)
 
 
 ## XR Blocks 中的全息圖技能 {#holograms-skill-in-xr-blocks}
@@ -192,7 +182,9 @@ Display the active 360-degree hologram floating in air, no other effect. Include
       **模型與 API 金鑰注意事項：** 3D 全息圖技能會在幕後調度圖片與影片生成模型，這需要在 Google AI Studio 中連結付費的 Gemini API 金鑰。
 
 
-[影片](https://www.gstatic.com/aistudio-static/editorial/xr-blocks-in-ai-studio/753c7736.mp4)
+[XR Blocks 的 3D Holograms 技能在 Google AI Studio 中生成 360 度轉盤全息資產](https://www.gstatic.com/aistudio-static/editorial/xr-blocks-in-ai-studio/753c7736.mp4)
+
+以 XR Blocks 的 Holograms 技能，在半空中生成並檢視 360 度 3D 全息圖。
 
 ## 準備好把想法變成擴增實境了嗎？ {#ready-to-turn-your-ideas-into-extended-reality}
 

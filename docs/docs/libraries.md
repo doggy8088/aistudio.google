@@ -67,7 +67,7 @@ Java 等語言版本。您可以透過套件管理工具安裝各語言的程式
         </dependencies>
         ```
 
-=== "C#"
+=== "C# (.NET)"
 
       * 程式庫：`Google.GenAI`
 

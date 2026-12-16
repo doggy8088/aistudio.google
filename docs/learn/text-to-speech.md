@@ -111,7 +111,6 @@
 
 開啟 Voice Library 入門範本，依風格、語氣與口音探索各種聲音，或點選 Remix 在 Google AI Studio 中自訂應用程式。無需撰寫程式碼！
 
-![](https://www.gstatic.com/aistudio-static/editorial/text-to-speech/5zb66dxc.png)
 
 
 ## 你可以用文字轉語音打造什麼 {#what-you-can-build-with-text-to-speech}

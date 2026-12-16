@@ -115,6 +115,22 @@ Gemini Transcribe 1 不支援 [Batch API](/docs/batch-api/)、
 | Tier 3 | 5,000 | 10,000,000 | Unlimited |
 
 
+### Lyria 4 速率限制 {#lyria-4}
+
+以下標準互動式速率限制適用於
+[`lyria-4`](/docs/models/lyria-4/)：
+
+
+| 使用層級 | 每分鐘要求數（RPM） | 每分鐘 token 數（TPM） | 每日要求數（RPD） |
+| --- | --- | --- | --- |
+| Free | Not supported | Not supported | Not supported |
+| Tier 1 | 150 | 4,000,000 | 500 |
+| Tier 2 | 500 | 10,000,000 | Unlimited |
+| Tier 3 | 5,000 | 30,000,000 | Unlimited |
+
+
+Lyria 4 不支援 [Batch API](/docs/batch-api/)、[Flex 推論](/docs/flex-inference/)或[優先推論](/docs/priority-inference/)。
+
 ### Gemini 4 Live 速率限制 {#gemini-4-live}
 
 以下標準互動式速率限制適用於 [Gemini Live API](/docs/live-api/) 上的
@@ -172,6 +188,21 @@ Gemini Transcribe 1 不支援 [Batch API](/docs/batch-api/)、
 
 工作階段內的即時控制訊息（`user_action` 與工作階段中的 `input` 事件）不會另外消耗 RPM 或 RPD 配額。Genie 4
 不支援 [Batch API](/docs/batch-api/)、[Flex 推論](/docs/flex-inference/)或[優先推論](/docs/priority-inference/)。
+
+### Gemini Decision 2 速率限制 {#gemini-decision-2}
+
+以下標準互動式速率限制適用於 [Decisions API](/docs/decisions-api/) 上的 [Gemini Decision 2](/docs/models/gemini-decision-2/)：
+
+
+| 使用層級 | 每分鐘要求數（RPM） | 每分鐘 token 數（TPM） | 每日要求數（RPD） |
+| --- | --- | --- | --- |
+| Free | 200 | 50,000 | 10,000 |
+| Tier 1 | 4,500 | 3,000,000 | 150,000 |
+| Tier 2 | 15,000 | 12,000,000 | Unlimited |
+| Tier 3 | 90,000 | 60,000,000 | Unlimited |
+
+
+Gemini Decision 2 不支援 [Batch API](/docs/batch-api/)，也不支援 Flex 或優先推論。
 
 ### Gemini Decision 1 速率限制 {#gemini-decision}
 

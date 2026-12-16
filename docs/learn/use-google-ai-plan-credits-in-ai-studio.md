@@ -15,12 +15,12 @@
 
 **想試用 Gemini 4 Argon 嗎？**
 
-使用
+使用你的每月 API 點數（適用於符合資格的 Google AI 方案）來測試 gemini-4-argon。
 
 [開啟 Playground](/prompts/new_chat?model=gemini-4-argon)
 
 
-使用你的每月 API 點數（適用於符合資格的 Google AI 方案）來測試 gemini-4-argon。
+使用你的每月 API 點數（適用於符合資格的 Google AI 方案）來測試 `gemini-4-argon`。
 
 * **預算提醒**：深度思考與多檔案編輯可能會快速用掉配額，請先查看下方的成本與工作流程指南。
 * **深入了解**：[總覽](/learn/gemini-4-argon/) · [開發人員指南](/learn/gemini-4-argon-developer-guide/) · [3D 指南](/learn/building-3d-games-and-worlds-with-gemini-4-argon/) · [Applet 圖庫](/learn/gemini-4-argon-showcase/)
@@ -52,7 +52,7 @@ Google AI Pro 與 Ultra 方案包含每月 Google Cloud 點數。本頁說明如
 訂閱符合資格的方案、設定計費、連結你的帳戶，並在幾個步驟內套用你方案包含的點數。
 
 
-**訂閱符合資格的 Google AI 方案**
+**1. 訂閱符合資格的 Google AI 方案**
 
 造訪 [one.google.com/about/google-ai-plans](https://one.google.com/about/google-ai-plans/)，訂閱 Google AI Pro 或 Ultra。
 
@@ -64,7 +64,7 @@ Google AI Pro 與 Ultra 方案包含每月 Google Cloud 點數。本頁說明如
 
   
 
-**登入 Google AI Studio**
+**2. 登入 Google AI Studio**
 
 造訪 [aistudio.google.com](/)，並以同一個 Google 帳戶登入。
 
@@ -73,7 +73,7 @@ Google AI Pro 與 Ultra 方案包含每月 Google Cloud 點數。本頁說明如
 
   
 
-**在 Google AI Studio 設定計費並存入至少 $5**
+**3. 在 Google AI Studio 設定計費並存入至少 $5**
 
 前往計費頁面、選擇預付計費，並存入 $5 或更多：[aistudio.google.com/billing](/billing)
 
@@ -85,7 +85,7 @@ Google AI Pro 與 Ultra 方案包含每月 Google Cloud 點數。本頁說明如
 
   
 
-**透過 Google Developer Program 福利頁面套用你的點數**
+**4. 透過 Google Developer Program 福利頁面套用你的點數**
 
 你剛建立的計費帳戶現在應該會出現在你的 Google Developer Program 福利頁面中
     [me.developers.google.com/benefits](https://me.developers.google.com/benefits)
@@ -99,7 +99,7 @@ Google AI Pro 與 Ultra 方案包含每月 Google Cloud 點數。本頁說明如
 
   
 
-**在 Google AI Studio 中確認你的餘額**
+**5. 在 Google AI Studio 中確認你的餘額**
 
 返回 [aistudio.google.com/billing](/billing) 並重新整理頁面。你的可用點數現在應該會出現在總餘額中。
 
@@ -108,7 +108,7 @@ Google AI Pro 與 Ultra 方案包含每月 Google Cloud 點數。本頁說明如
 
   
 
-**開始建置**
+**6. 開始建置**
 
 ![開始建置](https://www.gstatic.com/cloud-cms/5bcd4ce2613f3129388bf32058d18558.webp)
 

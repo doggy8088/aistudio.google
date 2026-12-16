@@ -54,7 +54,9 @@ Gemini 受管理代理迎來更新版框架。`antigravity-preview-09-2026` 讓�
 
 只要[一次 API 呼叫](/docs/managed-agents-quickstart/)，你就能取得一個 Gemini 代理，它能在 Gemini API 託管的隔離 [Linux 沙箱](/docs/agent-environment/) 中推理、執行程式碼、管理檔案並瀏覽網路。你送出提示詞後，代理會規劃、行動、觀察結果，並不斷重複，直到任務完成。
 
-![受管理代理的運作方式：輸入提示詞，在沙箱中規劃、行動、觀察、重複](https://www.gstatic.com/cloud-cms/c6226441dbd2a59fd13e080abc21b44a.png)## 代理開箱即用的能力  
+![受管理代理的運作方式：輸入提示詞，在沙箱中規劃、行動、觀察、重複](https://www.gstatic.com/cloud-cms/c6226441dbd2a59fd13e080abc21b44a.png)
+
+## 代理開箱即用的能力 {#what-the-agent-can-do-out-of-the-box}
 
 
   
@@ -147,21 +149,21 @@ console.log(research.output_text);
 ## 更新版框架的改進 {#whats-improved-in-the-updated-harness}
 
 
-**長對話的快取效果更好**
+1. **長對話的快取效果更好**
 
 多輪程式設計與研究任務的快取命中率提升約 9%，長篇問答執行則提升約 22%。更高的快取命中率讓推理任務的成本降低 17%，多輪程式設計的成本降低 30%。
 
 
   
 
-**更便宜、更精確的編輯**
+2. **更便宜、更精確的編輯**
 
 根據內部評估，檔案編輯的輸出 token 減少 40%，多輪軟體工程與研究任務的完成率最高提升約 8%。
 
 
   
 
-**新工具**
+3. **新工具**
 
 在 `antigravity-preview-05-2026` 上可運作的請求無須變更即可運作。步驟事件中的工具名稱已變更（例如檔案工具現在回報為 `view_file`、`write_to_file` 與 `replace_file_content`），因此請更新任何依工具名稱篩選的程式碼。
 

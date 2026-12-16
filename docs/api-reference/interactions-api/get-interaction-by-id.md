@@ -296,6 +296,7 @@ Interaction 資源。
     - `gemini-robotics-er-1.6-preview`: Gemini Robotics-ER 1.6 Preview
     - `gemini-robotics-er-2-preview`: Gemini Robotics Embodied Reasoning 2 Preview
     - `lyria-3.5`: 我們的旗艦音樂生成模型，針對結構複雜且連貫的完整長度歌曲最佳化。
+    - `lyria-4`: 我們的次世代音樂生成模型，支援完整長度歌曲、器樂音訊參考與多輪編輯。
     - `gemini-omni-1.2-flash`: Gemini Omni 1.2 Flash：我們最新的多模態模型，支援快速、對話式的影片生成、編輯與電影級控制。
     - `gemini-omni-1.1-flash`: 我們的高效能多模態模型，專為快速、對話式的影片生成、編輯與電影級控制而設計。
     - `gemini-omni-flash-preview`: 我們多模態模型的預覽版本，支援對話式影片生成、編輯與電影級控制。

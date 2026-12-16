@@ -1,5 +1,11 @@
 # Gemini Decision 1
 
+
+!!! note " "
+
+      尋找最新版本？請參閱 [Gemini Decision 2](/docs/models/gemini-decision-2/)，其準確率更高、延遲更低，提供完整的 0 到 1 `noul` 機率，以及能反映分布的 `score` 信心分數。
+
+
 Gemini Decision 1 是專為 [Decisions API](/docs/decisions-api/) 打造的專用多模態模型。它只需單次預填，即可評估文字、圖片、影片、音訊與 PDF 上的具型別問題，並回傳經校準的結果機率，輸出 tokens 為零。
 
 Gemini Decision 1 適用於要求分流、同時對多條規則進行政策檢查、依評分標準為候選項目評分、工具選擇，以及對即時媒體串流進行低延遲分類。單一要求最多可評估 1,000 個獨立問題，共享輸入上限為 262,144 tokens：

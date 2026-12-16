@@ -18,6 +18,13 @@
 
 **相關指南**
 
+**[AI 應用程式與網站範本](/templates)**
+
+在 Google AI Studio 中瀏覽與混搭入門範本
+
+
+  
+
 **[建置自訂網站](/learn/build-website-vibe-code/)**
 
 在 10 分鐘內把情緒板變成網站
@@ -32,9 +39,9 @@
 
   
 
-**[AI 遊戲製作工具](/learn/ai-game-maker/)**
+**[使用 Gemini 打造 3D 遊戲](/learn/building-3d-games-and-worlds-with-gemini-4-argon/)**
 
-製作可遊玩的 2D 與 3D 網頁遊戲
+製作可遊玩的 3D 遊戲與程序化世界
 
 
 [觀看影片](https://www.youtube.com/watch?v=tYhgWRJeYzs)

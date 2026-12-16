@@ -162,7 +162,7 @@
       )
       ```
 
-=== "Direct"
+=== "Direct API (REST)"
 
       ```posix-terminal
         curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \

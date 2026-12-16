@@ -48,7 +48,7 @@ Batch API 支援，享 50% 折扣
 
 ## 底層運作方式 {#how-it-works-under-the-hood}
 
-[觀看影片](https://www.youtube.com/watch?v=ytjgy30Cono)
+[代理式影片理解影片解說](https://www.youtube.com/watch?v=ytjgy30Cono)
 
 代理式影片理解以反覆的**思考 → 行動 → 觀察**迴圈取代預先擷取：
 
@@ -67,7 +67,7 @@ Batch API 支援，享 50% 折扣
 
 ## 實際運作展示 {#see-it-in-action}
 
-[影片](https://www.gstatic.com/aistudio-static/editorial/agentic-video-understanding-with-gemini/eb0b5f5e.mp4)
+[SxS-needle_Blog_V1.mp4](https://www.gstatic.com/aistudio-static/editorial/agentic-video-understanding-with-gemini/eb0b5f5e.mp4)——代理式與靜態處理的並排比較。
 
 ## 開發人員指南：在 Gemini API 中使用代理式影片理解 {#developer-guide-using-agentic-video-understanding-in-the-gemini-api}
 
@@ -183,7 +183,9 @@ print(interaction.output_text)
 
 在標準的影片分析基準測試中，代理式處理的表現優於靜態取樣：分析成本降低多達 66%、token 消耗量減少多達 88%，同時準確度提高多達 7%。
 
-![啟用代理式影片理解後，Gemini 3.7 Flash 的 token 消耗量減少多達 88%，準確度提高多達 7%。](https://www.gstatic.com/cloud-cms/bc3792d26edd61827dad44a2b930a7aa.png)## token 計費與定價  
+![啟用代理式影片理解後，Gemini 3.7 Flash 的 token 消耗量減少多達 88%，準確度提高多達 7%。](https://www.gstatic.com/cloud-cms/bc3792d26edd61827dad44a2b930a7aa.png)
+
+## token 計費與定價 {#token-billing-pricing}
 
 代理式影片理解要求的計費依循標準的基礎模型定價：
 

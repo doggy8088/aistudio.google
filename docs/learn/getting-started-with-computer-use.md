@@ -95,7 +95,7 @@ print(interaction)
 Go to https://www.google.com/travel/flights and search for good flights from Berlin to Istanbul in the first week of august
 ```
 
-[影片](https://firebasestorage.googleapis.com/v0/b/ais-content-production-3.firebasestorage.app/o/editorial-assets%2Fgetting-started-with-computer-use%2F4e6576dd.mp4?alt=media&token=4e6576dd)
+[瀏覽器入門代理在本機 Playwright 工作階段中搜尋 Google Flights](https://firebasestorage.googleapis.com/v0/b/ais-content-production-3.firebasestorage.app/o/editorial-assets%2Fgetting-started-with-computer-use%2F4e6576dd.mp4?alt=media&token=4e6576dd)
 
 ### Android 代理 {#android-agent}
 
@@ -107,7 +107,7 @@ Go to https://www.google.com/travel/flights and search for good flights from Ber
 find the latest blog post from patrick loeber and summarize it
 ```
 
-[影片](https://firebasestorage.googleapis.com/v0/b/ais-content-production-3.firebasestorage.app/o/editorial-assets%2Fgetting-started-with-computer-use%2F81049533.mp4?alt=media&token=81049533)
+[Gemini 使用 Android Computer Use 快速入門在 Android 模擬器上完成任務](https://firebasestorage.googleapis.com/v0/b/ais-content-production-3.firebasestorage.app/o/editorial-assets%2Fgetting-started-with-computer-use%2F81049533.mp4?alt=media&token=81049533)
 
 ## 功能與支援的模型 {#capabilities-and-supported-models}
 
