@@ -5,8 +5,7 @@
 [Gemini 3.8 Flash TTS](/docs/models/gemini-3.8-flash-tts/)
 （`gemini-3.8-flash-tts`）、
 [Gemini 3.8 Flash-Lite TTS](/docs/models/gemini-3.8-flash-lite-tts/)
-（`gemini-3.8-flash-lite-tts`）與 [Gemini 4 Live](/docs/models/gemini-4-live/)
-（`gemini-4-live`，僅適用於 Gemini API 的 Tier 3 專案）皆支援語音複製。
+（`gemini-3.8-flash-lite-tts`）、[Gemini Live 1](/docs/models/gemini-live-1/)（`gemini-live-1`，僅適用於 Gemini API 的 Tier 3 專案）與 [Gemini 4 Live](/docs/models/gemini-4-live/)（`gemini-4-live`，僅適用於 Gemini API 的 Tier 3 專案）皆支援語音複製。[`gemini-live-duplex-1`](/docs/models/gemini-live-duplex-1/) 不支援語音複製。
 
 複製語音、驗證同意並試聽複製後語音的最快方式，是使用
 [Google AI Studio](https://aistudio.google.com/generate-speech) 中互動式的 **Voice Replication** 體驗。你可以直接在瀏覽器中錄製
@@ -40,8 +39,8 @@
 | **無狀態語音金鑰**（`store=False`） | `voicekey_...` | 由用戶端管理 | **自建立起 7 天**（固定 `expire_time`；使用 `voices.create` 續期） |
 
 *   **配額層級與區域可用性**：Gemini 3.8 TTS 模型進行語音複製需要
-    **付費層級（Tier 1 或更高）**的專案，[`gemini-4-live`](/docs/models/gemini-4-live/)
-    則需要**付費 Tier 3**（請參閱
+    **付費層級（Tier 1 或更高）**的專案，[`gemini-live-1`](/docs/models/gemini-live-1/) 與
+    [`gemini-4-live`](/docs/models/gemini-4-live/) 則需要**付費 Tier 3**（請參閱
     [速率限制](/docs/rate-limits/)）；無需另外加入許可清單。此功能
     在所有 [Gemini API 支援的區域](/docs/available-regions/) 皆可使用，
     包括歐洲經濟區（EEA/EU）、英國與

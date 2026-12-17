@@ -126,9 +126,9 @@ New · CLI
 
 使用 `gemini-api` CLI 執行意圖導向的指令，測試提示詞、生成媒體、分析文件或 YouTube 影片，以及轉錄音訊。媒體指令會把檔案直接寫入磁碟，並只把檔案路徑印到 stdout，因此能乾淨地接進 Shell 管線。
 
-先互動式探索指令與模型，或直接把圖片與影片片段生成到 `./assets/`：
+### 1. 探索模型並生成視覺素材 {#explore-models-and-generate-visual-assets}
 
-**1. 探索模型並生成視覺素材**
+先互動式探索指令與模型，或直接把圖片與影片片段生成到 `./assets/`：
 
 ```bash
 # Explore commands interactively or list available models
@@ -140,7 +140,7 @@ gemini-api image "Isometric icon of a distributed database" --out ./assets/
 gemini-api video "A slow camera move through a sunlit workshop" --out ./assets/
 ```
 
-## 從 Shell 生成圖片與影片 {#images-and-video-created-from-the-shell}
+**從 Shell 生成圖片與影片**
 
 上述 gemini-api image 與 gemini-api video CLI 指令寫入磁碟的實際輸出。
 
@@ -169,9 +169,9 @@ gemini-api video
 ![由 gemini-api CLI 生成的陽光工作室影片畫面](https://www.gstatic.com/cloud-cms/36b8babdefd2791f875dcc12401e1994.webp)
 
 
-使用 Gemini 3.8 Flash TTS 合成多講者對話，並使用 Lyria 3.5 生成器樂背景音樂：
+### 2. 合成多講者語音與音樂 {#synthesize-multi-speaker-speech-and-music}
 
-**2. 合成多講者語音與音樂**
+使用 Gemini 3.8 Flash TTS 合成多講者對話，並使用 Lyria 3.5 生成器樂背景音樂：
 
 ```bash
 # Generate multi-speaker speech and background music to disk
@@ -183,22 +183,22 @@ gemini-api music "Lo-fi ambient background track for a focus app" --out ./assets
 
 **聆聽多講者 TTS、音樂與轉錄音訊範例**
 
-[多講者 TTS](https://www.gstatic.com/aistudio-static/editorial/introducing-the-gemini-api-cli/bdf785a7.wav)
+[多講者 TTS](https://www.gstatic.com/cloud-cms/6e34690ce77d8d503f1b6d27a53f1dc9.wav)
 
 
   
 
-[Lyria 專注音樂](https://www.gstatic.com/aistudio-static/editorial/introducing-the-gemini-api-cli/08ab419d.wav)
+[Lyria 專注音樂](https://www.gstatic.com/cloud-cms/609ff48aa20f3b472a7bed29921a8a6b.wav)
 
 
   
 
-[法說會音訊](https://www.gstatic.com/aistudio-static/editorial/introducing-the-gemini-api-cli/7abe588d.wav)
+[法說會音訊](https://www.gstatic.com/cloud-cms/05372404e6dde2e5db67bdb36cec3d80.wav)
 
+
+### 3. 分析文件並把音訊轉錄為 SRT {#analyze-documents-and-transcribe-audio-to-srt}
 
 使用 `-i` 傳入本機 PDF、圖片或音訊檔，摘要文件或把音訊轉錄為附時間戳記的 SRT 字幕：
-
-**3. 分析文件並把音訊轉錄為 SRT**
 
 ```bash
 # Analyze documents and transcribe audio to SRT
@@ -215,9 +215,9 @@ gemini-api transcribe -i earnings_call.mp3 --format srt --out earnings_call.srt
 # Speaker 1: Revenue grew 20% year-over-year.
 ```
 
-將多步驟研究或程式設計任務委派給背景 [Managed Agents](/learn/managed-agents-updated-harness-files-credentials/)，例如 [Deep Research](/learn/deep-research-developer-guide/)，使用 `--jq` 擷取互動 ID，並輪詢結構化結果：
+### 4. 啟動並輪詢背景 Managed Agents {#launch-and-poll-background-managed-agents}
 
-**4. 啟動並輪詢背景 Managed Agents**
+將多步驟研究或程式設計任務委派給背景 [Managed Agents](/learn/managed-agents-updated-harness-files-credentials/)，例如 [Deep Research](/learn/deep-research-developer-guide/)，使用 `--jq` 擷取互動 ID，並輪詢結構化結果：
 
 ```bash
 # Start a background Deep Research run and capture its interaction ID
@@ -269,9 +269,9 @@ Build the landing page. Use the gemini-api CLI to generate an image of "Minimali
 
 ## 開始使用與早期回饋 {#getting-started-and-early-feedback}
 
-這個 v0.4.x 版的 `gemini-api` CLI 是實驗性預覽版，會隨著 [Gemini Interactions API](/docs/interactions/) 持續演進。我們正在積極調整 CLI 指令介面，也很想聽聽你的回饋：
+這個 v0.4.x 版的 `gemini-api` CLI 是實驗性預覽版，會隨著 [Gemini Interactions API](/docs/interactions/) 持續演進。我們正在積極調整 CLI 指令介面，也很想聽聽你的回饋。
 
-## 用 4 個步驟開始使用 gemini-api CLI {#get-up-and-running-with-the-gemini-api-cli-in-4-steps}
+### 用 4 個步驟開始使用 gemini-api CLI {#get-up-and-running-with-the-gemini-api-cli-in-4-steps}
 
 
 **1. 安裝 gemini-api CLI 二進位檔**

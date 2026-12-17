@@ -110,7 +110,7 @@ Earendil
 
 ## 每月額度與權限範圍的運作方式 {#how-your-monthly-allowance-and-permission-scope-work}
 
-[循環圖表：代表核心 Google AI Ultra 方案的藍色圓環內含 Google Antigravity、Gemini 應用程式與 Google AI Studio，圓環開啟並加入一段較小的淺藍色弧，標示「Added monthly bonus · Shared pool」，旁邊有 Amp、fx from Vercel、Hermes Agent、OpenClaw、OpenCode、omp 與 Pi。](https://www.gstatic.com/aistudio-static/editorial/use-google-ai-ultra-in-coding-tools/bcf99ccc.mp4)
+[循環圖表：代表核心 Google AI Ultra 方案的藍色圓環內含 Google Antigravity、Gemini 應用程式與 Google AI Studio，圓環開啟並加入一段較小的淺藍色弧，標示「Added monthly bonus · Shared pool」，旁邊有 Amp、fx from Vercel、Hermes Agent、OpenClaw、OpenCode、omp 與 Pi。](https://www.gstatic.com/cloud-cms/3d46c3f10e8fe487c8a5eca2c156a20a.mp4)
 
 符合資格的程式設計代理共用一筆獨立的共用每月額度，同時不影響你核心的 Google AI 生態系統上限。
 
@@ -156,7 +156,7 @@ OpenCode 團隊主要以 Gemini 4 Carbon 與 Gemini 4 Neon 建置了 [Rune](http
 
 Hermes Agent 使用者 Shaker 建置了 Office 2.0，將即時 Hermes WebSocket 遙測轉化為像素藝術工作區，為橫跨 Telegram、Desktop、WebUI 與 CLI 的多模型工作階段製作動畫。點選任一代理即可顯示最新輸出、進行中的工具呼叫、訊息／工具／成本統計、模型與設定檔標籤，以及串流提示詞／工具記錄，還有可更換的房間外觀與校園螢幕保護程式。Shaker 使用 Gemini 4 Neon，在一個下午內以超過 6,100 行零相依性的 Canvas 2D 重建了渲染器。
 
-[Office 2.0 示範：即時像素藝術虛擬工作區，為多模型 Hermes Agent 工作階段製作動畫，附停靠式檢查器與可切換的房間外觀，以 Gemini 4 Neon 重建。](https://www.gstatic.com/aistudio-static/editorial/use-google-ai-ultra-in-coding-tools/1a41f197.mp4)
+[Office 2.0 示範：即時像素藝術虛擬工作區，為多模型 Hermes Agent 工作階段製作動畫，附停靠式檢查器與可切換的房間外觀，以 Gemini 4 Neon 重建。](https://www.gstatic.com/cloud-cms/092f88fb94df141290b8fb55b4f57cf1.mp4)
 
 以 Gemini 4 Neon 重建、供 Hermes Agent 工作階段使用的 Office 2.0 即時像素藝術工作區。
 
@@ -164,7 +164,7 @@ Hermes Agent 使用者 Shaker 建置了 Office 2.0，將即時 Hermes WebSocket 
 
 Hermes Agent 使用者 VengefulPineappl 使用 Gemini 4 Neon 與 Gemini 4 Hydrogen，橫跨兩個 Hermes 設定檔，建置了一套多設定檔的物業營運與計費系統。它為一個 26 戶的租賃投資組合執行日常營運，供使用 3 種語言的員工使用，涵蓋自動化計費、租金帳本稽核、Google Workspace Drive 發票封存、Sheets 帳本與 Calendar 提醒，以及依天氣調整的清潔排程、停電期間與員工排班。
 
-[Hermes Agent 多設定檔物業營運與計費工作流程導覽，由 VengefulPineappl 以 Gemini 4 Neon 與 Hydrogen 建置，涵蓋 26 戶租賃投資組合。](https://www.gstatic.com/aistudio-static/editorial/use-google-ai-ultra-in-coding-tools/517bf64c.mp4)
+[Hermes Agent 多設定檔物業營運與計費工作流程導覽，由 VengefulPineappl 以 Gemini 4 Neon 與 Hydrogen 建置，涵蓋 26 戶租賃投資組合。](https://www.gstatic.com/cloud-cms/c71a9e3531fc271abebe531c8cce1660.mp4)
 
 Hermes Agent 多設定檔物業營運與計費工作流程，由 Hermes Agent 使用者 VengefulPineappl 以 Gemini 4 Neon 與 Gemini 4 Hydrogen 建置。
 

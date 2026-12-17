@@ -121,6 +121,22 @@ Interactions API 提供更結構化且更強大的方式，讓你使用 Gemini
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+
+      var client = new Client();
+
+      var response = await client.Models.GenerateContentAsync(
+          model: "gemini-2.5-flash-lite",
+          contents: "Tell me a joke."
+      );
+
+      Console.WriteLine(response.Text);
+      ```
+
+
 === "REST"
 
       ```json
@@ -263,6 +279,24 @@ Interactions API 會傳回已儲存的互動資源，其中包含 `steps`
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateStr("Tell me a joke."),
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
 
 === "REST"
 
@@ -487,6 +521,30 @@ Interactions API 預設會儲存互動，藉此在伺服器端管理
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Types;
+
+      var client = new Client();
+
+      var history = new List<Content>
+      {
+          new Content { Role = "user", Parts = new List<Part> { new Part { Text = "Hi, my name is Phil." } } },
+          new Content { Role = "model", Parts = new List<Part> { new Part { Text = "Hi Phil, how can I help you?" } } },
+          new Content { Role = "user", Parts = new List<Part> { new Part { Text = "What is my name?" } } },
+      };
+
+      var response = await client.Models.GenerateContentAsync(
+          model: "gemini-2.5-flash-lite",
+          contents: history
+      );
+
+      Console.WriteLine(response.Text);
+      ```
+
+
 === "REST"
 
       ```json
@@ -654,6 +712,31 @@ Interactions API 在伺服器上管理狀態。你只要參照
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var response1 = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateStr("Hi, my name is Phil."),
+      });
+      Console.WriteLine($"Response 1: {response1.Interaction?.OutputText}");
+
+      var response2 = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          PreviousInteractionId = response1.Interaction!.Id,
+          Input = InteractionsInput.CreateStr("What is my name?"),
+      });
+      Console.WriteLine($"Response 2: {response2.Interaction?.OutputText}");
+      ```
+
+
 === "REST"
 
       ```json
@@ -799,6 +882,38 @@ Interactions API 在伺服器上管理狀態。你只要參照
           fmt.Println(response.Text())
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Types;
+
+      var client = new Client();
+
+      byte[] imageBytes = await System.IO.File.ReadAllBytesAsync("sample.jpg");
+
+      var contents = new List<Content>
+      {
+          new Content
+          {
+              Role = "user",
+              Parts = new List<Part>
+              {
+                  Part.FromBytes(imageBytes, "image/jpeg"),
+                  Part.FromText("Describe this image."),
+              },
+          },
+      };
+
+      var response = await client.Models.GenerateContentAsync(
+          model: "gemini-2.5-flash-lite",
+          contents: contents
+      );
+
+      Console.WriteLine(response.Text);
+      ```
+
 
 === "REST"
 
@@ -990,6 +1105,38 @@ Interactions API 在伺服器上管理狀態。你只要參照
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      byte[] imageBytes = await System.IO.File.ReadAllBytesAsync("sample.jpg");
+      string base64Image = Convert.ToBase64String(imageBytes);
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+          {
+              Content.CreateImage(new ImageContent
+              {
+                  MimeType = ImageContentMimeType.ImageJpeg,
+                  Data = base64Image,
+              }),
+              Content.CreateText(new TextContent
+              {
+                  Text = "Describe this image.",
+              }),
+          }),
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
 
 === "REST"
 
@@ -1196,6 +1343,43 @@ Interactions API 在伺服器上管理狀態。你只要參照
           fmt.Println(response.Text())
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Types;
+
+      var client = new Client();
+
+      var recipeSchema = new Schema
+      {
+          Type = Google.GenAI.Types.Type.Object,
+          Properties = new Dictionary<string, Schema>
+          {
+              ["recipe_name"] = new Schema { Type = Google.GenAI.Types.Type.String },
+              ["ingredients"] = new Schema
+              {
+                  Type = Google.GenAI.Types.Type.Array,
+                  Items = new Schema { Type = Google.GenAI.Types.Type.String },
+              },
+          },
+          Required = new List<string> { "recipe_name", "ingredients" },
+      };
+
+      var response = await client.Models.GenerateContentAsync(
+          model: "gemini-2.5-flash-lite",
+          contents: "Give me a recipe for chocolate chip cookies.",
+          config: new GenerateContentConfig
+          {
+              ResponseMimeType = "application/json",
+              ResponseSchema = recipeSchema,
+          }
+      );
+
+      Console.WriteLine(response.Text);
+      ```
+
 
 === "REST"
 
@@ -1405,6 +1589,46 @@ Interactions API 在伺服器上管理狀態。你只要參照
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var schema = new Dictionary<string, object>
+      {
+          ["type"] = "object",
+          ["properties"] = new Dictionary<string, object>
+          {
+              ["recipe_name"] = new Dictionary<string, object> { ["type"] = "string" },
+              ["ingredients"] = new Dictionary<string, object>
+              {
+                  ["type"] = "array",
+                  ["items"] = new Dictionary<string, object> { ["type"] = "string" },
+              },
+          },
+          ["required"] = new List<string> { "recipe_name", "ingredients" },
+      };
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateStr("Give me a recipe for chocolate chip cookies."),
+          ResponseFormat = CreateModelInteractionResponseFormat.CreateResponseFormat(
+              ResponseFormat.CreateTextResponseFormat(new TextResponseFormat
+              {
+                  MimeType = TextResponseFormatMimeType.ApplicationJson,
+                  Schema = schema,
+              })
+          ),
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
 
 === "REST"
 
@@ -1678,6 +1902,44 @@ Gemini 支援內建的伺服器端工具，例如 Google 搜尋接地。
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Types;
+
+      var client = new Client();
+
+      var response = await client.Models.GenerateContentAsync(
+          model: "gemini-2.5-flash-lite",
+          contents: "Who won Euro 2024?",
+          config: new GenerateContentConfig
+          {
+              Tools = new List<Tool>
+              {
+                  new Tool { GoogleSearch = new GoogleSearch() },
+              },
+          }
+      );
+
+      var metadata = response.Candidates?.FirstOrDefault()?.GroundingMetadata;
+      if (metadata != null)
+      {
+          if (metadata.SearchEntryPoint != null)
+          {
+              Console.WriteLine($"Search Entry Point: {metadata.SearchEntryPoint.RenderedContent}");
+          }
+          foreach (var support in metadata.GroundingSupports ?? [])
+          {
+              if (support.Segment != null)
+              {
+                  Console.WriteLine($"Citation: {support.Segment.Text}");
+              }
+          }
+      }
+      ```
+
+
 === "REST"
 
       ```json
@@ -1922,6 +2184,57 @@ API 會將呼叫與結果記錄為獨立的執行 `steps`
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateStr("Who won Euro 2024?"),
+          Tools = new List<Tool>
+          {
+              Tool.CreateGoogleSearch(new GoogleSearch()),
+          },
+      });
+
+      foreach (var step in response.Interaction?.Steps ?? [])
+      {
+          if (step.GoogleSearchResultStep != null)
+          {
+              foreach (var result in step.GoogleSearchResultStep.Result ?? [])
+              {
+                  if (result.SearchSuggestions != null)
+                  {
+                      Console.WriteLine($"Search Suggestions: {result.SearchSuggestions}");
+                  }
+              }
+          }
+          else if (step.ModelOutputStep != null)
+          {
+              foreach (var content in step.ModelOutputStep.Content ?? [])
+              {
+                  if (content.TextContent != null)
+                  {
+                      Console.WriteLine($"Answer: {content.TextContent.Text}");
+                      foreach (var annotation in content.TextContent.Annotations ?? [])
+                      {
+                          if (annotation.URLCitation != null)
+                          {
+                              Console.WriteLine($"Citation: {annotation.URLCitation.Title} ({annotation.URLCitation.Url})");
+                          }
+                      }
+                  }
+              }
+          }
+      }
+      ```
+
 
 === "REST"
 
@@ -2213,6 +2526,78 @@ API 會將呼叫與結果記錄為獨立的執行 `steps`
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Types;
+
+      var client = new Client();
+
+      var weatherTool = new Tool
+      {
+          FunctionDeclarations = new List<FunctionDeclaration>
+          {
+              new FunctionDeclaration
+              {
+                  Name = "get_weather",
+                  Description = "Gets weather",
+                  Parameters = new Schema
+                  {
+                      Type = Google.GenAI.Types.Type.Object,
+                      Properties = new Dictionary<string, Schema>
+                      {
+                          ["location"] = new Schema { Type = Google.GenAI.Types.Type.String },
+                      },
+                  },
+              },
+          },
+      };
+
+      var config = new GenerateContentConfig
+      {
+          Tools = new List<Tool> { weatherTool },
+      };
+
+      var response = await client.Models.GenerateContentAsync(
+          model: "gemini-2.5-flash-lite",
+          contents: "What's the weather in Boston?",
+          config: config
+      );
+
+      var functionCall = response.FunctionCalls?.FirstOrDefault();
+      if (functionCall != null)
+      {
+          Console.WriteLine($"Requested tool: {functionCall.Name}");
+
+          string result = "52°F and rain";
+          var history = new List<Content>
+          {
+              new Content { Role = "user", Parts = new List<Part> { Part.FromText("What's the weather in Boston?") } },
+              response.Candidates![0].Content!,
+              new Content
+              {
+                  Role = "user",
+                  Parts = new List<Part>
+                  {
+                      Part.FromFunctionResponse(
+                          functionCall.Name!,
+                          new Dictionary<string, object> { ["result"] = result }
+                      ),
+                  },
+              },
+          };
+
+          var finalResponse = await client.Models.GenerateContentAsync(
+              model: "gemini-2.5-flash-lite",
+              contents: history,
+              config: config
+          );
+          Console.WriteLine(finalResponse.Text);
+      }
+      ```
+
 
 === "REST"
 
@@ -2523,6 +2908,70 @@ API 會將呼叫與結果記錄為獨立的執行 `steps`
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using System.Text.Json;
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var weatherTool = Tool.CreateFunction(new Function
+      {
+          Name = "get_weather",
+          Description = "Gets weather",
+          Parameters = new Dictionary<string, object>
+          {
+              ["type"] = "object",
+              ["properties"] = new Dictionary<string, object>
+              {
+                  ["location"] = new Dictionary<string, object> { ["type"] = "string" },
+              },
+              ["required"] = new List<string> { "location" },
+          },
+      });
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateStr("What's the weather in Boston?"),
+          Tools = new List<Tool> { weatherTool },
+      });
+
+      foreach (var step in response.Interaction?.Steps ?? [])
+      {
+          if (step.FunctionCallStep != null)
+          {
+              var call = step.FunctionCallStep;
+              Console.WriteLine($"Executing {call.Name} for {JsonSerializer.Serialize(call.Arguments)}");
+
+              string result = "52°F and rain";
+              var funcResult = Step.CreateFunctionResult(new FunctionResultStep
+              {
+                  CallId = call.Id,
+                  Name = call.Name,
+                  Result = FunctionResultStepResultUnion.CreateArrayOfFunctionResultSubcontent(
+                      new List<FunctionResultSubcontent>
+                      {
+                          FunctionResultSubcontent.CreateText(new TextContent { Text = result }),
+                      }
+                  ),
+              });
+
+              var nextResponse = await client.Interactions.CreateAsync(new CreateModelInteraction
+              {
+                  Model = "gemini-4-hydrogen",
+                  PreviousInteractionId = response.Interaction!.Id,
+                  Input = InteractionsInput.CreateArrayOfStep(new List<Step> { funcResult }),
+              });
+
+              Console.WriteLine(nextResponse.Interaction?.OutputText);
+          }
+      }
+      ```
+
+
 === "REST"
 
       ```json
@@ -2699,6 +3148,22 @@ API 會將呼叫與結果記錄為獨立的執行 `steps`
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+
+      var client = new Client();
+
+      await foreach (var chunk in client.Models.GenerateContentStreamAsync(
+          model: "gemini-2.5-flash-lite",
+          contents: "Tell me a story"))
+      {
+          Console.Write(chunk.Text);
+      }
+      ```
+
+
 === "REST"
 
       ```json
@@ -2874,6 +3339,39 @@ API 會將呼叫與結果記錄為獨立的執行 `steps`
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateStr("Tell me a story"),
+          Stream = true,
+      });
+
+      if (response.InteractionSSEStreamEvent != null)
+      {
+          await foreach (var sseEvent in response.InteractionSSEStreamEvent)
+          {
+              var textDelta = sseEvent.GetDataStepDelta()?.GetDeltaText();
+              if (textDelta != null)
+              {
+                  Console.Write(textDelta.Text);
+              }
+              else if (sseEvent.GetDataInteractionCompleted() != null)
+              {
+                  Console.WriteLine("\n\n--- Stream Finished ---");
+              }
+          }
+      }
+      ```
+
 
 === "REST"
 
@@ -3057,6 +3555,56 @@ API 會將呼叫與結果記錄為獨立的執行 `steps`
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using System.Text.Json;
+      using Google.GenAI;
+      using Google.GenAI.Types;
+
+      var client = new Client();
+
+      var weatherTool = new Tool
+      {
+          FunctionDeclarations = new List<FunctionDeclaration>
+          {
+              new FunctionDeclaration
+              {
+                  Name = "get_weather",
+                  Description = "Gets weather",
+                  Parameters = new Schema
+                  {
+                      Type = Google.GenAI.Types.Type.Object,
+                      Properties = new Dictionary<string, Schema>
+                      {
+                          ["location"] = new Schema { Type = Google.GenAI.Types.Type.String },
+                      },
+                  },
+              },
+          },
+      };
+
+      await foreach (var chunk in client.Models.GenerateContentStreamAsync(
+          model: "gemini-2.5-flash-lite",
+          contents: "What's the weather in Boston?",
+          config: new GenerateContentConfig
+          {
+              Tools = new List<Tool> { weatherTool },
+          }))
+      {
+          var functionCall = chunk.FunctionCalls?.FirstOrDefault();
+          if (functionCall != null)
+          {
+              Console.WriteLine($"Call: {functionCall.Name}({JsonSerializer.Serialize(functionCall.Args)})");
+          }
+          else if (!string.IsNullOrEmpty(chunk.Text))
+          {
+              Console.Write(chunk.Text);
+          }
+      }
+      ```
+
 
 === "REST"
 
@@ -3284,6 +3832,65 @@ Interactions API 會以 `arguments_delta` 事件的形式，逐字元
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var getWeatherTool = Tool.CreateFunction(new Function
+      {
+          Name = "get_weather",
+          Description = "Gets weather",
+          Parameters = new Dictionary<string, object>
+          {
+              ["type"] = "object",
+              ["properties"] = new Dictionary<string, object>
+              {
+                  ["location"] = new Dictionary<string, object> { ["type"] = "string" },
+              },
+              ["required"] = new List<string> { "location" },
+          },
+      });
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateStr("What's the weather in Boston?"),
+          Tools = new List<Tool> { getWeatherTool },
+          Stream = true,
+      });
+
+      if (response.InteractionSSEStreamEvent != null)
+      {
+          await foreach (var sseEvent in response.InteractionSSEStreamEvent)
+          {
+              if (sseEvent.GetDataStepStart()?.GetStepFunctionCall() is { } fcStep)
+              {
+                  Console.WriteLine($"Calling: {fcStep.Name}");
+              }
+              else if (sseEvent.GetDataStepDelta() is { } stepDelta)
+              {
+                  if (stepDelta.GetDeltaArgumentsDelta() is { } argsDelta)
+                  {
+                      Console.WriteLine($"  args: {argsDelta.Arguments}");
+                  }
+                  else if (stepDelta.GetDeltaText() is { } textDelta)
+                  {
+                      Console.Write(textDelta.Text);
+                  }
+              }
+              else if (sseEvent.GetDataInteractionCompleted() != null)
+              {
+                  Console.WriteLine("\n--- Done ---");
+              }
+          }
+      }
+      ```
+
 
 === "REST"
 

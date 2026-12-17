@@ -2,11 +2,17 @@
 
 在 Live API 中，工作階段指的是一條持續性的連線，輸入與輸出會在同一條連線上不斷串流（進一步了解[其運作方式](/docs/live-api/)）。這種獨特的工作階段設計帶來了低延遲，並支援多項獨有功能，但同時也伴隨一些挑戰，例如工作階段的時間上限與提前終止。本指南說明如何克服使用 Live API 時可能遇到的工作階段管理挑戰。
 
+
+!!! note " "
+
+      下列 `contextWindowCompression`、`sessionResumption`、`GoAway` 與用戶端閒置逾時控制項，僅適用於 `BidiGenerateContent` 工作階段。Live Interactions API 工作階段（`gemini-live-1` 與 `gemini-live-duplex-1`）必須使用 `"store": false`，以 `interaction.requires_reconnection` 表示維護排空訊號，作用中時會在記憶體中保留狀態最長 24 小時（`gemini-live-1` 的分離狀態最長保留 1 小時；閒置或分離的 `gemini-live-duplex-1` 工作階段會在 60 秒 `session_idle_timeout` 後終止）；詳情請參閱[處理伺服器重新連線](/docs/live-api/live-interactions/#reconnection)與 [Gemini Live Duplex 1 的直接 WebSocket 需求](/docs/live-api/duplex/#websocket-keepalive)。
+
+
 ## 工作階段存續時間 {#maximum-session-duration}
 
-未啟用壓縮時，一般僅音訊的工作階段（例如 `gemini-4-live`）上限為 15 分鐘，音訊加視訊的工作階段上限為 2 分鐘。超過這些上限，工作階段（連同連線）將被終止；不過，你可以透過[上下文視窗壓縮](/docs/live-api/session-management/#context-window-compression)，將工作階段延長至不限時間。
+在 `BidiGenerateContent` 上，未啟用壓縮時，一般僅音訊的工作階段（例如 `gemini-live-1` 與 `gemini-4-live`）上限為 15 分鐘，音訊加視訊的工作階段上限為 2 分鐘。超過這些上限，工作階段（連同連線）將被終止；不過，你可以透過[上下文視窗壓縮](/docs/live-api/session-management/#context-window-compression)，將工作階段延長至不限時間。
 
-單一 WebSocket 連線的存續時間同樣有限，對於對話式 Live 模型約為 10 分鐘。連線終止時，工作階段也會隨之結束。此時，你可以透過[工作階段恢復](/docs/live-api/session-management/#session-resumption)，讓單一工作階段跨越多條連線持續運作。你也會在連線結束前收到一則 [GoAway 訊息](/docs/live-api/session-management/#goaway-message)，以便採取後續行動。
+單一 WebSocket 連線的存續時間同樣有限：在 `gemini-live-1` 與 `gemini-4-live` 上約為 60 分鐘（`GoAway` 約在 57 分鐘時送達），在較早的對話式 Live 模型上約為 10 分鐘。連線終止時，工作階段也會隨之結束。此時，你可以透過[工作階段恢復](/docs/live-api/session-management/#session-resumption)，讓單一工作階段跨越多條連線持續運作。你也會在連線結束前收到一則 [GoAway 訊息](/docs/live-api/session-management/#goaway-message)，以便採取後續行動。
 
 
 !!! note " "
@@ -23,14 +29,14 @@
 
 ## 用戶端閒置逾時 {#inactivity-timeout}
 
-Live API 工作階段會強制執行**用戶端 120 秒閒置逾時**。若伺服器在 120 秒內未收到設定完成後的用戶端訊息（或用戶端輸入後進行中的模型回合輸出），會自動關閉工作階段：
+`BidiGenerateContent` Live API 工作階段會強制執行 **120 秒**用戶端閒置逾時。若伺服器在 120 秒內未收到設定完成後的用戶端訊息（或用戶端輸入後進行中的模型回合輸出），會自動關閉工作階段：
 
 *   **關閉代碼與狀態**：伺服器會以關閉代碼 **`1008`**（`POLICY_VIOLATION`，原因為 `"Session closed due to client inactivity."`）終止 WebSocket，並在 API 記錄與伺服器錯誤中記為 HTTP **`409 ABORTED`**。
 *   **沒有 `GoAway` 訊息**：與時長上限或維護造成的斷線不同，閒置逾時會立即關閉，不會事先傳送 `GoAway` 訊息。
 *   **WebSocket Ping/Pong 不會重設計時器**：協定層級的 WebSocket Ping/Pong 控制訊框不算工作階段活動，無法讓閒置工作階段保持存活。
 *   **設定完成後立即開始**：開啟工作階段後若未傳送任何設定完成後的輸入（`realtimeInput` 或 `clientContent`），會在 120 秒後逾時。不要預熱閒置連線池，也不要在使用者媒體權限（例如麥克風存取）授予前開啟工作階段。
-*   **暫停與靜音指引**：傳送 `audio_stream_end=True`（`audioStreamEnd: true`）表示語音結束，但之後若讓工作階段閒置超過 120 秒，仍會觸發 `1008` 關閉。長時間暫停或靜音時，請乾淨地關閉工作階段（`session.close()`／`websocket.close(1000)`），待輸入恢復時再重新連線；若必須保持連線開啟，則串流 16kHz PCM 靜音區塊（以標準音訊輸入 token 費率計費）。
-*   **用戶端斷線時關閉上游工作階段**：在伺服器代理的設定中，下游用戶端 WebSocket 一關閉，就務必立即關閉上游的 Gemini Live 工作階段，避免閒置工作階段一直留到 120 秒逾時。
+*   **暫停與靜音指引**：傳送 `audio_stream_end=True`（`audioStreamEnd: true`）表示語音結束，但之後若讓工作階段閒置超過逾時區間，仍會觸發 `1008` 關閉。長時間暫停或靜音時，請乾淨地關閉工作階段（`session.close()`／`websocket.close(1000)`），待輸入恢復時再重新連線；若必須保持連線開啟，則串流 16kHz PCM 靜音區塊（以標準音訊輸入 token 費率計費）。
+*   **用戶端斷線時關閉上游工作階段**：在伺服器代理的設定中，下游用戶端 WebSocket 一關閉，就務必立即關閉上游的 Gemini Live 工作階段，避免閒置工作階段一直留到閒置逾時。
 
 ## 上下文視窗壓縮 {#context-window-compression}
 
@@ -67,11 +73,11 @@ Live API 工作階段會強制執行**用戶端 120 秒閒置逾時**。若伺�
 
 ## 工作階段恢復 {#session-resumption}
 
-為了避免伺服器定期重設 WebSocket 連線時工作階段被終止，請在[設定組態](/api-reference/live/#BidiGenerateContentSetup)中設定 [sessionResumption](/api-reference/live/#BidiGenerateContentSetup) 欄位。
+在 `BidiGenerateContent` 上，為了避免伺服器定期重設 WebSocket 連線時工作階段被終止，請在[設定組態](/api-reference/live/#BidiGenerateContentSetup)中設定 [sessionResumption](/api-reference/live/#BidiGenerateContentSetup) 欄位。（在 `gemini-live-1` 上，`session_resumption.transparent = true` 不受支援，會遭到拒絕。）
 
 傳入這項設定後，伺服器會傳送 [SessionResumptionUpdate](/api-reference/live/#SessionResumptionUpdate) 訊息；你可以將最後一個恢復 token 傳入後續連線的 [`SessionResumptionConfig.handle`](/api-reference/live/#SessionResumptionConfig)，藉此恢復工作階段。
 
-恢復 token 在最後一個工作階段終止後 2 小時內有效。
+在 `BidiGenerateContent` 上，`gemini-4-live` 與較早模型的恢復 handle token，在最後一個工作階段終止後 2 小時內有效。在 `gemini-live-1` 上，底層的記憶體內工作階段狀態在作用中時最長可保留 24 小時（自建立起算），但若沒有已連線的用戶端，**1 小時**後就會遭到逐出（且無法在主機工作重啟後保留），因此已斷線的 `gemini-live-1` 工作階段超過 1 小時便無法恢復。
 
 
 === "Python"
@@ -82,7 +88,7 @@ Live API 工作階段會強制執行**用戶端 120 秒閒置逾時**。若伺�
       from google.genai import types
 
       client = genai.Client(http_options={"api_version": "v1beta"})
-      model = "gemini-4-live"
+      model = "gemini-live-1"
 
       async def main():
           print(f"Connecting to the service with handle {previous_session_handle}...")
@@ -128,7 +134,7 @@ Live API 工作階段會強制執行**用戶端 120 秒閒置逾時**。若伺�
       import { GoogleGenAI, Modality } from '@google/genai';
 
       const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-      const model = 'gemini-4-live';
+      const model = 'gemini-live-1';
 
       async function live() {
         const responseQueue = [];
@@ -264,10 +270,10 @@ Live API 工作階段會強制執行**用戶端 120 秒閒置逾時**。若伺�
 
 ## 工作階段中更新指令與工具 {#context-updates}
 
-使用 [`gemini-4-live`](/docs/models/gemini-4-live/)，你可以在工作階段開啟期間更新 `system_instruction` 或更換使用中的 `tools`，無需重新連線。只有你提供的欄位會更新，而且更新會依照你其他訊息的順序依序執行。
+使用 [`gemini-live-1`](/docs/models/gemini-live-1/) 與 [`gemini-4-live`](/docs/models/gemini-4-live/)，你可以在工作階段開啟期間更新 `system_instruction` 或更換使用中的 `tools`，無需重新連線。只有你提供的欄位會更新，而且更新會依照你其他訊息的順序依序執行。（在 Live Interactions API 上，請於以 API 金鑰驗證的 `gemini-live-1` 工作階段傳送 [`interaction.update`](/docs/live-api/live-interactions/#interaction-update)。）
 
 *   **更新系統指令（`system_instruction`）：**覆寫工作階段設定中的初始 `system_instruction`。
-*   **更換或清除工具（`tools`）：**更換使用中的工具宣告。傳入空清單（Python 為 `[]`，JavaScript 與 WebSockets 為 `{ tools: [] }`）即可清除所有工具。
+*   **更換或清除工具（`tools`）：**更換使用中的工具宣告。傳入空清單（Python 為 `[]`，JavaScript 與 WebSockets 為 `{ tools: [] }`）即可清除所有工具。在 `gemini-live-1` 上，若 `thinking_level` 設為 `low`、`medium` 或 `high`，且你打算在工作階段中途新增或更換自訂工具，請在初始工作階段設定時至少宣告一個自訂函式（以零個自訂工具啟動的工作階段，在 `low`／`medium`／`high` 思考等級下會忽略之後新增的自訂函式；`minimal` 或省略思考設定時，則支援從無工具狀態新增工具）。
 
 
 !!! note " "

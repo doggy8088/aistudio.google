@@ -15,7 +15,7 @@ Gemini API 的計費級別取決於你的付款紀錄。
 
 新帳號一開始屬於 Free Tier，可在 Gemini API 與 AI Studio 中使用[特定模型](/docs/pricing/)，上限為各模型的免費級別[速率限制](https://aistudio.google.com/rate-limit)。
 
-若要直接從 Build mode 發布應用程式，符合資格的帳號可使用 **Google Cloud Starter Tier**。這個級別可讓你發布最多 10 個全端應用程式，無須設定 Google Cloud 專案或計費帳戶。資格詳情請參閱[在 Google AI Studio 中發布應用程式](/docs/aistudio-deploying/#starter-tier-eligibility)，更多資訊請參閱 [Google Cloud Starter Tier 文件](https://docs.cloud.google.com/docs/starter-tier)。
+若要直接從 Build mode 發布應用程式，符合資格的帳號可使用 **Google Cloud Starter Tier**。這個級別可讓你發布最多 10 個全端應用程式，無須設定 Google Cloud 專案或計費帳戶。資格與限制請參閱[在 Google AI Studio 中發布應用程式](/docs/aistudio-deploying/#about-the-starter-tier)，更多資訊請參閱 [Google Cloud Starter Tier 文件](https://docs.cloud.google.com/docs/starter-tier)。
 
 若要取得更高的速率限制、使用進階模型，並確保你的提示詞與回應**不會**被用來改善 Google 產品*，你可以[連結計費帳戶](/docs/billing/#setup-billing)並透過 [Prepay](/docs/billing/#prepay) 進入付費級別。在 Prepay 方案下，升級至 Tier 2 與 Tier 3 是依加入你的 Prepay 餘額的點數總額而定（手動購買與自動儲值，扣除任何退單或付款撤銷）。付款結清後，點數即會計入；你無須先消費這些點數，也沒有等待期。在 Postpay 方案下，系統會依累計的 Google Cloud 付款金額與自首次成功付款起經過的時間，將你升級到更高的級別。如要申請無上限或自訂級別以取得更高上限，請[提交申請](https://docs.google.com/forms/d/e/1FAIpQLSdiP6BWJyNNN65lnwnlOr-5Kv0MOFp0jLQyqi_ixVCfddqWBw/viewform)。
 
@@ -26,6 +26,11 @@ Gemini API 的計費級別取決於你的付款紀錄。
 ## 設定計費以使用付費級別 {#setup-billing}
 
 你可以在 [Google AI Studio](https://aistudio.google.com/projects) 中建立專案並設定計費，或匯入既有專案，以升級至付費級別。從 Free Tier 升級至付費級別，指的是連結計費帳戶並[預付](/docs/billing/#prepay)，為帳號加入至少 $5（或其他幣別的等值金額）的點數。
+
+!!! note " "
+
+      Google Cloud Starter Tier 專案不會出現在 AI Studio 的 **Projects** 頁面上。若要升級 Starter Tier 專案，請在 Google Cloud 主控台開啟 `https://console.cloud.google.com/welcome?project={PROJECT_ID}`。詳情請參閱 [Starter Tier 限制](/docs/billing/#starter-tier-limitations)。
+
 
 1. 前往 AI Studio 的 [API keys](https://aistudio.google.com/api-keys) 頁面、[Projects](https://aistudio.google.com/projects) 頁面，或 AI Studio 中任何顯示 **Set up billing** 按鈕的位置。
 
@@ -450,6 +455,16 @@ Gemini API 的所有餘額管理與交易紀錄，都必須直接在 Google AI S
 
 請查看 [Cloud Console](https://console.cloud.google.com/billing/) 以了解你的計費帳戶狀態。一種不符合資格的類型可能是 *Free trial account*，在這種情況下，你可以在 AI Studio 中[啟用計費](/docs/billing/#setup-billing)以取得資格。一種非有效狀態可能是 *Closed*，在這種情況下，你可以[重新開啟帳戶](https://docs.cloud.google.com/billing/docs/how-to/close-or-reopen-billing-account)。
 
+### 為什麼我無法在現有的計費帳戶上設定 Prepay？ {#cannot-setup-prepay}
+
+如果你在有效的 Cloud Billing 帳戶上看到 **"Can't set up prepay"** 或設定錯誤，可能是其幣別或設定不支援 Prepay。例如，巴西與印度的新自助註冊現在使用當地幣別（BRL 與 INR），這些國家較舊的 USD 帳戶無法啟用 Prepay。帳戶建立後無法變更幣別。
+
+若要使用含 Prepay 的付費級別：
+
+1. [建立新的 Cloud Billing 帳戶](https://docs.cloud.google.com/billing/docs/how-to/create-billing-account#create-new-billing-account)（新帳戶會使用你所在國家或地區支援的幣別）。
+2. [將你的專案連結至新的計費帳戶](https://docs.cloud.google.com/billing/docs/how-to/modify-project#change_the_billing_account_for_a_project)。
+3. 返回 [AI Studio Billing](https://aistudio.google.com/billing) 頁面，完成 Prepay 設定。
+
 ### 我的 Gemini API 用量費用會顯示在 Google Cloud 控制台中嗎？ {#cloud-console}
 
 會，Gemini API 費用，以及由你的 Cloud Billing 帳戶付費的任何其他 Google Cloud 服務相關費用，都可以在 [Cloud Billing 控制台](https://console.cloud.google.com/billing) 的[費用管理頁面](https://docs.cloud.google.com/billing/docs/how-to/split-charging-cycle#cost-reports)中查看。請注意，你只能在 AI Studio 中管理你的 Prepay 點數餘額。
@@ -478,6 +493,18 @@ Google Cloud 與 AI Studio 會以不同的間隔向 Cloud Billing 回報用量�
 
 * **完成設定**：返回 Google AI Studio，重新啟動計費設定流程，並完成預付流程。付款處理完畢後，Prepay 計費方案即會啟用，服務也會恢復。
 * **聯絡支援**：如果你不想使用 Prepay 計費方案，並想將計費帳戶還原回 Postpay，請[聯絡 Cloud Billing 支援](https://cloud.google.com/support/billing)，以手動重設你的帳戶狀態。
+
+### Google Cloud Starter Tier 專案有哪些限制，又該如何升級或刪除？ {#starter-tier-limitations}
+
+Google 會管理你的 [Google Cloud Starter Tier](https://docs.cloud.google.com/docs/starter-tier) 專案，並在你[就地升級](/docs/aistudio-deploying/#standard-deployment)為付費 Google Cloud 專案之前，實施固定的限制：
+
+* **已發布的應用程式與擴縮**：在你的 Starter Tier 專案中最多可發布 10 個應用程式。每個 Cloud Run 服務最多執行 1 個執行個體，並在閒置時縮減至零。
+* **網域**：應用程式使用免費的 `.ai.studio` 子網域。自訂網域需要付費 Google Cloud 專案。
+* **儲存空間與密鑰**：Starter Tier 不包含 Firebase Storage 或 Secret Manager。
+* **IAM 與 Google Cloud API**：你無法編輯專案 IAM 角色、建立服務帳戶，或啟用額外的 Google Cloud API（例如 `iamcredentials.googleapis.com`）。由於你無法授予 IAM 角色，需要 IAM 權限的伺服器端 Firebase Admin SDK 呼叫將無法運作。
+* **驗證供應商**：Firebase Authentication 僅支援 Google 登入、電子郵件與密碼，以及匿名登入。電話／SMS 與 SAML 登入需要升級。
+* **專案刪除**：Starter Tier 專案必須先升級才能刪除。請改為刪除個別應用程式、服務或儲存的資料。閒置的 Starter Tier 專案不產生費用，也不計入你的個人 Google Cloud 專案配額。
+* **就地升級**：Starter Tier 專案不會出現在 AI Studio 的 **Projects** 頁面上。若要在不停機的情況下升級，請以你的專案 ID 開啟 `https://console.cloud.google.com/welcome?project={PROJECT_ID}` 並連結 Cloud Billing 帳戶。如果你的專案使用 Firestore，也請在 [Firebase 主控台](https://console.firebase.google.com/)開啟 **Databases & Storage > Firestore**，並點選 **Upgrade database**，以解除每日共用配額上限。
 
 ### 我可以在哪裡取得計費方面的協助？ {#get-help}
 

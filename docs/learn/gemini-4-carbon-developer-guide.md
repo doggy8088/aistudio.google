@@ -19,13 +19,6 @@
 
   
 
-**[Gemini 4 Argon：開發者指南](/learn/gemini-4-argon-developer-guide/)**
-
-配套的前沿模型指南
-
-
-  
-
 **[打造 3D 遊戲與世界](/learn/building-3d-games-and-worlds-with-gemini-4-argon/)**
 
 Three.js、Blender MCP 與視覺評論工具
@@ -52,17 +45,18 @@ Gemini 4 Carbon 專為徹底探索、深度推理，以及在持續的代理工�
 
 Carbon 透過 Gemini API 支援**統一的 1M token 上下文視窗**，輸入與輸出 token 共用，可調整思考等級（`low`、`medium`、`high`），以及同一套完整的內建 Gemini API 工具。
 
-本指南將介紹如何在 Gemini 4 Carbon 與 Gemini 4 Argon 之間做選擇、API 有哪些新功能，以及使用 Carbon 建構的實用技巧。想進一步了解 Gemini 4 Carbon 在軟體工程、金融、法律、資訊安全與科學研究領域的應用，請參閱我們的[公告部落格文章](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/)。
+本指南將介紹如何選擇 Gemini 4 模型、API 有哪些新功能，以及使用 Carbon 建構的實用技巧。想進一步了解 Gemini 4 Carbon 在軟體工程、金融、法律、資訊安全與科學研究領域的應用，請參閱我們的[公告部落格文章](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/)。
 
-## 在 Gemini 4 Carbon 與 Gemini 4 Argon 之間做選擇 {#choosing-between-gemini-4-carbon-and-gemini-4-argon}
+## 選擇 Gemini 4 模型 {#choosing-between-gemini-4-carbon-and-gemini-4-argon}
 
-Gemini 4 Carbon 與 Gemini 4 Argon 同屬我們前沿模型家族的一員，採用相同的優惠 token 價格（2026 年 11 月 30 日前，每 1M token 輸入 $2、輸出 $10；12 月 1 日起輸入 $4、輸出 $20，快取的輸入 token 享有 95% 折扣）。兩個模型透過 Gemini API 共用同一個統一的 1M token 上下文視窗、`thinking_level` 控制項與內建工具支援，因此在兩者之間切換或路由只需改一個模型字串。
+Gemini 4 Carbon 與 [Gemini 4 Neon](/docs/models/gemini-4-neon/)、[Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen/) 同屬 Gemini 4 家族。`gemini-4-argon` 已淘汰，已無法在 Google AI Studio 中選用。既有專案傳送至 `gemini-4-argon` 的 API 要求會自動轉向 `gemini-4-carbon`（請參閱 [Gemini 淘汰時程](/docs/deprecations/#gemini-4-models)）。新專案無法呼叫 `gemini-4-argon`。Carbon、Neon 與 Hydrogen 在 Gemini API 中共用統一的 1M token 上下文視窗、`thinking_level` 控制項與內建工具支援，在三者之間切換或路由只需改一個模型字串。
 
-* **當你的任務挑戰前沿智慧的極限時，請選用 Gemini 4 Carbon（**`gemini-4-carbon`**）**：Carbon 是我們最強大的模型，會花費更多思考 token，徹底探索大型程式碼庫、深入推理密集的多模態檔案、找出細微的根本原因，並執行延伸的建構與驗證循環。請為最艱鉅的多步驟軟體工程、架構設計與程式碼稽核、形式數學與科學探索、高精確度的金融或法律綜整，以及弱點研究選用 Carbon。
-* **對於大多數軟體工程與知識工作，請選用 Gemini 4 Argon（**`gemini-4-argon`**）**：Argon 仍是大多數進階軟體工程與知識工作任務的理想選擇。它以更精簡的 token 用量與更快的回應速度，提供強大的前沿推理能力，適用於互動式程式設計、日常功能開發與快速的生產循環。
-* **在多代理工作流程中搭配使用兩者**：把 `gemini-4-carbon` 指派給最能受益於深度推理的角色，例如前期架構、任務協調與最終驗證（包括 Google Antigravity 的 `/swarm` [預覽版](https://antigravity.google/docs/swarm/)），同時把平行的實作工作委派給 `gemini-4-argon` 或 `gemini-3.8-flash`。
+* **當你的任務挑戰前沿智慧的極限時，請選用 Gemini 4 Carbon（`gemini-4-carbon`）**：Carbon 是我們推理能力最強的模型，會花費更多思考 token，徹底探索大型程式碼庫、深入推理密集的多模態檔案、找出細微的根本原因，並執行延伸的建構與驗證循環。請為最艱鉅的多步驟軟體工程、架構設計與程式碼稽核、形式數學與科學探索、高精確度的金融或法律綜整，以及弱點研究選用 Carbon。
+* **複雜的互動式工程與知識工作，請選用 Gemini 4 Neon（`gemini-4-neon`）**：Neon 提供前沿水準的推理能力，回應速度比 Carbon 更快、輸出 token 更少。適用於多檔案重構、全存放區除錯，以及你或程式設計代理正在等待回應的分析工作流程。
+* **快速且具成本效益的日常程式設計與代理任務，請選用 Gemini 4 Hydrogen（`gemini-4-hydrogen`）**：Hydrogen 為互動式 Web 應用程式、例行程式碼編輯、多模態文件管線與平行工作子代理帶來速度與效率。
+* **在多代理工作流程中搭配不同模型**：把 `gemini-4-carbon` 或 `gemini-4-neon` 指派給最能受益於深度推理的角色，例如前期架構、任務協調與最終驗證（包括 Google Antigravity 的 `/swarm` [預覽版](https://antigravity.google/docs/swarm/)），同時把平行的實作工作委派給 `gemini-4-hydrogen` 或 `gemini-3.8-flash`。
 
-想進一步了解何時選用哪個模型，請參閱[比較 Gemini 模型](/docs/latest-model/?e=0#compare-models)。
+想進一步了解何時選用哪個模型，請參閱[選擇模型](/docs/choosing-a-model/)與[比較 Gemini 模型](/docs/latest-model/?e=0#compare-models)。
 
 ## Gemini 4 Carbon 為開發者工作流程帶來的新能力 {#what-gemini-4-carbon-unlocks-across-developer-workflows}
 
@@ -138,7 +132,7 @@ Gemini 4 Carbon 使用 `thinking_level`（`"low"` | `"medium"` | `"high"`）來�
 
 ### 統一的 1M 輸入輸出 token 上限與長解碼 {#unified-1m-input-output-token-limit-and-long-decodes}
 
-先前的 Gemini 模型把輸出上限（思考＋回應）設在 64K 個 token。在 Gemini 4 Carbon（與 Argon）中，輸入、思考與輸出在 Gemini API 裡共用一個統一的 1M token 視窗，你可以使用**長解碼**生成超過 64K 個 token 的內容（上限為 1M 個 token 扣除你的輸入），讓 Carbon 想思考多久都行，同時在單次生成中傳回完整的多檔案差異、測試套件或長篇證明。
+先前的 Gemini 模型把輸出上限（思考＋回應）設在 64K 個 token。在 Gemini 4 Carbon 中，輸入、思考與輸出在 Gemini API 裡共用一個統一的 1M token 視窗，你可以使用**長解碼**生成超過 64K 個 token 的內容（上限為 1M 個 token 扣除你的輸入），讓 Carbon 想思考多久都行，同時在單次生成中傳回完整的多檔案差異、測試套件或長篇證明。
 
 * **預設輸出上限為 `65,536`（`64K`）個 token**：在 Interactions API 上，串流與非串流要求預設都是 `65,536` 個 token，不需修改任何程式碼。
 * **使用 `background=True` 生成最多 1M 個 token**：若要在 Interactions API 上生成超過 `65,536` 個 token，請設定 `background=True`，並把 `max_output_tokens` 設為高於 `65536`。設定值要夠高，避免思考把答案截斷；也要夠低，以免艱難的提示詞把額度用光時花費失控。
@@ -296,7 +290,7 @@ Gemini 模型向來以多模態推理能力見長，而 Gemini 4 Carbon 進一�
 
 ### 4. 把 Carbon 當作協調者，用於多代理團隊 {#4-use-carbon-as-an-orchestrator-and-in-multi-agent-teams}
 
-對於大型的多檔案專案，Carbon 擅長協調多代理團隊，包括 Google Antigravity 的全新 `/swarm` [預覽版](https://antigravity.google/docs/swarm)，它能把單一提示詞轉化為一支在隔離工作區中協同工作的代理團隊，你可以即時追蹤進度。把 Gemini 4 Carbon 指派給要求最深度推理的角色，例如架構設計、協調、安全稽核與驗證，同時搭配 Gemini 3.8 Flash（或 Gemini 4 Argon）子代理進行快速的平行實作。
+對於大型的多檔案專案，Carbon 擅長協調多代理團隊，包括 Google Antigravity 的全新 `/swarm` [預覽版](https://antigravity.google/docs/swarm)，它能把單一提示詞轉化為一支在隔離工作區中協同工作的代理團隊，你可以即時追蹤進度。把 Gemini 4 Carbon 指派給要求最深度推理的角色，例如架構設計、協調、安全稽核與驗證，同時搭配 Gemini 4 Hydrogen 或 Gemini 3.8 Flash 子代理進行快速的平行實作。
 
 * **把 Gemini 4 Carbon**（`thinking_level="medium"` 或 `"high"`）**釘選為主協調者與驗證者**，負責拆解架構、定義介面並稽核已完成的修改。
 * **委派平行的實作工作**，例如遷移葉節點模組、撰寫單元測試或執行高頻率檢查，交給 **Gemini 3.8 Flash** 子代理（`model: flash`）高速執行。

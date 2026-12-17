@@ -1,11 +1,11 @@
 # Gemini 4 Argon 建置者展示
 
 
-**試用 Gemini 4 Argon**
+**試用 Gemini 4 Carbon**
 
 在 Playground 中測試提示詞，或在 Build 中建立應用程式。
 
-[Playground](/prompts/new_chat?model=gemini-4-argon)
+[Playground](/prompts/new_chat?model=gemini-4-carbon)
 
 
   
@@ -29,6 +29,11 @@
 **[開發人員指南（API 與程式碼）](/learn/gemini-4-argon-developer-guide/)**
 
 thinking_level、Long Decode 與 SDK
+
+
+!!! note " "
+
+    Gemini 4 Argon（`gemini-4-argon`）已淘汰，在 Google AI Studio 中已無法使用。現有專案的 API 要求會自動路由至 Gemini 4 Carbon（`gemini-4-carbon`）。新專案無法呼叫 `gemini-4-argon`。請參閱 [Gemini 淘汰](/docs/deprecations/#gemini-4-models)頁面，或探索 [Gemini 4 Carbon 應用程式展示](/learn/gemini-4-carbon-showcase/)中的應用程式。
 
 
 Gemini 4 Argon 是我們最新的前沿模型，旨在把你最複雜的任務從頭到尾完成，並把雄心勃勃的想法變成你能實際使用的真實專案。憑藉視覺程式設計、空間推理與數學精確度的大幅提升，Argon 讓你比以往更快地從提示詞、草圖或照片出發，在瀏覽器中做出能運作的原型。
@@ -125,7 +130,7 @@ Chaco Canyon 的 Pueblo Bonito（約西元 850–1150 年）的互動式 3D 建�
 
   
 
-2. **提示 Gemini 4 Argon 自訂應用程式**
+2. **提示 Gemini 4 Carbon 自訂應用程式**
 
 用白話請程式碼助理更換視覺主題、調整 3D 物理參數、連接你自己的資料結構定義，或加入新的互動控制。
 
@@ -137,8 +142,8 @@ Chaco Canyon 的 Pueblo Bonito（約西元 850–1150 年）的互動式 3D 建�
 立即在瀏覽器中預覽你的變更、與團隊成員分享可混搭的連結，或把專案檔案匯出到你自己的儲存庫。
 
 
-**使用 Gemini 4 Argon 建置你自己的應用程式**
+**使用 Gemini 4 Carbon 建置你自己的應用程式**
 
-在 AI Studio Build 中從空白畫布開始，或混搭任何起始範本，也可以探索 Gemini 4 Argon 開發人員指南。
+在 AI Studio Build 中從空白畫布開始，或混搭任何起始範本，也可以探索 Gemini 4 Carbon 開發人員指南。
 
 [開啟 AI Studio Build](/apps)

@@ -170,6 +170,35 @@ Gemini 模型會處理 PDF、Microsoft Office 檔案與 OpenDocument 檔案，�
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var pdfBytes = await File.ReadAllBytesAsync("path/to/document.pdf");
+      var base64Pdf = Convert.ToBase64String(pdfBytes);
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+          {
+              Content.CreateDocument(new DocumentContent
+              {
+                  Data = base64Pdf,
+                  MimeType = DocumentContentMimeType.ApplicationPdf,
+              }),
+              Content.CreateText(new TextContent { Text = "Summarize this document" }),
+          }),
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
+
 === "REST"
 
       ```shell
@@ -353,6 +382,37 @@ Gemini 模型會處理 PDF、Microsoft Office 檔案與 OpenDocument 檔案，�
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var uploadedFile = await client.Files.UploadAsync(
+          "file.pdf",
+          new Google.GenAI.Types.UploadFileConfig { MimeType = "application/pdf" }
+      );
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+          {
+              Content.CreateDocument(new DocumentContent
+              {
+                  Uri = uploadedFile.Uri,
+                  MimeType = uploadedFile.MimeType,
+              }),
+              Content.CreateText(new TextContent { Text = "Summarize this document" }),
+          }),
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
 
 === "CLI"
 
@@ -616,6 +676,55 @@ Gemini 模型會處理 PDF、Microsoft Office 檔案與 OpenDocument 檔案，�
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var longContextPdfPath = "https://arxiv.org/pdf/2312.11805";
+      using var httpClient = new HttpClient();
+      var pdfBytes = await httpClient.GetByteArrayAsync(longContextPdfPath);
+
+      var sampleDoc = await client.Files.UploadAsync(
+          pdfBytes,
+          config: new Google.GenAI.Types.UploadFileConfig { MimeType = "application/pdf" }
+      );
+
+      while (sampleDoc.State == Google.GenAI.Types.FileState.Processing)
+      {
+          Console.WriteLine("Processing document...");
+          await Task.Delay(TimeSpan.FromSeconds(5));
+          sampleDoc = await client.Files.GetAsync(sampleDoc.Name!);
+      }
+
+      if (sampleDoc.State != Google.GenAI.Types.FileState.Active)
+      {
+          throw new InvalidOperationException($"File processing failed: {sampleDoc.State}");
+      }
+
+      var prompt = "Summarize this document";
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+          {
+              Content.CreateDocument(new DocumentContent
+              {
+                  Uri = sampleDoc.Uri,
+                  MimeType = sampleDoc.MimeType,
+              }),
+              Content.CreateText(new TextContent { Text = prompt }),
+          }),
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
 
 === "REST"
 
@@ -890,6 +999,49 @@ Gemini 模型會處理 PDF、Microsoft Office 檔案與 OpenDocument 檔案，�
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var sampleFile = await client.Files.UploadAsync(
+          "large_file.pdf",
+          new Google.GenAI.Types.UploadFileConfig { MimeType = "application/pdf" }
+      );
+
+      while (sampleFile.State == Google.GenAI.Types.FileState.Processing)
+      {
+          Console.WriteLine("Processing document...");
+          await Task.Delay(TimeSpan.FromSeconds(5));
+          sampleFile = await client.Files.GetAsync(sampleFile.Name!);
+      }
+
+      if (sampleFile.State != Google.GenAI.Types.FileState.Active)
+      {
+          throw new InvalidOperationException($"File processing failed: {sampleFile.State}");
+      }
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+          {
+              Content.CreateDocument(new DocumentContent
+              {
+                  Uri = sampleFile.Uri,
+                  MimeType = sampleFile.MimeType,
+              }),
+              Content.CreateText(new TextContent { Text = "Summarize this document" }),
+          }),
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
+
 === "REST"
 
       ```shell
@@ -1029,6 +1181,27 @@ Gemini 模型會處理 PDF、Microsoft Office 檔案與 OpenDocument 檔案，�
           fmt.Println(fileInfo)
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using System.Text.Json;
+      using Google.GenAI;
+      using Google.GenAI.Types;
+
+      var client = new Client();
+
+      await System.IO.File.WriteAllTextAsync("example.pdf", "hello");
+
+      var file = await client.Files.UploadAsync(
+          "example.pdf",
+          new UploadFileConfig { MimeType = "application/pdf" }
+      );
+
+      var fileInfo = await client.Files.GetAsync(file.Name!);
+      Console.WriteLine(JsonSerializer.Serialize(fileInfo, new JsonSerializerOptions { WriteIndented = true }));
+      ```
+
 
 === "REST"
 
@@ -1310,6 +1483,55 @@ Gemini 模型會處理 PDF、Microsoft Office 檔案與 OpenDocument 檔案，�
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var docUrl1 = "https://arxiv.org/pdf/2312.11805";
+      var docUrl2 = "https://arxiv.org/pdf/2403.05530";
+
+      using var httpClient = new HttpClient();
+      var docData1 = await httpClient.GetByteArrayAsync(docUrl1);
+      var docData2 = await httpClient.GetByteArrayAsync(docUrl2);
+
+      var samplePdf1 = await client.Files.UploadAsync(
+          docData1,
+          config: new Google.GenAI.Types.UploadFileConfig { MimeType = "application/pdf" }
+      );
+      var samplePdf2 = await client.Files.UploadAsync(
+          docData2,
+          config: new Google.GenAI.Types.UploadFileConfig { MimeType = "application/pdf" }
+      );
+
+      var prompt = "What is the difference between each of the main benchmarks between these two papers? Output these in a table.";
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+          {
+              Content.CreateDocument(new DocumentContent
+              {
+                  Uri = samplePdf1.Uri,
+                  MimeType = samplePdf1.MimeType,
+              }),
+              Content.CreateDocument(new DocumentContent
+              {
+                  Uri = samplePdf2.Uri,
+                  MimeType = samplePdf2.MimeType,
+              }),
+              Content.CreateText(new TextContent { Text = prompt }),
+          }),
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
+
 === "REST"
 
       ```shell
@@ -1488,6 +1710,40 @@ Gemini 模型處理 Microsoft Office 與 OpenDocument 檔案的方式與 PDF 相
 
       main();
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var deck = await client.Files.UploadAsync(
+          "quarterly_review.pptx",
+          new Google.GenAI.Types.UploadFileConfig
+          {
+              MimeType = "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+          }
+      );
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+          {
+              Content.CreateDocument(new DocumentContent
+              {
+                  Uri = deck.Uri,
+                  MimeType = deck.MimeType,
+              }),
+              Content.CreateText(new TextContent { Text = "Summarize the key takeaways from each slide." }),
+          }),
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
 
 === "REST"
 
@@ -1746,6 +2002,53 @@ Gemini 只會計算並收取你傳送的切割範圍的 token 費用。模型還
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var uploadedDoc = await client.Files.UploadAsync(
+          "quarterly_report.pdf",
+          new Google.GenAI.Types.UploadFileConfig { MimeType = "application/pdf" }
+      );
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+          {
+              Content.CreateDocument(new DocumentContent
+              {
+                  Uri = uploadedDoc.Uri,
+                  MimeType = DocumentContentMimeType.ApplicationPdf,
+                  Resolution = MediaResolution.High,
+                  Processing = new DocumentStaticMediaProcessing
+                  {
+                      PageOptions = new PageProcessingOptions
+                      {
+                          StartPage = 3,
+                          EndPage = 7,
+                          ContentLayers = new List<PageProcessingOptionsContentLayer>
+                          {
+                              PageProcessingOptionsContentLayer.PageImage,
+                          },
+                      },
+                  },
+              }),
+              Content.CreateText(new TextContent
+              {
+                  Text = "Summarize the revenue bridge chart and footnotes on pages 3 through 7.",
+              }),
+          }),
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
 
 === "REST"
 
@@ -2008,6 +2311,58 @@ Gemini 只會計算並收取你傳送的切割範圍的 token 費用。模型還
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var workbook = await client.Files.UploadAsync(
+          "financial_model.xlsx",
+          new Google.GenAI.Types.UploadFileConfig
+          {
+              MimeType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          }
+      );
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+          {
+              Content.CreateDocument(new DocumentContent
+              {
+                  Uri = workbook.Uri,
+                  MimeType = DocumentContentMimeType.ApplicationVndOpenxmlformatsOfficedocumentSpreadsheetmlSheet,
+                  Resolution = MediaResolution.High,
+                  Processing = new DocumentStaticMediaProcessing
+                  {
+                      SpreadsheetOptions = new SpreadsheetProcessingOptions
+                      {
+                          SheetIndex = 2,
+                          VisibleCells = "A1:H50",
+                          ContentLayers = new List<SpreadsheetProcessingOptionsContentLayer>
+                          {
+                              SpreadsheetProcessingOptionsContentLayer.Data,
+                              SpreadsheetProcessingOptionsContentLayer.Formulas,
+                              SpreadsheetProcessingOptionsContentLayer.Visual,
+                          },
+                      },
+                  },
+              }),
+              Content.CreateText(new TextContent
+              {
+                  Text = "Audit the EBITDA formulas and chart in Sheet 2 (A1:H50).",
+              }),
+          }),
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
 
 === "REST"
 

@@ -118,6 +118,25 @@
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateStr(
+              "Explain the concept of Occam's Razor and provide a simple, everyday example."),
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
+
 === "REST"
 
       ```shell
@@ -305,6 +324,54 @@
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateStr("What is the sum of the first 50 prime numbers?"),
+          GenerationConfig = new GenerationConfig
+          {
+              ThinkingSummaries = ThinkingSummaries.Auto,
+          },
+      });
+
+      foreach (var step in response.Interaction?.Steps ?? [])
+      {
+          if (step.ThoughtStep is { } thoughtStep)
+          {
+              Console.WriteLine("Thought summary:");
+              foreach (var contentBlock in thoughtStep.Summary ?? [])
+              {
+                  if (contentBlock.TextContent is { } textContent)
+                  {
+                      Console.WriteLine(textContent.Text);
+                  }
+              }
+              Console.WriteLine();
+          }
+          else if (step.ModelOutputStep is { } outputStep)
+          {
+              foreach (var contentBlock in outputStep.Content ?? [])
+              {
+                  if (contentBlock.TextContent is { } textContent)
+                  {
+                      Console.WriteLine("Answer:");
+                      Console.WriteLine(textContent.Text);
+                      Console.WriteLine();
+                  }
+              }
+          }
+      }
+      ```
+
 
 === "REST"
 
@@ -565,6 +632,67 @@
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using System.Text;
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var prompt = """
+          Alice, Bob, and Carol each live in a different house on the same street: red, green, and blue.
+          Alice does not live in the red house.
+          Bob does not live in the green house.
+          Carol does not live in the red or green house.
+          Which house does each person live in?
+          """;
+
+      var thoughts = new StringBuilder();
+      var answer = new StringBuilder();
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateStr(prompt),
+          GenerationConfig = new GenerationConfig
+          {
+              ThinkingSummaries = ThinkingSummaries.Auto,
+          },
+          Stream = true,
+      });
+
+      if (response.InteractionSSEStreamEvent != null)
+      {
+          await foreach (var sseEvent in response.InteractionSSEStreamEvent)
+          {
+              if (sseEvent.GetDataStepDelta() is { } stepDelta)
+              {
+                  if (stepDelta.GetDeltaThoughtSummary()?.GetContentText() is { } thoughtText)
+                  {
+                      if (thoughts.Length == 0)
+                      {
+                          Console.WriteLine("Thinking...");
+                      }
+                      Console.Write($"[Thought] {thoughtText.Text}");
+                      thoughts.Append(thoughtText.Text);
+                  }
+                  else if (stepDelta.GetDeltaText() is { Text: { Length: > 0 } text })
+                  {
+                      if (answer.Length == 0)
+                      {
+                          Console.WriteLine("\nAnswer:");
+                      }
+                      Console.Write(text);
+                      answer.Append(text);
+                  }
+              }
+          }
+      }
+      ```
+
+
 === "REST"
 
       ```shell
@@ -622,7 +750,6 @@ Gemini 模型預設會進行動態思考，依請求的複雜程度自動調整�
 | 模型 | 預設思考 | 支援的等級 |
 | --- | --- | --- |
 | gemini-4-carbon | On (medium) | low, medium, high |
-| gemini-4-argon | On (medium) | low, medium, high |
 | gemini-4-neon | On (high) | low, medium, high, xhigh |
 | gemini-4-hydrogen | On (high) | low, medium, high, xhigh |
 | gemini-3.8-flash | On (medium) | low, medium, high |
@@ -645,8 +772,8 @@ Gemini 模型預設會進行動態思考，依請求的複雜程度自動調整�
 | 思考等級 | token 用量 | 適用時機 |
 | :--- | :--- | :--- |
 | `low` | token 最少、延遲最低 | 對成本與延遲敏感的工作負載，例如快速聊天與高輸送量處理。在代理任務上仍具備不錯的能力。 |
-| `medium` | token 用量較低、回應較快 | 互動式程式設計、即時 UI 原型製作、反應靈敏的聊天，以及對延遲敏感的工具呼叫。（`gemini-4-carbon`、`gemini-4-argon`、`gemini-3.8-flash`、`gemini-3.6-flash`、`gemini-nano-banana-3` 與 `gemini-nano-banana-2.1` 的預設值。） |
-| `high`（`gemini-4-neon` 與 `gemini-4-hydrogen` 的預設值） | 在智慧與速度之間取得平衡 | 在 `gemini-4-neon` 與 `gemini-4-hydrogen` 上是大多數任務的建議預設值，包括複雜程式設計、代理執行、工具呼叫與多模態知識工作。在 `gemini-4-carbon`、`gemini-4-argon` 與 Gemini 3 模型上為最大推理深度。 |
+| `medium` | token 用量較低、回應較快 | 互動式程式設計、即時 UI 原型製作、反應靈敏的聊天，以及對延遲敏感的工具呼叫。（`gemini-4-carbon`、`gemini-3.8-flash`、`gemini-3.6-flash`、`gemini-nano-banana-3` 與 `gemini-nano-banana-2.1` 的預設值。） |
+| `high`（`gemini-4-neon` 與 `gemini-4-hydrogen` 的預設值） | 在智慧與速度之間取得平衡 | 在 `gemini-4-neon` 與 `gemini-4-hydrogen` 上是大多數任務的建議預設值，包括複雜程式設計、代理執行、工具呼叫與多模態知識工作。在 `gemini-4-carbon` 與 Gemini 3 模型上為最大推理深度。 |
 | `xhigh` | token 最多、推理最深入 | 保留給 `high` 仍不足以應付的困難多步驟程式設計與代理問題，且你願意以較高的延遲與 token 用量交換（僅 `gemini-4-neon` 與 `gemini-4-hydrogen` 支援）。 |
 | `minimal` | 接近關閉思考、延遲最低 | 在 `gemini-3.6-flash`、`gemini-3.5-flash-lite`（預設）、`gemini-3.1-flash-lite`、`gemini-nano-banana-3`、`gemini-nano-banana-2.1`、`gemini-3-flash-preview` 與 `gemini-robotics-er-2-preview` 上，大多數查詢都接近關閉設定。Gemini 4 模型與 `gemini-3.8-flash` 不支援。 |
 
@@ -688,6 +815,29 @@ Gemini 模型預設會進行動態思考，依請求的複雜程度自動調整�
 
       console.log(interaction.output_text);
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateStr(
+              "Audit this payment retry queue for race conditions and rewrite the lock acquisition logic."),
+          GenerationConfig = new GenerationConfig
+          {
+              ThinkingLevel = ThinkingLevel.Xhigh,
+          },
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
 
 === "REST"
 
@@ -813,6 +963,29 @@ Gemini 模型預設會進行動態思考，依請求的複雜程度自動調整�
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateStr(
+              "Provide a list of 3 famous physicists and their key contributions"),
+          GenerationConfig = new GenerationConfig
+          {
+              ThinkingLevel = ThinkingLevel.Low,
+          },
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
+
 === "REST"
 
       ```shell
@@ -845,10 +1018,10 @@ Gemini 模型預設會進行動態思考，依請求的複雜程度自動調整�
       [Nano Banana 圖片生成模型](/docs/image-generation/)不支援 `max_output_tokens`，請勿在圖片生成請求中加入此參數。此參數不會限制圖片 token 數或計費輸出，設定它可能導致請求不完整或失敗。在支援的模型上，請調整 `thinking_level` 與 `image_size` 來控制延遲與輸出 token 數。
 
 
-使用 Gemini 4 模型（`gemini-4-carbon`、`gemini-4-argon`、`gemini-4-neon` 與 `gemini-4-hydrogen`）時，請留意下列上下文與輸出上限：
+使用 Gemini 4 模型（`gemini-4-carbon`、`gemini-4-neon` 與 `gemini-4-hydrogen`）時，請留意下列上下文與輸出上限：
 
 * **共用 1M 上下文視窗：** 輸入、思考與輸出 tokens 共用單一 100 萬 tokens 的上下文視窗（`1,048,576` 個 token）。如果輸入 tokens 加上 `max_output_tokens` 超過 1,048,576 tokens，API 會自動將輸出上限設為上下文視窗的剩餘空間（`1,048,576` 減去輸入 token 數）。
-* **預設同步輸出上限（64K）：** 當 `background=False` 時，預設的 `max_output_tokens` 上限為 65,536 tokens。單次前景跳轉在串流呼叫，以及 `gemini-4-neon` 與 `gemini-4-hydrogen` 的非串流呼叫中最多可生成 65,536 tokens；在 `gemini-4-carbon` 與 `gemini-4-argon` 的非串流呼叫中則最多為 32,768 tokens。
+* **預設同步輸出上限（64K）：** 當 `background=False` 時，預設的 `max_output_tokens` 上限為 65,536 tokens。單次前景跳轉在串流呼叫，以及 `gemini-4-neon` 與 `gemini-4-hydrogen` 的非串流呼叫中最多可生成 65,536 tokens；在 `gemini-4-carbon` 的非串流呼叫中則最多為 32,768 tokens。
 * **長解碼（最多 1M tokens）：** 若要讓 Gemini 4 推理並生成超過 `65,536` 個 token 的內容（最多 `1,048,576` 個 token），請將 `max_output_tokens` 設定為大於 `65,536`，並搭配 `background=True` 或用戶端接續。詳情請參閱[長解碼](/docs/long-decode/)。
 
 ## 思考簽章 {#signatures}
@@ -965,6 +1138,28 @@ Gemini 模型預設會進行動態思考，依請求的複雜程度自動調整�
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateStr("Explain the concept of Occam's Razor."),
+      });
+
+      if (response.Interaction?.Usage is { } usage)
+      {
+          Console.WriteLine($"Thoughts tokens: {usage.TotalThoughtTokens}");
+          Console.WriteLine($"Output tokens: {usage.TotalOutputTokens}");
+      }
+      ```
+
 
 
 思考模型會生成完整的思考內容來提升最終回應的品質，再輸出[摘要](/docs/thinking/#summaries)，讓你了解思考流程。定價是依模型需要生成的完整思考 token 計算，即使 API 只輸出摘要也一樣。

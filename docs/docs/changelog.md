@@ -2,7 +2,50 @@
 
 本頁記錄 Gemini API 的更新內容。
 
+## 2026 年 12 月 16 日 {#12-16-2026}
+
+*   **Gemini Live 1（`gemini-live-1`）正式推出（GA）**：推出
+    [Gemini Live 1](/docs/models/gemini-live-1/)，這是我們正式環境的即時對話
+    音訊與影片模型，免費與付費層級皆可使用。可透過
+    [Live Interactions API](/docs/live-api/live-interactions/)（WebRTC 與
+    WebSocket）與 `BidiGenerateContent`（WebSocket）提供服務。帶來更強的
+    多步驟工具完成能力、背景推理期間更流暢的口語敘述、長時間多回合工作階段中
+    一致的語音穩定性、70 多種語言，以及 2,000 多種預設語音。請參閱
+    [選擇 Live 模型](/docs/live-api/#choose-a-model)、
+    [定價](/docs/pricing/#gemini-live-1)與
+    [速率限制](/docs/rate-limits/#gemini-live-1)。
+    [`gemini-4-live`](/docs/models/gemini-4-live/) 仍維持運作，現有
+    `BidiGenerateContent` 整合尚未公布停用日期。
+
+*   **Gemini Live Duplex 1（`gemini-live-duplex-1`）**：透過
+    [Live Interactions API](/docs/live-api/live-interactions/)（僅 WebRTC 與
+    WebSocket；免費與付費層級皆可使用，並依層級設有並行工作階段上限，
+    不適用於常駐開啟的應用程式）在 `v1beta` 上推出
+    [Gemini Live Duplex 1](/docs/models/gemini-live-duplex-1/)。它能在單一
+    連續的全雙工時間軸上聆聽、觀看即時 1 FPS 攝影機或螢幕影片、非同步思考
+    並說話，具備自然的附和回應與流暢的插話處理。請閱讀
+    [全雙工指南](/docs/live-api/duplex/)、
+    [定價](/docs/pricing/#gemini-live-duplex-1)與
+    [速率限制](/docs/rate-limits/#gemini-live-duplex-1)。
+
+*   **Live Interactions API（WebRTC 與 WebSocket）**：新增即時 WebRTC
+    （`/v1beta/interactions/{id}:webrtc`）與 WebSocket
+    （`wss://generativelanguage.googleapis.com/v1beta/interactions/live`）
+    串流，搭配以 interaction 為範圍的臨時
+    [`auth_tokens`](/docs/live-api/live-interactions/#auth-tokens)，以及
+    `@google/genai` 中的 `InteractionWebRTCTransport`。請參閱
+    [Live Interactions API 指南](/docs/live-api/live-interactions/)。
+
 ## 2026 年 12 月 15 日 {#12-15-2026}
+
+*   **Gemini 4 Argon 淘汰**：`gemini-4-argon` 已
+    [淘汰](/docs/deprecations/#gemini-4-models)，在 Google AI Studio 中已無法
+    選取。自 2026 年 12 月 15 日起，現有專案對 `gemini-4-argon` 的 API 要求
+    會自動路由至 [`gemini-4-carbon`](/docs/models/gemini-4-carbon/)，並依
+    [Gemini 4 Carbon 費率](/docs/pricing/#gemini-4-carbon)計費。新專案無法
+    呼叫 `gemini-4-argon`。請將模型字串更新為 `gemini-4-carbon`，或使用
+    [`gemini-4-neon`](/docs/models/gemini-4-neon/) 以獲得更快的回應。請檢閱
+    [Gemini 4 Carbon 遷移指南](/docs/whats-new-gemini-4-carbon/#migrate-from-gemini-4-argon)。
 
 *   **Gemini Decision 2（`gemini-decision-2`）**：在
     [Decisions API](/docs/decisions-api/)（`v1beta`）上推出
@@ -222,7 +265,7 @@
     100 萬個輸入 tokens $4.00、每 100 萬個輸出 tokens $20.00（含思考 token），以及每 100 萬個快取輸入
     tokens $0.20，並有相應的批次、彈性與優先費率。請參閱
     [Gemini 4 Carbon 定價](/docs/pricing/#gemini-4-carbon)與
-    [Gemini 4 Argon 定價](/docs/pricing/#gemini-4-argon)。
+    [Gemini 4 Argon](/docs/models/gemini-4-argon/)。
 
 ## 2026 年 11 月 19 日 {#11-19-2026}
 

@@ -123,6 +123,8 @@ nav:
           - docs/models/gemini-embedding-001.md
           - docs/models/gemini-embedding-2.md
           - docs/models/gemini-embedding-2-preview.md
+          - docs/models/gemini-live-1.md
+          - docs/models/gemini-live-duplex-1.md
           - docs/models/gemini-decision-1.md
           - docs/models/gemini-robotics-er-2-preview.md
           - docs/models/gemini-robotics-er-2-streaming-preview.md
@@ -206,6 +208,8 @@ nav:
           - docs/live-api/get-started-sdk.md
           - docs/live-api/get-started-websocket.md
       - docs/live-api/capabilities.md
+      - docs/live-api/live-interactions.md
+      - docs/live-api/duplex.md
       - docs/live-api/thinking.md
       - docs/live-api/live-transcribe.md
       - docs/live-api/live-translate.md
@@ -434,7 +438,6 @@ nav:
   - learn/agentic-video-understanding-with-gemini.md
   - learn/ai-app-builder.md
   - learn/ai-ui-design-google-ai-studio.md
-  - learn/argon.md
   - learn/automate-pdf-with-the-gemini-api.md
   - learn/build-a-custom-app-with-pdf.md
   - learn/build-android-apps.md
@@ -538,7 +541,7 @@ nav:
   - docs/genie.md
   - docs/genie-prompting.md
   - docs/google-ai-plan-in-other-apps.md
-  - docs/google-ai-ultra-coding-app-interest.md
+  - docs/google-ai-ultra-coding-agent-interest.md
   - docs/mid-conversation-instructions.md
   - docs/tool-retrieval.md
   - docs/whats-new-gemini-4-neon.md

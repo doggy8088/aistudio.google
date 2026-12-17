@@ -110,6 +110,25 @@ Gemini Flex API 是一個推論層級，以標準費率五折的價格，換取�
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateStr("Analyze this dataset for trends..."),
+          ServiceTier = ServiceTier.Flex,
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
+
 === "REST"
 
       ```shell
@@ -165,7 +184,7 @@ Flex 流量的優先順序較低。若標準流量突然暴增，Flex 請求可�
 
 ### 用戶端責任 {#client}
 
-* **無伺服器端自動退回**：為避免產生預期外的費用，當 Flex 容量已滿時，系統不會自動將 Flex 請求升級至 Standard 層級。
+* **支援模型無伺服器端自動退回**：為避免產生預期外的費用，當 Flex 容量已滿時，系統不會自動將支援 Flex 的模型上的 Flex 請求升級至 Standard 層級。若你在不支援、僅提供 Standard 的模型上要求 `flex`，API 會靜默退回 `standard`，或回傳 `400 invalid_request`。退回的請求按 Standard 費率計費，並在回應的 `service_tier` 欄位中回報 `standard`。
 
 * **重試**：你必須自行實作用戶端重試邏輯，並採用指數退避。
 
@@ -278,6 +297,23 @@ Flex 流量的優先順序較低。若標準流量突然暴增，Flex 請求可�
           _ = res
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { Timeout = 900000 });
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateStr("why is the sky blue?"),
+          ServiceTier = ServiceTier.Flex,
+      });
+      ```
+
 
 
 ## 實作重試 {#retries}
@@ -483,6 +519,56 @@ Flex 流量的優先順序較低。若標準流量突然暴增，Flex 請求可�
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      const int maxRetries = 3;
+      const int baseDelay = 5;
+      Interaction? interaction = null;
+
+      for (int attempt = 0; attempt < maxRetries; attempt++)
+      {
+          try
+          {
+              var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+              {
+                  Model = "gemini-4-hydrogen",
+                  Input = InteractionsInput.CreateStr("Analyze this batch statement."),
+                  ServiceTier = ServiceTier.Flex,
+              });
+              interaction = response.Interaction;
+              break;
+          }
+          catch (Exception)
+          {
+              if (attempt < maxRetries - 1)
+              {
+                  int delay = baseDelay * (1 << attempt); // Exponential Backoff
+                  Console.WriteLine($"Flex busy, retrying in {delay}s...");
+                  await Task.Delay(TimeSpan.FromSeconds(delay));
+              }
+              else
+              {
+                  Console.WriteLine("Flex exhausted, falling back to Standard...");
+                  var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+                  {
+                      Model = "gemini-4-hydrogen",
+                      Input = InteractionsInput.CreateStr("Analyze this batch statement."),
+                  });
+                  interaction = response.Interaction;
+              }
+          }
+      }
+
+      Console.WriteLine(interaction?.OutputText);
+      ```
+
+
 
 ## 定價 {#pricing}
 
@@ -495,10 +581,11 @@ Flex 推論的價格為[標準 API](/docs/pricing/)的 50%，並依 token 計費
 | 模型 | Flex 推論 |
 | --- | :---: |
 | [Gemini 4 Carbon](/docs/models/gemini-4-carbon/) | ✔️ |
-| [Gemini 4 Argon](/docs/models/gemini-4-argon/) | ✔️ |
 | [Gemini 4 Neon](/docs/models/gemini-4-neon/) | ✔️ |
 | [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen/) | ✔️ |
 | [Gemini 3.8 Flash](/docs/models/gemini-3.8-flash/) | ✔️ |
+| [Gemini 3.8 Flash TTS](/docs/models/gemini-3.8-flash-tts/) | ✔️ |
+| [Gemini 3.8 Flash-Lite TTS](/docs/models/gemini-3.8-flash-lite-tts/) | ✔️ |
 | [Gemini 3.6 Flash](/docs/models/gemini-3.6-flash/) | ✔️ |
 | [Gemini 3.5 Flash-Lite](/docs/models/gemini-3.5-flash-lite/) | ✔️ |
 | [Gemini 3.1 Flash-Lite](/docs/models/gemini-3.1-flash-lite/) | ✔️ |

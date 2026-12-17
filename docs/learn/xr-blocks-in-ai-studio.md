@@ -182,7 +182,7 @@ Display the active 360-degree hologram floating in air, no other effect. Include
       **模型與 API 金鑰注意事項：** 3D 全息圖技能會在幕後調度圖片與影片生成模型，這需要在 Google AI Studio 中連結付費的 Gemini API 金鑰。
 
 
-[XR Blocks 的 3D Holograms 技能在 Google AI Studio 中生成 360 度轉盤全息資產](https://www.gstatic.com/aistudio-static/editorial/xr-blocks-in-ai-studio/753c7736.mp4)
+[XR Blocks 的 3D Holograms 技能在 Google AI Studio 中生成 360 度轉盤全息資產](https://www.gstatic.com/cloud-cms/1b4edc2537ba96af0b1c392a9be5a109.mp4)
 
 以 XR Blocks 的 Holograms 技能，在半空中生成並檢視 360 度 3D 全息圖。
 

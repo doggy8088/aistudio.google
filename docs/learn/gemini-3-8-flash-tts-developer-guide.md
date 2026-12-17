@@ -96,7 +96,7 @@ TTS 入門食譜
 
   
 
-[反派貴婦](https://www.gstatic.com/aistudio-static/editorial/gemini-3-8-flash-tts-developer-guide/fb110061.mp3)
+[反派貴婦](https://www.gstatic.com/cloud-cms/01046d0b1f23848e0221895e36de51be.mp3)
 
 
 **拍賣官——聲音設計提示詞：**「一位 50 多歲中段、資深的肯塔基鄉村拍賣官。靈活、共鳴十足、帶鄉村腔調的男中音，語速快如閃電且節奏分明，音高彈性跳躍，橫膈膜投射力道十足。」
@@ -106,7 +106,7 @@ TTS 入門食譜
 
   
 
-[拍賣官](https://www.gstatic.com/aistudio-static/editorial/gemini-3-8-flash-tts-developer-guide/2d5d89e0.mp3)
+[拍賣官](https://www.gstatic.com/cloud-cms/eed14ed303d4faf86d1ab2f40a6a48b5.mp3)
 
 
 **飛行控制——聲音設計提示詞：**「一位 1969 年休士頓 NASA 的資深飛行主任，40 歲出頭。清晰、堅定的德州中西部男中音，耳機麥克風的中頻聚焦緊密，技術用語精準俐落，在極端壓力下依然鎮定自若。」
@@ -116,7 +116,7 @@ TTS 入門食譜
 
   
 
-[飛行主任](https://www.gstatic.com/aistudio-static/editorial/gemini-3-8-flash-tts-developer-guide/f8bb30d9.mp3)
+[飛行主任](https://www.gstatic.com/cloud-cms/484695e3b571694082f8c45252304cdb.mp3)
 
 
 **1938 年新聞短片播報員——聲音設計提示詞：**「一位 1930 年代中大西洋口音的新聞短片評論員。嘹亮、位置靠前的戲劇化男高音，r 音顫得清晰有力，短促有力的斷奏措辭，帶有老式鋁帶麥克風的中頻投射感。」
@@ -126,7 +126,7 @@ TTS 入門食譜
 
   
 
-[1930 年代新聞短片](https://www.gstatic.com/aistudio-static/editorial/gemini-3-8-flash-tts-developer-guide/3bfa80e3.mp3)
+[1930 年代新聞短片](https://www.gstatic.com/cloud-cms/d6af9e8255591876a6cfdcf0bffefcd7.mp3)
 
 
 !!! info " "
@@ -147,7 +147,7 @@ TTS 入門食譜
 
   
 
-[基準（style 為空）](https://www.gstatic.com/aistudio-static/editorial/gemini-3-8-flash-tts-developer-guide/ea827b77.mp3)
+[基準（style 為空）](https://www.gstatic.com/cloud-cms/02a5819cee473e45c963dbef401e6ad7.mp3)
 
 
 設定 `speech_metadata.style` 後，模型會調整整句話的音高、能量與語調：
@@ -159,7 +159,7 @@ TTS 入門食譜
 
   
 
-[狂喜](https://www.gstatic.com/aistudio-static/editorial/gemini-3-8-flash-tts-developer-guide/ebabeb01.mp3)
+[狂喜](https://www.gstatic.com/cloud-cms/c268607341de16db2b34854cc04bb8f0.mp3)
 
 
 **驚慌——Style：**「驚慌、偏執的耳語，說話速度很快」
@@ -169,7 +169,7 @@ TTS 入門食譜
 
   
 
-[驚慌](https://www.gstatic.com/aistudio-static/editorial/gemini-3-8-flash-tts-developer-guide/330f543a.mp3)
+[驚慌](https://www.gstatic.com/cloud-cms/06b904fc0018df97d8506fc4fe8cca42.mp3)
 
 
 **挫敗——Style：**「徹底挫敗、平淡單調、毫無能量」
@@ -179,7 +179,7 @@ TTS 入門食譜
 
   
 
-[挫敗](https://www.gstatic.com/aistudio-static/editorial/gemini-3-8-flash-tts-developer-guide/0898715c.mp3)
+[挫敗](https://www.gstatic.com/cloud-cms/1b1c19f709270a9fc18aa24a3156e28d.mp3)
 
 
 **恐懼——Style：**「恐懼、顫抖的聲音，因害怕而後退」
@@ -189,7 +189,7 @@ TTS 入門食譜
 
   
 
-[恐懼](https://www.gstatic.com/aistudio-static/editorial/gemini-3-8-flash-tts-developer-guide/d875f141.mp3)
+[恐懼](https://www.gstatic.com/cloud-cms/1c0885201f5ebe0a483c6fc224c16f11.mp3)
 
 
 ## 以多段回合在場景中途切換語氣 {#switching-tones-mid-scene-with-multi-part-turns}
@@ -210,17 +210,17 @@ TTS 入門食譜
 
 **野生動物紀錄片語氣轉換示範**
 
-[第一部分：獅子](https://www.gstatic.com/aistudio-static/editorial/gemini-3-8-flash-tts-developer-guide/e4d32076.mp3)
+[第一部分：獅子](https://www.gstatic.com/cloud-cms/4896955334ec2f867c813dd6ea1e92cc.mp3)
 
 
   
 
-[第二部分：衝鋒](https://www.gstatic.com/aistudio-static/editorial/gemini-3-8-flash-tts-developer-guide/3660ff55.mp3)
+[第二部分：衝鋒](https://www.gstatic.com/cloud-cms/42af33e4955fbb3ed2ad31f68dd83401.mp3)
 
 
   
 
-[第三部分：逃脫](https://www.gstatic.com/aistudio-static/editorial/gemini-3-8-flash-tts-developer-guide/ca715062.mp3)
+[第三部分：逃脫](https://www.gstatic.com/cloud-cms/db1b15fc8d20c59d5c2cc000d14e665b.mp3)
 
 
 ## 以聲音爆發、停頓與發音增添人味質感 {#adding-human-texture-with-vocal-bursts-pauses-and-pronunciation}
@@ -244,7 +244,7 @@ TTS 入門食譜
 
   
 
-[ASMR 耳語](https://www.gstatic.com/aistudio-static/editorial/gemini-3-8-flash-tts-developer-guide/99809258.mp3)
+[ASMR 耳語](https://www.gstatic.com/cloud-cms/8f0fde732acb7717e1af5da76c3c6b19.mp3)
 
 
 **喜劇式挽回——Style：**「沉著、正式的新聞主播，努力忍住不笑」
@@ -254,7 +254,7 @@ TTS 入門食譜
 
   
 
-[新聞主播失誤](https://www.gstatic.com/aistudio-static/editorial/gemini-3-8-flash-tts-developer-guide/1f46373b.mp3)
+[新聞主播失誤](https://www.gstatic.com/cloud-cms/81e60180174e8bdad1b7d07e374b5974.mp3)
 
 
 **以** **國際音標自訂發音**
@@ -266,7 +266,7 @@ TTS 入門食譜
 
   
 
-[國際音標發音](https://www.gstatic.com/aistudio-static/editorial/gemini-3-8-flash-tts-developer-guide/ae3a7437.mp3)
+[國際音標發音](https://www.gstatic.com/cloud-cms/f93696297a58138709581f58f52a2cc6.mp3)
 
 
 !!! info " "
@@ -300,7 +300,7 @@ TTS 入門食譜
 
   
 
-[The Heist（Maya 與 Liam）](https://www.gstatic.com/aistudio-static/editorial/gemini-3-8-flash-tts-developer-guide/0db3655b.mp3)
+[The Heist（Maya 與 Liam）](https://www.gstatic.com/cloud-cms/3c758564dac404fa44835b6e02d9c1ff.mp3)
 
 
 你甚至可以在同一句台詞中使用多個豎線區塊，讓兩位說話者互相插話，或齊聲倒數：
@@ -314,7 +314,7 @@ TTS 入門食譜
 
   
 
-[Happy Birthday 齊聲](https://www.gstatic.com/aistudio-static/editorial/gemini-3-8-flash-tts-developer-guide/7b7ac424.mp3)
+[Happy Birthday 齊聲](https://www.gstatic.com/cloud-cms/b316d5004e190d1e985914604ae2e629.mp3)
 
 
 ## 開始打造 {#start-building}

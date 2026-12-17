@@ -13,17 +13,17 @@
   * **方案越高，點數越多**：升級至符合資格的 Google AI 方案，即可取得更多每月 Google Cloud 點數。
 
 
-**想試用 Gemini 4 Argon 嗎？**
+**想試用 Gemini 4 Carbon 嗎？**
 
-使用你的每月 API 點數（適用於符合資格的 Google AI 方案）來測試 gemini-4-argon。
+使用你的每月 API 點數（適用於符合資格的 Google AI 方案）來測試 gemini-4-carbon。
 
-[開啟 Playground](/prompts/new_chat?model=gemini-4-argon)
+[開啟 Playground](/prompts/new_chat?model=gemini-4-carbon)
 
 
-使用你的每月 API 點數（適用於符合資格的 Google AI 方案）來測試 `gemini-4-argon`。
+使用你的每月 API 點數（適用於符合資格的 Google AI 方案）來測試 `gemini-4-carbon`。
 
 * **預算提醒**：深度思考與多檔案編輯可能會快速用掉配額，請先查看下方的成本與工作流程指南。
-* **深入了解**：[總覽](/learn/gemini-4-argon/) · [開發人員指南](/learn/gemini-4-argon-developer-guide/) · [3D 指南](/learn/building-3d-games-and-worlds-with-gemini-4-argon/) · [Applet 圖庫](/learn/gemini-4-argon-showcase/)
+* **深入了解**：[開發人員指南](/learn/gemini-4-carbon-developer-guide/) · [3D 指南（Gemini 4 Argon）](/learn/building-3d-games-and-worlds-with-gemini-4-argon/) · [應用程式展示](/learn/gemini-4-carbon-showcase/)
 
 ## 在 Google AI Studio 中善用你的每月點數 {#put-your-monthly-credits-to-work-in-google-ai-studio}
 

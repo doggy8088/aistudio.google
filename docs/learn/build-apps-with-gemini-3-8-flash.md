@@ -51,7 +51,7 @@ Gemini 3.8 Flash 剛剛推出，為 Google AI Studio 的輸出品質與整體建
 
 建置一個能產生你所選風格 SVG 圖示集的應用程式。建立完整、風格一致的圖示集，成為可獨立使用的 SVG 並下載。上傳一張圖片作為風格參考，看 Gemini 3.8 Flash 如何運用它來建立新的圖示集。
 
-[https://www.gstatic.com/aistudio-static/editorial/build-apps-with-gemini/9ee3d31f.mp4](https://www.gstatic.com/aistudio-static/editorial/build-apps-with-gemini/9ee3d31f.mp4)
+[https://www.gstatic.com/cloud-cms/e43b90e9f1cdf68004a0b33d0fe5e11b.mp4](https://www.gstatic.com/cloud-cms/e43b90e9f1cdf68004a0b33d0fe5e11b.mp4)
 
 [在 AI Studio 執行提示詞](/apps?prompt=Build%20an%20SVG%20icon%20studio%20with%20a%20warm%20sketchpad%20aesthetic.%20Let%20me%20type%20any%20theme%20like%20%27smart%20home%27%20or%20%27coffee%20shop%27%20and%20generate%2012%20high%20quality%20matching%20icons%20using%20Gemini%203.8%20Flash.%20Include%20sliders%20to%20adjust%20stroke%20width%20and%20colors,%20plus%20a%20button%20to%20download%20the%20SVGs.%20Minimalist%20design,%20with%20hand%20drawn%20sketch%20animations,%20no%20extra%20buttons.&e=0) 自己從零建置
 

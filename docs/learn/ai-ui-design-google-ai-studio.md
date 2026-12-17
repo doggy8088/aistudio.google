@@ -53,7 +53,7 @@ Analyze this website screenshot and describe its visual design system in 5-6 con
 
 通用的佔位圖片或失效的圖庫圖片連結，會毀掉應用程式的第一印象。別把視覺素材當成事後才想的事，你可以在初始提示詞中直接要求 AI Studio 建立自訂圖片。AI Studio Build 內含 `generate_image` 工具，Gemini 可以呼叫它，使用 **Nano Banana** 為你的應用程式建立一致、高解析度的視覺素材。
 
-[在 AI Studio Build 中用 Nano Banana 產生高解析度 UI 素材](https://www.gstatic.com/aistudio-static/editorial/how-to-design-better-looking-apps-with-google-ai-studio/bd8d9303.mp4)
+[在 AI Studio Build 中用 Nano Banana 產生高解析度 UI 素材](https://www.gstatic.com/cloud-cms/5e9bd812a850643aa5b87cdb0431743a.mp4)
 
 **在 Build 中產生圖片**：直接在初始提示詞中，使用 Nano Banana 建立自訂的 hero 橫幅與產品卡片。
 
@@ -69,7 +69,7 @@ Build a modern artisanal coffee ordering app with an earthy, warm editorial aest
 
 應用程式建好後需要微調圖片？你不必把素材匯出到外部圖片編輯器，也不必重新產生整個應用程式。點選頂部工具列的 **Edit tool**，選取應用程式中的任一圖片，再點選魔術棒圖示。
 
-[使用 AI Studio Edit 工具修飾並替換 UI 圖片](https://www.gstatic.com/aistudio-static/editorial/how-to-design-better-looking-apps-with-google-ai-studio/6ef37a39.mp4)
+[使用 AI Studio Edit 工具修飾並替換 UI 圖片](https://www.gstatic.com/cloud-cms/a21aa464a119fd018e56a249b8523b44.mp4)
 
 **視覺化圖片檢查器**：點選任一圖片，使用魔術棒圖示以 Nano Banana 產生編輯，或換成本機素材。
 
@@ -85,7 +85,7 @@ Build a modern artisanal coffee ordering app with an earthy, warm editorial aest
 
 字體排印決定了介面的整體個性。你不必每次想測試新字型就重新產生整個應用程式，可以直接在畫布上即時預覽 Google Fonts。開啟 **Edit tool**，點選任何文字元素。
 
-[在 AI Studio 畫布上即時預覽並套用 Google Fonts](https://www.gstatic.com/aistudio-static/editorial/how-to-design-better-looking-apps-with-google-ai-studio/3009bc16.mp4)
+[在 AI Studio 畫布上即時預覽並套用 Google Fonts](https://www.gstatic.com/cloud-cms/1f5e8eb905a895ed3e44ec18ef122b2a.mp4)
 
 **即時字體排印預覽**：直接在畫布上瀏覽並測試標題與內文的 Google Fonts。
 
@@ -95,7 +95,7 @@ Build a modern artisanal coffee ordering app with an earthy, warm editorial aest
 
 當應用程式功能運作良好，但整體版面感覺平淡無奇時，你不必從頭開始。點選 **Edit tool**，再點選 **Design**。
 
-[以 Design Variations 產生並排的 HTML/CSS 重新設計](https://www.gstatic.com/aistudio-static/editorial/how-to-design-better-looking-apps-with-google-ai-studio/d7fd6a9c.mp4)
+[以 Design Variations 產生並排的 HTML/CSS 重新設計](https://www.gstatic.com/cloud-cms/7bbf02b08ced473bd863c77022f05ed0.mp4)
 
 **Design Variations 引擎**：在保留底層應用程式邏輯的同時，產生完整的 HTML/CSS 重新設計候選方案。
 
@@ -111,7 +111,7 @@ Build a modern artisanal coffee ordering app with an earthy, warm editorial aest
 
 想修一張太擁擠的卡片或沒置中的按鈕，卻得打字輸入 *「幫左邊第二個容器再加 8 像素的內距」*，既繁瑣又不精確。改為切換 **Edit tool**，直接點選你想調整的個別 DOM 元素。你可以在視覺化檢查器中手動微調內距、邊距、元素尺寸與十六進位色碼，再點選 **Submit** 套用變更。
 
-[直接在 DOM 檢查器中調整元素的內距、邊距與尺寸](https://www.gstatic.com/aistudio-static/editorial/how-to-design-better-looking-apps-with-google-ai-studio/d526b678.mp4)
+[直接在 DOM 檢查器中調整元素的內距、邊距與尺寸](https://www.gstatic.com/cloud-cms/3cd313742b63f01ede4738cee2c5bad3.mp4)
 
 **直接檢查元素**：選取任一 DOM 容器，以視覺化方式微調內距、邊距、尺寸與色彩。
 
@@ -123,7 +123,7 @@ Build a modern artisanal coffee ordering app with an earthy, warm editorial aest
 
 接著，與其打一大段文字列出每個想移除的元素，不如用視覺標註來清理：
 
-[在 Annotate 模式中圈選元素，為 UI 元件去蕪存菁](https://www.gstatic.com/aistudio-static/editorial/how-to-design-better-looking-apps-with-google-ai-studio/5da249fe.mp4)
+[在 Annotate 模式中圈選元素，為 UI 元件去蕪存菁](https://www.gstatic.com/cloud-cms/e2d0ee9cc3fee2cc9f3b154aaf7b0f13.mp4)
 
 **Annotate 模式**：直接在畫布上圈出不需要的小工具或視覺錯誤，並提示 Gemini 乾淨地移除它們。
 
@@ -137,7 +137,7 @@ Gemini 會一併讀取你的視覺標記與程式碼，乾淨地移除雜亂元�
 
 最後，如果你面對一片空白的畫布，或不確定如何組織複雜的多模態 UI，可以從經過驗證的基礎開始。[**AI Studio App Gallery**](/apps?source=showcase&showcaseTag=featured) 會持續更新精選的小程式，展示我們最新模型的功能，我們也會盡力讓它們看起來非常出色。
 
-[從 AI Studio App Gallery 混搭精選入門應用程式](https://www.gstatic.com/aistudio-static/editorial/how-to-design-better-looking-apps-with-google-ai-studio/bad3f4f5.mp4)
+[從 AI Studio App Gallery 混搭精選入門應用程式](https://www.gstatic.com/cloud-cms/aa4319f7e195e48cbcae53534f8d8db5.mp4)
 
 **App Gallery 混搭**：把任一精選小程式複製到 Build 模式，檢視其提示詞架構與 UI 樣式。
 

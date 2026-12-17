@@ -150,9 +150,9 @@
         res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
             Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
                 Model: interactions.Model("lyria-4"),
-                Input: interactions.NewInteractionsInput(
+                Input: genai.Ptr(interactions.NewInteractionsInput(
                     "An epic cinematic orchestral piece about a journey home. Starts with a solo piano intro, builds through sweeping strings, and climaxes with a massive wall of sound.",
-                ),
+                )),
             }),
         })
         if err != nil {
@@ -174,6 +174,40 @@
         }
     }
     ```
+
+=== "C#"
+
+    ```csharp
+    using Google.GenAI;
+    using Google.GenAI.Interactions.Models.Interactions;
+
+    var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions
+    {
+        ApiVersion = "v1beta",
+        Timeout = 300_000,
+    });
+
+    var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+    {
+        Model = "lyria-4",
+        Input = InteractionsInput.CreateStr(
+            "An epic cinematic orchestral piece about a journey home. Starts with a solo piano intro, builds through sweeping strings, and climaxes with a massive wall of sound."),
+    });
+
+    var generatedAudio = response.Interaction?.OutputAudio;
+    if (generatedAudio?.Data != null)
+    {
+        var audioBytes = Convert.FromBase64String(generatedAudio.Data);
+        await File.WriteAllBytesAsync("song.mp3", audioBytes);
+    }
+
+    var lyrics = response.Interaction?.OutputText;
+    if (lyrics != null)
+    {
+        Console.WriteLine($"Lyrics:\n{lyrics}");
+    }
+    ```
+
 
 === "REST"
 
@@ -325,7 +359,7 @@
         res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
             Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
                 Model: interactions.Model("lyria-3-clip-preview"),
-                Input: interactions.NewInteractionsInput("A short instrumental acoustic guitar piece."),
+                Input: genai.Ptr(interactions.NewInteractionsInput("A short instrumental acoustic guitar piece.")),
             }),
         })
         if err != nil {
@@ -347,6 +381,39 @@
         }
     }
     ```
+
+=== "C#"
+
+    ```csharp
+    using Google.GenAI;
+    using Google.GenAI.Interactions.Models.Interactions;
+
+    var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions
+    {
+        ApiVersion = "v1beta",
+        Timeout = 300_000,
+    });
+
+    var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+    {
+        Model = "lyria-3-clip-preview",
+        Input = InteractionsInput.CreateStr("A short instrumental acoustic guitar piece."),
+    });
+
+    var generatedAudio = response.Interaction?.OutputAudio;
+    if (generatedAudio?.Data != null)
+    {
+        var audioBytes = Convert.FromBase64String(generatedAudio.Data);
+        await File.WriteAllBytesAsync("music.mp3", audioBytes);
+    }
+
+    var lyrics = response.Interaction?.OutputText;
+    if (lyrics != null)
+    {
+        Console.WriteLine($"Lyrics:\n{lyrics}");
+    }
+    ```
+
 
 === "REST"
 
@@ -477,7 +544,7 @@
         res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
             Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
                 Model: interactions.Model("lyria-4"),
-                Input: interactions.NewInteractionsInput("A 60-second solo acoustic piano nocturne in D minor."),
+                Input: genai.Ptr(interactions.NewInteractionsInput("A 60-second solo acoustic piano nocturne in D minor.")),
                 ResponseFormat: genai.Ptr(interactions.NewCreateModelInteractionResponseFormat(
                     interactions.NewResponseFormat(interactions.AudioResponseFormat{
                         MimeType: interactions.AudioResponseFormatMimeTypeAudioWav.ToPointer(),
@@ -491,6 +558,30 @@
         _ = res
     }
     ```
+
+=== "C#"
+
+    ```csharp
+    using Google.GenAI;
+    using Google.GenAI.Interactions.Models.Interactions;
+
+    var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions
+    {
+        ApiVersion = "v1beta",
+        Timeout = 300_000,
+    });
+
+    var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+    {
+        Model = "lyria-4",
+        Input = InteractionsInput.CreateStr("A 60-second solo acoustic piano nocturne in D minor."),
+        ResponseFormat = new AudioResponseFormat
+        {
+            MimeType = AudioResponseFormatMimeType.AudioWav,
+        },
+    });
+    ```
+
 
 === "REST"
 
@@ -1105,7 +1196,7 @@ Lyria 4 與 Lyria 3.5 的回應在 `steps` 陣列中包含 `model_output` 步驟
         res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
             Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
                 Model: interactions.Model("lyria-4"),
-                Input: interactions.NewInteractionsInput("A song about a starry night."),
+                Input: genai.Ptr(interactions.NewInteractionsInput("A song about a starry night.")),
             }),
         })
         if err != nil {
@@ -1127,6 +1218,39 @@ Lyria 4 與 Lyria 3.5 的回應在 `steps` 陣列中包含 `model_output` 步驟
         }
     }
     ```
+
+=== "C#"
+
+    ```csharp
+    using Google.GenAI;
+    using Google.GenAI.Interactions.Models.Interactions;
+
+    var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions
+    {
+        ApiVersion = "v1beta",
+        Timeout = 300_000,
+    });
+
+    var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+    {
+        Model = "lyria-4",
+        Input = InteractionsInput.CreateStr("A song about a starry night."),
+    });
+
+    var generatedAudio = response.Interaction?.OutputAudio;
+    if (generatedAudio?.Data != null)
+    {
+        var audioBytes = Convert.FromBase64String(generatedAudio.Data);
+        await File.WriteAllBytesAsync("output.mp3", audioBytes);
+    }
+
+    var lyrics = response.Interaction?.OutputText;
+    if (lyrics != null)
+    {
+        Console.WriteLine($"Lyrics:\n{lyrics}");
+    }
+    ```
+
 
 === "REST"
 
@@ -1285,7 +1409,7 @@ Lyria 4 與 Lyria 3.5 的回應在 `steps` 陣列中包含 `model_output` 步驟
         res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
             Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
                 Model: interactions.Model("lyria-4"),
-                Input: interactions.NewInteractionsInput("A song about a starry night."),
+                Input: genai.Ptr(interactions.NewInteractionsInput("A song about a starry night.")),
             }),
         })
         if err != nil {
@@ -1322,6 +1446,57 @@ Lyria 4 與 Lyria 3.5 的回應在 `steps` 陣列中包含 `model_output` 步驟
         }
     }
     ```
+
+=== "C#"
+
+    ```csharp
+    using Google.GenAI;
+    using Google.GenAI.Interactions.Models.Interactions;
+
+    var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions
+    {
+        ApiVersion = "v1beta",
+        Timeout = 300_000,
+    });
+
+    var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+    {
+        Model = "lyria-4",
+        Input = InteractionsInput.CreateStr("A song about a starry night."),
+    });
+
+    var lyrics = new List<string>();
+    byte[]? audioData = null;
+
+    foreach (var step in response.Interaction?.Steps ?? [])
+    {
+        if (step.ModelOutputStep?.Content != null)
+        {
+            foreach (var contentBlock in step.ModelOutputStep.Content)
+            {
+                if (contentBlock.AudioContent?.Data != null)
+                {
+                    audioData = Convert.FromBase64String(contentBlock.AudioContent.Data);
+                }
+                else if (contentBlock.TextContent != null)
+                {
+                    lyrics.Add(contentBlock.TextContent.Text);
+                }
+            }
+        }
+    }
+
+    if (lyrics.Count > 0)
+    {
+        Console.WriteLine("Lyrics:\n" + string.Join("\n", lyrics));
+    }
+
+    if (audioData != null)
+    {
+        await File.WriteAllBytesAsync("output.mp3", audioData);
+    }
+    ```
+
 
 ## 定價與計費 {#billing}
 
@@ -1507,7 +1682,7 @@ Lyria 4 是新音樂專案的建議模型。`lyria-3.5` 與 `lyria-3-clip-previe
         res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
             Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
                 Model: interactions.Model("lyria-3.5"),
-                Input: interactions.NewInteractionsInput(contents),
+                Input: genai.Ptr(interactions.NewInteractionsInput(contents)),
             }),
         })
         if err != nil {
@@ -1516,6 +1691,40 @@ Lyria 4 是新音樂專案的建議模型。`lyria-3.5` 與 `lyria-3-clip-previe
         _ = res
     }
     ```
+
+=== "C#"
+
+    ```csharp
+    using Google.GenAI;
+    using Google.GenAI.Interactions.Models.Interactions;
+
+    var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions
+    {
+        ApiVersion = "v1beta",
+        Timeout = 300_000,
+    });
+
+    var imageBytes = await File.ReadAllBytesAsync("desert_sunset.jpg");
+    var imageB64 = Convert.ToBase64String(imageBytes);
+
+    var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+    {
+        Model = "lyria-3.5",
+        Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+        {
+            Content.CreateText(new TextContent
+            {
+                Text = "An atmospheric ambient track inspired by the mood and colors in this image.",
+            }),
+            Content.CreateImage(new ImageContent
+            {
+                MimeType = ImageContentMimeType.ImageJpeg,
+                Data = imageB64,
+            }),
+        }),
+    });
+    ```
+
 
 === "REST"
 
@@ -1703,7 +1912,7 @@ Lyria 4 是新音樂專案的建議模型。`lyria-3.5` 與 `lyria-3-clip-previe
         res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
             Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
                 Model: interactions.Model("lyria-4"),
-                Input: interactions.NewInteractionsInput(prompt),
+                Input: genai.Ptr(interactions.NewInteractionsInput(prompt)),
             }),
         })
         if err != nil {
@@ -1712,6 +1921,48 @@ Lyria 4 是新音樂專案的建議模型。`lyria-3.5` 與 `lyria-3-clip-previe
         _ = res
     }
     ```
+
+=== "C#"
+
+    ```csharp
+    using Google.GenAI;
+    using Google.GenAI.Interactions.Models.Interactions;
+
+    var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions
+    {
+        ApiVersion = "v1beta",
+        Timeout = 300_000,
+    });
+
+    var prompt = """
+        Create a dreamy indie pop song with the following lyrics:
+
+        [Verse 1]
+        Walking through the neon glow,
+        city lights reflect below,
+        every shadow tells a story,
+        every corner, fading glory.
+
+        [Chorus]
+        We are the echoes in the night,
+        burning brighter than the light,
+        hold on tight, don't let me go,
+        we are the echoes down below.
+
+        [Verse 2]
+        Footsteps lost on empty streets,
+        rhythms sync to heartbeats,
+        whispers carried by the breeze,
+        dancing through the autumn leaves.
+        """;
+
+    var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+    {
+        Model = "lyria-4",
+        Input = InteractionsInput.CreateStr(prompt),
+    });
+    ```
+
 
 === "REST"
 
@@ -1873,7 +2124,7 @@ Lyria 4 是新音樂專案的建議模型。`lyria-3.5` 與 `lyria-3-clip-previe
         res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
             Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
                 Model: interactions.Model("lyria-4"),
-                Input: interactions.NewInteractionsInput(prompt),
+                Input: genai.Ptr(interactions.NewInteractionsInput(prompt)),
             }),
         })
         if err != nil {
@@ -1882,6 +2133,33 @@ Lyria 4 是新音樂專案的建議模型。`lyria-3.5` 與 `lyria-3-clip-previe
         _ = res
     }
     ```
+
+=== "C#"
+
+    ```csharp
+    using Google.GenAI;
+    using Google.GenAI.Interactions.Models.Interactions;
+
+    var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions
+    {
+        ApiVersion = "v1beta",
+        Timeout = 300_000,
+    });
+
+    var prompt = """
+        [0:00 - 0:10] Intro: Begin with a soft lo-fi beat and muffled vinyl crackle.
+        [0:10 - 0:30] Verse 1: Add a warm Fender Rhodes piano melody and gentle vocals singing about a rainy morning.
+        [0:30 - 0:50] Chorus: Full band with upbeat drums and soaring synth leads. The lyrics are hopeful and uplifting.
+        [0:50 - 1:00] Outro: Fade out with the piano melody alone.
+        """;
+
+    var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+    {
+        Model = "lyria-4",
+        Input = InteractionsInput.CreateStr(prompt),
+    });
+    ```
+
 
 === "REST"
 
@@ -1973,9 +2251,9 @@ Lyria 4 是新音樂專案的建議模型。`lyria-3.5` 與 `lyria-3-clip-previe
         res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
             Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
                 Model: interactions.Model("lyria-3-clip-preview"),
-                Input: interactions.NewInteractionsInput(
+                Input: genai.Ptr(interactions.NewInteractionsInput(
                     "A bright chiptune melody in C Major, retro 8-bit video game style. Instrumental only, no vocals.",
-                ),
+                )),
             }),
         })
         if err != nil {
@@ -1984,6 +2262,27 @@ Lyria 4 是新音樂專案的建議模型。`lyria-3.5` 與 `lyria-3-clip-previe
         _ = res
     }
     ```
+
+=== "C#"
+
+    ```csharp
+    using Google.GenAI;
+    using Google.GenAI.Interactions.Models.Interactions;
+
+    var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions
+    {
+        ApiVersion = "v1beta",
+        Timeout = 300_000,
+    });
+
+    var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+    {
+        Model = "lyria-3-clip-preview",
+        Input = InteractionsInput.CreateStr(
+            "A bright chiptune melody in C Major, retro 8-bit video game style. Instrumental only, no vocals."),
+    });
+    ```
+
 
 === "REST"
 
@@ -2092,9 +2391,9 @@ Lyria 4 與 Lyria 3.5 會以你提示詞的語言生成歌詞，並調整演唱�
         res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
             Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
                 Model: interactions.Model("lyria-4"),
-                Input: interactions.NewInteractionsInput(
+                Input: genai.Ptr(interactions.NewInteractionsInput(
                     "Crée une chanson pop romantique en français sur un coucher de soleil à Paris. Utilise du piano et de la guitare acoustique.",
-                ),
+                )),
             }),
         })
         if err != nil {
@@ -2103,6 +2402,27 @@ Lyria 4 與 Lyria 3.5 會以你提示詞的語言生成歌詞，並調整演唱�
         _ = res
     }
     ```
+
+=== "C#"
+
+    ```csharp
+    using Google.GenAI;
+    using Google.GenAI.Interactions.Models.Interactions;
+
+    var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions
+    {
+        ApiVersion = "v1beta",
+        Timeout = 300_000,
+    });
+
+    var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+    {
+        Model = "lyria-4",
+        Input = InteractionsInput.CreateStr(
+            "Crée une chanson pop romantique en français sur un coucher de soleil à Paris. Utilise du piano et de la guitare acoustique."),
+    });
+    ```
+
 
 === "REST"
 

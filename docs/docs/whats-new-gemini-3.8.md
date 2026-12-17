@@ -120,6 +120,24 @@ Gemini 3.8 Flash 支援 1Mtokens上下文視窗、64k 輸出 token 上限、可�
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-3.8-flash",
+          Input = InteractionsInput.CreateStr("Write a three.js script that renders a realistic 3D black hole."),
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
+
 === "REST"
 
       ```bash
@@ -265,6 +283,30 @@ Gemini 3.8 Flash 讓你能透過調整模型的思考層級，彈性控制延遲
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-3.8-flash",
+          Input = InteractionsInput.CreateStr(
+              "Analyze this payment processing pipeline for race conditions during retry attempts and rewrite the transaction locks safely."
+          ),
+          GenerationConfig = new GenerationConfig
+          {
+              ThinkingLevel = ThinkingLevel.Medium, // Balanced reasoning effort for complex tasks
+          },
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
+
 === "REST"
 
       ```bash
@@ -399,6 +441,30 @@ Gemini 3.8 Flash 讓你能透過調整模型的思考層級，彈性控制延遲
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+      var response = await client.Interactions.CreateAsync(new CreateAgentInteraction
+      {
+          Agent = "antigravity-preview-09-2026",
+          Input = InteractionsInput.CreateStr(
+              "Audit https://web.dev for performance, Core Web Vitals, and SEO. " +
+              "Query Google's PageSpeed Insights API for both Mobile and Desktop strategies. " +
+              "Check search indexing with Google Search for site:web.dev. " +
+              "Format the output as a side-by-side scorecard table with prioritized fixes."
+          ),
+          Environment = CreateAgentInteractionEnvironment.CreateStr("remote"),
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
+
 === "REST"
 
       ```shell
@@ -499,7 +565,6 @@ Gemini 3.8 Flash 讓你能透過調整模型的思考層級，彈性控制延遲
 * [Gemini 4 Neon](/docs/whats-new-gemini-4-neon/)
 * [Gemini 4 Hydrogen](/docs/whats-new-gemini-4-hydrogen/)
 * [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon/)
-* [Gemini 4 Argon](/docs/whats-new-gemini-4-argon/)
 * [Gemini 3.6 Flash 與 3.5 Flash-Lite](/docs/whats-new-gemini-3.6/)
 * [查看所有模型](/docs/models/)
 

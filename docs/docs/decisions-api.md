@@ -672,6 +672,10 @@ top_level_prob = max(score_answer.probabilities.values())
     感知的 `score` 信心水準（而非 `max(probabilities.values())`），請以來自
     你流量的已標記範例，依問題類型重新調整截斷值，並權衡誤判為正與誤判
     為負的成本。
+*   **比照正式環境的問題批次：** 在 Gemini Decision 2 上，問題之間依然不會
+    互相注意，但在多問題請求中新增或移除同層問題，仍可能因未對齊的批次封裝
+    而造成細微的數值偏移。若你的應用程式仰賴嚴格的門檻截斷值，請以正式環境
+    實際執行時相同形狀的問題批次來校準門檻。
 
 
 ## Input {#input}
@@ -1231,7 +1235,7 @@ audio_block = {"type": "audio", "uri": uploaded.uri, "mime_type": uploaded.mime_
 | `instructions` | string, `TextContent`, or `TextContent[]` | yes | 要針對輸入評估的問題。僅限文字。 |
 | `criteria` | depends on type | choice and score: yes. noul: no. | 可能的答案。參見 [Question types](/docs/decisions-api/#question-types)。 |
 
-API 會針對共用輸入獨立評估每個問題。問題之間彼此看不到對方，新增或移除一個問題不會改變其他答案。模型永遠看不到問題鍵，因此請在 instructions 欄位中寫出完整的問題。
+API 會針對共用輸入評估每個問題，問題之間不會互相注意。在 Gemini Decision 2 上，於多問題請求中新增或移除同層問題，仍可能因未對齊的批次封裝而造成細微的數值偏移；請參閱[模型校準與遷移](/docs/decisions-api/#calibration-migration)。模型永遠看不到問題鍵，因此請在 instructions 欄位中寫出完整的問題。
 
 回應包含：
 
@@ -1284,11 +1288,11 @@ API 會針對共用輸入獨立評估每個問題。問題之間彼此看不到�
 
 ## What's next {#whats-next}
 
-*   在 [Decisions Playground](https://aistudio.google.com/apps/f6cbef57-8bad-443a-813f-4d4c8f9750af?fullscreenApplet=true) 中，以自訂文字與媒體互動測試是非題、選擇題與評分題，
+*   在 [Decisions Playground](https://aistudio.google.com/apps/bundled/gemini-decisions-api-playground) 中，以自訂文字與媒體互動測試是非題、選擇題與評分題，
     然後匯出可執行的程式碼。
 *   探索在 Google AI Studio 中以 Decisions API 建構的範例應用程式，
-    包括 [Doorstep Parcels](https://aistudio.google.com/apps/bdca3fee-8d0a-4663-b30e-73828a55c1e8?fullscreenApplet=true)
-    與 [Find the Zookeeper](https://aistudio.google.com/apps/b86d2f3b-c1d4-4d44-9198-5303a0cb65c1?fullscreenApplet=true)。
+    包括 [Doorstep Parcels](https://aistudio.google.com/apps/bundled/doorstep-parcels-qa)
+    與 [Find the Zookeeper](https://aistudio.google.com/apps/bundled/find-the-zoo-keeper)。
 *   在 [Gemini Decision 2](/docs/models/gemini-decision-2/) 與
     [Gemini Decision 1](/docs/models/gemini-decision-1/) 模型頁面查看模型規格，
     以及 [Pricing](/docs/pricing/#gemini-decision-2) 與

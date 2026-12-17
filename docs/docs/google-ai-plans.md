@@ -6,15 +6,19 @@ Google AI Pro 與 Ultra 方案提供更高的每日用量上限、可存取更�
 
 ## 方案權益 {#overview}
 
-Google AI Pro 與 Ultra 訂閱可解鎖付費模型與更高的每日速率限制，適用於 [Playground](https://aistudio.google.com/prompts/new_chat) 與 [Build](https://aistudio.google.com/apps) 介面，包括 [Build 模式](/docs/aistudio-build-mode/)中的 Code Assistant。每日額度會每天重置，而非使用滾動時間視窗。
+付費的 Google AI Pro 與 Ultra 訂閱可解鎖前沿模型與更高的每日速率限制，適用於 [Playground](https://aistudio.google.com/prompts/new_chat) 與 [Build](https://aistudio.google.com/apps) 介面，包括 [Build 模式](/docs/aistudio-build-mode/)中的 Code Assistant。每日額度會每天重置，而非使用滾動時間視窗。
 
 這兩個方案也包含來自 [Google Developer Program](https://developers.google.com/program) 的每月促銷 Google Cloud 點數。你可以在 AI Studio 中領取這些點數，並套用至任何付費 Gemini API 金鑰。
 
 | 方案 | AI Studio 每日配額 | 模型存取權限 | 每月 API 點數 |
 | :--- | :--- | :--- | :--- |
 | **Free** | 配額較低 | 基本存取權限，包含 [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen/)。 | 無 |
-| **AI Pro** | 配額較高 | 可存取 [Gemini 4 Neon](/docs/models/gemini-4-neon/)、[Gemini Nano Banana 3](/docs/models/gemini-nano-banana-3/) 與 [Lyria 3.5](/docs/models/lyria-3.5/)。 | 每月 $10 |
-| **AI Ultra** | 配額最高 | 最高上限與前沿模型，包含 [Gemini 4 Carbon](/docs/models/gemini-4-carbon/) 與 [Gemini 4 Neon](/docs/models/gemini-4-neon/)。 | 每月 $40（Ultra 5x）或 $100（Ultra 20x） |
+| **AI Pro** | 配額較高 | 在付費方案上可存取 [Gemini 4 Neon](/docs/models/gemini-4-neon/)、[Gemini Nano Banana 3](/docs/models/gemini-nano-banana-3/)、[Lyria 4](/docs/models/lyria-4/) 與 [Lyria 3.5](/docs/models/lyria-3.5/)。免費試用與促銷／合作夥伴搭售方案包含 [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen/) 與標準 AI Studio 模型（[詳情](/docs/google-ai-plans/#trial-and-promotional-plans)）。 | 每月 $10 |
+| **AI Ultra** | 配額最高 | 最高上限與前沿模型，包含 [Gemini 4 Carbon](/docs/models/gemini-4-carbon/)、[Gemini 4 Neon](/docs/models/gemini-4-neon/) 與 [Lyria 4](/docs/models/lyria-4/)。 | 每月 $40（Ultra 5x）或 $100（Ultra 20x） |
+
+## 試用與促銷方案的前沿模型存取權限 {#trial-and-promotional-plans}
+
+在 Google AI Studio 中存取前沿模型，需要付費的 Google AI Pro 或 Google AI Ultra 訂閱（或在支援的情況下使用[付費 Gemini API 金鑰](/docs/billing/#setup-billing)）。使用免費試用或促銷／合作夥伴搭售 Google AI Pro 方案的使用者（以及這些方案的家庭成員），仍可存取 [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen/) 與標準 AI Studio 模型。如要立即解鎖前沿模型，方案管理者可以在 [one.google.com/ai](https://one.google.com/ai?utm_source=ai_studio) 升級為付費 Google AI 方案（可用的方案選項依優惠而異；切換會結束剩餘的試用或促銷期間，並立即開始付費計費），或任何使用者都可以在 AI Studio 中連結付費 Gemini API 金鑰。
 
 ## 在 AI Studio 中領取每月 API 點數 {#claim-api-credits}
 
@@ -53,7 +57,7 @@ Google AI Pro 與 Ultra 訂閱者可以透過 AI Studio 內的引導流程領取
 * **監控用量**：在 [AI Studio Usage](https://aistudio.google.com/usage) 與 [Projects](https://aistudio.google.com/projects) 頁面上，按專案或 API 金鑰追蹤要求量與費用。
 * **設定支出上限**：在 [AI Studio Spend](https://aistudio.google.com/spend) 頁面上新增[每月專案支出上限](/docs/billing/#project-spend-caps)，在達到你設定的預算後停止付費 API 要求。
 
-如果你想在不先設定 Cloud Billing 的情況下建構並部署全端應用程式，請確認你是否符合 [Starter Tier 專案](https://docs.cloud.google.com/docs/starter-tier)的資格。
+如果你想在不先設定 Cloud Billing 的情況下建構並部署全端應用程式，請確認你是否符合 [Starter Tier 專案](/docs/aistudio-deploying/#about-the-starter-tier)的資格。
 
 ## 限制 {#limitations}
 
@@ -62,7 +66,7 @@ Google AI Pro 與 Ultra 訂閱者可以透過 AI Studio 內的引導流程領取
 * **與 API 計費不同**：AI Studio 的 Google AI 方案與 [Gemini API 用量級別](/docs/billing/)是分開的，後者規範 API 速率限制與支出上限。
 * **僅限主要訂閱者**：每月 API 點數僅發放給主要訂閱者的 Google 帳號，且只能套用至單一 Cloud Billing 帳戶。家庭方案成員與 Google AI Plus 方案不符合 Google Developer Program API 點數的領取資格。
 * **Google One AI 點數**：[Google One AI 點數](https://support.google.com/googleone/answer/16287445)是獨立的消費者點數系統。它們無法在 AI Studio 中使用，也不會與 Google Cloud 點數重疊。
-* **Gemini 4 存取權限**：[Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen/)適用於所有方案，包括免費方案。[Gemini 4 Neon](/docs/models/gemini-4-neon/)適用於 AI Pro 與 AI Ultra。[Gemini 4 Carbon](/docs/models/gemini-4-carbon/)在 AI Studio 中需要 AI Ultra，或使用[付費 API 金鑰](/docs/billing/#setup-billing)。
+* **前沿模型存取權限**：[Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen/)適用於所有方案，包括免費方案。[Gemini 4 Neon](/docs/models/gemini-4-neon/)與特定的圖片、影片、音樂與語音模型，需要付費的 Google AI Pro 或 Google AI Ultra 訂閱（或在支援的情況下使用[付費 Gemini API 金鑰](/docs/billing/#setup-billing)）。[Gemini 4 Carbon](/docs/models/gemini-4-carbon/)在 AI Studio 中需要 AI Ultra，或使用付費 API 金鑰。請參閱[試用與促銷方案的前沿模型存取權限](/docs/google-ai-plans/#trial-and-promotional-plans)。
 * **代理存取權限**：Google AI 方案不包含 Deep Research 或 Antigravity Preview 等代理的訂閱配額。這些功能需要[付費 API 金鑰](/docs/billing/#setup-billing)，可從你已領取的 API 點數扣抵。
 
 ## 後續步驟 {#whats-next}
@@ -71,5 +75,5 @@ Google AI Pro 與 Ultra 訂閱者可以透過 AI Studio 內的引導流程領取
 * 依循圖解指南，在 AI Studio 中[領取 Google AI 方案點數](/learn/claim-google-ai-plan-credits-in-ai-studio/)。
 * 瞭解 [Gemini API 計費、Prepay 與支出上限](/docs/billing/)。
 * 瞭解 [AI Studio Build 模式](/docs/aistudio-build-mode/)。
-* 瞭解 [Starter Tier](https://docs.cloud.google.com/docs/starter-tier)。
+* 瞭解 [AI Studio 中的 Starter Tier](/docs/aistudio-deploying/#about-the-starter-tier) 與 [Google Cloud Starter Tier](https://docs.cloud.google.com/docs/starter-tier)。
 * 探索可用的 [Gemini 模型](/docs/models/)。

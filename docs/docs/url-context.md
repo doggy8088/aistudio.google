@@ -112,9 +112,9 @@ URL 上下文工具適用於下列工作：
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
                   Model: interactions.Model("gemini-4-hydrogen"),
-                  Input: interactions.NewInteractionsInput(
+                  Input: genai.Ptr(interactions.NewInteractionsInput(
                       fmt.Sprintf("Compare the ingredients and cooking times from the recipes at %s and %s", url1, url2),
-                  ),
+                  )),
                   Tools: []interactions.Tool{
                       interactions.NewTool(interactions.URLContext{}),
                   },
@@ -134,7 +134,14 @@ URL 上下文工具適用於下列工作：
                               fmt.Println("\nSources:")
                               for _, annotation := range contentBlock.TextContent.Annotations {
                                   if annotation.URLCitation != nil {
-                                      fmt.Printf("  - %s: %s\n", annotation.URLCitation.GetTitle(), annotation.URLCitation.GetURL())
+                                      title, url := "", ""
+                                      if t := annotation.URLCitation.GetTitle(); t != nil {
+                                          title = *t
+                                      }
+                                      if u := annotation.URLCitation.GetURL(); u != nil {
+                                          url = *u
+                                      }
+                                      fmt.Printf("  - %s: %s\n", title, url)
                                   }
                               }
                           }
@@ -253,7 +260,7 @@ URL 上下文工具採用兩步驟的擷取流程，兼顧速度、成本與新�
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
                   Model: interactions.Model("gemini-4-hydrogen"),
-                  Input: interactions.NewInteractionsInput("Give me three day events schedule based on YOUR_URL. Also let me know what needs to taken care of considering weather and commute."),
+                  Input: genai.Ptr(interactions.NewInteractionsInput("Give me three day events schedule based on YOUR_URL. Also let me know what needs to taken care of considering weather and commute.")),
                   Tools: []interactions.Tool{
                       interactions.NewTool(interactions.URLContext{}),
                       interactions.NewTool(interactions.GoogleSearch{}),
@@ -327,7 +334,6 @@ URL 上下文工具採用兩步驟的擷取流程，兼顧速度、成本與新�
 | Model | URL Context |
 | --- | :---: |
 | [Gemini 4 Carbon](/docs/models/gemini-4-carbon/) | ✔️ |
-| [Gemini 4 Argon](/docs/models/gemini-4-argon/) | ✔️ |
 | [Gemini 4 Neon](/docs/models/gemini-4-neon/) | ✔️ |
 | [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen/) | ✔️ |
 | [Gemini 3.8 Flash](/docs/models/gemini-3.8-flash/) | ✔️ |

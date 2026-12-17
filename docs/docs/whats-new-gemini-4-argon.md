@@ -3,10 +3,10 @@
 
 !!! note " "
 
-      Gemini 4 Argon（`gemini-4-argon`）已[淘汰](/docs/deprecations/#gemini-4-models)。自 2026 年 12 月 15 日起，Google AI Studio 中將不再提供選取。傳送至 `gemini-4-argon` 的 API 要求將自動轉向 [Gemini 4 Carbon（`gemini-4-carbon`）](/docs/whats-new-gemini-4-carbon/)，並依 [Gemini 4 Carbon 費率](/docs/pricing/#gemini-4-carbon)計費。請將模型字串更新為 `gemini-4-carbon`，或使用 [Gemini 4 Neon（`gemini-4-neon`）](/docs/whats-new-gemini-4-neon/) 以獲得更快的回應速度。請在 2026 年 12 月 15 日前查看 [Gemini 4 Carbon 遷移指南](/docs/whats-new-gemini-4-carbon/#migrate-from-gemini-4-argon)或 [Gemini 4 Neon 遷移指南](/docs/whats-new-gemini-4-neon/#migrate-from-gemini-4)。
+      Gemini 4 Argon（`gemini-4-argon`）已[淘汰](/docs/deprecations/#gemini-4-models)，Google AI Studio 中已不再提供選取。自 2026 年 12 月 15 日起，現有專案傳送至 `gemini-4-argon` 的 API 要求會自動轉向 [Gemini 4 Carbon（`gemini-4-carbon`）](/docs/whats-new-gemini-4-carbon/)，並依 [Gemini 4 Carbon 費率](/docs/pricing/#gemini-4-carbon)計費。新專案無法呼叫 `gemini-4-argon`。請將模型字串更新為 `gemini-4-carbon`，或使用 [Gemini 4 Neon（`gemini-4-neon`）](/docs/whats-new-gemini-4-neon/) 以獲得更快的回應速度。請查看 [Gemini 4 Carbon 遷移指南](/docs/whats-new-gemini-4-carbon/#migrate-from-gemini-4-argon)或 [Gemini 4 Neon 遷移指南](/docs/whats-new-gemini-4-neon/#migrate-from-gemini-4)。
 
 
-Gemini 4 Argon（`gemini-4-argon`）是已淘汰的 Gemini 4 前沿推理模型。自 2026 年 12 月 15 日起，API 要求會自動轉向 [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon/)。它支援統一的 1Mtokens上下文視窗、最長可達 1Mtokens的長解碼，以及可調整的思考層級（`low`、`medium`、`high`）。
+Gemini 4 Argon（`gemini-4-argon`）是已淘汰的 Gemini 4 前沿推理模型。現有專案的 API 要求會自動轉向 [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon/)。新專案無法呼叫 `gemini-4-argon`。它支援統一的 1Mtokens上下文視窗、最長可達 1Mtokens的長解碼，以及可調整的思考層級（`low`、`medium`、`high`）。
 
 本指南僅供參考，說明 Gemini 4 Argon 的功能、API 變更、程式碼範例，以及遷移詳情。
 
@@ -14,9 +14,9 @@ Gemini 4 Argon（`gemini-4-argon`）是已淘汰的 Gemini 4 前沿推理模型�
 
 | 模型 | 模型 ID | 預設思考層級 | 定價 | 說明 |
 | :--- | :--- | :---: | :--- | :--- |
-| Gemini 4 Argon（已淘汰） | `gemini-4-argon` | `medium` | 請參閱下方的[定價](/docs/whats-new-gemini-4-argon/#pricing)。 | 已淘汰的 Gemini 4 前沿推理模型。自 2026 年 12 月 15 日起，API 要求會自動轉向 [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon/)。 |
+| Gemini 4 Argon（已淘汰） | `gemini-4-argon` | `medium` | 請參閱 [Gemini 4 Carbon 費率](/docs/pricing/#gemini-4-carbon)。 | 已淘汰的 Gemini 4 前沿推理模型。自 2026 年 12 月 15 日起，現有專案的 API 要求會自動轉向 [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon/)。新專案無法呼叫 `gemini-4-argon`。 |
 
-如需完整詳情，請參閱 [Gemini 4 Argon 模型頁面](/docs/models/gemini-4-argon/)與[最新 Gemini 模型](/docs/latest-model/)。如需完整定價詳情，請參閱本頁的[定價章節](/docs/whats-new-gemini-4-argon/#pricing)或[定價頁面](/docs/pricing/#gemini-4-argon)。
+如需完整詳情，請參閱 [Gemini 4 Argon 模型頁面](/docs/models/gemini-4-argon/)與[最新 Gemini 模型](/docs/latest-model/)。如需目前費率，請參閱 [Gemini 4 Carbon 定價](/docs/pricing/#gemini-4-carbon)。
 
 ## 快速入門 {#quickstart}
 
@@ -74,7 +74,7 @@ Gemini 4 Argon（`gemini-4-argon`）是已淘汰的 Gemini 4 前沿推理模型�
 * **代理式影片理解：** [代理式影片理解](/docs/video-understanding/#agentic-video-understanding)現已正式推出。
 * **支援 Managed Agents：** Gemini Managed Agents 中的 [Antigravity 代理](/docs/antigravity-agent/)現已支援 Gemini 4 Argon。
 
-如需更多詳情，請參閱 [Gemini 4 Argon 模型頁面](/docs/models/gemini-4-argon/)。定價詳情請參閱[定價章節](/docs/whats-new-gemini-4-argon/#pricing)。
+如需更多詳情，請參閱 [Gemini 4 Argon 模型頁面](/docs/models/gemini-4-argon/)。如需目前費率，請參閱 [Gemini 4 Carbon 定價](/docs/pricing/#gemini-4-carbon)。
 
 ## 在 Carbon、Argon 與其他模型之間做選擇 {#choosing-between-models}
 
@@ -155,12 +155,12 @@ Gemini 4 Argon 與 [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon/) 共用相
       ```
 
 
-## 更大的輸出與長解碼 {#long-decode}
+## 將輸出延伸至 64K 以上 {#long-decode}
 
 Gemini 4 Argon 能在困難的數學、科學與程式設計問題上進行更長時間的思考。
 
 * **使用 `thinking_level` 控制推理深度：** `thinking_level` 設定模型在回答前推理的深度。`max_output_tokens` 設定思考與輸出 tokens 合計的上限。當思考加上輸出達到 `max_output_tokens` 時，回應即停止，因此請將其設得夠高，為最終答案留出空間。
-* **透過背景執行產生超過 64Ktokens的內容：** 標準同步回應會在 65,536 tokens 時停止。若要產生更長的回應，請將 `background=True` 設為真，並將 `max_output_tokens` 提高至 65,536 以上（最高可達統一的 1Mtokens上下文視窗減去您的輸入 tokens）。我們的伺服器會以 64Ktokens為單位的接續跳轉為您產生回應。每個跳轉都會新增一個 `model_output` 步驟至 `interaction.steps`，因此當互動完成時，請將所有 `model_output` 步驟中的文字串連起來。
+* **產生超過 64K tokens 的內容：** `max_output_tokens` 的預設上限為 65,536 tokens（單一前景跳轉的上限為串流 65,536 tokens、非串流 32,768 tokens）。若要產生更長的回應，請將 `max_output_tokens` 提高至 65,536 以上（最高可達統一的 1Mtokens上下文視窗減去您的輸入 tokens），並將 `background` 設為 `true`（建議），或使用[用戶端接續](/docs/long-decode/#client-side-continuation)。啟用背景執行後，伺服器會自動執行 64Ktokens為單位的接續跳轉。每個跳轉都會新增一個 `model_output` 步驟至 `interaction.steps`，因此當互動完成時，請將所有 `model_output` 步驟中的文字串連起來。
 
 
 === "Python"
@@ -276,7 +276,7 @@ Gemini 4 Argon 能在困難的數學、科學與程式設計問題上進行更�
 
 * **標準任務：** 保留預設值 65,536，或不設定任何值。
 * **上限低於 32K 的現有應用程式：** 將 `max_output_tokens` 提高至至少 32,768。Gemini 4 Argon 可能會將比先前模型更多的上限花在思考上。若要使用較少的 token，請改為降低思考層級。
-* **複雜推理與程式設計：** 將 `background: true` 設為真，並將 `max_output_tokens` 設為 131,072 或 262,144，最高可達 1,048,576 減去您的輸入 tokens。
+* **複雜推理與程式設計：** 將 `background: true` 設為真（或使用用戶端接續），並將 `max_output_tokens` 設為 131,072 或 262,144，最高可達 1,048,576 減去您的輸入 tokens。
 
 ## Managed Agents 中的 Gemini 4 Argon {#managed-agents}
 
@@ -357,7 +357,7 @@ Gemini Managed Agents 中的 [Antigravity 代理](/docs/antigravity-agent/)支�
 
 !!! note " "
 
-      Gemini 4 Argon 已淘汰，自 2026 年 12 月 15 日起會轉向 `gemini-4-carbon`。升級步驟請參閱[從 Gemini 4 Argon 遷移](/docs/whats-new-gemini-4-carbon/#migrate-from-gemini-4-argon)。您也可以安裝 [gemini-api-dev 技能](/docs/coding-agents/#gemini-api-dev)，並透過程式設計代理自動化這項更新，執行：
+      Gemini 4 Argon 已淘汰。現有專案的 API 要求會自動轉向 `gemini-4-carbon`。新專案無法呼叫 `gemini-4-argon`。升級步驟請參閱[從 Gemini 4 Argon 遷移](/docs/whats-new-gemini-4-carbon/#migrate-from-gemini-4-argon)。您也可以安裝 [gemini-api-dev 技能](/docs/coding-agents/#gemini-api-dev)，並透過程式設計代理自動化這項更新，執行：
 
       ```none
       /gemini-api-dev migrate my app from gemini-4-argon to gemini-4-carbon
@@ -370,63 +370,6 @@ Gemini 4 Argon 已淘汰，因此本頁不再列出遷移至該模型的步驟�
 
 * [從 Gemini 4 Argon 遷移至 Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon/#migrate-from-gemini-4-argon)
 * [遷移至 Gemini 4 Neon](/docs/whats-new-gemini-4-neon/#migrate-from-gemini-4)
-
-## 定價 {#pricing}
-
-!!! note " "
-
-      Gemini 4 Argon 不提供免費級。模型處理的每一個 token 都會計算並收費，包括思考 token，以及使用接地時的內部工具系統指令與函式宣告。
-
-
-=== "標準"
-
-
-    | 功能 | 免費級 | 付費級，每 100 萬 tokens（美元） |
-    | --- | --- | --- |
-    | 輸入價格 | 不提供 | $4.00 |
-    | 輸出價格（含思考 token） | 不提供 | $20.00 |
-    | 上下文快取價格 | 不提供 | $0.20 僅支援隱含快取（不支援明確快取）。 |
-    | 使用 Google 搜尋接地* | 不提供 | 每月 5,000 次免費搜尋請求（所有 Gemini 3 及更新模型共用），其後每 1,000 次請求 $14（受[每日上限](/docs/pricing/#pricing-for-tools)限制，每日 1,500 次請求）。 |
-    | 使用 Google 地圖接地 | 不提供 | 每月 5,000 次請求（免費，所有 Gemini 3 及更新模型共用），其後每 1,000 次搜尋查詢 $14。 |
-    | 用於改善我們的產品 | 不提供 | [否](/docs/terms/) |
-
-
-      * 客戶提交給 Gemini 的請求可能會產生一或多個 Google 搜尋查詢。每一次個別搜尋查詢都會向您收費。
-
-=== "批次"
-
-
-    | 功能 | 免費級 | 付費級，每 100 萬 tokens（美元） |
-    | --- | --- | --- |
-    | 輸入價格 | 不提供 | $2.00 |
-    | 輸出價格（含思考 token） | 不提供 | $10.00 |
-    | 上下文快取價格 | 不提供 | $0.10 僅支援隱含快取（不支援明確快取）。 |
-    | 用於改善我們的產品 | 不提供 | [否](/docs/terms/) |
-
-=== "彈性"
-
-
-    | 功能 | 免費級 | 付費級，每 100 萬 tokens（美元） |
-    | --- | --- | --- |
-    | 輸入價格 | 不提供 | $2.00 |
-    | 輸出價格（含思考 token） | 不提供 | $10.00 |
-    | 上下文快取價格 | 不提供 | $0.10 僅支援隱含快取（不支援明確快取）。 |
-    | 用於改善我們的產品 | 不提供 | [否](/docs/terms/) |
-
-=== "優先"
-
-
-    | 功能 | 免費級 | 付費級，每 100 萬 tokens（美元） |
-    | --- | --- | --- |
-    | 輸入價格 | 不提供 | $7.20 |
-    | 輸出價格（含思考 token） | 不提供 | $36.00 |
-    | 上下文快取價格 | 不提供 | $0.36 僅支援隱含快取（不支援明確快取）。 |
-    | 使用 Google 搜尋接地* | 不提供 | 每月 5,000 次免費搜尋請求（所有 Gemini 3 及更新模型共用），其後每 1,000 次請求 $14（受[每日上限](/docs/pricing/#pricing-for-tools)限制，每日 1,500 次請求）。 |
-    | 使用 Google 地圖接地 | 不提供 | 每月 5,000 次請求（免費，所有 Gemini 3 及更新模型共用），其後每 1,000 次搜尋查詢 $14。 |
-    | 用於改善我們的產品 | 不提供 | [否](/docs/terms/) |
-
-
-      * 客戶提交給 Gemini 的請求可能會產生一或多個 Google 搜尋查詢。每一次個別搜尋查詢都會向您收費。
 
 ## 其他模型 {#other-models}
 

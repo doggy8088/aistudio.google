@@ -179,12 +179,12 @@ Gemini 4 Carbon、[Gemini 4 Neon](/docs/whats-new-gemini-4-neon/) 與 [Gemini 4 
       ```
 
 
-## 更大的輸出與長解碼 {#long-decode}
+## 將輸出延伸至 64K 以上 {#long-decode}
 
 Gemini 4 Carbon 能在困難的數學、科學與程式設計問題上進行更長時間的思考。
 
 * **使用 `thinking_level` 控制推理深度：** `thinking_level` 設定模型在回答前推理的深度。`max_output_tokens` 設定思考與輸出 tokens 合計的上限。當思考加上輸出達到 `max_output_tokens` 時，回應即停止，因此請將其設得夠高，為最終答案留出空間。
-* **透過背景執行產生超過 64Ktokens的內容：** 標準同步回應會在 65,536 tokens 時停止。若要產生更長的回應，請將 `background=True` 設為真，並將 `max_output_tokens` 提高至 65,536 以上（最高可達統一的 1Mtokens上下文視窗減去您的輸入 tokens）。我們的伺服器會以 64Ktokens為單位的接續跳轉為您產生回應。每個跳轉都會新增一個 `model_output` 步驟至 `interaction.steps`，因此當互動完成時，請將所有 `model_output` 步驟中的文字串連起來。
+* **產生超過 64K tokens**：`max_output_tokens` 的預設上限為 65,536 tokens（單次前景跳轉的上限，串流為 65,536 tokens，非串流為 32,768 tokens）。若要產生更長的回應，請將 `max_output_tokens` 提高至 65,536 以上（最高可達統一的 1M token 上下文視窗減去您的輸入 tokens），並將 `background` 設為 `true`（建議），或使用[用戶端接續](/docs/long-decode/#client-side-continuation)。啟用背景執行後，伺服器會自動執行以 64K token 為單位的接續跳轉。每個跳轉都會新增一個 `model_output` 步驟至 `interaction.steps`，因此當互動完成時，請將所有 `model_output` 步驟中的文字串連起來。
 
 
 === "Python"
@@ -300,7 +300,7 @@ Gemini 4 Carbon 能在困難的數學、科學與程式設計問題上進行更�
 
 * **標準任務：** 保留預設值 65,536，或不設定任何值。
 * **上限低於 32K 的現有應用程式：** 將 `max_output_tokens` 提高至至少 32,768。Gemini 4 Carbon 可能會將比先前模型更多的上限花在思考上。若要使用較少的 token，請改為降低思考層級。
-* **複雜推理與程式設計：** 將 `background: true` 設為真，並將 `max_output_tokens` 設為 131,072 或 262,144，最高可達 1,048,576 減去您的輸入 tokens。
+* **複雜推理與程式設計：** 將 `background: true` 設為真（或使用用戶端接續），並將 `max_output_tokens` 設為 131,072 或 262,144，最高可達 1,048,576 減去您的輸入 tokens。
 
 ## Managed Agents 中的 Gemini 4 Carbon {#managed-agents}
 
@@ -312,7 +312,7 @@ Gemini Managed Agents 中的 [Antigravity 代理](/docs/antigravity-agent/)支�
       ```python
       from google import genai
 
-      client = genai.Client()
+      client = genai.Client(http_options={"api_version": "v1beta"})
 
       interaction = client.interactions.create(
           agent="antigravity-preview-09-2026",
@@ -337,7 +337,7 @@ Gemini Managed Agents 中的 [Antigravity 代理](/docs/antigravity-agent/)支�
       ```javascript
       import { GoogleGenAI } from "@google/genai";
 
-      const client = new GoogleGenAI({});
+      const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
 
       const interaction = await client.interactions.create({
         agent: "antigravity-preview-09-2026",
@@ -390,7 +390,7 @@ Gemini Managed Agents 中的 [Antigravity 代理](/docs/antigravity-agent/)支�
 
 ### 從 Gemini 4 Argon 遷移 {#migrate-from-gemini-4-argon}
 
-Gemini 4 Argon（`gemini-4-argon`）已[淘汰](/docs/deprecations/#gemini-4-models)。自 2026 年 12 月 15 日起，傳送至 `gemini-4-argon` 的所有 API 要求將自動轉向 `gemini-4-carbon`。標準、批次、彈性與優先費率相同。升級不需要變更請求結構描述：
+Gemini 4 Argon（`gemini-4-argon`）已[淘汰](/docs/deprecations/#gemini-4-models)，且已不再於 Google AI Studio 提供。來自現有專案、傳送至 `gemini-4-argon` 的 API 要求會自動轉向 `gemini-4-carbon`。新專案無法呼叫 `gemini-4-argon`。標準、批次、彈性與優先費率相同，發票現在會開立 Gemini 4 Carbon SKU。升級不需要變更請求結構描述：
 
 * **更新模型 ID：** 將模型字串從 `gemini-4-argon` 改為 `gemini-4-carbon`（包括 Managed Agents 中任何 `agent_config` 模型覆寫）。
 * **考量更長的思考時間：** 在複雜任務上，Carbon 每回合花費的思考 token 比 Argon 更多。請將 `thinking_level` 保留為 `medium`（預設），或設為 `low` 以降低延遲。請將 `max_output_tokens` 提高至至少 32,768，並增加 HTTP 逾時（或設定 `background=True`）。
@@ -403,7 +403,7 @@ Gemini 4 Argon（`gemini-4-argon`）已[淘汰](/docs/deprecations/#gemini-4-mod
 * **設定思考層級：** 選擇 `low`、`medium`（預設）或 `high`，並在三個層級都測試您的工作負載。
 * **停止使用明確上下文快取：** Gemini 4 Carbon 不支援明確快取（`cachedContents` / `caches.create`）。請從您的請求中移除建立或參照 `cached_content` 的呼叫。[隱含快取](/docs/caching/)預設為至少 4,096 tokens 的提示詞啟用，並在快取命中時為快取的輸入 tokens 提供 95% 折扣。
 * **移除取樣參數：** 請從您的請求中移除 `temperature`、`top_p` 與 `top_k`。如果提供，這些參數會被忽略。
-* **對長輸出使用背景執行：** 對於需要超過 64K tokens 的任務，請將 `background` 設為 true，並將 `max_output_tokens` 設為大於 65,536。
+* **對長輸出使用背景執行或用戶端接續**：對於需要超過 64K tokens 的任務，請將 `max_output_tokens` 設為大於 65,536，並將 `background` 設為 `true`（建議），或使用[用戶端接續](/docs/long-decode/#client-side-continuation)。
 * **增加用戶端逾時：** 困難的提示詞可能需要數分鐘。請使用背景執行，或將 HTTP 用戶端逾時設為至少 15 分鐘。
 * **將對話狀態保留在伺服器上：** 使用 `previous_interaction_id` 進行多回合與函式呼叫對話。
 * **檢視您的成本估算：** 模型處理的每個 token 都會計費，包括使用接地時的內部工具系統指令與函式宣告（請參閱[定價](/docs/whats-new-gemini-4-carbon/#pricing)）。
@@ -463,13 +463,30 @@ Gemini 4 Argon（`gemini-4-argon`）已[淘汰](/docs/deprecations/#gemini-4-mod
     | 用於改善我們的產品 | 不提供 | [否](/docs/terms/) |
       * 客戶提交給 Gemini 的請求可能會產生一或多個 Google 搜尋查詢。每一次個別搜尋查詢都會向您收費。
 
+=== "貢獻者"
+
+
+    !!! note " "
+
+          Gemini API Contributor Tier 採邀請制，token 費率為 Standard 的五折。作為交換，Google 可能會使用您在參與模型上的提示詞與回應來改善我們的產品。速度與可靠性與 [Standard Tier 推論](/docs/optimization/) 相同。若您符合資格，您將收到電子郵件邀請，並在 Google AI Studio 中看到橫幅訊息。
+
+
+    | 功能 | 免費級 | 付費級，每 100 萬 tokens（美元）* |
+    | --- | --- | --- |
+    | 輸入價格 | 不提供 | $2.00 |
+    | 輸出價格（含思考 token） | 不提供 | $10.00 |
+    | 上下文快取價格 | 不提供 | $0.10 僅支援隱含快取（不支援明確快取）。 |
+    | 用於改善我們的產品 | 不提供 | [是](/docs/logs-policy/#contributor-tier) |
+
+
+      * 折扣與模型供應情況可能變更。
+
 ## 其他模型 {#other-models}
 
 * [選擇模型](/docs/choosing-a-model/)
 * [最新 Gemini 模型](/docs/latest-model/)
 * [Gemini 4 Neon](/docs/whats-new-gemini-4-neon/)
 * [Gemini 4 Hydrogen](/docs/whats-new-gemini-4-hydrogen/)
-* [Gemini 4 Argon](/docs/whats-new-gemini-4-argon/)
 * [Gemini 3.8 Flash](/docs/whats-new-gemini-3.8/)
 * [Gemini 3.6 Flash 與 3.5 Flash-Lite](/docs/whats-new-gemini-3.6/)
 * [查看所有模型](/docs/models/)

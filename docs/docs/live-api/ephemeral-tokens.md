@@ -6,7 +6,7 @@
 
 !!! note " "
 
-      目前，短期 token 僅與 [Live API](/docs/live-api/) 相容。
+      本頁涵蓋 `BidiGenerateContent` WebSocket 工作階段（`gemini-live-1`、`gemini-4-live`、`gemini-4-live-translate` 與 `gemini-transcribe-live-1`）使用的 `/v1beta/auth_tokens`。若你使用搭配 `gemini-live-1` 或 `gemini-live-duplex-1` 的 Live Interactions API（WebRTC 或 WebSocket），請改透過 `/v1beta/interactions/{id}/auth_tokens` 核發互動範圍的 token。請參閱 [Live Interactions API 上的短期驗證 token](/docs/live-api/live-interactions/#auth-tokens)。
 
 
 ## 短期 token 的運作方式 {#how-it-works}
@@ -81,7 +81,7 @@
       ```
 
 
-關於 `expireTime` 的值限制、預設值及其他欄位規格，請參閱 [API 參考文件](/api-reference/live/#ephemeral-auth-tokens)。在 `expireTime` 的時間範圍內，你需要使用 [`sessionResumption`](/docs/live-api/session-management/#session-resumption)，每 10 分鐘重新連線一次（即使 `uses: 1`，也可以使用同一個 token 完成）。
+關於 `expireTime` 的值限制、預設值及其他欄位規格，請參閱 [API 參考文件](/api-reference/live/#ephemeral-auth-tokens)。在 `BidiGenerateContent` 的 `expireTime` 時間範圍內，請使用 [`sessionResumption`](/docs/live-api/session-management/#session-resumption)，在連線達到其生命週期時重新連線（`gemini-live-1` 與 `gemini-4-live` 約每 60 分鐘一次，`GoAway` 約在 57 分鐘送達；較早的對話式 Live 模型則約每 10 分鐘一次；即使 `uses: 1`，也可以使用同一個 token 重新連線）。
 
 你也可以將短期 token 鎖定為一組設定。這有助於進一步提升應用程式的安全性，並將系統指令保留在伺服器端。
 
@@ -97,7 +97,7 @@
           config = {
           'uses': 1,
           'live_connect_constraints': {
-              'model': 'gemini-4-live',
+              'model': 'gemini-live-1',
               'config': {
                   'session_resumption':{},
                   'response_modalities':['AUDIO']
@@ -122,7 +122,7 @@
               uses: 1, // The default
               expireTime: expireTime,
               liveConnectConstraints: {
-                  model: 'gemini-4-live',
+                  model: 'gemini-live-1',
                   config: {
                       sessionResumption: {},
                       responseModalities: ['AUDIO']
@@ -144,7 +144,7 @@
           "uses": 1,
           "expireTime": "YYYY-MM-DDTHH:MM:SSZ",
           "bidiGenerateContentSetup": {
-            "model": "models/gemini-4-live",
+            "model": "models/gemini-live-1",
             "sessionResumption": {},
             "generationConfig": {
               "responseModalities": ["AUDIO"]
@@ -173,7 +173,7 @@
         httpOptions: { apiVersion: "v1beta" },
         apiKey: token.name
       });
-      const model = 'gemini-4-live';
+      const model = 'gemini-live-1';
       const config = { responseModalities: [Modality.AUDIO] };
 
       async function main() {

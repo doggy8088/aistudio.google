@@ -111,6 +111,21 @@
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using System;
+      using Google.GenAI;
+      using HttpOptions = Google.GenAI.Types.HttpOptions;
+
+      var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });
+
+
+      var response = await client.Environments.GetEnvironmentAsync(envId);
+      Console.WriteLine(response.EnvironmentResource?.Id);
+      ```
+
+
 
   
 

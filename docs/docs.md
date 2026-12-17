@@ -134,6 +134,24 @@
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-carbon",
+          Input = InteractionsInput.CreateStr("Explain how AI works in a few words"),
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
+
 === "CLI"
 
       ```bash
@@ -202,12 +220,12 @@
 
   
 
-**Gemini Decision 2**
+**Gemini Decision**
 
 專為快速決策設計的多模態模型，能以零輸出 tokens 完成經校準的是／否、選擇與評分量表決策。
 
 *   *模型代碼* **gemini-decision-2**
-  *   *上下文* **262Ktokens**
+  *   *上下文* **256Ktokens**
   *   *輸出上限* **0tokens（1,000 個問題）**
   *   *模態* **文字、圖片、音訊、影片、PDF**
 
@@ -363,7 +381,7 @@
           async def main():
               config = types.LiveConnectConfig(response_modalities=["AUDIO"])
               async with client.aio.live.connect(
-                  model="gemini-4-live", config=config
+                  model="gemini-live-1", config=config
               ) as session:
                   await session.send_client_content(
                       turns={"parts": [{"text": "Hello! Tell me a quick fun fact."}]}
@@ -384,7 +402,7 @@
           const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
 
           const session = await ai.live.connect({
-            model: "gemini-4-live",
+            model: "gemini-live-1",
             config: { responseModalities: [Modality.AUDIO] },
             callbacks: {
               onmessage: (message) => {
@@ -406,9 +424,9 @@
       打造即時、雙向的語音與影片代理，具備次秒級延遲、自然的插話處理與即時工具呼叫能力。
 
 
-      *    **即時 WebSocket 串流**，適用於音訊與影片
-      *    **自然的語音活動偵測**與打斷處理
-      *    **富有表現力的多語言語音**，具備主動式音訊
+      *    **WebRTC 與 WebSocket 串流**，搭配 [Gemini Live 1](/docs/models/gemini-live-1/) 與 [Gemini Live Duplex 1](/docs/live-api/duplex/)
+      *    **自然的插話與全雙工音訊／影像串流**，適用於低延遲語音代理與即時對等端
+      *    **超過 2,000 種富有表現力的語音**，涵蓋 70 多種語言，並可設定思考
 
 
       [閱讀文件](/docs/live-api/)
@@ -1117,6 +1135,29 @@
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+      using Google.GenAI.Types;
+
+      var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });
+
+      var response = await client.Interactions.CreateAsync(new CreateAgentInteraction
+      {
+          Agent = "antigravity-preview-09-2026",
+          Input = InteractionsInput.CreateStr(
+              "Research the top 5 sustainable fashion brands, " +
+              "compare their materials and pricing tiers, and " +
+              "build an interactive dashboard in analysis.html."),
+          Environment = "remote",
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
 
 === "CLI"
 

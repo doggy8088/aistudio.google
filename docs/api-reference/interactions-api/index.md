@@ -135,7 +135,7 @@ Interaction 資源。
     - `lyria-3-pro-preview`：我們先進的完整歌曲生成模型，具備深厚的作曲理解能力，針對精確的結構控制與多樣音樂風格間的複雜轉場進行最佳化。
     - `gemini-robotics-er-1.6-preview`: Gemini Robotics-ER 1.6 Preview
     - `gemini-robotics-er-2-preview`: Gemini Robotics Embodied Reasoning 2 Preview
-    - `lyria-3.5`：我們的旗艦音樂生成模型，針對結構連貫複雜的完整長度歌曲進行最佳化。
+    - `lyria-3.5`：我們的上一代音樂生成模型，針對結構連貫複雜的完整長度歌曲進行最佳化。
     - `lyria-4`：我們的次世代音樂生成模型，支援完整長度歌曲、器樂音訊參考與多輪編輯。
     - `gemini-omni-1.2-flash`：Gemini Omni 1.2 Flash——我們最新的多模態模型，支援快速、對話式的影片生成、編輯與電影級控制。
     - `gemini-omni-1.1-flash`：Gemini Omni 1.1 Flash——我們的高效能多模態模型，專為快速、對話式的影片生成、編輯與電影級控制而設計。
@@ -1870,6 +1870,7 @@ Interaction 資源。
 
             - `static`：固定速率擷取影格。所有影格都放入上下文。
             - `agentic`：由模型驅動的動態導覽。
+            - `auto`：伺服器會依每支影片的長度，為其選用 STATIC 或 AGENTIC。短影片以靜態方式處理，長影片則以代理方式處理。
 
 
 
@@ -2071,6 +2072,24 @@ Interaction 資源。
           }
           ```
 
+    === "C#"
+
+          ```csharp
+          using System;
+          using Google.GenAI;
+          using Google.GenAI.Interactions.Models.Interactions;
+
+          var client = new Client();
+          var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+          {
+              Model = "gemini-4-hydrogen",
+              Tools = [new CodeExecution()],
+              Input = "Calculate the first 10 Fibonacci numbers",
+          });
+          Console.WriteLine(response.Interaction?.OutputText);
+          ```
+
+
 
 
 ??? note "**ComputerUse**"
@@ -2265,6 +2284,24 @@ Interaction 資源。
               }
           }
           ```
+
+    === "C#"
+
+          ```csharp
+          using System;
+          using Google.GenAI;
+          using Google.GenAI.Interactions.Models.Interactions;
+
+          var client = new Client();
+          var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+          {
+              Model = "gemini-4-hydrogen",
+              Tools = [new ComputerUse()],
+              Input = "Find a flight to Tokyo",
+          });
+          Console.WriteLine(response.Interaction?.OutputText);
+          ```
+
 
 
 
@@ -2462,6 +2499,27 @@ Interaction 資源。
               }
           }
           ```
+
+    === "C#"
+
+          ```csharp
+          using System;
+          using Google.GenAI;
+          using Google.GenAI.Interactions.Models.Interactions;
+
+          var client = new Client();
+          var storeName = "fileSearchStores/my-file-search-store";
+
+
+          var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+          {
+              Model = "gemini-4-hydrogen",
+              Tools = [new FileSearch { FileSearchStoreNames = [storeName] }],
+              Input = "What documents are available?",
+          });
+          Console.WriteLine(response.Interaction?.OutputText);
+          ```
+
 
 
 
@@ -2730,6 +2788,53 @@ Interaction 資源。
           }
           ```
 
+    === "C#"
+
+          ```csharp
+          using System;
+          using System.Collections.Generic;
+          using System.Text.Json;
+          using Google.GenAI;
+          using Google.GenAI.Interactions.Models.Interactions;
+
+          var client = new Client();
+          var function = new Function
+          {
+              Name = "get_weather",
+              Description = "Get the current weather in a given location",
+              Parameters = new Dictionary<string, object>
+              {
+                  ["type"] = "object",
+                  ["properties"] = new Dictionary<string, object>
+                  {
+                      ["location"] = new Dictionary<string, object>
+                      {
+                          ["type"] = "string",
+                          ["description"] = "The city and state, e.g. San Francisco, CA",
+                      },
+                  },
+                  ["required"] = new[] { "location" },
+              },
+          };
+
+          var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+          {
+              Model = "gemini-4-hydrogen",
+              Tools = [function],
+              Input = "What is the weather like in Boston?",
+          });
+
+          foreach (var step in response.Interaction?.Steps ?? [])
+          {
+              if (step.FunctionCallStep is { } call)
+              {
+                  Console.WriteLine($"Function Call: {call.Name}");
+                  Console.WriteLine($"Arguments: {JsonSerializer.Serialize(call.Arguments)}");
+              }
+          }
+          ```
+
+
 
 
 ??? note "**GoogleMaps**"
@@ -2910,6 +3015,24 @@ Interaction 資源。
           }
           ```
 
+    === "C#"
+
+          ```csharp
+          using System;
+          using Google.GenAI;
+          using Google.GenAI.Interactions.Models.Interactions;
+
+          var client = new Client();
+          var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+          {
+              Model = "gemini-4-hydrogen",
+              Tools = [new GoogleMaps { Latitude = 37.7749, Longitude = -122.4194 }],
+              Input = "What is the best food near me?",
+          });
+          Console.WriteLine(response.Interaction?.OutputText);
+          ```
+
+
 
 
 ??? note "**GoogleSearch**"
@@ -3064,6 +3187,24 @@ Interaction 資源。
               }
           }
           ```
+
+    === "C#"
+
+          ```csharp
+          using System;
+          using Google.GenAI;
+          using Google.GenAI.Interactions.Models.Interactions;
+
+          var client = new Client();
+          var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+          {
+              Model = "gemini-4-hydrogen",
+              Tools = [new GoogleSearch()],
+              Input = "Who is the current president of France?",
+          });
+          Console.WriteLine(response.Interaction?.OutputText);
+          ```
+
 
 
 
@@ -3297,6 +3438,31 @@ Interaction 資源。
           }
           ```
 
+    === "C#"
+
+          ```csharp
+          using System;
+          using Google.GenAI;
+          using Google.GenAI.Interactions.Models.Interactions;
+
+          var client = new Client();
+          var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+          {
+              Model = "gemini-4-hydrogen",
+              Tools =
+              [
+                  new MCPServer
+                  {
+                      Name = "weather_service",
+                      Url = "https://gemini-api-demos.uc.r.appspot.com/mcp",
+                  },
+              ],
+              Input = "Today is 12-05-2025, what is the temperature today in London?",
+          });
+          Console.WriteLine(response.Interaction?.OutputText);
+          ```
+
+
 
 
 ??? note "**ToolSearch**"
@@ -3481,6 +3647,24 @@ Interaction 資源。
               }
           }
           ```
+
+    === "C#"
+
+          ```csharp
+          using System;
+          using Google.GenAI;
+          using Google.GenAI.Interactions.Models.Interactions;
+
+          var client = new Client();
+          var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+          {
+              Model = "gemini-4-hydrogen",
+              Tools = [new URLContext()],
+              Input = "Summarize https://www.example.com",
+          });
+          Console.WriteLine(response.Interaction?.OutputText);
+          ```
+
 
 
 
@@ -8555,6 +8739,53 @@ Interaction 資源。
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using System;
+      using System.Collections.Generic;
+      using System.Text.Json;
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+      var function = new Function
+      {
+          Name = "get_weather",
+          Description = "Get the current weather in a given location",
+          Parameters = new Dictionary<string, object>
+          {
+              ["type"] = "object",
+              ["properties"] = new Dictionary<string, object>
+              {
+                  ["location"] = new Dictionary<string, object>
+                  {
+                      ["type"] = "string",
+                      ["description"] = "The city and state, e.g. San Francisco, CA",
+                  },
+              },
+              ["required"] = new[] { "location" },
+          },
+      };
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Tools = [function],
+          Input = "What is the weather like in Boston?",
+      });
+
+      foreach (var step in response.Interaction?.Steps ?? [])
+      {
+          if (step.FunctionCallStep is { } call)
+          {
+              Console.WriteLine($"Function Call: {call.Name}");
+              Console.WriteLine($"Arguments: {JsonSerializer.Serialize(call.Arguments)}");
+          }
+      }
+      ```
+
 ### ImageContent {#Resource:ImageContent}
 
 圖片內容區塊。
@@ -9050,6 +9281,7 @@ Interaction 資源。
 
           - `static`：固定速率擷取影格。所有影格都放入上下文。
           - `agentic`：由模型驅動的動態導覽。
+          - `auto`：伺服器會依每支影片的長度，為其選用 STATIC 或 AGENTIC。短影片以靜態方式處理，長影片則以代理方式處理。
 
 
   

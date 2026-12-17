@@ -4,7 +4,7 @@
 
 ![](https://www.gstatic.com/cloud-cms/6821a266ea67ae8725bd6984479b0625.png)
 
-比較 [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen/)、[Gemini 4 Neon](/docs/models/gemini-4-neon/)、[Gemini 4 Carbon](/docs/models/gemini-4-carbon/) 與 [Gemini 3.5 Flash-Lite](/docs/models/gemini-3.5-flash-lite/)，請參閱[通用模型與推理模型](/docs/choosing-a-model/#reasoning-models)。至於 [`gemini-decision-2`](/docs/decisions-api/)（路由與評分）、[Nano Banana](/docs/image-generation/)（圖片）、[Gemini Omni](/docs/omni/)（影片）與 [Gemini 4 Live](/docs/live-api/)（語音）等專用端點，請參閱[專用模型與媒體模型](/docs/choosing-a-model/#specialized-models)。
+比較 [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen/)、[Gemini 4 Neon](/docs/models/gemini-4-neon/)、[Gemini 4 Carbon](/docs/models/gemini-4-carbon/) 與 [Gemini 3.5 Flash-Lite](/docs/models/gemini-3.5-flash-lite/)，請參閱[通用模型與推理模型](/docs/choosing-a-model/#reasoning-models)。至於 [`gemini-decision-2`](/docs/decisions-api/)（路由與評分）、[Nano Banana](/docs/image-generation/)（圖片）、[Gemini Omni](/docs/omni/)（影片）與 [Gemini Live 1](/docs/live-api/)（語音與即時影片）等專用端點，請參閱[專用模型與媒體模型](/docs/choosing-a-model/#specialized-models)。
 
 請使用 [Interactions API](/docs/interactions-overview/) 傳送要求，並切換 `model`，在您的提示詞上測試任何層級：
 
@@ -65,7 +65,7 @@ Gemini 4 Carbon、Neon 與 Hydrogen 共用一個 100 萬 tokens 的統一上下�
 
 表格未提及的幾個細節：
 
-* **AI Studio 與 API 存取權限**：Hydrogen 與 Flash-Lite 可在免費與付費 API 層級使用，在 Google AI Studio 的所有方案中皆為免費。Neon 與 Carbon 需要付費 API 層級。在 Google AI Studio 中，您也可以在 AI Pro 或 Ultra 方案上使用 Neon，在 AI Ultra 方案上使用 Carbon（參見 [Google AI 方案](/docs/google-ai-plans/)）。
+* **AI Studio 與 API 存取權限**：Hydrogen 與 Flash-Lite 可在免費與付費 API 層級使用，在 Google AI Studio 的所有方案中皆為免費。Neon 與 Carbon 需要付費 API 層級。在 Google AI Studio 中，您也可以在付費 AI Pro 或 Ultra 方案上使用 Neon，在 AI Ultra 方案上使用 Carbon（參見 [Google AI 方案](/docs/google-ai-plans/)）。
 * **上下文與輸出**：Flash-Lite 擁有 100 萬 tokens 的輸入視窗與另外的 64K 輸出上限，而非統一的 100 萬視窗。
 
 完整的層級詳情與速率限制請參閱[定價](/docs/pricing/)與[速率限制](/docs/rate-limits/)。
@@ -192,7 +192,8 @@ Gemini 4 Carbon、Neon 與 Hydrogen 共用一個 100 萬 tokens 的統一上下�
 | 分類、路由與評分 | [`gemini-decision-2`](/docs/decisions-api/) |
 | 圖片生成與編輯 | [`gemini-nano-banana-3`](/docs/image-generation/) |
 | 影片生成與編輯 | [`gemini-omni-1.2-flash`](/docs/omni/) |
-| 即時語音與影片代理 | [`gemini-4-live`](/docs/live-api/) |
+| 即時語音與影片代理（正式環境） | [`gemini-live-1`](/docs/live-api/) |
+| 全雙工音訊與視覺同儕 | [`gemini-live-duplex-1`](/docs/live-api/duplex/) |
 | 即時語音對語音翻譯 | [`gemini-4-live-translate`](/docs/live-api/live-translate/) |
 | 文字轉語音 | [`gemini-3.8-flash-tts`](/docs/speech-generation/) |
 | 語音轉文字 | [`gemini-transcribe-1`](/docs/transcribe/)、[`gemini-transcribe-live-1`](/docs/live-api/live-transcribe/) |
@@ -216,6 +217,8 @@ Gemini 4 Carbon、Neon 與 Hydrogen 共用一個 100 萬 tokens 的統一上下�
 | `gemini-2.5-pro` | `gemini-4-hydrogen`（或 `gemini-4-carbon`，適用於最困難的問題） | [從 Gemini 3.8 Flash 與更早版本遷移](/docs/whats-new-gemini-4-hydrogen/#migrate-from-gemini-3-8-flash) |
 | `gemini-2.5-flash`、`gemini-2.5-flash-lite` | `gemini-4-hydrogen` 或 `gemini-3.5-flash-lite` | [從 Gemini 3.8 Flash 與更早版本遷移](/docs/whats-new-gemini-4-hydrogen/#migrate-from-gemini-3-8-flash) |
 | `gemini-3.5-transcribe`、`gemini-3.5-transcribe-live` | `gemini-transcribe-1` 或 `gemini-transcribe-live-1` | [Gemini Transcribe 1](/docs/models/gemini-transcribe-1/#migrating)、[Gemini Transcribe Live 1](/docs/models/gemini-transcribe-live-1/#migrating) |
+| `gemini-decision-1` | `gemini-decision-2` | [模型校準與遷移](/docs/decisions-api/#calibration-migration) |
+| `gemini-3.8-live`、`gemini-3.8-live-extended-thinking`、`gemini-4-live` | `gemini-live-1` | [Gemini Live 1 遷移指南](/docs/models/gemini-live-1/#migrating) |
 
 ## 後續步驟 {#whats-next}
 

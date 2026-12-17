@@ -37,7 +37,7 @@ ai.google.dev
 * **自動生成的提交**：Gemini 會分析你暫存的檔案差異，並撰寫結構化的 Conventional Commit 訊息。
 * **進階工作流程**：複製你的儲存庫並執行測試、讓隊友推送變更，或在 GitHub 中加入自訂 CI/CD，然後將變更同步回 AI Studio。
 
-[https://www.gstatic.com/aistudio-static/editorial/videos/f7381ad1-15d9-4895-aa17-51e6aa75f5d8.mp4](https://www.gstatic.com/aistudio-static/editorial/videos/f7381ad1-15d9-4895-aa17-51e6aa75f5d8.mp4)
+[https://www.gstatic.com/cloud-cms/bcf88360fd0def359313d6b5ccb55184.mp4](https://www.gstatic.com/cloud-cms/bcf88360fd0def359313d6b5ccb55184.mp4)
 
 
 !!! info " "
@@ -62,7 +62,7 @@ ai.google.dev
 
 你現有的儲存庫現在已成為 AI Studio 應用程式，並成功與 GitHub 同步。你可以在頂部設定工具列（⚙️）的 **GitHub** 分頁中管理同步，推送或拉取變更。
 
-[https://www.gstatic.com/aistudio-static/editorial/videos/cd1170a1-9565-406a-bf71-2bc56942dbbf.mp4](https://www.gstatic.com/aistudio-static/editorial/videos/cd1170a1-9565-406a-bf71-2bc56942dbbf.mp4)
+[https://www.gstatic.com/cloud-cms/f6868d814a872b578cc4c0a5dbb270dc.mp4](https://www.gstatic.com/cloud-cms/f6868d814a872b578cc4c0a5dbb270dc.mp4)
 
 ### 2. 從 AI Studio 應用程式建立新的儲存庫 {#create-a-new-repository-from-an-ai-studio-app}
 
@@ -104,7 +104,7 @@ AI Studio 會在你的應用程式與 GitHub 之間同步狀態。你隨時可�
 
 GitHub 同步實現了協作、更強大的工作流程，並讓身為建構者的你，對應用程式的程式碼有更多掌控。
 
-[https://www.gstatic.com/aistudio-static/editorial/videos/f57b969b-5e37-4cd9-82f5-5a962b9d608e.mp4](https://www.gstatic.com/aistudio-static/editorial/videos/f57b969b-5e37-4cd9-82f5-5a962b9d608e.mp4)
+[https://www.gstatic.com/cloud-cms/15315f9f24538b42e595f146a4ca6efe.mp4](https://www.gstatic.com/cloud-cms/15315f9f24538b42e595f146a4ca6efe.mp4)
 
 ## 今天就來試試 {#try-it-out-today}
 

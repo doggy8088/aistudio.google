@@ -266,7 +266,7 @@
     「你是在開玩笑嗎？！這已經是第三次，你們的快遞員把我的包裹丟在水坑裡，而且沒人要處理！」
 
 
-    [播放片段（6.0 秒）](https://www.gstatic.com/aistudio-static/editorial/gemini-decisions-api/0752ffcf.mp3)
+    [播放片段（6.0 秒）](https://www.gstatic.com/cloud-cms/d07cb6726c719de061eaa573c89d6324.mp3)
 
 
     **否 · noul 0.04**
@@ -274,7 +274,7 @@
     「你好！只是打來感謝你們的司機，在下雨前把箱子塞到門廊屋簷下。」
 
 
-    [播放片段（6.6 秒）](https://www.gstatic.com/aistudio-static/editorial/gemini-decisions-api/3c552d10.mp3)
+    [播放片段（6.6 秒）](https://www.gstatic.com/cloud-cms/e74f7ae009249146706e367e4166c405.mp3)
 
 
     === "Python"
@@ -365,7 +365,7 @@
     「我在最新帳單中沒看到上一筆付款。可以有人幫我查一下發票嗎？」
 
 
-    [播放通話（6.1 秒）](https://www.gstatic.com/aistudio-static/editorial/gemini-decisions-api/68dbdea9.mp3)
+    [播放通話（6.1 秒）](https://www.gstatic.com/cloud-cms/3ff840b56e68cadd8d0a4c33980d143c.mp3)
 
 
     **出貨 · 1.00**
@@ -373,7 +373,7 @@
     「我的隔夜貨件在追蹤系統上顯示已送達，但櫃檯什麼都沒收到。」
 
 
-    [播放通話（5.4 秒）](https://www.gstatic.com/aistudio-static/editorial/gemini-decisions-api/09a4fa05.mp3)
+    [播放通話（5.4 秒）](https://www.gstatic.com/cloud-cms/39e4684ad3d20182bbd57a5a5820cf7c.mp3)
 
 
     **IT · 0.99**
@@ -381,7 +381,7 @@
     「我重設帳號密碼時遇到問題，雙重驗證碼一直失敗。」
 
 
-    [播放通話（6.8 秒）](https://www.gstatic.com/aistudio-static/editorial/gemini-decisions-api/6d59cf45.mp3)
+    [播放通話（6.8 秒）](https://www.gstatic.com/cloud-cms/2ad7620000396ad9194b116498647be6.mp3)
 
 
     **業務 · 0.98**
@@ -389,7 +389,7 @@
     「我們想從十五個 Enterprise 席位升級到六十個，需要年度報價。」
 
 
-    [播放通話（4.6 秒）](https://www.gstatic.com/aistudio-static/editorial/gemini-decisions-api/9f0245b3.mp3)
+    [播放通話（4.6 秒）](https://www.gstatic.com/cloud-cms/0df23f262d952a4c26dde4bd53ec785c.mp3)
 
 
     === "Python"

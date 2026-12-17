@@ -20,8 +20,8 @@
 
 ## 語言支援與安裝 {#install}
 
-Google GenAI SDK 提供 Python、JavaScript/TypeScript、Go 與
-Java 等語言版本。您可以透過套件管理工具安裝各語言的程式庫，
+Google GenAI SDK 提供 Python、JavaScript/TypeScript、Go、Java 與
+C# (.NET) 等語言版本。您可以透過套件管理工具安裝各語言的程式庫，
 或造訪各自的 GitHub 存放區進一步參與：
 
 
@@ -69,9 +69,9 @@ Java 等語言版本。您可以透過套件管理工具安裝各語言的程式
 
 === "C# (.NET)"
 
-      * 程式庫：`Google.GenAI`
+      * 程式庫：[`Google.GenAI`](https://www.nuget.org/packages/Google.GenAI)
 
-      * GitHub 存放區：[googleapis/dotnet-genai](https://googleapis.github.io/dotnet-genai/)
+      * GitHub 存放區：[googleapis/dotnet-genai](https://github.com/googleapis/dotnet-genai)
 
       * 安裝方式：`dotnet add package Google.GenAI`
 

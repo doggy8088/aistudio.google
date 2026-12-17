@@ -74,35 +74,29 @@ Google AI Pro 與 Ultra 方案包含每月促銷 Google Cloud 點數，點數會
 
   
 
-**[每月 $10 用於你自己的應用程式](/prompts/new_chat?dialog=gdp-claim-credits)**
-
-$10 每月
-
-Google AI Pro
+**[每月 $10 用於你自己的應用程式](/prompts/new_chat?dialog=gdp-claim-credits)** — Google AI Pro
 
 在 Playground、Build mode 或你自己的應用程式中，將每月點數用於付費 Gemini API 金鑰。
 
+領取點數
+
 
   
 
-**[每月 $40 或 $100 用於建置](/prompts/new_chat?dialog=gdp-claim-credits)**
-
-每月最高 $100
-
-Google AI Ultra
+**[每月 $40 或 $100 用於建置](/prompts/new_chat?dialog=gdp-claim-credits)** — Google AI Ultra
 
 Ultra 5x 每月包含 $40，Ultra 20x 每月包含 $100。在 AI Studio 中領取一次，並保持自動套用為勾選狀態。
 
+領取點數
+
 
   
 
-**[比較 Google AI 方案](https://one.google.com/about/google-ai-plans/)**
-
-12 個月滾動效期
-
-尚無方案
+**[比較 Google AI 方案](https://one.google.com/about/google-ai-plans/)** — 尚無方案
 
 Google AI Plus 與 Google Workspace 帳戶不包含每月 API 點數。請選擇 Pro 或 Ultra 以取得每月發放的點數。
+
+查看方案
 
 
 ## 在 AI Studio 中領取並連結你的點數 {#claim-and-link-your-credits-in-ai-studio}

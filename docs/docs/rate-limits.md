@@ -131,6 +131,32 @@ Gemini Transcribe 1 不支援 [Batch API](/docs/batch-api/)、
 
 Lyria 4 不支援 [Batch API](/docs/batch-api/)、[Flex 推論](/docs/flex-inference/)或[優先推論](/docs/priority-inference/)。
 
+### Gemini Live 1 速率限制 {#gemini-live-1}
+
+[`gemini-live-1`](/docs/models/gemini-live-1/) 在 [Live Interactions API](/docs/live-api/live-interactions/) 和 `BidiGenerateContent` 上實施下列標準互動式速率限制（同時還有共用的並行工作階段上限：Free 級別為 5，付費 Tier 1 至 Tier 3 分別為 100 / 250 / 1,000；即時的各專案限制請在 [Google AI Studio 速率限制儀表板](https://aistudio.google.com/rate-limit)查看）：
+
+
+| 使用層級 | 每分鐘要求數（RPM） | 每分鐘 token 數（TPM） | 每日要求數（RPD） |
+| --- | --- | --- | --- |
+| Free | 5 | 65,000 | 20 |
+| Tier 1 | 150 | 250,000 | 5,000 |
+| Tier 2 | 300 | 600,000 | 15,000 |
+| Tier 3 | 1,000 | 5,000,000 | 50,000 |
+
+
+### Gemini Live Duplex 1 速率限制 {#gemini-live-duplex-1}
+
+[`gemini-live-duplex-1`](/docs/models/gemini-live-duplex-1/)（在 `v1beta` 上發布）在 [Live Interactions API](/docs/live-api/live-interactions/) 上實施依級別劃分的並行工作階段與速率限制。超過並行工作階段或 token 限制時，會回傳 `RESOURCE_EXHAUSTED` 錯誤（REST 與 WebRTC 交握為 HTTP `429`、WebSocket 關閉代碼為 `1011`，或代碼為 `rate_limit_exceeded`、`quota_exceeded` 或 `too_many_requests` 的 JSON `error` 事件）。請在 [Google AI Studio 速率限制儀表板](https://aistudio.google.com/rate-limit)查看你專案目前生效的各專案並行工作階段與 token 限制。
+
+
+| 使用層級 | 並行進行中的工作階段 | 每分鐘要求數（RPM） | 每分鐘 token 數（TPM） | 每日要求數（RPD） |
+| --- | --- | --- | --- | --- |
+| Free | 1 | 5 | 65,000 | 5 |
+| Tier 1 | 10 | 10 | 200,000 | 500 |
+| Tier 2 | 25 | 25 | 1,000,000 | Unlimited |
+| Tier 3 | 50 | 50 | 2,000,000 | Unlimited |
+
+
 ### Gemini 4 Live 速率限制 {#gemini-4-live}
 
 以下標準互動式速率限制適用於 [Gemini Live API](/docs/live-api/) 上的
@@ -217,7 +243,7 @@ Gemini Decision 2 不支援 [Batch API](/docs/batch-api/)，也不支援 Flex �
 | Tier 3 | 90,000 | 60,000,000 | Unlimited |
 
 
-Gemini Decision 1 不支援 [Batch API](/docs/batch-api/)。
+Gemini Decision 1 不支援 [Batch API](/docs/batch-api/)，也不支援 Flex 或優先推論。
 
 ## 優先推論速率限制 {#priority}
 
@@ -239,7 +265,6 @@ Gemini Decision 1 不支援 [Batch API](/docs/batch-api/)。
     | 模型 | 批次排入佇列的 token 數 |
     | --- | --- |
     | Gemini 4 Carbon | 5,000,000 |
-    | Gemini 4 Argon | 5,000,000 |
     | Gemini 4 Neon | 5,000,000 |
     | Gemini 4 Hydrogen | 3,000,000 |
     | Gemini 3.1 Pro Preview | 5,000,000 |
@@ -268,7 +293,6 @@ Gemini Decision 1 不支援 [Batch API](/docs/batch-api/)。
     | 模型 | 批次排入佇列的 token 數 |
     | --- | --- |
     | Gemini 4 Carbon | 500,000,000 |
-    | Gemini 4 Argon | 500,000,000 |
     | Gemini 4 Neon | 500,000,000 |
     | Gemini 4 Hydrogen | 400,000,000 |
     | Gemini 3.1 Pro Preview | 500,000,000 |
@@ -297,7 +321,6 @@ Gemini Decision 1 不支援 [Batch API](/docs/batch-api/)。
     | 模型 | 批次排入佇列的 token 數 |
     | --- | --- |
     | Gemini 4 Carbon | 1,000,000,000 |
-    | Gemini 4 Argon | 1,000,000,000 |
     | Gemini 4 Neon | 1,000,000,000 |
     | Gemini 4 Hydrogen | 1,000,000,000 |
     | Gemini 3.1 Pro Preview | 1,000,000,000 |

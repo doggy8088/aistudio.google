@@ -115,11 +115,11 @@ Gemini Decision 2 適用於要求分流、同時對多條規則進行政策檢�
 
 探索在 Google AI Studio 中以 Decisions API 打造的互動式範例應用程式：
 
-*   [Decisions Playground](https://aistudio.google.com/apps/f6cbef57-8bad-443a-813f-4d4c8f9750af?fullscreenApplet=true):
+*   [Decisions Playground](https://aistudio.google.com/apps/bundled/gemini-decisions-api-playground):
     以互動方式在自訂文字與媒體輸入上，測試是／否、選擇與分數問題。
-*   [Doorstep Parcels](https://aistudio.google.com/apps/bdca3fee-8d0a-4663-b30e-73828a55c1e8?fullscreenApplet=true):
+*   [Doorstep Parcels](https://aistudio.google.com/apps/bundled/doorstep-parcels-qa):
     運用校準機率，分類配送照片中的包裹狀況與放置位置。
-*   [Find the Zookeeper](https://aistudio.google.com/apps/b86d2f3b-c1d4-4d44-9198-5303a0cb65c1?fullscreenApplet=true):
+*   [Find the Zookeeper](https://aistudio.google.com/apps/bundled/find-the-zoo-keeper):
     在單次處理中評估各場景候選的視覺屬性。
 
 ## gemini-decision-2 {#gemini-decision-2}

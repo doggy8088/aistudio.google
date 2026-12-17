@@ -16,6 +16,8 @@
 | `429` 速率限制、找不到模型或達到每日配額 | 已達免費層級或 Google AI 方案上限，或模型需要付費 API 金鑰 | [解決配額、方案與計費問題](/docs/troubleshoot-ai-studio/#quota-and-billing) |
 | 在 Playground 中出現 `No Content` 回應 | 安全設定封鎖了回應，或內容違反服務條款 | [解決 No Content 回應](/docs/troubleshoot-ai-studio/#resolve-no-content) |
 | 在 Projects、Keys、Usage 或 Billing 上出現 `PERMISSION_DENIED` 或按鈕停用 | 缺少 Google Cloud IAM 角色或專案權限 | [檢查 Google Cloud IAM 權限](/docs/troubleshoot-ai-studio/#iam-permissions) |
+| 無法刪除 Starter Tier 專案、專案未出現在 AI Studio Projects 清單中，或 Starter Tier 上出現 IAM／API `PERMISSION_DENIED` | Google 代管的 Starter Tier 專案限制 | [查看 Starter Tier 限制與升級步驟](/docs/troubleshoot-ai-studio/#starter-tier-limitations) |
+| 刪除 Cloud Run 服務後，`.ai.studio` 子網域仍無法使用 | 孤立的 Cloud Run 網域對應 | [刪除孤立的 .ai.studio 對應](/docs/aistudio-deploying/#delete-application) |
 
 ## 瞭解 403 Access Restricted 錯誤 {#understand-403-errors}
 
@@ -54,6 +56,20 @@
 * **Prepay balance required for credits**：在 [Prepay](/docs/billing/#prepay) 計費帳戶上，你的付費點數餘額必須維持在 $0 以上，促銷 Google Cloud 點數才會生效。
 * **Starter Tier publishing unavailable**：Google Cloud Starter Tier 不適用於 Google Workspace 帳戶、擁有有效或曾有付費 Cloud Billing 帳戶的帳戶，或活動記錄不足的帳戶。請連結計費帳戶，並[使用付費 Google Cloud 專案發佈](/docs/aistudio-deploying/#standard-deployment)。
 * **Check service status and limits**：請查看 [AI Studio 狀態頁面](https://aistudio.google.com/status)瞭解目前的服務中斷情形，並參閱[速率限制](/docs/rate-limits/)瞭解各模型的上限。
+
+### Starter Tier 限制與疑難排解 {#starter-tier-limitations}
+
+Google 會代管你的 [Google Cloud Starter Tier](https://docs.cloud.google.com/docs/starter-tier) 專案，並在你[就地升級](/docs/aistudio-deploying/#standard-deployment)為付費 Google Cloud 專案之前，強制套用固定限制：
+
+* **Published apps and scaling**：在你的 Starter Tier 專案中，最多可發佈 10 個應用程式。每個 Cloud Run 服務最多執行 1 個執行個體，並在閒置時縮減至零。
+* **Domains**：應用程式使用免費的 `.ai.studio` 子網域。自訂網域需要付費 Google Cloud 專案。
+* **Storage and secrets**：Starter Tier 不包含 Firebase Storage 或 Secret Manager。
+* **IAM and Google Cloud APIs**：你無法編輯專案 IAM 角色、建立服務帳戶，或啟用額外的 Google Cloud API（例如 `iamcredentials.googleapis.com`）。由於你無法授予 IAM 角色，需要 IAM 權限的伺服器端 Firebase Admin SDK 呼叫將無法運作。
+* **Authentication providers**：Firebase Authentication 僅支援 Google 登入、電子郵件與密碼，以及匿名登入。電話／SMS 與 SAML 登入需要升級。
+* **Project deletion**：未先升級，就無法刪除 Starter Tier 專案。請改為刪除個別應用程式、服務或儲存的資料。閒置的 Starter Tier 專案不會產生費用，也不會計入你個人的 Google Cloud 專案配額。
+* **Upgrading in place**：Starter Tier 專案不會出現在 AI Studio 的 **Projects** 頁面上。若要不中斷服務地升級，請以你的專案 ID 開啟 `https://console.cloud.google.com/welcome?project={PROJECT_ID}`，並連結 Cloud Billing 帳戶。如果你的專案使用 Firestore，也請在 [Firebase 主控台](https://console.firebase.google.com/)中開啟 **Databases & Storage > Firestore**，並點選 **Upgrade database**，以解除每日共用配額上限。
+
+如果你在 Google Cloud 主控台中刪除 Cloud Run 服務後，`.ai.studio` 子網域仍無法使用，請在 [Cloud Run > Domain mappings](https://console.cloud.google.com/run/domains) 下刪除孤立的對應。
 
 ## 解決 Google AI Studio 上的 No Content 回應 {#resolve-no-content}
 

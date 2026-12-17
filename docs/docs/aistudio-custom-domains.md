@@ -10,7 +10,7 @@ AI Studio 會透過 [Cloud Domains](https://cloud.google.com/domains) 註冊你�
 
 購買或連結自訂網域之前，請先確認你的專案符合以下三項要求：
 
-1. **Paid Google Cloud project**：自訂網域需要具備有效 Cloud Billing 帳戶的[付費 Google Cloud 專案](/docs/aistudio-deploying/#standard-deployment)。自訂網域不適用於 [Google Cloud Starter Tier](/docs/aistudio-deploying/#about-the-starter-tier)。若你的應用程式使用 Starter Tier，請在 **Publish** 面板的 **Custom domains** 卡片上點選 **Upgrade to continue**，以連結計費帳戶。
+1. **Paid Google Cloud project**：自訂網域需要具備有效 Cloud Billing 帳戶的[付費 Google Cloud 專案](/docs/aistudio-deploying/#standard-deployment)。自訂網域不適用於 [Google Cloud Starter Tier](/docs/aistudio-deploying/#about-the-starter-tier)。若你的應用程式使用 Starter Tier，請在 **Publish** 面板的 **Custom domains** 卡片上點選 **Upgrade to continue**，或在 Google Cloud 主控台開啟 `https://console.cloud.google.com/welcome?project={PROJECT_ID}`，以連結計費帳戶。
 2. **IAM permissions**：你的 Google 帳戶需要具備該專案的 **Owner**（`roles/owner`）或 **Editor**（`roles/editor`）角色。或者，授予 **Cloud Domains Admin**（`roles/domains.admin`）、**DNS Administrator**（`roles/dns.admin`）與 **Cloud Run Admin**（`roles/run.admin`）。若 Cloud Domains、Cloud DNS 與 Cloud Run API 尚未啟用，請授予 **Service Usage Admin**（`roles/serviceusage.serviceUsageAdmin`）或 `serviceusage.services.enable`。
 3. **Available domain registration quota**：每個 Google Cloud 專案對有效網域註冊數量都有預設上限，上限會依專案紀錄而有所不同。若你已達到專案上限，請[申請額外的網域配額](/docs/aistudio-custom-domains/#request-additional-domains)。
 

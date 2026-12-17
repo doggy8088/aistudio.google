@@ -1,8 +1,13 @@
 # 使用 WebSockets 開始使用 Gemini Live API
 
-Gemini Live API 支援與 Gemini 模型進行即時、雙向互動，支援音訊、影片和文字輸入，以及原生音訊輸出。本指南說明如何使用原始 WebSockets 直接與 API 整合。
+Gemini Live API 支援與 Gemini 模型進行即時、雙向互動，支援音訊、影片和文字輸入，以及原生音訊輸出。本指南說明如何使用原始 WebSockets 直接與 `BidiGenerateContent` 端點整合。
 
-[在 Google AI Studio 中試用 Live API](https://aistudio.google.com/live?model=gemini-4-live)
+!!! note " "
+
+    使用 Live Interactions API 嗎？若要透過 `/v1beta/interactions/live` 使用原生 WebRTC 或 `gemini-live-duplex-1`，請改依 [Live Interactions API 指南](/docs/live-api/live-interactions/)操作。`gemini-live-1` 在兩個端點皆可使用，而 `gemini-4-live` 仍可在 `BidiGenerateContent` 上供既有整合使用。
+
+
+[在 Google AI Studio 中試用 Live API](https://aistudio.google.com/live?model=gemini-live-1)
 
 [從 GitHub 複製範例應用程式](https://github.com/google-gemini/gemini-live-api-examples/tree/main/gemini-live-ephemeral-tokens-websocket)
 
@@ -67,7 +72,7 @@ wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.G
       import websockets
 
       API_KEY = os.environ["GEMINI_API_KEY"]
-      MODEL_NAME = "gemini-4-live"
+      MODEL_NAME = "gemini-live-1"
       WS_URL = f"wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key={API_KEY}"
 
       async def connect_and_configure():
@@ -123,7 +128,7 @@ wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.G
 
       ```javascript
       const API_KEY = process.env.GEMINI_API_KEY;
-      const MODEL_NAME = 'gemini-4-live';
+      const MODEL_NAME = 'gemini-live-1';
       const WS_URL = `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=${API_KEY}`;
 
       const websocket = new WebSocket(WS_URL);

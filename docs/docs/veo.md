@@ -1554,6 +1554,7 @@ Veo 3.1 可讓你以插值方式建立影片，也就是指定影片的第一個
 
     | `first_image` | `last_image` | veo3.1_with_interpolation.mp4 |
     | --- | --- | --- |
+    |  |  |  |
 
 
 ## 延伸 Veo 影片 {#extending-veo-videos}

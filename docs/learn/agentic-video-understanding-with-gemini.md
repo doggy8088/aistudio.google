@@ -67,7 +67,7 @@ Batch API 支援，享 50% 折扣
 
 ## 實際運作展示 {#see-it-in-action}
 
-[SxS-needle_Blog_V1.mp4](https://www.gstatic.com/aistudio-static/editorial/agentic-video-understanding-with-gemini/eb0b5f5e.mp4)——代理式與靜態處理的並排比較。
+[SxS-needle_Blog_V1.mp4](https://www.gstatic.com/cloud-cms/d29dc35d8e368f7ffd31e749f823ca7c.mp4)——代理式與靜態處理的並排比較。
 
 ## 開發人員指南：在 Gemini API 中使用代理式影片理解 {#developer-guide-using-agentic-video-understanding-in-the-gemini-api}
 

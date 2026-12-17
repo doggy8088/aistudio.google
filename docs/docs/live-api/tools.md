@@ -5,13 +5,18 @@
 ## 支援工具總覽 {#tools-overview}
 
 
-| 工具 | Gemini 4 Live | Gemini 3.8 Live | Gemini 3.8 Live Extended Thinking | Gemini 3.1 Flash Live Preview | Gemini 2.5 Flash Live Preview |
-| --- | --- | --- | --- | --- | --- |
-| **搜尋** | 支援 | 支援 | 支援 | 支援 | 支援 |
-| **函式呼叫** | 支援（在預設／MINIMAL 模式下為同步與[非同步](/docs/live-api/tools/#async-function-calling)；在 LOW／MEDIUM／HIGH 模式下[僅非同步](/docs/live-api/tools/#async-function-calling)） | 支援（同步與[非同步](/docs/live-api/tools/#async-function-calling)） | 支援（[僅非同步](/docs/live-api/tools/#async-function-calling)） | 支援（僅同步） | 支援（同步與[非同步](/docs/live-api/tools/#async-function-calling)） |
-| **Google Maps** | 不支援 | 不支援 | 不支援 | 不支援 | 不支援 |
-| **程式碼執行** | 不支援 | 不支援 | 不支援 | 不支援 | 不支援 |
-| **URL 上下文** | 不支援 | 不支援 | 不支援 | 不支援 | 不支援 |
+| 工具 | Gemini Live 1 | Gemini Live Duplex 1 | Gemini 4 Live | Gemini 3.8 Live | Gemini 3.8 Live Extended Thinking | Gemini 3.1 Flash Live Preview | Gemini 2.5 Flash Live Preview |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **搜尋** | 支援 | 支援（Live Interactions API） | 支援 | 支援 | 支援 | 支援 | 支援 |
+| **函式呼叫** | 支援（在 Live Interactions API 與 `BidiGenerateContent` 上，預設／MINIMAL 模式下為同步與[非同步](/docs/live-api/tools/#async-function-calling)；LOW／MEDIUM／HIGH 模式下[僅非同步](/docs/live-api/tools/#async-function-calling)） | 支援（僅在 Live Interactions API 上[非同步](/docs/live-api/live-interactions/#tools)） | 支援（在預設／MINIMAL 模式下為同步與[非同步](/docs/live-api/tools/#async-function-calling)；在 LOW／MEDIUM／HIGH 模式下[僅非同步](/docs/live-api/tools/#async-function-calling)） | 支援（同步與[非同步](/docs/live-api/tools/#async-function-calling)） | 支援（[僅非同步](/docs/live-api/tools/#async-function-calling)） | 支援（僅同步） | 支援（同步與[非同步](/docs/live-api/tools/#async-function-calling)） |
+| **Google Maps** | 不支援 | 不支援 | 不支援 | 不支援 | 不支援 | 不支援 | 不支援 |
+| **程式碼執行** | 不支援 | 不支援 | 不支援 | 不支援 | 不支援 | 不支援 | 不支援 |
+| **URL 上下文** | 不支援 | 不支援 | 不支援 | 不支援 | 不支援 | 不支援 | 不支援 |
+
+
+!!! note " "
+
+      使用 Live Interactions API 嗎？`gemini-live-1` 與 `gemini-live-duplex-1` 在 Live Interactions API（WebRTC 與 WebSocket）上使用 `function_call` 與 `function_result` JSON 事件。請參閱 [Live Interactions 上的非同步函式呼叫與 Google 搜尋](/docs/live-api/live-interactions/#tools)。
 
 
 ## 函式呼叫 {#function-calling}
@@ -38,7 +43,7 @@ Live API 支援函式呼叫，與一般內容生成要求相同。函式呼叫�
 
       client = genai.Client(http_options={"api_version": "v1beta"})
 
-      model = "gemini-4-live"
+      model = "gemini-live-1"
 
       # Simple function definitions
       turn_on_the_lights = {"name": "turn_on_the_lights"}
@@ -88,7 +93,7 @@ Live API 支援函式呼叫，與一般內容生成要求相同。函式呼叫�
       const { WaveFile } = pkg;
 
       const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-      const model = 'gemini-4-live';
+      const model = 'gemini-live-1';
 
       // Simple function definitions
       const turn_on_the_lights = { name: "turn_on_the_lights" } // , description: '...', parameters: { ... }
@@ -209,12 +214,12 @@ Live API 支援函式呼叫，與一般內容生成要求相同。函式呼叫�
 
 ## 非同步函式呼叫 {#async-function-calling}
 
-在 [`gemini-4-live`](/docs/models/gemini-4-live/) 與 [`gemini-3.8-live`](/docs/models/gemini-3.8-live/) 上，函式呼叫預設會以非同步方式執行（`NON_BLOCKING`），讓你在函式執行期間仍可繼續與模型互動。若要在工具結果返回前暫停互動，請明確將 `behavior` 設為 `BLOCKING`（在 `gemini-4-live` 的預設／`MINIMAL` 思考模式，以及 `gemini-3.8-live` 上支援）。
+在 [`gemini-live-1`](/docs/models/gemini-live-1/)、[`gemini-4-live`](/docs/models/gemini-4-live/) 與 [`gemini-3.8-live`](/docs/models/gemini-3.8-live/) 上，函式呼叫預設會以非同步方式執行（`NON_BLOCKING`），讓你在函式執行期間仍可繼續與模型互動。若要在工具結果返回前暫停互動，請明確將 `behavior` 設為 `BLOCKING`（支援於 `gemini-live-1` 在 `BidiGenerateContent` 與 Live Interactions API 兩者上的預設／`MINIMAL` 思考模式、`gemini-4-live`，以及 `gemini-3.8-live`）。
 
 
 !!! note " "
 
-       當 `gemini-4-live` 的 `thinking_level` 為 `LOW`、`MEDIUM` 或 `HIGH` 時，僅允許 `NON_BLOCKING` 函式宣告，且不支援函式回應排程（`SILENT`、`WHEN_IDLE`、`INTERRUPT`）。`gemini-3.8-live-extended-thinking` 同樣要求使用非同步呼叫。舊版 `gemini-3.1-flash-live-preview` 不支援非同步呼叫，在你送出工具回應之前，執行一律會暫停。
+       當 `gemini-live-1` 或 `gemini-4-live` 的 `thinking_level` 為 `LOW`、`MEDIUM` 或 `HIGH` 時，僅允許 `NON_BLOCKING` 函式宣告，且不支援函式回應排程（`SILENT`、`WHEN_IDLE`、`INTERRUPT`）。在 `gemini-live-1` 經由 `BidiGenerateContent` 時，`tool_call_cancellation` 僅會在預設／`MINIMAL` 模式下、針對明確宣告為 `behavior: BLOCKING` 的函式於中斷時發出（`NON_BLOCKING` 或預設行為的函式絕不會發出，`thinking_level` 為 `LOW`、`MEDIUM` 或 `HIGH` 時也絕不會發出）。`gemini-live-duplex-1`（Live Interactions API）與 `gemini-3.8-live-extended-thinking` 同樣要求使用非同步呼叫。在 `gemini-live-duplex-1` 上，請讓用戶端工具呼叫保持簡短：執行超過約 20 秒的工具可能導致填充語音或捏造的回答（請參閱 [Duplex 1 中的背景推理與非同步工具](/docs/live-api/duplex/#async-tools)）。舊版 `gemini-3.1-flash-live-preview` 不支援非同步呼叫，在你送出工具回應之前，執行一律會暫停。
 
 
 你可以針對每個函式宣告明確設定 `behavior`：
@@ -223,11 +228,11 @@ Live API 支援函式呼叫，與一般內容生成要求相同。函式呼叫�
 === "Python"
 
       ```python
-      # Non-blocking function definition (default on gemini-4-live and gemini-3.8-live)
+      # Non-blocking function definition (default on gemini-live-1, gemini-4-live, and gemini-3.8-live)
       turn_on_the_lights = {"name": "turn_on_the_lights", "behavior": "NON_BLOCKING"}
 
       # Blocking function definition (pauses interaction until tool response;
-      # supported in default/MINIMAL mode on gemini-4-live and on gemini-3.8-live)
+      # supported in default/MINIMAL mode on gemini-live-1 and gemini-4-live, and on gemini-3.8-live)
       turn_off_the_lights = {"name": "turn_off_the_lights", "behavior": "BLOCKING"}
       ```
 
@@ -236,11 +241,11 @@ Live API 支援函式呼叫，與一般內容生成要求相同。函式呼叫�
       ```javascript
       import { GoogleGenAI, Modality, Behavior } from '@google/genai';
 
-      // Non-blocking function definition (default on gemini-4-live and gemini-3.8-live)
+      // Non-blocking function definition (default on gemini-live-1, gemini-4-live, and gemini-3.8-live)
       const turn_on_the_lights = { name: "turn_on_the_lights", behavior: Behavior.NON_BLOCKING };
 
       // Blocking function definition (pauses interaction until tool response;
-      // supported in default/MINIMAL mode on gemini-4-live and on gemini-3.8-live)
+      // supported in default/MINIMAL mode on gemini-live-1 and gemini-4-live, and on gemini-3.8-live)
       const turn_off_the_lights = { name: "turn_off_the_lights", behavior: Behavior.BLOCKING };
 
       const tools = [{ functionDeclarations: [turn_on_the_lights, turn_off_the_lights] }];
@@ -262,14 +267,12 @@ Live API 支援函式呼叫，與一般內容生成要求相同。函式呼叫�
 
       ```python
       # for a non-blocking function definition, apply scheduling in the function response:
-        function_response = types.FunctionResponse(
-            id=fc.id,
-            name=fc.name,
-            response={
-                "result": "ok",
-                "scheduling": "INTERRUPT" # Can also be WHEN_IDLE or SILENT
-            }
-        )
+      function_response = types.FunctionResponse(
+          id=fc.id,
+          name=fc.name,
+          response={"result": "ok"},
+          scheduling="INTERRUPT",  # Can also be WHEN_IDLE or SILENT
+      )
       ```
 
 === "JavaScript"
@@ -283,9 +286,9 @@ Live API 支援函式呼叫，與一般內容生成要求相同。函式呼叫�
         name: fc.name,
         response: {
           result: "ok",
-          scheduling: FunctionResponseScheduling.INTERRUPT // Can also be WHEN_IDLE or SILENT
-        }
-      }
+        },
+        scheduling: FunctionResponseScheduling.INTERRUPT, // Can also be WHEN_IDLE or SILENT
+      };
       ```
 
 
@@ -304,7 +307,7 @@ Live API 支援函式呼叫，與一般內容生成要求相同。函式呼叫�
 
       client = genai.Client(http_options={"api_version": "v1beta"})
 
-      model = "gemini-4-live"
+      model = "gemini-live-1"
 
       tools = [{'google_search': {}}]
       config = {"response_modalities": ["AUDIO"], "tools": tools}
@@ -324,15 +327,9 @@ Live API 支援函式呼叫，與一般內容生成要求相同。函式呼叫�
                       if chunk.data is not None:
                           wf.writeframes(chunk.data)
 
-                      # The model might generate and execute Python code to use Search
-                      model_turn = chunk.server_content.model_turn
-                      if model_turn:
-                          for part in model_turn.parts:
-                              if part.executable_code is not None:
-                                  print(part.executable_code.code)
-
-                              if part.code_execution_result is not None:
-                                  print(part.code_execution_result.output)
+                      # Inspect Google Search grounding metadata when returned
+                      if chunk.server_content.grounding_metadata:
+                          print(chunk.server_content.grounding_metadata)
 
               wf.close()
 
@@ -349,7 +346,7 @@ Live API 支援函式呼叫，與一般內容生成要求相同。函式呼叫�
       const { WaveFile } = pkg;
 
       const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-      const model = 'gemini-4-live';
+      const model = 'gemini-live-1';
 
       const tools = [{ googleSearch: {} }]
       const config = {
@@ -415,15 +412,12 @@ Live API 支援函式呼叫，與一般內容生成要求相同。函式呼叫�
 
         let combinedData = '';
         for (const turn of turns) {
-          if (turn.serverContent && turn.serverContent.modelTurn && turn.serverContent.modelTurn.parts) {
+          if (turn.serverContent?.groundingMetadata) {
+            console.debug('groundingMetadata:', turn.serverContent.groundingMetadata);
+          }
+          if (turn.serverContent?.modelTurn?.parts) {
             for (const part of turn.serverContent.modelTurn.parts) {
-              if (part.executableCode) {
-                console.debug('executableCode: %s\n', part.executableCode.code);
-              }
-              else if (part.codeExecutionResult) {
-                console.debug('codeExecutionResult: %s\n', part.codeExecutionResult.output);
-              }
-              else if (part.inlineData && typeof part.inlineData.data === 'string') {
+              if (part.inlineData && typeof part.inlineData.data === 'string') {
                 combinedData += atob(part.inlineData.data);
               }
             }

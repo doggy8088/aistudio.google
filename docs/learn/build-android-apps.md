@@ -47,7 +47,7 @@
 
 現在不用了，我們做了許多改進，讓你現在可以用 [Google AI Studio](/apps?features=build_android_app)，在幾分鐘內從提示詞做出全端 Android 應用程式並裝到自己的手機上。用你自己的話描述一個 Android 應用程式，讓 Gemini 幫你建立，在瀏覽器中即時測試語音與 UI、連接 Firebase，並免費從 Google Play 的個人書庫安裝你的應用程式。
 
-[從 Google AI Studio 打造、設計 Wayword 旅遊會話手冊，並透過 Google Play 安裝到 Android 手機](https://www.gstatic.com/aistudio-static/editorial/build-android-apps/3c2ff626.mp4)
+[從 Google AI Studio 打造、設計 Wayword 旅遊會話手冊，並透過 Google Play 安裝到 Android 手機](https://www.gstatic.com/cloud-cms/46578ac0ef861fcce772e8a0a3d7b826.mp4)
 
 打造應用程式、在瀏覽器中測試、加入 Firebase 與 Gemini 整合，並透過 Google Play 直接安裝到你的手機。
 

@@ -133,6 +133,18 @@ Google AI Studio 包含多項功能，讓打造過程直覺又視覺化：
 - **ZIP download**：若你將應用程式下載為 ZIP 檔案並在其他地方執行，你需要在代管環境中設定 `GEMINI_API_KEY` 環境變數。由於應用程式的 Gemini API 呼叫是從伺服器端程式碼發出的，金鑰不會暴露給最終使用者。
 
 
+### Starter Tier 限制 {#starter-tier-limitations}
+
+Google 會管理你的 [Google Cloud Starter Tier](https://docs.cloud.google.com/docs/starter-tier) 專案，並在你[就地升級](/docs/aistudio-deploying/#standard-deployment)為付費 Google Cloud 專案之前，強制執行固定限制：
+
+* **已發布應用程式與擴展：** 在你的 Starter Tier 專案中最多發布 10 個應用程式。每個 Cloud Run 服務最多執行 1 個執行個體，閒置時會縮減至零。
+* **網域：** 應用程式使用免費的 `.ai.studio` 子網域。自訂網域需要付費 Google Cloud 專案。
+* **儲存空間與密鑰：** Starter Tier 不包含 Firebase Storage 或 Secret Manager。
+* **IAM 與 Google Cloud API：** 你無法編輯專案 IAM 角色、建立服務帳戶，或啟用額外的 Google Cloud API（例如 `iamcredentials.googleapis.com`）。由於你無法授予 IAM 角色，需要 IAM 權限的伺服器端 Firebase Admin SDK 呼叫將無法運作。
+* **驗證供應商：** Firebase Authentication 僅支援 Google 登入、電子郵件與密碼，以及匿名登入。電話／簡訊與 SAML 登入需要升級。
+* **刪除專案：** 未先升級就無法刪除 Starter Tier 專案。請改為刪除個別應用程式、服務或儲存的資料。閒置的 Starter Tier 專案不收取費用，也不計入你的個人 Google Cloud 專案配額。
+* **就地升級：** Starter Tier 專案不會出現在 AI Studio 的 **Projects** 頁面上。若要不中斷服務地升級，請以你的專案 ID 開啟 `https://console.cloud.google.com/welcome?project={PROJECT_ID}`，並連結 Cloud Billing 帳戶。如果你的專案使用 Firestore，也請在 [Firebase 主控台](https://console.firebase.google.com/)中開啟 **Databases & Storage > Firestore**，並點選 **Upgrade database**，以解除每日共用配額上限。
+
 ### 分享應用程式時發生錯誤 {#error-when-sharing-apps}
 
 若你分享應用程式，而最終使用者在使用分享的網址時遇到 **403 Access Restricted** 錯誤，可能是下列原因之一：

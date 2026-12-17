@@ -390,13 +390,30 @@ Gemini 4 Neon 採用與 Carbon、Argon 及 Hydrogen 相同的 Gemini 4 API 設�
 
       * 客戶提交給 Gemini 的請求可能會產生一或多個 Google 搜尋查詢。每一次個別搜尋查詢都會向您收費。
 
+=== "貢獻者"
+
+
+    !!! note " "
+
+          Gemini API Contributor Tier 採邀請制，token 費率為 Standard 的五折。作為交換，Google 可能會使用您在參與模型上的提示詞與回應來改善我們的產品。速度與可靠性與 [Standard Tier 推論](/docs/optimization/) 相同。若您符合資格，您將收到電子郵件邀請，並在 Google AI Studio 中看到橫幅訊息。
+
+
+    | 功能 | 免費級 | 付費級，每 100 萬 tokens（美元）* |
+    | --- | --- | --- |
+    | 輸入價格 | 不提供 | $1.50 |
+    | 輸出價格（含思考 token） | 不提供 | $7.50 |
+    | 上下文快取價格 | 不提供 | $0.075 僅支援隱含快取（不支援明確快取）。 |
+    | 用於改善我們的產品 | 不提供 | [是](/docs/logs-policy/#contributor-tier) |
+
+
+      * 折扣與模型供應情況可能變更。
+
 如需了解速率限制，請參閱[速率限制頁面](/docs/rate-limits/)。
 
 ## 其他模型 {#other-models}
 
 * [最新 Gemini 模型](/docs/latest-model/)
 * [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon/)
-* [Gemini 4 Argon](/docs/whats-new-gemini-4-argon/)
 * [Gemini 4 Hydrogen](/docs/whats-new-gemini-4-hydrogen/)
 * [Gemini 3.8 Flash](/docs/whats-new-gemini-3.8/)
 * [Gemini 3.6 Flash 與 3.5 Flash-Lite](/docs/whats-new-gemini-3.6/)

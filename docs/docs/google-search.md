@@ -111,6 +111,28 @@
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateStr("Who won the euro 2024?"),
+          Tools = new List<Tool>
+          {
+              Tool.CreateGoogleSearch(new GoogleSearch()),
+          },
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
+
 === "REST"
 
       ```shell
@@ -410,6 +432,58 @@ API 會在文字內容區塊上傳回行內 `url_citation` 註解，讓你完全
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateStr("Who won the euro 2024?"),
+          Tools = new List<Tool>
+          {
+              Tool.CreateGoogleSearch(new GoogleSearch()),
+          },
+      });
+
+      foreach (var step in response.Interaction?.Steps ?? [])
+      {
+          if (step.ModelOutputStep is { } outputStep)
+          {
+              foreach (var contentBlock in outputStep.Content ?? [])
+              {
+                  if (contentBlock.TextContent is { } textContent)
+                  {
+                      var text = textContent.Text ?? "";
+                      Console.WriteLine(text);
+                      if (textContent.Annotations is { Count: > 0 } annotations)
+                      {
+                          Console.WriteLine("\nCitations:");
+                          foreach (var annotation in annotations)
+                          {
+                              if (annotation.URLCitation is { } citation)
+                              {
+                                  var start = citation.StartIndex ?? 0;
+                                  var end = citation.EndIndex ?? 0;
+                                  var citedText = (start >= 0 && end <= text.Length && start <= end)
+                                      ? text[start..end]
+                                      : "";
+                                  Console.WriteLine($"  [{citation.Title}]({citation.Url})");
+                                  Console.WriteLine($"    Cited text: \"{citedText}\"");
+                              }
+                          }
+                      }
+                  }
+              }
+          }
+      }
+      ```
+
+
 
 輸出結果會先顯示文字，接著顯示其引用：
 
@@ -458,7 +532,6 @@ API](/docs/google-search/?generate-content=true#counting-billed-search-queries) 
 | 模型 | Google 搜尋接地 |
 | --- | :---: |
 | Gemini 4 Carbon | ✔️ |
-| Gemini 4 Argon | ✔️ |
 | Gemini 4 Neon | ✔️ |
 | Gemini 4 Hydrogen | ✔️ |
 | Gemini 3.8 Flash | ✔️ |

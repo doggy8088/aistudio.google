@@ -1,28 +1,30 @@
 # 使用 Lyria RealTime 即時生成音樂
 
 
-!!! note " "
+!!! warning " "
 
       Lyria RealTime（`lyria-realtime-exp`）與
       [Live Music API](/api-reference/live-music/)（`BidiGenerateMusic` 端點）已
-      [淘汰](/docs/deprecations/#lyria-preview-models)，並將於 2026 年 12 月 15 日
-      關閉。自該日起，`lyria-realtime-exp` 將不再於 Gemini API 或 Google AI Studio
-      中提供。Live Music API 工作階段將因 WebSocket 關閉錯誤而失敗，REST 呼叫
+      [淘汰](/docs/deprecations/#lyria-deprecated-models)，並已於 2026 年 12 月 15 日
+      關閉。`lyria-realtime-exp` 模型已不再於 Gemini API 或 Google AI Studio 中
+      提供。Live Music API 工作階段會因 WebSocket 關閉錯誤而失敗，REST 呼叫
       `lyria-realtime-exp` 則會回傳 HTTP `4xx` 錯誤。
 
       API 不會自動重新導向請求，也沒有可直接替換的即時串流方案。Google GenAI SDK
-      的 `live.music.connect` 方法也將在同一天停止運作。請在 2026 年 12 月 15 日
-      之前移除或停用 Live Music API 與 `live.music.connect` 呼叫。
+      的 `live.music.connect` 方法也已停止運作。請移除或停用 Live Music API 與
+      `live.music.connect` 呼叫。
 
-      如需非即時音樂生成，請使用 [`lyria-3.5`](/docs/models/lyria-3.5/) 或
-      [`lyria-3-clip-preview`](/docs/models/lyria-3-clip-preview/) 模型。請參閱
-      [使用 Lyria 3.5 生成音樂](/docs/music-generation/)。
+      如需非即時音樂生成，請使用 [`lyria-4`](/docs/models/lyria-4/)、
+      [`lyria-3.5`](/docs/models/lyria-3.5/) 或
+      [`lyria-3-clip-preview`](/docs/models/lyria-3-clip-preview/)。請參閱
+      [使用 Lyria 生成與編輯音樂](/docs/music-generation/)。
 
 
-[Lyria RealTime](https://deepmind.google/technologies/lyria/realtime/) 是已淘汰的
-實驗版即時串流音樂生成模型，將於 2026 年 12 月 15 日關閉。它使用持久的雙向
+[Lyria RealTime](https://deepmind.google/technologies/lyria/realtime/) 曾是
+即時串流音樂生成的實驗版模型，已於 2026 年 12 月 15 日關閉。它使用持久的雙向
 [WebSocket](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API)
-連線，讓你生成並引導器樂。
+連線，讓你生成並引導器樂。若你正在稽核或移除既有的 Lyria RealTime 整合，
+請使用這份封存的參考文件。
 
 
 ## 生成並控制音樂 {#generate-music}
@@ -74,8 +76,6 @@ Lyria Realtime 的運作方式與[多模態 Live API](/docs/live-api/) 類似，
         if __name__ == "__main__":
             asyncio.run(main())
       ```
-
-      目標：如需更完整的程式碼範例，請參閱 cookbook 存放區中的 [Lyria RealTime - Get Started](https://colab.sandbox.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Get_started_LyriaRealTime.ipynb) 檔案。
 
 === "JavaScript"
 
@@ -297,7 +297,7 @@ Lyria RealTime 使用加權提示詞，動態混搭音樂曲風、樂器與氛�
 ## 後續步驟 {#next-steps}
 
 * 參閱 [Lyria 提示詞指南](/docs/lyria-prompt-guide/)，了解提示詞策略與關鍵字詞彙、
-* 使用 [Lyria 3.5](/docs/music-generation/) 生成完整歌曲與人聲曲目、
+* 使用 [Lyria 4 與 Lyria 3.5](/docs/music-generation/) 生成與編輯完整歌曲與人聲曲目、
 * 不做音樂，改為學習如何使用 [TTS 模型](/docs/speech-generation/) 生成多講者對話、
 * 探索如何生成[圖片](/docs/image-generation/)或[影片](/docs/video/)、
 * 不生成音樂或音訊，改為了解 Gemini 如何[理解音訊檔案](/docs/audio/)、

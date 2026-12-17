@@ -3,9 +3,9 @@
 
 !!! note " "
 
-      [Gemini 4 Live](/docs/models/gemini-4-live/) (`gemini-4-live`) 現已推出，
-      首次發出音訊的時間加快 3 倍以上、可設定推理層級、提供超過 2,000 種富有表現力的語音，並支援主動式影片。請參閱
-      [移轉指南](/docs/models/gemini-4-live/#migrating).
+      [Gemini Live 1](/docs/models/gemini-live-1/) (`gemini-live-1`) 現已推出，
+      是 Live Interactions API（WebRTC 與 WebSocket）和 `BidiGenerateContent` 上建議用於正式環境的 Live 模型，可設定推理層級，並提供超過 2,000 種富有表現力的語音。請參閱
+      [移轉指南](/docs/models/gemini-live-1/#migrating)。
 
 
 Gemini 3.8 Live（`gemini-3.8-live`）是低延遲、音訊對音訊語音代理體驗與即時對話的預設選項，不會有推理造成的延遲。它支援交錯推理、非同步與同步函式呼叫、整個工作階段的用戶端內容更新，以及內建的主動式音訊。

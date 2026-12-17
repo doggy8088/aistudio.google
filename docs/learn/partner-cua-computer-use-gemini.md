@@ -159,7 +159,7 @@ trycua/cua 開源儲存庫
 
 4. **啟動 Antigravity 並指派背景任務**
 
-以 `--model gemini-4-argon-low` 啟動 `agy`，將它限制為只能使用 `cua-driver` 工具，並註明您正在使用這台電腦。若要非互動式執行，請傳入 `-p`（列印模式會拒絕不在您允許清單上的工具，並在 `stderr` 上說明原因）。
+以 `--model gemini-4-carbon-low` 啟動 `agy`，將它限制為只能使用 `cua-driver` 工具，並註明您正在使用這台電腦。若要非互動式執行，請傳入 `-p`（列印模式會拒絕不在您允許清單上的工具，並在 `stderr` 上說明原因）。
 
   ```bash
   Use only the cua-driver tools. In Contacts, open Daniel Reyes and add this note
@@ -167,7 +167,7 @@ trycua/cua 開源儲存庫
   the background; I'm using the computer.
 
   # Or run non-interactively in print mode:
-  agy --model gemini-4-argon-low -p "Use only the cua-driver tools. List the windows that are open right now."
+  agy --model gemini-4-carbon-low -p "Use only the cua-driver tools. List the windows that are open right now."
   ```
 
 
@@ -238,7 +238,7 @@ trycua/cua 開源儲存庫
       from cua_driver import CuaDriver
       from google import genai
 
-      MODEL = os.environ.get("GEMINI_MODEL", "gemini-4-argon")
+      MODEL = os.environ.get("GEMINI_MODEL", "gemini-4-carbon")
 
       # A focused subset of Cua Driver's tools. Fewer tools means shorter prompts
       # and fewer wrong turns. This example expects its apps to be open already; add
@@ -376,7 +376,7 @@ trycua/cua 開源儲存庫
       import { GoogleGenAI } from "@google/genai";
       import { CuaDriver } from "@trycua/cua-driver";
 
-      const MODEL = process.env.GEMINI_MODEL ?? "gemini-4-argon";
+      const MODEL = process.env.GEMINI_MODEL ?? "gemini-4-carbon";
 
       // This example expects its apps to be open; add "launch_app" to let the agent open apps.
       const TOOLS = new Set([

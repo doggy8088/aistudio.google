@@ -26,7 +26,7 @@ Gemini Live API 透過 [`gemini-transcribe-live-1`](/docs/models/gemini-transcri
 | **主要角色** | 會聆聽、推理並回話的對話助理。 | 即時將輸入音訊轉成文字的語音轉文字管線。 |
 | **回應型態** | 語音與文字（`response_modalities=["AUDIO"]`）。 | 串流文字轉錄（`response_modalities=["TEXT"]`）。 |
 | **互動方式** | 輪流對話，具備停頓偵測與插話處理。 | 說話者講話時即連續處理串流。 |
-| **支援的功能** | 函式呼叫、Google 搜尋、系統指令、在 `gemini-4-live` 上支援語音偏置（`custom_vocabulary`）的輸入音訊轉錄。 | 語音偏置（`custom_vocabulary`）、語言偵測、自動／手動／混合 VAD、智慧轉錄、語音編輯（`source_text`）。 |
+| **支援的功能** | 函式呼叫、Google 搜尋、系統指令、在 `gemini-live-1` 與 `gemini-4-live` 上支援語音偏置（`custom_vocabulary`）的輸入音訊轉錄。 | 語音偏置（`custom_vocabulary`）、語言偵測、自動／手動／混合 VAD、智慧轉錄、語音編輯（`source_text`）。 |
 | **輸入串流** | 多模態：音訊、影片、圖片、文字。 | 音訊輸入（8 kHz 或 16 kHz 的原始 16 位元 PCM）。 |
 
 ## 開始使用 {#get-started}

@@ -4,7 +4,7 @@
 
 若要讓互動在伺服器上持續執行直到任務完成，請在建立互動時設定 `"background": true`。API 會立即回傳互動 ID，用戶端應用程式可用這個 ID 輪詢狀態、串流進度，或重新連接已中斷的串流。
 
-背景執行支援標準 Gemini 模型（例如 `gemini-4-carbon`、`gemini-4-argon`、`gemini-4-neon`、`gemini-4-hydrogen` 與 `gemini-3.8-flash`），以及 Managed Agents（例如 `antigravity-preview-09-2026`）。
+背景執行支援標準 Gemini 模型（例如 `gemini-4-carbon`、`gemini-4-neon`、`gemini-4-hydrogen` 與 `gemini-3.8-flash`），以及 Managed Agents（例如 `antigravity-preview-09-2026`）。
 
 ## 建立背景互動 {#create-a-background-interaction}
 
@@ -102,6 +102,25 @@
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateStr("Write a guide on space exploration."),
+          Background = true,
+      });
+
+      Console.WriteLine($"Created background interaction ID: {response.Interaction?.Id}");
+      ```
+
+
 === "REST"
 
       ```bash
@@ -147,12 +166,12 @@
 *   **代理執行**：需要程式碼執行、網頁瀏覽或子代理協調的任務（例如 `antigravity-preview-09-2026`）。
 *   **深度研究**：使用 `deep-research-preview-04-2026` 或 `deep-research-max-preview-04-2026` 執行、需耗時數分鐘的研究。
 *   **長時間推理**：模型思考步驟較長、超出標準 HTTP 連線上限的任務。
-*   **長解碼（Gemini 4）**：產生超過 `65,536` 個 token 的延伸完成內容的任務。在 `gemini-4-carbon`、`gemini-4-argon`、`gemini-4-neon` 與 `gemini-4-hydrogen` 上，你可以透過[長解碼](/docs/long-decode/)將 `max_output_tokens` 設為最高 `1,048,576` 個 token。
+*   **長解碼（Gemini 4）**：產生超過 `65,536` 個 token 的延伸完成內容的任務。在 `gemini-4-carbon`、`gemini-4-neon` 與 `gemini-4-hydrogen` 上，你可以透過[長解碼](/docs/long-decode/)將 `max_output_tokens` 設為最高 `1,048,576` 個 token。
 
 
 !!! note " "
 
-      當 `background=False`（預設）時，單次前景跳轉的輸出 token 上限為 65,536 個，適用於串流呼叫與 `gemini-4-neon` 及 `gemini-4-hydrogen` 的非串流呼叫（`gemini-4-carbon` 與 `gemini-4-argon` 的非串流呼叫則為 32,768 個輸出 tokens）。若要在 `background=False` 的情況下產生超過 65,536 tokens，請使用[用戶端接續](/docs/long-decode/#client-side-continuation)。
+      當 `background=False`（預設）時，單次前景跳轉的輸出 token 上限為 65,536 個，適用於串流呼叫與 `gemini-4-neon` 及 `gemini-4-hydrogen` 的非串流呼叫（`gemini-4-carbon` 的非串流呼叫則為 32,768 個輸出 tokens）。若要在 `background=False` 的情況下產生超過 65,536 tokens，請使用[用戶端接續](/docs/long-decode/#client-side-continuation)。
 
 
 ### 背景執行的資料保留 {#data-retention}
@@ -312,6 +331,33 @@
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var interaction = (await client.Interactions.GetAsync("YOUR_INTERACTION_ID")).Interaction!;
+
+      while (interaction.Status == InteractionStatus.InProgress)
+      {
+          await Task.Delay(TimeSpan.FromSeconds(5));
+          interaction = (await client.Interactions.GetAsync(interaction.Id!)).Interaction!;
+      }
+
+      if (interaction.Status == InteractionStatus.Completed)
+      {
+          Console.WriteLine(interaction.OutputText);
+      }
+      else
+      {
+          Console.WriteLine($"Finished with status: {interaction.Status}");
+      }
+      ```
+
+
 === "REST"
 
       ```bash
@@ -330,7 +376,7 @@
 
 !!! note " "
 
-      `output_text` 是僅限 SDK 的便利屬性（Java 中為 `outputText()`，Go 中為 `OutputText`），不會包含在原始 REST 回應中。直接透過 REST 輪詢時，請讀取 `text` 內容項目，它們來自結尾的一個或多個 `model_output` 步驟（位於 `steps` 中）。
+      `output_text` 是僅限 SDK 的便利屬性（Java 中為 `outputText()`，Go 與 C# 中為 `OutputText`），不會包含在原始 REST 回應中。直接透過 REST 輪詢時，請讀取 `text` 內容項目，它們來自結尾的一個或多個 `model_output` 步驟（位於 `steps` 中）。
 
 
 ### 串流模式 {#streaming-pattern}
@@ -536,6 +582,63 @@
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Requests;
+
+      var client = new Client();
+      var interactionId = "YOUR_INTERACTION_ID";
+      string? lastEventId = null;
+      var completed = false;
+
+      while (!completed)
+      {
+          try
+          {
+              var response = await client.Interactions.GetAsync(
+                  interactionId,
+                  new GetInteractionByIdOptions
+                  {
+                      Stream = true,
+                      LastEventId = lastEventId,
+                  });
+
+              if (response.InteractionSSEStreamEvent != null)
+              {
+                  await foreach (var sseEvent in response.InteractionSSEStreamEvent)
+                  {
+                      var stepDelta = sseEvent.GetDataStepDelta();
+                      if (stepDelta != null)
+                      {
+                          if (stepDelta.EventId != null)
+                          {
+                              lastEventId = stepDelta.EventId;
+                          }
+                          var textDelta = stepDelta.GetDeltaText();
+                          if (textDelta != null)
+                          {
+                              Console.Write(textDelta.Text);
+                          }
+                      }
+                      else if (sseEvent.GetDataInteractionCompleted() != null)
+                      {
+                          completed = true;
+                          break;
+                      }
+                  }
+              }
+          }
+          catch (Exception ex)
+          {
+              Console.WriteLine($"\n[Connection lost: {ex.Message}. Reconnecting in 3s...]");
+              await Task.Delay(TimeSpan.FromSeconds(3));
+          }
+      }
+      ```
+
 
 === "REST"
 
@@ -756,6 +859,47 @@
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+      const string agentModel = "antigravity-preview-09-2026";
+
+      // First interaction: Provision sandbox environment and execute first instruction
+      var interaction1 = (await client.Interactions.CreateAsync(new CreateAgentInteraction
+      {
+          Agent = agentModel,
+          Input = InteractionsInput.CreateStr("Create a folder named project/ and write hello.py inside."),
+          Environment = "remote",
+          Background = true,
+      })).Interaction!;
+
+      // Wait for completion
+      while (true)
+      {
+          var check = (await client.Interactions.GetAsync(interaction1.Id!)).Interaction!;
+          if (check.Status != InteractionStatus.InProgress)
+          {
+              break;
+          }
+          await Task.Delay(TimeSpan.FromSeconds(2));
+      }
+
+      // Second interaction: Chain using PreviousInteractionId and Environment
+      var interaction2 = (await client.Interactions.CreateAsync(new CreateAgentInteraction
+      {
+          Agent = agentModel,
+          Input = InteractionsInput.CreateStr("List all files in the project/ directory."),
+          PreviousInteractionId = interaction1.Id,
+          Environment = "remote",
+          Background = true,
+      })).Interaction!;
+      ```
+
+
 === "REST"
 
       ```bash
@@ -874,6 +1018,21 @@
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+
+      var client = new Client();
+
+      // Cancel a running interaction
+      await client.Interactions.CancelAsync("YOUR_INTERACTION_ID");
+
+      // Delete the interaction record entirely
+      await client.Interactions.DeleteAsync("YOUR_INTERACTION_ID");
+      ```
+
 
 === "REST"
 

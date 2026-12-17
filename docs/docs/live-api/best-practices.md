@@ -1,9 +1,21 @@
 # Live API 最佳做法
 
 本指南涵蓋您可以遵循的最佳做法，
-以最佳化 Live API 的使用方式。
+以最佳化搭配輪次式模型（例如 [Gemini Live 1](/docs/models/gemini-live-1/) 與
+[Gemini 4 Live](/docs/models/gemini-4-live/)）使用 Live API 的方式。
 常見使用情境的總覽與範例程式碼，請參閱[開始使用 Live API](/docs/live-api/)
 頁面。
+
+
+!!! note " "
+
+    正在使用 Gemini Live Duplex 1 開發嗎？全雙工對等工作階段遵循不同的
+    規則：優先使用 WebRTC、將 WebSocket 播放緩衝區維持在 250 ms 左右（沒有
+    `output.interrupted` 事件）、在 WebSocket 上串流持續的零 PCM 靜音，
+    並撰寫簡潔的對等式系統指令。請參閱
+    [提示即時對等模型](/docs/live-api/duplex/#prompting) 與
+    [直接 WebSocket 需求](/docs/live-api/duplex/#websocket-keepalive)。
+
 
 ## 設計清晰的系統指令 {#system-instruction-guidelines}
 
@@ -76,6 +88,10 @@ RESPOND IN {OUTPUT_LANGUAGE}. YOU MUST RESPOND UNMISTAKABLY IN {OUTPUT_LANGUAGE}
     伺服器會傳送 `server_content` 訊息，其中 `"interrupted": true`。您
     必須立即捨棄用戶端的音訊緩衝區，避免代理
     繼續蓋過使用者的聲音說話。
+*   **開放式麥克風回音消除**：在擴音與開放式麥克風裝置上，使用具備瀏覽器聲學回音
+    消除（`echoCancellation: true`）的 WebRTC，以獲得乾淨的插話效果。若沒有用戶端或硬體
+    AEC（或耳機），模型自己的語音播放可能會漏回麥克風，並被轉錄為使用者語音，
+    在持續的全雙工工作階段（`gemini-live-duplex-1`）中尤其如此。
 *   **開頭的零位元組／極小 PCM 區塊**：在真正的 24kHz PCM 語音開始之前，一個輪次偶爾會先送出一個極小的全零音訊區塊（例如 4 個位元組或更少）。將音訊餵入重新取樣器（例如 24kHz 轉 8kHz 電話語音）或記錄首音訊時間（Time to First Audio，TTFA）指標之前，請先濾除空的或 `<= 4` 位元組的全零開頭 PCM 區塊，以免產生喀噠聲並扭曲延遲量測結果。
 
 ## 上下文管理 {#context-management}
@@ -90,14 +106,20 @@ RESPOND IN {OUTPUT_LANGUAGE}. YOU MUST RESPOND UNMISTAKABLY IN {OUTPUT_LANGUAGE}
 
 ## 重新取樣 {#resampling}
 
-請將寬頻麥克風輸入（通常為 44.1kHz 或 48kHz）重新取樣為 16kHz（`audio/pcm;rate=16000`）後再傳送。對於 8kHz 電話串流（`audio/pcm;rate=8000`），[`gemini-4-live`](/docs/models/gemini-4-live/) 採用升級版語音活動偵測（VAD），針對嘈雜的電話線路、「yes」和「no」這類簡短回覆，以及插話進行了調校。
+請將寬頻麥克風輸入（通常為 44.1kHz 或 48kHz）重新取樣為 16kHz（`audio/pcm;rate=16000`）後再傳送。對於 8kHz 電話串流（`audio/pcm;rate=8000`），[`gemini-live-1`](/docs/models/gemini-live-1/) 與 [`gemini-4-live`](/docs/models/gemini-4-live/) 採用升級版語音活動偵測（VAD），針對嘈雜的電話線路、「yes」和「no」這類簡短回覆，以及插話進行了調校。
 
-## 工作階段管理 {#session-management}
+## 工作階段管理（`BidiGenerateContent`） {#session-management}
 
-請遵循以下準則來處理工作階段生命週期，確保可靠的使用者
-體驗：
+以下準則適用於 `BidiGenerateContent` WebSocket 工作階段。在
+[Live Interactions API](/docs/live-api/live-interactions/) 上，`gemini-live-1` 與
+`gemini-live-duplex-1` 會在伺服器端自動處理上下文壓縮、沒有 2 分鐘音訊視訊
+上限，並透過 `interaction.requires_reconnection` 通知週期性的伺服器排空
+（`gemini-live-1` 會自動暫停閒置的模型串流，並保留分離狀態最長 1 小時；
+而閒置或分離的 `gemini-live-duplex-1` 工作階段則會在 60 秒
+`session_idle_timeout` 後終止；請參閱
+[處理伺服器重新連線](/docs/live-api/live-interactions/#reconnection)）。
 
-*   **管理用戶端 120 秒閒置逾時**：Live API 工作階段在設定完成後若 **120 秒**內
+*   **管理用戶端閒置逾時**：`BidiGenerateContent` 工作階段在設定完成後若 **120 秒**內
     沒有用戶端活動（或進行中的模型回合輸出），會以 WebSocket 代碼 `1008`
     （`POLICY_VIOLATION`／HTTP `409 ABORTED`）關閉，且不會傳送 `GoAway` 通知。
     WebSocket Ping/Pong 控制訊框**不會**重設此計時器。請只在準備好傳送輸入時
@@ -112,12 +134,15 @@ RESPOND IN {OUTPUT_LANGUAGE}. YOU MUST RESPOND UNMISTAKABLY IN {OUTPUT_LANGUAGE}
     上限為 15 分鐘，音訊加視訊工作階段上限為 2 分鐘。啟用
     [上下文視窗壓縮](/docs/live-api/session-management/#context-window-compression)
     可將工作階段延長至無限時長。*（註：`gemini-4-live-translate` 支援最長 60 分鐘的工作階段，後端會自動重新整理連線，無需手動壓縮或恢復。）*
-*   **實作工作階段恢復**：對於對話式 Live 模型，伺服器可能會定期重設
-    WebSocket 連線（約 10 分鐘）。請使用
-    [工作階段恢復](/docs/live-api/session-management/#session-resumption)
+*   **實作工作階段恢復**：在 `BidiGenerateContent` 上，伺服器可能會定期重設
+    對話式 Live WebSocket 連線（`gemini-live-1` 與 `gemini-4-live` 約 60
+    分鐘，`GoAway` 約在 57 分鐘送達；較早的對話式 Live 模型則約 10
+    分鐘）。請使用 [工作階段恢復](/docs/live-api/session-management/#session-resumption)
     在不遺失上下文的情況下無縫重新連線。保留來自 `SessionResumptionUpdate` 訊息的最新恢復
-    token，並在重新連線時將其作為控制代碼傳入。恢復 token 在上一個工作階段
-    結束後 2 小時內有效。
+    token，並在重新連線時將其作為控制代碼傳入。在 `gemini-4-live` 與較早的模型上，
+    恢復 token 在上一個工作階段結束後 2 小時內有效；在 `gemini-live-1` 上，
+    記憶體內的工作階段狀態在沒有用戶端連線 1 小時後過期（且無法在主機工作
+    重新啟動後保留）。
 *   **處理 GoAway 訊息**：伺服器會在因工作階段時長上限（例如
     `gemini-4-live-translate` 的 60 分鐘上限）或計畫性維護而終止連線前，傳送
     [GoAway](/docs/live-api/session-management/#goaway-message) 訊息。請監聽此訊息，並使用
@@ -282,7 +307,7 @@ clients to thrive.
 
 ## 定價與計費 {#pricing-billing}
 
-Gemini Live API 嚴格依照 token 用量計費。由於 Live API 維持持續性的 WebSocket 工作階段，計費會依照使用中的上下文視窗，採用複合累計模式。
+依 token 計費的 Live API 模型（例如 `gemini-live-1` 與 `gemini-4-live`）依照使用中的上下文視窗，採用複合累計計費模式（等效的每分鐘音訊費率見[定價](/docs/pricing/#gemini-live-1)頁面）。`gemini-live-duplex-1` 則改採工作階段時長計費；請參閱 [Gemini Live Duplex 1 定價](/docs/pricing/#gemini-live-duplex-1)。
 
 ### 工作階段上下文視窗（複合成本） {#session-context-window}
 
@@ -306,8 +331,10 @@ Live API 本身即為多模態。它會以原始音訊 token 的形式保留對�
 
 ### 主動音訊模式 {#proactive-audio-mode}
 
-啟用主動音訊模式時，Live API 聆聽的整個期間都會收取輸入 tokens 費用，而輸出 tokens 僅在 API 回應時才收費。
+`gemini-live-1`、`gemini-4-live`、`gemini-3.8-live` 與
+`gemini-3.8-live-extended-thinking` 的主動音訊一律開啟，因此工作階段聆聽的
+整個期間都會收取輸入音訊費用，而輸出 tokens 僅在 API 回應時才收費。
 
-*   **Gemini 4、3.8 與 3.1 注意事項**：主動音訊模式支援 `gemini-4-live`、`gemini-3.8-live` 與 `gemini-3.8-live-extended-thinking`。`gemini-3.1-flash-live-preview` 不支援；使用該模型時，僅在主動串流輸入時才會收取音訊費用。
+*   **舊版預覽模型注意事項**：`gemini-3.1-flash-live-preview` 不支援主動音訊；使用該模型時，僅在主動串流輸入時才會收取音訊費用。
 
 詳細定價資訊請參閱 [Gemini API 定價頁面](/docs/pricing/)。

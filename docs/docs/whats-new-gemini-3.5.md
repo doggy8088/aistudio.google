@@ -25,7 +25,7 @@ Gemini 3.5 Flash (`gemini-3.5-flash`) 是 Gemini 3 系列中較早一代的 Flas
 | :--- | :--- | :--- |
 | Gemini 3.5 Flash（已淘汰） | `gemini-3.5-flash` | 較早一代的 Flash 模型，適用於代理與程式設計工作。已由 [Gemini 3.6 Flash](/docs/whats-new-gemini-3.6/) 取代。 |
 
-Gemini 3.5 Flash 支援 1Mtokens的上下文視窗、最多 65k 個輸出 tokens、思考功能，以及與 Gemini 3 Flash 相同的工具與平台功能，包括 [Computer Use](/docs/computer-use/)。
+Gemini 3.5 Flash 支援 1Mtokens的上下文視窗、最多 64K 個輸出 tokens、思考功能，以及與 Gemini 3 Flash 相同的工具與平台功能，包括 [Computer Use](/docs/computer-use/)。
 
 完整規格請參閱[模型總覽](/docs/models/gemini-3.5-flash/)。
 
@@ -141,6 +141,24 @@ Gemini 3.5 Flash 支援 1Mtokens的上下文視窗、最多 65k 個輸出 tokens
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-3.6-flash",
+          Input = InteractionsInput.CreateStr("Explain how parallel agentic execution works in three sentences."),
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
 
 
 ## 新功能 {#whats-new}
@@ -304,6 +322,28 @@ Flash Preview 的 `high` 變更。`medium` 能在各種工作上提供非常好�
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-3.6-flash",
+          Input = InteractionsInput.CreateStr("Prove that the square root of 2 is irrational."),
+          GenerationConfig = new GenerationConfig
+          {
+              ThinkingLevel = ThinkingLevel.High,
+          },
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
 
 
 !!! note " "
@@ -549,6 +589,44 @@ Interactions API 已會在函式回應不相符時傳回錯誤。GenerateContent
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      // Assumes interactionId, callId, functionName, myTool, and resultJson from previous step
+      const string interactionId = "interaction-id-123";
+      const string callId = "call-id-123";
+      const string functionName = "get_weather";
+      var myTool = Tool.CreateFunction(new Function { Name = functionName });
+      const string resultJson = """{"temperature": "72F"}""";
+
+      // Include matching CallId and Name in the FunctionResultStep
+      var functionResult = Step.CreateFunctionResult(new FunctionResultStep
+      {
+          Name = functionName,
+          CallId = callId,
+          Result = FunctionResultStepResultUnion.CreateArrayOfFunctionResultSubcontent(
+              new List<FunctionResultSubcontent>
+              {
+                  FunctionResultSubcontent.CreateText(new TextContent { Text = resultJson }),
+              }
+          ),
+      });
+
+      var finalResponse = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-3.6-flash",
+          PreviousInteractionId = interactionId,
+          Tools = new List<Tool> { myTool },
+          Input = InteractionsInput.CreateArrayOfStep(new List<Step> { functionResult }),
+      });
+      ```
+
+
 
 ### 多模態函式回應 {#multimodal-function-responses}
 
@@ -710,6 +788,47 @@ Interactions API 已會在函式回應不相符時傳回錯誤。GenerateContent
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      // Assumes interactionId, callId, functionName, and base64ImageData from previous step
+      const string interactionId = "interaction-id-123";
+      const string callId = "call-id-123";
+      const string functionName = "get_instrument_image";
+      const string base64ImageData = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=";
+
+      // Include multimodal content in the function response
+      var functionResult = Step.CreateFunctionResult(new FunctionResultStep
+      {
+          Name = functionName,
+          CallId = callId,
+          Result = FunctionResultStepResultUnion.CreateArrayOfFunctionResultSubcontent(
+              new List<FunctionResultSubcontent>
+              {
+                  FunctionResultSubcontent.CreateText(new TextContent { Text = "instrument.jpg" }),
+                  FunctionResultSubcontent.CreateImage(new ImageContent
+                  {
+                      MimeType = ImageContentMimeType.ImageJpeg,
+                      Data = base64ImageData,
+                  }),
+              }
+          ),
+      });
+
+      var finalResponse = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-3.6-flash",
+          PreviousInteractionId = interactionId,
+          Input = InteractionsInput.CreateArrayOfStep(new List<Step> { functionResult }),
+      });
+      ```
+
+
 
 ### 函式回應中的行內指令 {#inline-instructions}
 
@@ -860,6 +979,46 @@ Interactions API 已會在函式回應不相符時傳回錯誤。GenerateContent
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      // Assumes interactionId, callId, functionName, myTool, and resultJson from previous step
+      const string interactionId = "interaction-id-123";
+      const string callId = "call-id-123";
+      const string functionName = "get_weather";
+      var myTool = Tool.CreateFunction(new Function { Name = functionName });
+      const string resultJson = """{"temperature": "72F"}""";
+
+      // Append inline instructions to the end of the function response separated by two newlines
+      var resultText = $"{resultJson}\n\n<your inline instructions>";
+
+      var functionResult = Step.CreateFunctionResult(new FunctionResultStep
+      {
+          Name = functionName,
+          CallId = callId,
+          Result = FunctionResultStepResultUnion.CreateArrayOfFunctionResultSubcontent(
+              new List<FunctionResultSubcontent>
+              {
+                  FunctionResultSubcontent.CreateText(new TextContent { Text = resultText }),
+              }
+          ),
+      });
+
+      var finalResponse = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-3.6-flash",
+          PreviousInteractionId = interactionId,
+          Tools = new List<Tool> { myTool },
+          Input = InteractionsInput.CreateArrayOfStep(new List<Step> { functionResult }),
+      });
+      ```
+
+
 
 ### 減少不必要的工具呼叫 {#reducing-tool-calls}
 
@@ -932,7 +1091,7 @@ Gemini 3.x 模型是推理模型，這會改變您撰寫提示詞的方式。
     知識截止日期為 2025 年 1 月。如需較新的資訊，請使用
     [Search Grounding](/docs/google-search/) 工具。
 2.  **上下文視窗的限制為何？** Gemini 3.5 Flash 支援 1
-    百萬個 token 的輸入上下文視窗，以及最多 65k 個輸出 tokens。
+    百萬個 token 的輸入上下文視窗，以及最多 64K 個輸出 tokens。
 3.  **我原有的 `thinking_budget` 程式碼還能運作嗎？** 可以，`thinking_budget` 目前
     仍受支援以維持向後相容性，但我們建議遷移至
     `thinking_level`，以獲得更可預測的效能。請勿在同一個
@@ -956,7 +1115,6 @@ Gemini 3.x 模型是推理模型，這會改變您撰寫提示詞的方式。
 *   [Gemini 4 Neon](/docs/whats-new-gemini-4-neon/)
 *   [Gemini 4 Hydrogen](/docs/whats-new-gemini-4-hydrogen/)
 *   [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon/)
-*   [Gemini 4 Argon](/docs/whats-new-gemini-4-argon/)
 *   [Gemini 3.8 Flash](/docs/whats-new-gemini-3.8/)
 *   [Gemini 3.6 Flash and 3.5 Flash-Lite](/docs/whats-new-gemini-3.6/)
 *   [See all models](/docs/models/)

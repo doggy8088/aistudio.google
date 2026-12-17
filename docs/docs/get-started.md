@@ -4,8 +4,11 @@
 Gemini API。你將在不到一分鐘內完成第一次 API 呼叫，並探索文字生成、
 多模態理解、圖片生成、結構化輸出、工具、函式呼叫、代理與背景執行。
 
-Interactions API 可透過 [Python](https://github.com/googleapis/python-genai)
-與 [JavaScript](https://github.com/googleapis/js-genai) SDK、REST，以及
+Interactions API 可透過 [Python](https://github.com/googleapis/python-genai)、
+[JavaScript](https://github.com/googleapis/js-genai)、
+[Java](https://github.com/googleapis/java-genai)、
+[Go](https://github.com/googleapis/go-genai) 與
+[C# (.NET)](https://github.com/googleapis/dotnet-genai) SDK、REST，以及
 [Gemini API CLI](/docs/cli/) 使用。
 
 
@@ -158,6 +161,32 @@ export GEMINI_API_KEY="YOUR_API_KEY"
           }
       }
       ```
+
+=== "C#"
+
+      安裝 SDK：
+
+      ```bash
+      dotnet add package Google.GenAI
+      ```
+
+      初始化用戶端並發出請求：
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateStr("Explain how AI works in a few words"),
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
 
 === "REST"
 
@@ -344,6 +373,35 @@ SDK 除了提供完整回應，也提供 `interaction.output_text` 與
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateStr("Explain how AI works"),
+          Stream = true,
+      });
+
+      if (response.InteractionSSEStreamEvent != null)
+      {
+          await foreach (var sseEvent in response.InteractionSSEStreamEvent)
+          {
+              var textDelta = sseEvent.GetDataStepDelta()?.GetDeltaText();
+              if (textDelta != null)
+              {
+                  Console.Write(textDelta.Text);
+              }
+          }
+      }
+      ```
+
 
 === "REST"
 
@@ -551,6 +609,32 @@ Interactions API 支援兩種多輪對話方式：
               }
           }
           ```
+
+    === "C#"
+
+          ```csharp
+          using Google.GenAI;
+          using Google.GenAI.Interactions.Models.Interactions;
+
+          var client = new Client();
+
+          // Server-side state (recommended)
+          var interaction1 = (await client.Interactions.CreateAsync(new CreateModelInteraction
+          {
+              Model = "gemini-4-hydrogen",
+              Input = InteractionsInput.CreateStr("I have 2 dogs in my house."),
+          })).Interaction!;
+          Console.WriteLine($"Response 1: {interaction1.OutputText}");
+
+          var interaction2 = (await client.Interactions.CreateAsync(new CreateModelInteraction
+          {
+              Model = "gemini-4-hydrogen",
+              Input = InteractionsInput.CreateStr("How many paws are in my house?"),
+              PreviousInteractionId = interaction1.Id,
+          })).Interaction!;
+          Console.WriteLine($"Response 2: {interaction2.OutputText}");
+          ```
+
 
     === "REST"
 
@@ -789,6 +873,56 @@ Interactions API 支援兩種多輪對話方式：
               }
           }
           ```
+
+    === "C#"
+
+          ```csharp
+          using Google.GenAI;
+          using Google.GenAI.Interactions.Models.Interactions;
+
+          var client = new Client();
+
+          var history = new List<Step>
+          {
+              Step.CreateUserInput(new UserInputStep
+              {
+                  Content = new List<Content>
+                  {
+                      Content.CreateText(new TextContent { Text = "I have 2 dogs in my house." }),
+                  },
+              }),
+          };
+
+          var interaction1 = (await client.Interactions.CreateAsync(new CreateModelInteraction
+          {
+              Model = "gemini-4-hydrogen",
+              Store = false,
+              Input = InteractionsInput.CreateArrayOfStep(history),
+          })).Interaction!;
+          Console.WriteLine($"Response 1: {interaction1.OutputText}");
+
+          if (interaction1.Steps != null)
+          {
+              history.AddRange(interaction1.Steps);
+          }
+
+          history.Add(Step.CreateUserInput(new UserInputStep
+          {
+              Content = new List<Content>
+              {
+                  Content.CreateText(new TextContent { Text = "How many paws are in my house?" }),
+              },
+          }));
+
+          var interaction2 = (await client.Interactions.CreateAsync(new CreateModelInteraction
+          {
+              Model = "gemini-4-hydrogen",
+              Store = false,
+              Input = InteractionsInput.CreateArrayOfStep(history),
+          })).Interaction!;
+          Console.WriteLine($"Response 2: {interaction2.OutputText}");
+          ```
+
 
     === "REST"
 
@@ -1039,6 +1173,41 @@ Gemini 模型原生理解圖片、音訊、影片與文件。在單一請求中�
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      // Load a local image
+      var imageBytes = await File.ReadAllBytesAsync("sample.jpg");
+      var imageB64 = Convert.ToBase64String(imageBytes);
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+          {
+              Content.CreateText(new TextContent { Text = "Compare this local image and this remote audio file." }),
+              Content.CreateImage(new ImageContent
+              {
+                  Data = imageB64,
+                  MimeType = ImageContentMimeType.ImageJpeg,
+              }),
+              Content.CreateAudio(new AudioContent
+              {
+                  Uri = "https://storage.googleapis.com/generativeai-downloads/data/sample.mp3",
+                  MimeType = AudioContentMimeType.AudioMp3,
+              }),
+          }),
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
+
 === "REST"
 
       ```bash
@@ -1250,6 +1419,28 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var interaction = (await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-nano-banana-3",
+          Input = InteractionsInput.CreateStr("Generate an image of a futuristic city skyline at sunset"),
+      })).Interaction!;
+
+      if (interaction.OutputImage?.Data != null)
+      {
+          var imageBytes = Convert.FromBase64String(interaction.OutputImage.Data);
+          await File.WriteAllBytesAsync("generated_image.png", imageBytes);
+      }
+      ```
+
 
 === "REST"
 
@@ -1522,6 +1713,56 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var recipeSchema = new Dictionary<string, object>
+      {
+          ["type"] = "object",
+          ["properties"] = new Dictionary<string, object>
+          {
+              ["recipe_name"] = new Dictionary<string, object>
+              {
+                  ["type"] = "string",
+                  ["description"] = "Name of the recipe.",
+              },
+              ["ingredients"] = new Dictionary<string, object>
+              {
+                  ["type"] = "array",
+                  ["items"] = new Dictionary<string, object> { ["type"] = "string" },
+                  ["description"] = "List of ingredients.",
+              },
+              ["prep_time_minutes"] = new Dictionary<string, object>
+              {
+                  ["type"] = "integer",
+                  ["description"] = "Prep time in minutes.",
+              },
+          },
+          ["required"] = new List<string> { "recipe_name", "ingredients" },
+      };
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateStr("Give me a recipe for banana bread"),
+          ResponseFormat = CreateModelInteractionResponseFormat.CreateResponseFormat(
+              ResponseFormat.CreateTextResponseFormat(new TextResponseFormat
+              {
+                  MimeType = TextResponseFormatMimeType.ApplicationJson,
+                  Schema = recipeSchema,
+              })
+          ),
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
+
 === "REST"
 
       ```bash
@@ -1777,6 +2018,47 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var interaction = (await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateStr("Who won the euro 2024?"),
+          Tools = new List<Tool> { Tool.CreateGoogleSearch(new GoogleSearch()) },
+      })).Interaction!;
+
+      Console.WriteLine(interaction.OutputText);
+
+      // Print citations
+      foreach (var step in interaction.Steps ?? [])
+      {
+          if (step.ModelOutputStep?.Content != null)
+          {
+              foreach (var contentBlock in step.ModelOutputStep.Content)
+              {
+                  if (contentBlock.TextContent?.Annotations != null)
+                  {
+                      Console.WriteLine("\nCitations:");
+                      foreach (var annotation in contentBlock.TextContent.Annotations)
+                      {
+                          if (annotation.URLCitation is { } citation)
+                          {
+                              Console.WriteLine($" [{citation.Title}]({citation.Url})");
+                          }
+                      }
+                  }
+              }
+          }
+      }
+      ```
+
 
 === "REST"
 
@@ -2200,6 +2482,77 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
           }
           ```
 
+    === "C#"
+
+          ```csharp
+          using System.Text.Json;
+          using Google.GenAI;
+          using Google.GenAI.Interactions.Models.Interactions;
+
+          var client = new Client();
+
+          var weatherTool = Tool.CreateFunction(new Function
+          {
+              Name = "get_current_temperature",
+              Description = "Gets the current temperature for a given location.",
+              Parameters = new Dictionary<string, object>
+              {
+                  ["type"] = "object",
+                  ["properties"] = new Dictionary<string, object>
+                  {
+                      ["location"] = new Dictionary<string, object>
+                      {
+                          ["type"] = "string",
+                          ["description"] = "The city name, e.g. San Francisco",
+                      },
+                  },
+                  ["required"] = new List<string> { "location" },
+              },
+          });
+
+          InteractionsInput userInput = InteractionsInput.CreateStr("What is the temperature in London?");
+          string? previousId = null;
+          Interaction interaction;
+
+          while (true)
+          {
+              interaction = (await client.Interactions.CreateAsync(new CreateModelInteraction
+              {
+                  Model = "gemini-4-hydrogen",
+                  Input = userInput,
+                  Tools = new List<Tool> { weatherTool },
+                  PreviousInteractionId = previousId,
+              })).Interaction!;
+
+              var functionResults = new List<Step>();
+              foreach (var step in interaction.Steps ?? [])
+              {
+                  if (step.FunctionCallStep is { } call)
+                  {
+                      var resultJson = """{"location": "London", "temperature": "22", "unit": "celsius"}""";
+                      Console.WriteLine($"Called {call.Name}({JsonSerializer.Serialize(call.Arguments)}) -> {resultJson}");
+                      functionResults.Add(Step.CreateFunctionResult(new FunctionResultStep
+                      {
+                          Name = call.Name,
+                          CallId = call.Id,
+                          Result = FunctionResultStepResultUnion.CreateStr(resultJson),
+                      }));
+                  }
+              }
+
+              if (functionResults.Count == 0)
+              {
+                  break;
+              }
+
+              userInput = InteractionsInput.CreateArrayOfStep(functionResults);
+              previousId = interaction.Id;
+          }
+
+          Console.WriteLine(interaction.OutputText);
+          ```
+
+
     === "REST"
 
           ```bash
@@ -2591,6 +2944,84 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
           }
           ```
 
+    === "C#"
+
+          ```csharp
+          using System.Text.Json;
+          using Google.GenAI;
+          using Google.GenAI.Interactions.Models.Interactions;
+
+          var client = new Client();
+
+          var weatherTool = Tool.CreateFunction(new Function
+          {
+              Name = "get_current_temperature",
+              Description = "Gets the current temperature for a given location.",
+              Parameters = new Dictionary<string, object>
+              {
+                  ["type"] = "object",
+                  ["properties"] = new Dictionary<string, object>
+                  {
+                      ["location"] = new Dictionary<string, object>
+                      {
+                          ["type"] = "string",
+                          ["description"] = "The city name, e.g. San Francisco",
+                      },
+                  },
+                  ["required"] = new List<string> { "location" },
+              },
+          });
+
+          var history = new List<Step>
+          {
+              Step.CreateUserInput(new UserInputStep
+              {
+                  Content = new List<Content>
+                  {
+                      Content.CreateText(new TextContent { Text = "What is the temperature in London?" }),
+                  },
+              }),
+          };
+
+          Interaction interaction;
+          while (true)
+          {
+              interaction = (await client.Interactions.CreateAsync(new CreateModelInteraction
+              {
+                  Model = "gemini-4-hydrogen",
+                  Store = false,
+                  Input = InteractionsInput.CreateArrayOfStep(history),
+                  Tools = new List<Tool> { weatherTool },
+              })).Interaction!;
+
+              var hasFunctionCalls = false;
+              foreach (var step in interaction.Steps ?? [])
+              {
+                  history.Add(step);
+                  if (step.FunctionCallStep is { } call)
+                  {
+                      hasFunctionCalls = true;
+                      var resultJson = """{"location": "London", "temperature": "22", "unit": "celsius"}""";
+                      Console.WriteLine($"Called {call.Name}({JsonSerializer.Serialize(call.Arguments)}) -> {resultJson}");
+                      history.Add(Step.CreateFunctionResult(new FunctionResultStep
+                      {
+                          Name = call.Name,
+                          CallId = call.Id,
+                          Result = FunctionResultStepResultUnion.CreateStr(resultJson),
+                      }));
+                  }
+              }
+
+              if (!hasFunctionCalls)
+              {
+                  break;
+              }
+          }
+
+          Console.WriteLine(interaction.OutputText);
+          ```
+
+
     === "REST"
 
           ```bash
@@ -2829,6 +3260,27 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+      var interaction = (await client.Interactions.CreateAsync(new CreateAgentInteraction
+      {
+          Agent = "antigravity-preview-09-2026",
+          Input = InteractionsInput.CreateStr(
+              "Write a Python script that generates the first 20 Fibonacci numbers and saves them to fibonacci.txt. Then read the file and print its contents."),
+          Environment = "remote",
+      })).Interaction!;
+
+      Console.WriteLine($"Environment: {interaction.EnvironmentId}");
+      Console.WriteLine(interaction.OutputText);
+      ```
+
+
 === "REST"
 
       ```bash
@@ -3048,6 +3500,46 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using System.Text.Json;
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var interaction = (await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateStr(
+              "Write a detailed analysis of the impact of artificial intelligence on modern healthcare."),
+          Background = true,
+      })).Interaction!;
+
+      Console.WriteLine($"Started background task: {interaction.Id}");
+      Console.WriteLine($"Status: {interaction.Status}");
+
+      // Poll for completion
+      while (interaction.Status != InteractionStatus.Completed &&
+             interaction.Status != InteractionStatus.Failed)
+      {
+          await Task.Delay(TimeSpan.FromSeconds(5));
+          interaction = (await client.Interactions.GetAsync(interaction.Id!)).Interaction!;
+          Console.WriteLine($"Status: {interaction.Status}");
+      }
+
+      if (interaction.Status == InteractionStatus.Completed)
+      {
+          Console.WriteLine($"\nResult:\n{interaction.OutputText}");
+      }
+      else
+      {
+          Console.WriteLine($"Failed: {JsonSerializer.Serialize(interaction.Errors)}");
+      }
+      ```
+
 
 === "REST"
 

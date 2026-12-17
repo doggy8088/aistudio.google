@@ -129,6 +129,27 @@
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Types;
+
+      var client = new Client();
+
+      var response = await client.Models.GenerateContentAsync(
+          model: "gemini-4-hydrogen",
+          contents: "Explain quantum entanglement in simple terms.",
+          config: new GenerateContentConfig
+          {
+              Store = true, // Set to false to disable logging of this request
+          }
+      );
+
+      Console.WriteLine(response.Text);
+      ```
+
+
 
 **Interactions API**
 
@@ -227,6 +248,25 @@
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateStr("Explain quantum entanglement in simple terms."),
+          Store = true, // Set to false to disable logging of this request
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
 
 
 ## 在 AI Studio 中查看專案日誌 {#view-logs}

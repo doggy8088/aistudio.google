@@ -58,7 +58,7 @@ Google AI Studio 現在讓你能透過 [Firebase integration](https://firebase.g
 
 只要請 Agent「add a database to my app」或「set up Google Sign-in」，它就會為你處理必要的設定與程式碼產生。建置 [Android apps](/docs/aistudio-android/#firebase-integration) 時，Firebase 整合也會佈建 **Firebase AI Logic** 與 **Firebase App Check**，以便安全地從用戶端發出 Gemini API 呼叫。
 
-Firebase 讓你能免費開始使用，並在你準備好取得更多配額或使用付費功能時，隨時選擇以付費帳戶擴展規模。
+Firebase 讓你能免費開始使用，並在你準備好取得更多配額或使用付費功能時，隨時選擇以付費帳戶擴展規模。若你的應用程式使用 Starter Tier 專案，請檢閱 [Starter Tier 限制](/docs/aistudio-fullstack/#starter-tier-limitations)，了解支援的驗證方法、儲存空間、IAM，以及提升 Firestore 配額的步驟。
 
 ## Google Workspace API {#workspace}
 
@@ -147,6 +147,20 @@ Google AI Studio 讓你能建置連接 Google Workspace API 的應用程式，�
 
 - **Error handling**：確保你的伺服器端程式碼能穩健地處理外部 API 呼叫的錯誤，以防止應用程式當機。
 
+
+## 限制 {#limitations}
+
+### Starter Tier 限制 {#starter-tier-limitations}
+
+Google 會管理你的 [Google Cloud Starter Tier](https://docs.cloud.google.com/docs/starter-tier) 專案，並在你[原地升級](/docs/aistudio-deploying/#standard-deployment)為付費 Google Cloud 專案之前，強制執行固定限制：
+
+* **已發佈應用程式與擴展**：在你的 Starter Tier 專案中最多可發佈 10 個應用程式。每個 Cloud Run 服務最多執行 1 個執行個體，閒置時會縮減至零。
+* **網域**：應用程式使用免費的 `.ai.studio` 子網域。自訂網域需要付費 Google Cloud 專案。
+* **儲存空間與機密**：Starter Tier 不包含 Firebase Storage 或 Secret Manager。
+* **IAM 與 Google Cloud API**：你無法編輯專案 IAM 角色、建立服務帳戶，或啟用額外的 Google Cloud API（例如 `iamcredentials.googleapis.com`）。由於你無法授予 IAM 角色，需要 IAM 權限的伺服器端 Firebase Admin SDK 呼叫無法運作。
+* **驗證提供者**：Firebase Authentication 僅支援 Google 登入、電子郵件與密碼，以及匿名登入。電話／簡訊與 SAML 登入需要升級。
+* **專案刪除**：未先升級就無法刪除 Starter Tier 專案。請改為刪除個別應用程式、服務或儲存的資料。閒置的 Starter Tier 專案不產生費用，也不計入你的個人 Google Cloud 專案配額。
+* **原地升級**：Starter Tier 專案不會出現在 AI Studio 的 **Projects** 頁面上。若要在不停機的情況下升級，請以你的專案 ID 開啟 `https://console.cloud.google.com/welcome?project={PROJECT_ID}`，並連結 Cloud Billing 帳戶。如果你的專案使用 Firestore，也請在 [Firebase 主控台](https://console.firebase.google.com/)中開啟 **Databases & Storage > Firestore**，並點選 **Upgrade database**，以解除每日共用配額上限。
 
 ## 後續步驟 {#whats-next}
 

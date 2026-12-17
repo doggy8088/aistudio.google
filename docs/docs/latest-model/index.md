@@ -155,7 +155,7 @@
 
 *   *影片生成與編輯* **[`gemini-omni-1.2-flash`](/docs/models/gemini-omni-flash/)**
   *   *影片理解* **[`gemini-4-carbon`](/docs/models/gemini-4-carbon/)、[`gemini-4-neon`](/docs/models/gemini-4-neon/)、[`gemini-4-hydrogen`](/docs/models/gemini-4-hydrogen/)**
-  *   *即時影片串流* **[`gemini-4-live`](/docs/models/gemini-4-live/)**
+  *   *即時影片串流* **[`gemini-live-1`](/docs/models/gemini-live-1/)、[`gemini-live-duplex-1`](/docs/models/gemini-live-duplex-1/)**
 
   
 
@@ -169,7 +169,8 @@
 
 次秒級的雙向語音代理、支援 130 種語言的生動文字轉語音，以及附說話者標記的轉錄。
 
-*   *即時語音代理（僅限 Live API / WebSocket）* **[`gemini-4-live`](/docs/models/gemini-4-live/)**
+*   *即時語音代理（Live Interactions WebRTC/WS 與 BidiGenerateContent）* **[`gemini-live-1`](/docs/models/gemini-live-1/)**
+  *   *全雙工影音同伴（僅限 Live Interactions API）* **[`gemini-live-duplex-1`](/docs/models/gemini-live-duplex-1/)**
   *   *即時語音翻譯（僅限 Live API / WebSocket，音訊輸入）* **[`gemini-4-live-translate`](/docs/models/gemini-4-live-translate/)**
   *   *Studio 文字轉語音* **[`gemini-3.8-flash-tts`](/docs/models/gemini-3.8-flash-tts/)**
   *   *語音轉文字* **[`gemini-transcribe-1`](/docs/models/gemini-transcribe-1/)、[`gemini-transcribe-live-1`](/docs/models/gemini-transcribe-live-1/)**
@@ -177,12 +178,12 @@
   
 
   
-  [在 AI Studio 中試用](https://aistudio.google.com/live) [/docs/live-api](/docs/live-api/)
+  [在 AI Studio 中試用](https://aistudio.google.com/live?model=gemini-live-1) [/docs/live-api](/docs/live-api/)
 
 
 ## 快速入門 {#quickstart}
 
-使用 Google GenAI SDK 與 [Interactions API](/docs/interactions-overview/) 送出您的第一個請求。只要更換 `model`，即可測試上方任何通用等級的模型（`gemini-4-carbon`、`gemini-4-neon`、`gemini-4-hydrogen` 或 `gemini-3.5-flash-lite`）。Live API 模型（`gemini-4-live` 與 `gemini-4-live-translate`）需要透過 [Live API](/docs/live-api/)（`BidiGenerateContent`）建立 WebSocket 連線，Interactions API 或 `generateContent` 均不支援。
+使用 Google GenAI SDK 與 [Interactions API](/docs/interactions-overview/) 送出您的第一個請求。只要更換 `model`，即可測試上方任何通用等級的模型（`gemini-4-carbon`、`gemini-4-neon`、`gemini-4-hydrogen` 或 `gemini-3.5-flash-lite`）。即時 Live 模型可透過 [Live Interactions API](/docs/live-api/live-interactions/)（`gemini-live-1`、`gemini-live-duplex-1`）以 WebRTC 或 WebSockets 連線，或透過 [`BidiGenerateContent`](/docs/live-api/)（`gemini-live-1`、`gemini-4-live`、`gemini-4-live-translate`）連線。
 
 
 === "Python"

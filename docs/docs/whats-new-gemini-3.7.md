@@ -82,6 +82,24 @@ Gemini 3.7 Flash 支援 1Mtokens上下文視窗、64k 輸出 token 上限、可�
           System.out.println(interaction.outputText().orElse(""));
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-3.7-flash",
+          Input = InteractionsInput.CreateStr("Write a responsive navigation component in React with smooth animations and dark mode toggle."),
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
+
 === "REST"
 
       ```bash
@@ -141,7 +159,6 @@ Gemini 3.7 Flash 導入了在 Gemini Managed Agents 中驅動 [Antigravity 代�
 *   [Gemini 4 Neon](/docs/whats-new-gemini-4-neon/)
 *   [Gemini 4 Hydrogen](/docs/whats-new-gemini-4-hydrogen/)
 *   [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon/)
-*   [Gemini 4 Argon](/docs/whats-new-gemini-4-argon/)
 *   [Gemini 3.8 Flash](/docs/whats-new-gemini-3.8/)
 *   [Gemini 3.6 Flash 與 3.5 Flash-Lite](/docs/whats-new-gemini-3.6/)
 *   [查看所有模型](/docs/models/)

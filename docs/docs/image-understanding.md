@@ -163,6 +163,37 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var uploadedFile = await client.Files.UploadAsync(
+          "path/to/organ.jpg",
+          new Google.GenAI.Types.UploadFileConfig { MimeType = "image/jpeg" }
+      );
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+          {
+              Content.CreateText(new TextContent { Text = "Caption this image." }),
+              Content.CreateImage(new ImageContent
+              {
+                  Uri = uploadedFile.Uri,
+                  MimeType = ImageContentMimeType.Of(uploadedFile.MimeType ?? "image/jpeg"),
+              }),
+          }),
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
+
 === "REST"
 
       ```shell
@@ -342,6 +373,35 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var imageBytes = await File.ReadAllBytesAsync("path/to/small-sample.jpg");
+      var base64Image = Convert.ToBase64String(imageBytes);
+
+      var client = new Client();
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+          {
+              Content.CreateText(new TextContent { Text = "Caption this image." }),
+              Content.CreateImage(new ImageContent
+              {
+                  Data = base64Image,
+                  MimeType = ImageContentMimeType.ImageJpeg,
+              }),
+          }),
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
 
 === "REST"
 
@@ -534,6 +594,37 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var myFile = await client.Files.UploadAsync(
+          "path/to/sample.jpg",
+          new Google.GenAI.Types.UploadFileConfig { MimeType = "image/jpeg" }
+      );
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+          {
+              Content.CreateText(new TextContent { Text = "Caption this image." }),
+              Content.CreateImage(new ImageContent
+              {
+                  Uri = myFile.Uri,
+                  MimeType = ImageContentMimeType.Of(myFile.MimeType ?? "image/jpeg"),
+              }),
+          }),
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
+
 === "REST"
 
       ```shell
@@ -705,6 +796,37 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+          {
+              Content.CreateText(new TextContent { Text = "What is different between these two images?" }),
+              Content.CreateImage(new ImageContent
+              {
+                  Uri = "https://example.com/image1.jpg",
+                  MimeType = ImageContentMimeType.ImageJpeg,
+              }),
+              Content.CreateImage(new ImageContent
+              {
+                  Uri = "https://example.com/image2.jpg",
+                  MimeType = ImageContentMimeType.ImageJpeg,
+              }),
+          }),
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
 
 === "REST"
 
@@ -987,6 +1109,85 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var prompt = "Detect the all of the prominent items in the image. The box_2d should be [ymin, xmin, ymax, xmax] normalized to 0-1000.";
+
+      var boundingBoxSchema = new Dictionary<string, object>
+      {
+          ["type"] = "object",
+          ["properties"] = new Dictionary<string, object>
+          {
+              ["box_2d"] = new Dictionary<string, object>
+              {
+                  ["type"] = "array",
+                  ["items"] = new Dictionary<string, object> { ["type"] = "integer" },
+                  ["description"] = "The 2D bounding box of the item as [ymin, xmin, ymax, xmax] normalized to 0-1000.",
+              },
+              ["mask"] = new Dictionary<string, object>
+              {
+                  ["type"] = "array",
+                  ["items"] = new Dictionary<string, object>
+                  {
+                      ["type"] = "array",
+                      ["items"] = new Dictionary<string, object> { ["type"] = "integer" },
+                  },
+                  ["description"] = "The segmentation mask of the item as a polygon of [x,y] coordinates, normalized to 0-1000.",
+              },
+              ["label"] = new Dictionary<string, object>
+              {
+                  ["type"] = "string",
+                  ["description"] = "A descriptive label for the item.",
+              },
+          },
+          ["required"] = new List<string> { "box_2d", "mask", "label" },
+      };
+
+      var boundingBoxesSchema = new Dictionary<string, object>
+      {
+          ["type"] = "object",
+          ["properties"] = new Dictionary<string, object>
+          {
+              ["boxes"] = new Dictionary<string, object>
+              {
+                  ["type"] = "array",
+                  ["items"] = boundingBoxSchema,
+              },
+          },
+          ["required"] = new List<string> { "boxes" },
+      };
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+          {
+              Content.CreateText(new TextContent { Text = prompt }),
+              Content.CreateImage(new ImageContent
+              {
+                  Uri = "https://example.com/image.png",
+                  MimeType = ImageContentMimeType.ImagePng,
+              }),
+          }),
+          ResponseFormat = CreateModelInteractionResponseFormat.CreateResponseFormat(
+              ResponseFormat.CreateTextResponseFormat(new TextResponseFormat
+              {
+                  MimeType = TextResponseFormatMimeType.ApplicationJson,
+                  Schema = boundingBoxesSchema,
+              })
+          ),
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
 
 === "REST"
 
@@ -1337,6 +1538,94 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var prompt = """
+          Give the segmentation masks for the wooden and glass items.
+          Output a JSON list of segmentation masks where each entry contains the 2D
+          bounding box in the key "box_2d", the segmentation mask in key "mask", and
+          the text label in the key "label". Use descriptive labels.
+          """;
+
+      var boundingBoxSchema = new Dictionary<string, object>
+      {
+          ["type"] = "object",
+          ["properties"] = new Dictionary<string, object>
+          {
+              ["box_2d"] = new Dictionary<string, object>
+              {
+                  ["type"] = "array",
+                  ["items"] = new Dictionary<string, object> { ["type"] = "integer" },
+                  ["description"] = "The 2D bounding box of the item as [ymin, xmin, ymax, xmax] normalized to 0-1000.",
+              },
+              ["mask"] = new Dictionary<string, object>
+              {
+                  ["type"] = "array",
+                  ["items"] = new Dictionary<string, object>
+                  {
+                      ["type"] = "array",
+                      ["items"] = new Dictionary<string, object> { ["type"] = "integer" },
+                  },
+                  ["description"] = "The segmentation mask of the item as a polygon of [x,y] coordinates, normalized to 0-1000.",
+              },
+              ["label"] = new Dictionary<string, object>
+              {
+                  ["type"] = "string",
+                  ["description"] = "A descriptive label for the item.",
+              },
+          },
+          ["required"] = new List<string> { "box_2d", "mask", "label" },
+      };
+
+      var boundingBoxesSchema = new Dictionary<string, object>
+      {
+          ["type"] = "object",
+          ["properties"] = new Dictionary<string, object>
+          {
+              ["boxes"] = new Dictionary<string, object>
+              {
+                  ["type"] = "array",
+                  ["items"] = boundingBoxSchema,
+              },
+          },
+          ["required"] = new List<string> { "boxes" },
+      };
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+          {
+              Content.CreateText(new TextContent { Text = prompt }),
+              Content.CreateImage(new ImageContent
+              {
+                  Uri = "https://example.com/image.png",
+                  MimeType = ImageContentMimeType.ImagePng,
+              }),
+          }),
+          ResponseFormat = CreateModelInteractionResponseFormat.CreateResponseFormat(
+              ResponseFormat.CreateTextResponseFormat(new TextResponseFormat
+              {
+                  MimeType = TextResponseFormatMimeType.ApplicationJson,
+                  Schema = boundingBoxesSchema,
+              })
+          ),
+          GenerationConfig = new GenerationConfig
+          {
+              ThinkingLevel = ThinkingLevel.High,
+          },
+      });
+
+      Console.WriteLine($"Segmentation results: {response.Interaction?.OutputText}");
+      ```
+
+
 === "REST"
 
       ```bash
@@ -1469,6 +1758,52 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
 
       await main();
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+      var imageB64 = Convert.ToBase64String(await System.IO.File.ReadAllBytesAsync("scene.jpg"));
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-nano-banana-3",
+          Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+          {
+              Content.CreateImage(new ImageContent
+              {
+                  MimeType = ImageContentMimeType.ImageJpeg,
+                  Data = imageB64,
+              }),
+              Content.CreateText(new TextContent
+              {
+                  Text = "Segment and extract only the red espresso machine onto a transparent background. " +
+                         "Keep the object at its original canvas position, scale, lighting, and edge detail. " +
+                         "Remove all other objects, shadows on the counter, and background.",
+              }),
+          }),
+          ResponseFormat = CreateModelInteractionResponseFormat.CreateResponseFormat(
+              ResponseFormat.CreateImageResponseFormat(new ImageResponseFormat
+              {
+                  Background = ImageBackground.Transparent,
+                  MimeType = ImageResponseFormatMimeType.ImagePng,
+                  ImageSize = ImageResponseFormatImageSize.TwoK,
+              })
+          ),
+      });
+
+      if (response.Interaction?.OutputImage?.Data is string outputData)
+      {
+          await System.IO.File.WriteAllBytesAsync(
+              "espresso_machine.png",
+              Convert.FromBase64String(outputData)
+          );
+      }
+      ```
+
 
 === "REST"
 

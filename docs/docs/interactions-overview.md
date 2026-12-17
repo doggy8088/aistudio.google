@@ -38,6 +38,8 @@ Interactions API 預設會儲存要求，讓你能使用 `previous_interaction_i
 *   [圖片生成](/docs/image-generation/)
 *   [圖片理解](/docs/image-understanding/)
 *   [音訊理解](/docs/audio/)
+*   [Live Interactions API（WebRTC 與 WebSocket）](/docs/live-api/live-interactions/)
+*   [全雙工音訊與影片（Gemini Live Duplex 1）](/docs/live-api/duplex/)
 *   [影片理解](/docs/video-understanding/)
 *   [文件處理](/docs/document-processing/)
 *   [函式呼叫](/docs/function-calling/)
@@ -143,6 +145,24 @@ Interactions API 以一項核心資源為中心：[**`Interaction`**](/api-refer
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateStr("Tell me a short story about a time-traveling lighthouse."),
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
 
 === "REST"
 
@@ -306,6 +326,33 @@ Interactions API 以一項核心資源為中心：[**`Interaction`**](/api-refer
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      // 1. First turn
+      var turn1 = (await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateStr("Hi, my name is Phil."),
+      })).Interaction!;
+
+      // 2. Second turn (chained using PreviousInteractionId)
+      var turn2 = (await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateStr("What is my name?"),
+          PreviousInteractionId = turn1.Id,
+      })).Interaction!;
+
+      Console.WriteLine(turn2.OutputText);
+      ```
+
+
 === "REST"
 
       ```bash
@@ -380,8 +427,15 @@ Interaction 物件會依照[條款](/docs/terms/)處理。
 | Gemini Nano Banana 2.1 | Model | `gemini-nano-banana-2.1` |
 | Gemini 3 Pro Image | Model | `gemini-3-pro-image` |
 | Gemini 3.1 Flash Image | Model | `gemini-3.1-flash-image` |
+| Gemini 3.1 Flash Lite Image | Model | `gemini-3.1-flash-lite-image` |
+| Gemini 3.8 Flash TTS | Model | `gemini-3.8-flash-tts` |
+| Gemini 3.8 Flash-Lite TTS | Model | `gemini-3.8-flash-lite-tts` |
 | Gemini 3.1 Flash TTS Preview | Model | `gemini-3.1-flash-tts-preview` |
+| Gemini Live 1 | Model (Live Interactions) | `gemini-live-1` |
+| Gemini Live Duplex 1 | Model (Live Interactions) | `gemini-live-duplex-1` |
 | Gemini Transcribe 1 | Model | `gemini-transcribe-1` |
+| Gemini Omni 1.2 Flash | Model | `gemini-omni-1.2-flash` |
+| Genie 4 | Model | `genie-4` |
 | Gemma 4 31B IT | Model | `gemma-4-31b-it` |
 | Gemma 4 26B MoE IT | Model | `gemma-4-26b-a4b-it` |
 | Lyria 4 | Model | `lyria-4` |
@@ -389,7 +443,7 @@ Interaction 物件會依照[條款](/docs/terms/)處理。
 | Lyria 3 Clip Preview | Model | `lyria-3-clip-preview` |
 | Lyria 3 Pro Preview | Model | `lyria-3-pro-preview` |
 | Deep Research Preview | Agent | `deep-research-preview-04-2026` |
-| Deep Research Preview | Agent | `deep-research-max-preview-04-2026` |
+| Deep Research Max Preview | Agent | `deep-research-max-preview-04-2026` |
 | Antigravity Preview | Agent | `antigravity-preview-09-2026` |
 
 ## SDK {#sdk}

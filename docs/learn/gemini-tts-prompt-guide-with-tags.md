@@ -57,7 +57,7 @@ Hey there, I'm a new text to speech model, and I can say things in many differen
 
   
 
-[預設](https://www.gstatic.com/aistudio-static/editorial/gemini-tts-prompt-guide-with-tags/i-am-your-new-voice.mp3)
+[預設](https://www.gstatic.com/cloud-cms/c3d6243673c5320119a779aa46c01d3a.mp3)
 
 
 先從語氣的變化開始：我們的說話者可能感到無聊、不情願或興奮，我們都聽得出來：
@@ -67,17 +67,17 @@ Hey there, I'm a new text to speech model, and I can say things in many differen
 
   
 
-[[excitedly]](https://www.gstatic.com/aistudio-static/editorial/gemini-tts-prompt-guide-with-tags/excited-new-voice.mp3)
+[[excitedly]](https://www.gstatic.com/cloud-cms/50858c86946fe52c897cf20976291ba4.mp3)
 
 
   
 
-[[bored]](https://www.gstatic.com/aistudio-static/editorial/gemini-tts-prompt-guide-with-tags/bored-ai-introduction.mp3)
+[[bored]](https://www.gstatic.com/cloud-cms/be159893cbe6d8d019f5ff2b21bc730e.mp3)
 
 
   
 
-[[reluctantly]](https://www.gstatic.com/aistudio-static/editorial/gemini-tts-prompt-guide-with-tags/a-reluctant-new-voice.mp3)
+[[reluctantly]](https://www.gstatic.com/cloud-cms/ffae80cfad2233b6bc58fedc0992ab28.mp3)
 
 
 我們也可以用標籤改變唸法的節奏，並把它與語氣結合：
@@ -87,17 +87,17 @@ Hey there, I'm a new text to speech model, and I can say things in many differen
 
   
 
-[[very fast]](https://www.gstatic.com/aistudio-static/editorial/gemini-tts-prompt-guide-with-tags/meet-your-new-voice.mp3)
+[[very fast]](https://www.gstatic.com/cloud-cms/914880fa9628e72c860489bec768a33a.mp3)
 
 
   
 
-[[very slow]](https://www.gstatic.com/aistudio-static/editorial/gemini-tts-prompt-guide-with-tags/ai-voice-debut.mp3)
+[[very slow]](https://www.gstatic.com/cloud-cms/dda5e62f5c8c1af26742514c030d3b32.mp3)
 
 
   
 
-[[sarcastically, one painfully slow word at a time]](https://www.gstatic.com/aistudio-static/editorial/gemini-tts-prompt-guide-with-tags/painfully-slow-sarcasm.mp3)
+[[sarcastically, one painfully slow word at a time]](https://www.gstatic.com/cloud-cms/eefc37104e287d1b7f30320035bf1a6c.mp3)
 
 
 標籤也能精確控制各個段落，所以我們可以先低語說些什麼，再大喊些什麼，或任意組合：
@@ -107,21 +107,21 @@ Hey there, I'm a new text to speech model,
 
   
 
-[[asmr]](https://www.gstatic.com/aistudio-static/editorial/gemini-tts-prompt-guide-with-tags/from-asmr-to-shout.mp3)
+[[asmr]](https://www.gstatic.com/cloud-cms/c8c0923426ea094914c243d8ec3338c0.mp3)
 
 
 and I can say things in many different ways.
 
   
 
-[[deep and loud shouting]](https://www.gstatic.com/aistudio-static/editorial/gemini-tts-prompt-guide-with-tags/from-asmr-to-shout.mp3)
+[[deep and loud shouting]](https://www.gstatic.com/cloud-cms/c8c0923426ea094914c243d8ec3338c0.mp3)
 
 
 How can I help you today?
 
   
 
-[[asmr]](https://www.gstatic.com/aistudio-static/editorial/gemini-tts-prompt-guide-with-tags/from-asmr-to-shout.mp3)
+[[asmr]](https://www.gstatic.com/cloud-cms/c8c0923426ea094914c243d8ec3338c0.mp3)
 
 
 你真的可以試試各種花樣：
@@ -131,12 +131,12 @@ Hey there, I'm a new text to speech model, and I can say things in many differen
 
   
 
-[[like a dog]](https://www.gstatic.com/aistudio-static/editorial/gemini-tts-prompt-guide-with-tags/from-dog-to-dialogue.mp3)
+[[like a dog]](https://www.gstatic.com/cloud-cms/26b6d2d8a4e71a78b7b2131496d2ed8f.mp3)
 
 
   
 
-[[like dracula]](https://www.gstatic.com/aistudio-static/editorial/gemini-tts-prompt-guide-with-tags/i-am-your-new-voice(1).mp3)
+[[like dracula]](https://www.gstatic.com/cloud-cms/c607d5e8a6a89e557b71f98ae65b9c16.mp3).mp3)
 
 
 更多你可以試試的標籤：

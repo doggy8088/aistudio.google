@@ -1,11 +1,11 @@
 # 使用 Gemini 4 Argon 打造 3D 遊戲與程序化世界
 
 
-**試用 Gemini 4 Argon**
+**試用 Gemini 4 Carbon**
 
 在 Playground 中測試提示詞，或在 Build 中建立應用程式。
 
-[Playground](/prompts/new_chat?model=gemini-4-argon)
+[Playground](/prompts/new_chat?model=gemini-4-carbon)
 
 
   
@@ -31,7 +31,12 @@
 thinking_level、長解碼與 SDK
 
 
-[以 Gemini 4 Argon 用迴圈建置的高度精細寶塔（及周邊環境）模型。](https://www.gstatic.com/aistudio-static/editorial/building-3d-games-and-worlds-with-gemini-4-argon/19da87a3.mp4)
+!!! note " "
+
+    Gemini 4 Argon（`gemini-4-argon`）已淘汰，且不再於 Google AI Studio 中提供。來自既有專案的 API 要求會自動路由至 Gemini 4 Carbon（`gemini-4-carbon`）。新專案無法呼叫 `gemini-4-argon`。詳情請參閱 [Gemini 淘汰資訊](/docs/deprecations/#gemini-4-models)頁面與 [Gemini 4 Carbon 開發者指南](/learn/gemini-4-carbon-developer-guide/)。
+
+
+[以 Gemini 4 Argon 用迴圈建置的高度精細寶塔（及周邊環境）模型。](https://www.gstatic.com/cloud-cms/2433fe9735c4084145cc757b5ddd606c.mp4)
 
 以 Gemini 4 Argon 用迴圈建置的高度精細寶塔（及周邊環境）模型。
 
@@ -62,7 +67,7 @@ thinking_level、長解碼與 SDK
 
 ### 1. 先對齊創意方向 {#1-align-on-creative-direction-first}
 
-[先與 Gemini 4 Argon 對齊創意方向](https://www.gstatic.com/aistudio-static/editorial/building-3d-games-and-worlds-with-gemini-4-argon/489d5ba7.mp4)
+[先與 Gemini 4 Argon 對齊創意方向](https://www.gstatic.com/cloud-cms/925942442dc7ef1f678d2a46dbb5e9ad.mp4)
 
 Gemini 4 Argon 聰明到不需要正式計畫就能打造出可運作的 3D 場景。然而，正因為 Argon 能長時間自主運行並以高細節執行，花幾分鐘先對齊創意方向，能確保這些長時間的努力都用在實現你腦海中*確切的*創意願景上。
 
@@ -96,7 +101,7 @@ Split the work across parallel subagents, so each one builds a separate part of 
 
 ### 3. 告訴 Argon 召喚對抗式評論家子代理 {#3-tell-argon-to-invoke-an-adversarial-critic-subagent}
 
-[以 Gemini 4 Argon 呼叫對抗式評論子代理](https://www.gstatic.com/aistudio-static/editorial/building-3d-games-and-worlds-with-gemini-4-argon/0c2fa69d.mp4)
+[以 Gemini 4 Argon 呼叫對抗式評論子代理](https://www.gstatic.com/cloud-cms/9bd6161fa8f5cc93a32d3e7af4b5b5e8.mp4)
 
 告訴 AI 模型*「一直迭代到 3D 場景看起來很棒為止」*，效果往往不如預期，許多模型在第二輪後就會停下來，自鳴得意地宣布大功告成。
 
@@ -177,7 +182,7 @@ Look at these reference photos. Because this build needs to be spatially exact, 
 
 ## 全部整合起來：我如何打造 Desk Racer {#putting-it-all-together-how-i-built-desk-racer}
 
-[我如何以 Gemini 4 Argon 打造 Desk Racer](https://www.gstatic.com/aistudio-static/editorial/building-3d-games-and-worlds-with-gemini-4-argon/127dc1c5.mp4)
+[我如何以 Gemini 4 Argon 打造 Desk Racer](https://www.gstatic.com/cloud-cms/c8c40f1f89586b656b34ae681a47b5a6.mp4)
 
 在正式發表前測試 Gemini 4 Argon 時，它的空間推理能力立刻脫穎而出，於是我好奇，能不能把自己的書桌變成一個可玩的卡丁車遊戲。以下是我得到成果的過程：
 
@@ -204,10 +209,10 @@ I want you to use whichever 3D tools are most suitable to create a playable go-c
 
 ## 可用性與後續步驟 {#availability-next-steps}
 
-你今天就能在 Google 的開發者平台上開始使用 **Gemini 4 Argon** 打造作品：
+Gemini 4 Argon（`gemini-4-argon`）已淘汰，且不再於 Google AI Studio 中提供，也無法供新專案使用。請改在 Google 的開發者平台上使用 **Gemini 4 Carbon**（`gemini-4-carbon`）建置：
 
-* **Google AI Studio**：在 [Playground](/) 中測試提示詞，或在 [Google AI Studio Build](/apps) 中打造全端應用程式（開放給擁有 Google AI Ultra 方案或付費 Gemini API 金鑰的開發者）。
-* **Gemini API**：在 [Interactions API](/docs/) 中使用 `gemini-4-argon`，`google-genai` SDK 上市首日即支援，也可在[受管理代理](/docs/custom-agents/)中使用。
-* **Google Antigravity**：對於 Google AI Ultra 訂閱者，在 [Google Antigravity](https://antigravity.google/) 中選取 **Gemini 4 Argon**（`gemini-4-argon`）作為你的使用中模型，用於複雜規劃、`/goal` 執行與多代理協調。
-* **開發者文件與發表應用程式**：閱讀 [Gemini 4 Argon：開發者指南](/learn/gemini-4-argon-developer-guide/) 與 [Gemini 4 Argon 文件](/docs/latest-model/)，或試玩並混搭我們的[互動式 3D 發表應用程式](/learn/gemini-4-argon-showcase/)。
-* **Gemini API 技能**：在你的程式設計代理中安裝 [`gemini-api-dev` 技能](/docs/coding-agents/#gemini-api-dev)，並請它把你的程式碼庫遷移到 `gemini-4-argon`。
+* **Google AI Studio**：在 [Playground](/prompts/new_chat?model=gemini-4-carbon) 中以 `gemini-4-carbon` 測試提示詞，或在 [Google AI Studio Build](/apps) 中打造全端應用程式（開放給擁有 Google AI Ultra 方案或付費 Gemini API 金鑰的開發者）。
+* **Gemini API**：在 [Interactions API](/docs/) 中使用 `gemini-4-carbon`，`google-genai` SDK 皆支援，也可在[受管理代理](/docs/custom-agents/)中使用。
+* **Google Antigravity**：對於 Google AI Ultra 訂閱者，在 [Google Antigravity](https://antigravity.google/) 中選取 **Gemini 4 Carbon**（`gemini-4-carbon`）作為你的使用中模型，用於複雜規劃、`/goal` 執行與多代理協調。
+* **開發者文件與發表應用程式**：閱讀 [Gemini 4 Carbon 開發者指南](/learn/gemini-4-carbon-developer-guide/)與[最新 Gemini 模型](/docs/latest-model/)，或探索我們的 [Gemini 4 Carbon 應用程式展示](/learn/gemini-4-carbon-showcase/)與[互動式 3D 發表應用程式](/learn/gemini-4-argon-showcase/)。
+* **Gemini API 技能**：在你的程式設計代理中安裝 [`gemini-api-dev` 技能](/docs/coding-agents/#gemini-api-dev)，並請它把你的程式碼庫從 `gemini-4-argon` 遷移到 `gemini-4-carbon`。

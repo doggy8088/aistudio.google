@@ -340,4 +340,3 @@ await session.set_weighted_prompts(
 
 * [使用 Lyria 生成與編輯音樂](/docs/music-generation/)：使用 Interactions API 或 `generateContent` 生成與編輯完整歌曲及 30 秒片段。
 * [使用 Lyria RealTime 即時生成音樂](/docs/realtime-music-generation/)（[已關閉](/docs/deprecations/#lyria-deprecated-models)）：查看 Lyria RealTime 的已封存參考文件，該模型已於 2026 年 12 月 15 日關閉。
-* [使用 Lyria RealTime 即時生成音樂](/docs/realtime-music-generation/)（[已淘汰](/docs/deprecations/#lyria-preview-models)）：在 2026 年 12 月 15 日關閉前查閱 Lyria RealTime 的參考文件。

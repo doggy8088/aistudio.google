@@ -204,6 +204,43 @@ Gemini API 上的受管代理可讓你以自己的指令、技能與資料擴充
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+      var response = await client.Interactions.CreateAsync(new CreateAgentInteraction
+      {
+          Agent = "antigravity-preview-09-2026",
+          Input = InteractionsInput.CreateStr("Analyze the Q1 revenue data and create a slide deck."),
+          SystemInstruction = "You are a data analyst. Always include visualizations and export results as PDF.",
+          Environment = new EnvironmentConfig
+          {
+              Sources = new List<Source>
+              {
+                  new()
+                  {
+                      Type = SourceType.Inline,
+                      Target = ".agents/AGENTS.md",
+                      Content = "Always use matplotlib for charts. Include a summary table in every report.",
+                  },
+                  new()
+                  {
+                      Type = SourceType.Inline,
+                      Target = ".agents/skills/slide-maker/SKILL.md",
+                      Content = "---\nname: slide-maker\n---\n# Slide Maker\nCreate HTML slide decks from data analysis results.",
+                  },
+              },
+          },
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
+
 
 ### 工具與系統指令
 
@@ -407,6 +444,37 @@ Antigravity 執行階段會掃描 `.agents/`（以及環境的根目錄）來尋
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+      var response = await client.Interactions.CreateAsync(new CreateAgentInteraction
+      {
+          Agent = "antigravity-preview-09-2026",
+          Input = InteractionsInput.CreateStr("Analyze the Q1 revenue data and create a report."),
+          SystemInstruction = "You are a data analyst. Always include visualizations and export results as PDF.",
+          Environment = new EnvironmentConfig
+          {
+              Sources = new List<Source>
+              {
+                  new()
+                  {
+                      Type = SourceType.Inline,
+                      Target = ".agents/AGENTS.md",
+                      Content = "Always use matplotlib for charts. Include a summary table in every report.",
+                  },
+              },
+          },
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
+
 
 #### 技能：SKILL.md
 
@@ -587,6 +655,37 @@ Antigravity 執行階段會掃描 `.agents/`（以及環境的根目錄）來尋
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+      var response = await client.Interactions.CreateAsync(new CreateAgentInteraction
+      {
+          Agent = "antigravity-preview-09-2026",
+          Input = InteractionsInput.CreateStr("Create a presentation about our Q1 results."),
+          SystemInstruction = "You create presentations from data.",
+          Environment = new EnvironmentConfig
+          {
+              Sources = new List<Source>
+              {
+                  new()
+                  {
+                      Type = SourceType.Inline,
+                      Target = ".agents/skills/slide-maker/SKILL.md",
+                      Content = "---\nname: slide-maker\ndescription: Create HTML slide decks\n---\n# Slide Maker\n\nWhen asked to create a presentation:\n1. Analyze the input data\n2. Create an HTML slide deck with reveal.js\n3. Save to /workspace/output/slides.html",
+                  },
+              },
+          },
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
 
 
 ## 建立受管代理 {#save-agent}
@@ -831,6 +930,54 @@ Antigravity 執行階段會掃描 `.agents/`（以及環境的根目錄）來尋
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Agents;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+      var agent = (await client.Agents.CreateAsync(new Agent
+      {
+          Id = "data-analyst",
+          BaseAgent = "antigravity-preview-09-2026",
+          AgentConfig = new AntigravityAgentConfig
+          {
+              Model = "gemini-4-hydrogen",
+          },
+          SystemInstruction = "You are a data analyst. Always include visualizations and export results as PDF.",
+          BaseEnvironment = new EnvironmentConfig
+          {
+              Sources = new List<Source>
+              {
+                  new()
+                  {
+                      Type = SourceType.Inline,
+                      Target = ".agents/AGENTS.md",
+                      Content = "Always use matplotlib for charts. Include a summary table in every report.",
+                  },
+                  new()
+                  {
+                      Type = SourceType.Inline,
+                      Target = ".agents/skills/slide-maker/SKILL.md",
+                      Content = "---\nname: slide-maker\n---\n# Slide Maker\nCreate HTML slide decks from data analysis results.",
+                  },
+                  new()
+                  {
+                      Type = SourceType.Repository,
+                      SourceValue = "https://github.com/my-org/analysis-templates",
+                      Target = "/workspace/templates",
+                  },
+              },
+          },
+      })).Agent!;
+
+      Console.WriteLine($"Created agent: {agent.Id}");
+      ```
+
+
 
 ### 來自既有環境（分支）
 
@@ -1002,6 +1149,37 @@ Antigravity 執行階段會掃描 `.agents/`（以及環境的根目錄）來尋
           fmt.Printf("Forked agent successfully: %s\n", *agentRes.Agent.ID)
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Agents;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+      // Step 1: set up the environment interactively
+      var interaction = (await client.Interactions.CreateAsync(new CreateAgentInteraction
+      {
+          Agent = "antigravity-preview-09-2026",
+          Input = InteractionsInput.CreateStr(
+              "Install pandas, matplotlib, and seaborn. Create an analysis template at /workspace/template.py."),
+          Environment = "remote",
+      })).Interaction!;
+
+      // Step 2: fork that environment into a managed agent
+      var agent = (await client.Agents.CreateAsync(new Agent
+      {
+          Id = "my-data-analyst",
+          BaseAgent = "antigravity-preview-09-2026",
+          SystemInstruction = "You are a data analyst. Use the template at /workspace/template.py for all reports.",
+          BaseEnvironment = interaction.EnvironmentId,
+      })).Agent!;
+
+      Console.WriteLine($"Forked agent successfully: {agent.Id}");
+      ```
+
 
 
 ### 搭配網路規則 {#with-network-rules}
@@ -1237,6 +1415,54 @@ Antigravity 執行階段會掃描 `.agents/`（以及環境的根目錄）來尋
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Agents;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+      var agent = (await client.Agents.CreateAsync(new Agent
+      {
+          Id = "issue-resolver",
+          BaseAgent = "antigravity-preview-09-2026",
+          SystemInstruction =
+              "You resolve GitHub issues. Clone the repo, find the bug, write the fix, run the tests, and open a PR.",
+          BaseEnvironment = new EnvironmentConfig
+          {
+              Sources = new List<Source>
+              {
+                  new()
+                  {
+                      Type = SourceType.Repository,
+                      SourceValue = "https://github.com/my-org/backend",
+                      Target = "/workspace/repo",
+                  },
+              },
+              Network = new EnvironmentNetworkEgressAllowlist
+              {
+                  Allowlist = new List<AllowlistEntry>
+                  {
+                      new()
+                      {
+                          Domain = "api.github.com",
+                          Transform = new Dictionary<string, string>
+                          {
+                              ["Authorization"] = "Basic YOUR_BASE64_TOKEN",
+                          },
+                      },
+                      new() { Domain = "pypi.org" },
+                  },
+              },
+          },
+      })).Agent!;
+
+      Console.WriteLine($"Created issue-resolver agent successfully: {agent.Id}");
+      ```
+
+
 
 ## 呼叫代理
 
@@ -1345,6 +1571,26 @@ Antigravity 執行階段會掃描 `.agents/`（以及環境的根目錄）來尋
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+      var result = (await client.Interactions.CreateAsync(new CreateAgentInteraction
+      {
+          Agent = "data-analyst",
+          Input = InteractionsInput.CreateStr(
+              "Analyze Q1 revenue data from /workspace/templates/sample.csv and create a slide deck."),
+          Environment = "remote",
+      })).Interaction!;
+
+      Console.WriteLine(result.OutputText);
+      ```
+
 
 
 ## 在呼叫時覆寫設定
@@ -1466,6 +1712,29 @@ Antigravity 執行階段會掃描 `.agents/`（以及環境的根目錄）來尋
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+      var result = (await client.Interactions.CreateAsync(new CreateAgentInteraction
+      {
+          Agent = "data-analyst",
+          Input = InteractionsInput.CreateStr(
+              "Analyze Q1 revenue data, but do not create a slide deck. Just output a summary table."),
+          SystemInstruction =
+              "You are a data analyst. Focus ONLY on summary tables. Ignore default instructions about slides.",
+          Tools = new List<Tool> { Tool.CreateCodeExecution(new CodeExecution()) }, // Override to only use code execution
+          Environment = "remote",
+      })).Interaction!;
+
+      Console.WriteLine(result.OutputText);
+      ```
+
 
 
 ### 覆寫網路設定（重新整理憑證） {#override-network}
@@ -1664,6 +1933,43 @@ Antigravity 執行階段會掃描 `.agents/`（以及環境的根目錄）來尋
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+      // Invoke the agent with a fresh token, overriding the base_environment credentials
+      var result = (await client.Interactions.CreateAsync(new CreateAgentInteraction
+      {
+          Agent = "issue-resolver",
+          Input = InteractionsInput.CreateStr("Fix issue #42 and open a PR."),
+          Environment = new EnvironmentConfig
+          {
+              Network = new EnvironmentNetworkEgressAllowlist
+              {
+                  Allowlist = new List<AllowlistEntry>
+                  {
+                      new()
+                      {
+                          Domain = "api.github.com",
+                          Transform = new Dictionary<string, string>
+                          {
+                              ["Authorization"] = "Bearer ghp_REFRESHED_TOKEN",
+                          },
+                      },
+                      new() { Domain = "pypi.org" },
+                  },
+              },
+          },
+      })).Interaction!;
+
+      Console.WriteLine(result.OutputText);
+      ```
+
+
 
 ## 管理代理
 
@@ -1748,6 +2054,22 @@ Antigravity 執行階段會掃描 `.agents/`（以及環境的根目錄）來尋
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Types;
+
+      var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });
+
+      var response = await client.Agents.ListAsync();
+      foreach (var a in response.AgentListResponse?.Agents ?? [])
+      {
+          Console.WriteLine($"{a.Id}: {a.Description}");
+      }
+      ```
+
+
 
 ### 取得代理
 
@@ -1818,6 +2140,19 @@ Antigravity 執行階段會掃描 `.agents/`（以及環境的根目錄）來尋
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Types;
+
+      var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });
+
+      var agent = (await client.Agents.GetAsync("data-analyst")).Agent!;
+      Console.WriteLine(agent.Id);
+      ```
+
+
 
 ### 刪除代理
 
@@ -1882,6 +2217,18 @@ Antigravity 執行階段會掃描 `.agents/`（以及環境的根目錄）來尋
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Types;
+
+      var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });
+
+      await client.Agents.DeleteAsync("data-analyst");
+      ```
+
 
 
 ## 代理定義參考文件

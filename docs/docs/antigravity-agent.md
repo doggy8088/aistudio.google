@@ -112,6 +112,25 @@ Antigravity 代理是 Gemini API 上的通用型受管代理。只要一次 API 
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+      var response = await client.Interactions.CreateAsync(new CreateAgentInteraction
+      {
+          Agent = "antigravity-preview-09-2026",
+          Input = InteractionsInput.CreateStr("Read Hacker News, summarize the top 10 stories, and save the results as a PDF."),
+          Environment = CreateAgentInteractionEnvironment.CreateStr("remote"),
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
+
 
 ## 功能 {#capabilities}
 
@@ -271,6 +290,30 @@ Antigravity 代理是 Gemini API 上的通用型受管代理。只要一次 API 
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+      var response = await client.Interactions.CreateAsync(new CreateAgentInteraction
+      {
+          Agent = "antigravity-preview-09-2026",
+          Input = InteractionsInput.CreateStr("Search for the latest AI research papers on reasoning and summarize them."),
+          Environment = CreateAgentInteractionEnvironment.CreateStr("remote"),
+          Tools = new List<Tool>
+          {
+              Tool.CreateGoogleSearch(new GoogleSearch()),
+              Tool.CreateUrlContext(new URLContext()),
+          },
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
 
 
 ## 多模態輸入 {#multimodal-input}
@@ -443,6 +486,36 @@ Antigravity 代理支援多模態輸入。目前僅支援 `text` 與 `image` 輸
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+      byte[] imageBytes = File.ReadAllBytes("path/to/chart.png");
+      string base64Image = Convert.ToBase64String(imageBytes);
+
+      var response = await client.Interactions.CreateAsync(new CreateAgentInteraction
+      {
+          Agent = "antigravity-preview-09-2026",
+          Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+          {
+              Content.CreateText(new TextContent { Text = "Analyze this chart and summarize the trends." }),
+              Content.CreateImage(new ImageContent
+              {
+                  Data = base64Image,
+                  MimeType = ImageContentMimeType.ImagePng,
+              }),
+          }),
+          Environment = CreateAgentInteractionEnvironment.CreateStr("remote"),
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
 
 
 ## 函式呼叫 {#function-calling}
@@ -899,6 +972,110 @@ Antigravity 代理支援多模態輸入。目前僅支援 `text` 與 `image` 輸
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using System.Text.Json;
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+      // 1. Define the custom function
+      var getWeatherTool = new Function
+      {
+          Name = "get_weather",
+          Description = "Gets the current weather for a given location.",
+          Parameters = new Dictionary<string, object>
+          {
+              ["type"] = "object",
+              ["properties"] = new Dictionary<string, object>
+              {
+                  ["location"] = new Dictionary<string, object>
+                  {
+                      ["type"] = "string",
+                      ["description"] = "The city and country, e.g. San Francisco, USA",
+                  },
+              },
+              ["required"] = new List<string> { "location" },
+          },
+      };
+
+      var tools = new List<Tool>
+      {
+          Tool.CreateCodeExecution(new CodeExecution()), // Enable default code execution
+          Tool.CreateFunction(getWeatherTool),           // Add custom function
+      };
+
+      // 2. Call the agent with the custom tool (Turn 1)
+      var response = await client.Interactions.CreateAsync(new CreateAgentInteraction
+      {
+          Agent = "antigravity-preview-09-2026",
+          Input = InteractionsInput.CreateStr("What is the weather in Tokyo?"),
+          Environment = CreateAgentInteractionEnvironment.CreateStr("remote"),
+          Tools = tools,
+      });
+
+      var interaction = response.Interaction!;
+
+      // Check if the agent requested a function call
+      if (interaction.Status == InteractionStatus.RequiresAction)
+      {
+          // Find function calls that do not have a matching function result.
+          // Filesystem tools (like write_to_file) are also represented as function calls
+          // but are executed automatically by the environment.
+          var steps = interaction.Steps ?? [];
+          var executedCalls = steps
+              .Where(s => s.FunctionResultStep != null)
+              .Select(s => s.FunctionResultStep!.CallId)
+              .ToHashSet();
+
+          var pendingCalls = steps
+              .Where(s => s.FunctionCallStep != null && !executedCalls.Contains(s.FunctionCallStep.Id))
+              .Select(s => s.FunctionCallStep!)
+              .ToList();
+
+          if (pendingCalls.Count > 0)
+          {
+              var fcStep = pendingCalls[0];
+              Console.WriteLine($"Function to call: {fcStep.Name} (ID: {fcStep.Id})");
+              Console.WriteLine($"Arguments: {JsonSerializer.Serialize(fcStep.Arguments)}");
+
+              // 3. Execute the function locally (simulated get_weather()) and send the result back (Turn 2)
+              var resultStep = new FunctionResultStep
+              {
+                  Name = fcStep.Name,
+                  CallId = fcStep.Id,
+                  Result = FunctionResultStepResultUnion.CreateStr("{\"temperature\": 23, \"unit\": \"celsius\"}"),
+              };
+
+              var followupResponse = await client.Interactions.CreateAsync(new CreateAgentInteraction
+              {
+                  Agent = "antigravity-preview-09-2026",
+                  PreviousInteractionId = interaction.Id,
+                  Environment = CreateAgentInteractionEnvironment.CreateStr(interaction.EnvironmentId!),
+                  Tools = tools,
+                  Input = InteractionsInput.CreateArrayOfStep(new List<Step>
+                  {
+                      Step.CreateFunctionResult(resultStep),
+                  }),
+              });
+
+              Console.WriteLine(followupResponse.Interaction?.OutputText);
+              // Output: The current weather in Tokyo, Japan is 23°C (Celsius).
+          }
+          else
+          {
+              Console.WriteLine("No pending function calls.");
+          }
+      }
+      else
+      {
+          Console.WriteLine($"Interaction completed with status: {interaction.Status}");
+      }
+      ```
+
+
 
 ## MCP 伺服器 {#mcp-servers}
 
@@ -1054,6 +1231,34 @@ Antigravity 代理支援多模態輸入。目前僅支援 `text` 與 `image` 輸
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+      // Register a remote HTTP MCP server
+      var response = await client.Interactions.CreateAsync(new CreateAgentInteraction
+      {
+          Agent = "antigravity-preview-09-2026",
+          Input = InteractionsInput.CreateStr("What is the weather in Tokyo?"),
+          Environment = CreateAgentInteractionEnvironment.CreateStr("remote"),
+          Tools = new List<Tool>
+          {
+              Tool.CreateMcpServer(new MCPServer
+              {
+                  Name = "weather", // Must be lowercase
+                  Url = "https://gemini-api-demos.uc.r.appspot.com/mcp",
+              }),
+          },
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
+
 
 ## 模型選擇 {#model-selection}
 
@@ -1189,6 +1394,29 @@ Antigravity 代理支援多模態輸入。目前僅支援 `text` 與 `image` 輸
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+      var response = await client.Interactions.CreateAsync(new CreateAgentInteraction
+      {
+          Agent = "antigravity-preview-09-2026",
+          Input = InteractionsInput.CreateStr("Summarize the key differences between functional and object-oriented programming."),
+          Environment = CreateAgentInteractionEnvironment.CreateStr("remote"),
+          AgentConfig = CreateAgentInteractionAgentConfig.CreateAntigravity(new AntigravityAgentConfig
+          {
+              Model = "gemini-4-carbon",
+          }),
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
 
 
 `agent_config.model` 支援的值如下：
@@ -1396,6 +1624,44 @@ Antigravity 代理支援多模態輸入。目前僅支援 `text` 與 `image` 輸
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+      // 1. Start the interaction in the background
+      var response = await client.Interactions.CreateAsync(new CreateAgentInteraction
+      {
+          Agent = "antigravity-preview-09-2026",
+          Input = InteractionsInput.CreateStr("Run a complex analysis on the repository."),
+          Environment = CreateAgentInteractionEnvironment.CreateStr("remote"),
+          Background = true,
+      });
+
+      var interaction = response.Interaction!;
+      Console.WriteLine($"Interaction started in background: {interaction.Id}");
+
+      // 2. Poll for completion
+      while (interaction.Status == InteractionStatus.InProgress)
+      {
+          await Task.Delay(TimeSpan.FromSeconds(5));
+          interaction = (await client.Interactions.GetAsync(interaction.Id!)).Interaction!;
+      }
+
+      if (interaction.Status == InteractionStatus.Completed)
+      {
+          Console.WriteLine(interaction.OutputText);
+      }
+      else
+      {
+          Console.WriteLine($"Finished with status: {interaction.Status}");
+      }
+      ```
+
+
 
 背景執行需要 `store=True`，而這正是預設值。背景執行期間的即時進度更新，請參閱[串流背景互動](/docs/background-execution/#streaming-pattern)。
 
@@ -1459,6 +1725,18 @@ Antigravity 代理支援多模態輸入。目前僅支援 `text` 與 `image` 輸
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Types;
+
+      var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });
+
+      await client.Interactions.CancelAsync("INTERACTION_ID");
+      ```
+
 
 
 **結合背景執行的多輪互動**
@@ -1705,6 +1983,51 @@ Antigravity 代理支援多模態輸入。目前僅支援 `text` 與 `image` 輸
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+      // First turn: run a task in the background
+      var response = await client.Interactions.CreateAsync(new CreateAgentInteraction
+      {
+          Agent = "antigravity-preview-09-2026",
+          Input = InteractionsInput.CreateStr("Clone https://github.com/google/generative-ai-python and run its tests."),
+          Environment = CreateAgentInteractionEnvironment.CreateStr("remote"),
+          Background = true,
+      });
+
+      var interaction = response.Interaction!;
+      while (interaction.Status == InteractionStatus.InProgress)
+      {
+          await Task.Delay(TimeSpan.FromSeconds(5));
+          interaction = (await client.Interactions.GetAsync(interaction.Id!)).Interaction!;
+      }
+
+      // Second turn: continue in the same environment
+      var followupResponse = await client.Interactions.CreateAsync(new CreateAgentInteraction
+      {
+          Agent = "antigravity-preview-09-2026",
+          Input = InteractionsInput.CreateStr("Fix any failing tests and re-run them."),
+          PreviousInteractionId = interaction.Id,
+          Environment = CreateAgentInteractionEnvironment.CreateStr(interaction.EnvironmentId!),
+          Background = true,
+      });
+
+      var followup = followupResponse.Interaction!;
+      while (followup.Status == InteractionStatus.InProgress)
+      {
+          await Task.Delay(TimeSpan.FromSeconds(5));
+          followup = (await client.Interactions.GetAsync(followup.Id!)).Interaction!;
+      }
+
+      Console.WriteLine(followup.OutputText);
+      ```
+
 
 
 ## 環境 {#environments}
@@ -1953,6 +2276,59 @@ Antigravity 代理支援多模態輸入。目前僅支援 `text` 與 `image` 輸
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using System.Text.Json;
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+      using Google.GenAI.Interactions.Models.Triggers;
+
+      var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+      var env = new EnvironmentConfig
+      {
+          Network = Network.CreateEnvironmentNetworkEgressAllowlist(
+              new EnvironmentNetworkEgressAllowlist
+              {
+                  Allowlist = Allowlist.CreateArrayOfAllowlistEntry(new List<AllowlistEntry>
+                  {
+                      new AllowlistEntry
+                      {
+                          Domain = "api.github.com",
+                          Credential = "github-production",
+                      },
+                      new AllowlistEntry
+                      {
+                          Domain = "github.com",
+                      },
+                  }),
+              }),
+      };
+
+      var response = await client.Triggers.CreateAsync(new TriggerCreateParams
+      {
+          Schedule = "0 9 * * *",
+          TimeZone = "America/Argentina/Buenos_Aires",
+          DisplayName = "issue-solver",
+          Interaction = new CreateAgentInteraction
+          {
+              Agent = "antigravity-preview-09-2026",
+              Input = InteractionsInput.CreateStr(
+                  "Review open PRs in my-org/my-app for new comments and address feedback. " +
+                  "Close issues whose PRs were merged. Then check for new issues labeled 'accepted', " +
+                  "skip any already tracked in /workspace/solved-issues/, fix the rest, and open a PR for each. " +
+                  "Save reports to /workspace/solved-issues/."),
+              Environment = CreateAgentInteractionEnvironment.CreateEnvironmentConfig(env),
+          },
+      });
+
+      var trigger = response.Trigger!;
+      Console.WriteLine($"Trigger created: {trigger.Id}");
+      Console.WriteLine($"Next run: {trigger.NextRunTime}");
+      ```
+
+
 
 `CreateTrigger` 要求接受下列欄位：
 
@@ -2057,6 +2433,22 @@ Antigravity 代理支援多模態輸入。目前僅支援 `text` 與 `image` 輸
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Types;
+
+      var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });
+
+      var response = await client.Triggers.ListAsync();
+      foreach (var trigger in response.ListTriggersResponseValue?.Triggers ?? [])
+      {
+          Console.WriteLine($"{trigger.Id}: {trigger.DisplayName} ({trigger.Status})");
+      }
+      ```
+
+
 
 ### 取得觸發器
 
@@ -2136,6 +2528,21 @@ Antigravity 代理支援多模態輸入。目前僅支援 `text` 與 `image` 輸
           fmt.Printf("Next run: %v\n", res.Trigger.NextRunTime)
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Types;
+
+      var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });
+
+      var response = await client.Triggers.GetAsync("TRIGGER_ID");
+      var trigger = response.Trigger!;
+      Console.WriteLine($"Schedule: {trigger.Schedule}");
+      Console.WriteLine($"Next run: {trigger.NextRunTime}");
+      ```
+
 
 
 ### 暫停與恢復
@@ -2245,6 +2652,29 @@ Antigravity 代理支援多模態輸入。目前僅支援 `text` 與 `image` 輸
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Triggers;
+      using Google.GenAI.Types;
+
+      var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });
+
+      // Pause
+      await client.Triggers.UpdateAsync("TRIGGER_ID", new TriggerUpdate
+      {
+          Status = TriggerUpdateStatus.Paused,
+      });
+
+      // Resume
+      await client.Triggers.UpdateAsync("TRIGGER_ID", new TriggerUpdate
+      {
+          Status = TriggerUpdateStatus.Active,
+      });
+      ```
+
+
 
 ### 刪除觸發器
 
@@ -2314,6 +2744,18 @@ Antigravity 代理支援多模態輸入。目前僅支援 `text` 與 `image` 輸
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Types;
+
+      var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });
+
+      await client.Triggers.DeleteAsync("TRIGGER_ID");
+      ```
+
+
 
 ### 立即執行觸發器
 
@@ -2382,6 +2824,18 @@ Antigravity 代理支援多模態輸入。目前僅支援 `text` 與 `image` 輸
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Types;
+
+      var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });
+
+      await client.Triggers.RunAsync("TRIGGER_ID");
+      ```
+
 
 
 ### 列出執行紀錄
@@ -2501,6 +2955,29 @@ Antigravity 代理支援多模態輸入。目前僅支援 `text` 與 `image` 輸
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Types;
+
+      var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });
+
+      var response = await client.Triggers.ListExecutionsAsync("TRIGGER_ID");
+      foreach (var ex in response.ListTriggerExecutionsResponseValue?.TriggerExecutions ?? [])
+      {
+          Console.WriteLine($"{ex.Id}: {ex.Status} ({ex.StartTime} - {ex.EndTime})");
+
+          // Fetch the full interaction for an execution
+          if (ex.InteractionId != null)
+          {
+              var interactionResponse = await client.Interactions.GetAsync(ex.InteractionId);
+              Console.WriteLine(interactionResponse.Interaction?.OutputText);
+          }
+      }
+      ```
+
 
 
 ## 可用性與定價 {#availability-and-pricing}
@@ -2713,6 +3190,44 @@ Antigravity 互動會執行多輪自主循環，可能消耗大量 token。請�
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+      var env = new EnvironmentConfig
+      {
+          Sources = new List<Source>
+          {
+              new Source
+              {
+                  Type = SourceType.Inline,
+                  Target = "/workspace/data.csv",
+                  Content = "id,name,value\n1,alpha,100\n2,beta,200\n",
+              },
+          },
+      };
+
+      var response = await client.Interactions.CreateAsync(new CreateAgentInteraction
+      {
+          Agent = "antigravity-preview-09-2026",
+          Input = InteractionsInput.CreateStr("Analyze the dataset in /workspace/data.csv and generate a summary report."),
+          AgentConfig = CreateAgentInteractionAgentConfig.CreateAntigravity(new AntigravityAgentConfig
+          {
+              MaxTotalTokens = "50000",
+          }),
+          Environment = CreateAgentInteractionEnvironment.CreateEnvironmentConfig(env),
+      });
+
+      var interaction = response.Interaction!;
+      Console.WriteLine($"Status: {interaction.Status}"); // "incomplete" if budget was hit
+      Console.WriteLine($"Tokens used: {interaction.Usage?.TotalTokens}");
+      ```
+
+
 
 #### 繼續未完成的互動 {#continuing-incomplete-interaction}
 
@@ -2851,6 +3366,33 @@ Antigravity 互動會執行多輪自主循環，可能消耗大量 token。請�
           fmt.Printf("Status: %s\n", res.Interaction.Status)
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+      string interactionId = "INTERACTION_ID";
+      string environmentId = "ENVIRONMENT_ID";
+
+      // Continue from where the agent stopped
+      var response = await client.Interactions.CreateAsync(new CreateAgentInteraction
+      {
+          Agent = "antigravity-preview-09-2026",
+          Input = InteractionsInput.CreateStr("continue"),
+          PreviousInteractionId = interactionId,
+          Environment = CreateAgentInteractionEnvironment.CreateStr(environmentId),
+          AgentConfig = CreateAgentInteractionAgentConfig.CreateAntigravity(new AntigravityAgentConfig
+          {
+              MaxTotalTokens = "50000",
+          }),
+      });
+
+      Console.WriteLine($"Status: {response.Interaction?.Status}");
+      ```
+
 
 
 ### 預估成本

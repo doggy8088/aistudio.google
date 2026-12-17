@@ -218,6 +218,57 @@
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateStr(
+              "What are the best Italian restaurants within a 15-minute walk from here?"),
+          Tools = new List<Tool>
+          {
+              Tool.CreateGoogleMaps(new GoogleMaps
+              {
+                  Latitude = 34.050481,
+                  Longitude = -118.248526,
+              }),
+          },
+      });
+
+      // Print the model's text response and annotations
+      foreach (var step in response.Interaction?.Steps ?? [])
+      {
+          if (step.ModelOutputStep is { } outputStep)
+          {
+              foreach (var contentBlock in outputStep.Content ?? [])
+              {
+                  if (contentBlock.TextContent is { } textContent)
+                  {
+                      Console.WriteLine(textContent.Text);
+                      if (textContent.Annotations is { Count: > 0 } annotations)
+                      {
+                          Console.WriteLine("\nSources:");
+                          foreach (var annotation in annotations)
+                          {
+                              if (annotation.PlaceCitation is { } citation)
+                              {
+                                  Console.WriteLine($"  - {citation.Name}: {citation.Url}");
+                              }
+                          }
+                      }
+                  }
+              }
+          }
+      }
+      ```
+
+
 === "REST"
 
       ```shell
@@ -483,6 +534,56 @@
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateStr(
+              "Is there a cafe near the corner of 1st and Main that has outdoor seating?"),
+          Tools = new List<Tool>
+          {
+              Tool.CreateGoogleMaps(new GoogleMaps
+              {
+                  Latitude = 34.050481,
+                  Longitude = -118.248526,
+              }),
+          },
+      });
+
+      foreach (var step in response.Interaction?.Steps ?? [])
+      {
+          if (step.ModelOutputStep is { } outputStep)
+          {
+              foreach (var contentBlock in outputStep.Content ?? [])
+              {
+                  if (contentBlock.TextContent is { } textContent)
+                  {
+                      Console.WriteLine(textContent.Text);
+                      if (textContent.Annotations is { Count: > 0 } annotations)
+                      {
+                          Console.WriteLine("\nSources:");
+                          foreach (var annotation in annotations)
+                          {
+                              if (annotation.PlaceCitation is { } citation)
+                              {
+                                  Console.WriteLine($"  - {citation.Name}: {citation.Url}");
+                              }
+                          }
+                      }
+                  }
+              }
+          }
+      }
+      ```
+
+
 
 ### 提供以位置為基礎的個人化服務 {#location-personalization}
 
@@ -690,6 +791,56 @@
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateStr(
+              "Which family-friendly restaurants near here have the best playground reviews?"),
+          Tools = new List<Tool>
+          {
+              Tool.CreateGoogleMaps(new GoogleMaps
+              {
+                  Latitude = 30.2672,
+                  Longitude = -97.7431,
+              }),
+          },
+      });
+
+      foreach (var step in response.Interaction?.Steps ?? [])
+      {
+          if (step.ModelOutputStep is { } outputStep)
+          {
+              foreach (var contentBlock in outputStep.Content ?? [])
+              {
+                  if (contentBlock.TextContent is { } textContent)
+                  {
+                      Console.WriteLine(textContent.Text);
+                      if (textContent.Annotations is { Count: > 0 } annotations)
+                      {
+                          Console.WriteLine("\nSources:");
+                          foreach (var annotation in annotations)
+                          {
+                              if (annotation.PlaceCitation is { } citation)
+                              {
+                                  Console.WriteLine($"  - {citation.Name}: {citation.Url}");
+                              }
+                          }
+                      }
+                  }
+              }
+          }
+      }
+      ```
+
+
 
 ### 協助行程規劃 {#itinerary-planning}
 
@@ -820,6 +971,35 @@
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var prompt = "Plan a day in San Francisco for me. I want to see the Golden Gate Bridge, visit a museum, and have a nice dinner.";
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateStr(prompt),
+          Tools = new List<Tool>
+          {
+              Tool.CreateGoogleMaps(new GoogleMaps
+              {
+                  Latitude = 37.78193,
+                  Longitude = -122.40476,
+              }),
+          },
+      });
+
+      // ... code to process response
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
+
 === "REST"
 
       ```shell
@@ -920,7 +1100,6 @@
 | 模型 | 使用 Google Maps 接地 |
 | --- | :---: |
 | [Gemini 4 Carbon](/docs/models/gemini-4-carbon/) | ✔️ |
-| [Gemini 4 Argon](/docs/models/gemini-4-argon/) | ✔️ |
 | [Gemini 4 Neon](/docs/models/gemini-4-neon/) | ✔️ |
 | [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen/) | ✔️ |
 | [Gemini 3.8 Flash](/docs/models/gemini-3.8-flash/) | ✔️ |

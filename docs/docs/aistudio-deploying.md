@@ -15,10 +15,19 @@ Google AI Studio 讓你能直接從 Build mode 發布全端網頁應用程式。
 
 [Starter Tier](https://docs.cloud.google.com/docs/starter-tier) 提供一條無需設定 Google Cloud 專案或計費帳戶即可發布應用程式的路徑。符合資格的使用者會獲得由 Google 管理的 Starter Tier 專案，可存取[受支援的 Google Cloud 與 Google 服務](https://docs.cloud.google.com/docs/starter-tier#supported-products)。如果你的應用程式需要不受支援的服務，請改用標準 Google Cloud 專案，或升級你的 Starter Tier 專案。
 
-每個已發布的應用程式都會以 Cloud Run 中的一項服務執行。Starter Tier 應用程式在你的專案中有以下限制：
+每個已發布的應用程式都會在單一受支援區域中以 Cloud Run 服務執行。
 
-* 總共最多發布 10 個應用程式。
-* 將應用程式託管在[單一 Cloud Run 區域](https://docs.cloud.google.com/run/docs/locations)。
+### Starter Tier 限制 {#starter-tier-limitations}
+
+Google 會管理你的 [Google Cloud Starter Tier](https://docs.cloud.google.com/docs/starter-tier) 專案，並在你[就地升級](/docs/aistudio-deploying/#standard-deployment)為付費 Google Cloud 專案之前，強制執行固定限制：
+
+* **已發布應用程式與擴展：** 在你的 Starter Tier 專案中最多發布 10 個應用程式。每個 Cloud Run 服務最多執行 1 個執行個體，閒置時會縮減至零。
+* **網域：** 應用程式使用免費的 `.ai.studio` 子網域。自訂網域需要付費 Google Cloud 專案。
+* **儲存空間與密鑰：** Starter Tier 不包含 Firebase Storage 或 Secret Manager。
+* **IAM 與 Google Cloud API：** 你無法編輯專案 IAM 角色、建立服務帳戶，或啟用額外的 Google Cloud API（例如 `iamcredentials.googleapis.com`）。由於你無法授予 IAM 角色，需要 IAM 權限的伺服器端 Firebase Admin SDK 呼叫將無法運作。
+* **驗證供應商：** Firebase Authentication 僅支援 Google 登入、電子郵件與密碼，以及匿名登入。電話／簡訊與 SAML 登入需要升級。
+* **刪除專案：** 未先升級就無法刪除 Starter Tier 專案。請改為刪除個別應用程式、服務或儲存的資料。閒置的 Starter Tier 專案不收取費用，也不計入你的個人 Google Cloud 專案配額。
+* **就地升級：** Starter Tier 專案不會出現在 AI Studio 的 **Projects** 頁面上。若要不中斷服務地升級，請以你的專案 ID 開啟 `https://console.cloud.google.com/welcome?project={PROJECT_ID}`，並連結 Cloud Billing 帳戶。如果你的專案使用 Firestore，也請在 [Firebase 主控台](https://console.firebase.google.com/)中開啟 **Databases & Storage > Firestore**，並點選 **Upgrade database**，以解除每日共用配額上限。
 
 ### Starter Tier 資格 {#starter-tier-eligibility}
 
@@ -67,6 +76,12 @@ Google AI Studio 支援團隊無法變更 Starter Tier 的資格判定。如果�
 
 若要將 `ai.studio` 子網域移至另一個應用程式，請先取消發布或刪除目前的應用程式，然後再使用該子網域發布新應用程式。
 
+
+!!! note " "
+
+      在 Google Cloud 主控台（而非 AI Studio）中刪除 Cloud Run 服務，不會釋出其 `.ai.studio` 網址對應。如果刪除服務後子網域仍無法使用，請在 Google Cloud 主控台的 [Cloud Run > Domain mappings](https://console.cloud.google.com/run/domains) 下移除孤立的對應。
+
+
 ### 自訂網域 {#custom-domains}
 
 在付費 Google Cloud 專案中，你可以從 **Publish** 面板購買並連接網域（例如 `example.com`）。你也可以重複使用在 AI Studio 中購買的網域。我們也計畫在未來支援轉移既有網域。
@@ -81,7 +96,12 @@ AI Studio 會在 Cloud Domains 中註冊網域、設定 Cloud DNS 路由，並�
 
 隨著應用程式成長，你可能需要 Starter Tier 以外的功能，包括[自訂網域](/docs/aistudio-custom-domains/)、更高的配額、更多的運算資源，以及其他 Google Cloud 產品。若要使用這些功能，請將你的 Starter Tier 專案轉換為標準 Google Cloud 專案。
 
-升級會保留你已發布的應用程式與專案資源。請依照步驟[建立 Cloud Billing 帳戶](https://docs.cloud.google.com/billing/docs/how-to/create-billing-account#create-new-billing-account)、接受 Google Cloud Terms of Service，並[升級至標準 Google Cloud 專案](https://docs.cloud.google.com/docs/starter-tier#upgrade)。詳情請參閱 [Setup for Paid accounts](https://docs.cloud.google.com/billing/docs/in-product-billing-setup#paid-setup)。
+升級會就地轉換你的 Starter Tier 專案、不中斷服務，並保留你已發布的應用程式與專案資源。請依照步驟[建立 Cloud Billing 帳戶](https://docs.cloud.google.com/billing/docs/how-to/create-billing-account#create-new-billing-account)、接受 Google Cloud Terms of Service，並[升級至標準 Google Cloud 專案](https://docs.cloud.google.com/docs/starter-tier#upgrade)。如果你的 Starter Tier 專案未出現在 AI Studio 的 **Projects** 頁面上，請在 Google Cloud 主控台開啟 `https://console.cloud.google.com/welcome?project={PROJECT_ID}` 以開始升級。詳情請參閱 [Setup for Paid accounts](https://docs.cloud.google.com/billing/docs/in-product-billing-setup#paid-setup)。
+
+
+!!! note " "
+
+      如果你的 Starter Tier 專案使用 Cloud Firestore，連結計費帳戶並不會解除每日共用配額上限。升級專案後，請在 [Firebase 主控台](https://console.firebase.google.com/)中開啟 **Databases & Storage > Firestore**，並點選 **Upgrade database**。
 
 若要進一步了解計費方案，請參閱[計費](/docs/billing/)。
 
@@ -92,6 +112,10 @@ AI Studio 會在 Cloud Domains 中註冊網域、設定 Cloud DNS 路由，並�
 1. 在 Google AI Studio 中開啟你的 [Apps page](https://aistudio.google.com/apps)。
 2. 將指標停留在要刪除的應用程式上，並點選右側的垃圾桶圖示。
 3. 確認刪除。如果已連接[自訂網域](/docs/aistudio-custom-domains/#manage-domain)，請先選擇要取消或保留你的網域訂閱。
+
+在 Google AI Studio 中刪除應用程式會移除其 Cloud Run 服務，並釋出其 `.ai.studio` 子網域。如果你改在 Google Cloud 主控台刪除 Cloud Run 服務，請在 [Cloud Run Domain mappings](https://console.cloud.google.com/run/domains) 頁面上移除任何殘留的 `.ai.studio` 對應。
+
+刪除應用程式不會刪除其 Google Cloud 專案。如果你的應用程式使用 Starter Tier 專案，未先升級就無法刪除該專案；讓 Starter Tier 專案保持閒置不會產生費用，也不會影響配額。
 
 ## 保護你已發布應用程式的安全 {#keep-app-secure}
 

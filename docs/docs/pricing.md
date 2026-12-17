@@ -155,6 +155,24 @@
 
       * 客戶提交給 Gemini 的請求可能會產生一或多個 Google 搜尋查詢。每一次個別搜尋查詢都會向您收費。
 
+=== "貢獻者"
+
+
+    !!! note " "
+
+          Gemini API Contributor Tier 僅限受邀者，可享標準 token 費率 5 折。作為交換，Google 可能會使用您在參與模型上的提示詞與回應來改善我們的產品。速度與可靠性與 [Standard Tier 推論](/docs/optimization/) 相同。符合資格的使用者將收到電子郵件邀請，並在 Google AI Studio 中看到橫幅。
+
+
+    | 功能 | 免費級 | 付費級，每 100 萬 tokens（美元）* |
+    | --- | --- | --- |
+    | 輸入價格 | 不提供 | $2.00 |
+    | 輸出價格（含思考 token） | 不提供 | $10.00 |
+    | 上下文快取價格 | 不提供 | $0.10 僅支援隱含快取（不支援明確快取）。 |
+    | 用於改善我們的產品 | 不提供 | [是](/docs/logs-policy/#contributor-tier) |
+
+
+      * 折扣與模型供應情況可能變更。
+
 
 ## Gemini 4 Neon {#gemini-4-neon}
 
@@ -230,6 +248,24 @@
 
 
       * 客戶提交給 Gemini 的請求可能會產生一或多個 Google 搜尋查詢。每一次個別搜尋查詢都會向您收費。
+
+=== "貢獻者"
+
+
+    !!! note " "
+
+          Gemini API Contributor Tier 僅限受邀者，可享標準 token 費率 5 折。作為交換，Google 可能會使用您在參與模型上的提示詞與回應來改善我們的產品。速度與可靠性與 [Standard Tier 推論](/docs/optimization/) 相同。符合資格的使用者將收到電子郵件邀請，並在 Google AI Studio 中看到橫幅。
+
+
+    | 功能 | 免費級 | 付費級，每 100 萬 tokens（美元）* |
+    | --- | --- | --- |
+    | 輸入價格 | 不提供 | $1.50 |
+    | 輸出價格（含思考 token） | 不提供 | $7.50 |
+    | 上下文快取價格 | 不提供 | $0.075 僅支援隱含快取（不支援明確快取）。 |
+    | 用於改善我們的產品 | 不提供 | [是](/docs/logs-policy/#contributor-tier) |
+
+
+      * 折扣與模型供應情況可能變更。
 
 
 ## Gemini 4 Hydrogen {#gemini-4-hydrogen}
@@ -307,24 +343,97 @@
 
       * 客戶提交給 Gemini 的請求可能會產生一或多個 Google 搜尋查詢。每一次個別搜尋查詢都會向您收費。
 
-=== "貢獻者"
+
+## Gemini Live 1 {#gemini-live-1}
 
 
-    !!! note " "
+  
+  *[`gemini-live-1`](/docs/models/gemini-live-1/)*
 
-          Gemini API Contributor Tier 以非公開預覽形式提供，僅限受邀者。速度與可靠性與 [Standard Tier 推論](/docs/optimization/) 相同。符合資格的使用者將收到電子郵件邀請，並在 AI Studio 中看到提示。
+  
 
+  
+  [在 Google AI Studio 中試用](https://aistudio.google.com/live?model=gemini-live-1)
 
-    | 功能 | 免費級 | 付費級，每 100 萬 tokens（美元）* |
-    | --- | --- | --- |
-    | 輸入價格 | 免費 | $0.75 |
-    | 輸出價格（含思考 token） | 免費 | $3.75 |
-    | 上下文快取價格 | 免費 | $0.0375 僅支援隱含快取（不支援明確快取）。 |
-    | 用於改善我們的產品 | [是](/docs/terms/) | [是](/docs/logs-policy/#contributor-tier) |
+  
 
 
-      * 折扣與模型供應情況可能變更。
 
+---
+
+生產環境的即時對話音訊與影片模型，支援超過 70 種語言與 2,000 多種預設語音，同時在 Live Interactions API（WebRTC 與 WebSocket）與 `BidiGenerateContent` 上提供服務。免費級與付費級皆可使用。
+
+
+| 功能 | 免費級 | 付費級，每 100 萬 tokens（美元） |
+| --- | --- | --- |
+| 輸入價格 | 免費 | $0.75（文字） $3.00 或 $0.005/分鐘（音訊） $1.00 或約 $0.015/分鐘（1 FPS 的圖片/影片） |
+| 輸出價格（含思考 token） | 免費 | $4.50（文字） $12.00 或 $0.018/分鐘（音訊） |
+| 上下文快取價格 | 免費 | $0.0375（文字） $0.15（音訊） $0.05（圖片/影片）僅支援隱含快取（95% 折扣；不支援明確快取）。 |
+| 使用 Google 搜尋接地* | 支援 | 每月 5,000 次免費搜尋請求（所有 Gemini 3 及更新模型共用），其後每 1,000 次請求 $14（受[每日上限](/docs/pricing/#pricing-for-tools)限制，每日 1,500 次請求）。 |
+| 用於改善我們的產品 | [是](/docs/terms/) | [否](/docs/terms/) |
+
+
+* 客戶提交給 Gemini 的請求可能會產生一或多個 Google 搜尋查詢。每一次個別搜尋查詢都會向您收費。
+
+## Gemini Live Duplex 1 {#gemini-live-duplex-1}
+
+
+  
+  *[`gemini-live-duplex-1`](/docs/models/gemini-live-duplex-1/)*
+
+  
+
+  
+  [在 Google AI Studio 中試用](https://aistudio.google.com/live?model=gemini-live-duplex-1)
+
+  
+
+
+
+---
+
+全雙工音訊與視覺同儕模型，透過 Live Interactions API（WebRTC 與 WebSocket）在 `v1beta` 上發佈。免費級與付費級皆可使用。
+
+
+| 功能 | 免費級 | 付費級（美元） |
+| --- | --- | --- |
+| 工作階段時間：音訊 | 免費 | 每分鐘 $0.09，按秒計費* |
+| 工作階段時間：音訊＋影片（1 FPS） | 免費 | 每分鐘 $0.105，按秒計費（音訊 $0.09＋影片 $0.015）* |
+| 工作階段時間：待機 | 不提供 | 每分鐘 $0.02（即將推出；請參閱[待機計費](/docs/models/gemini-live-duplex-1/#standby-billing)） |
+| 思考輸入（文字） | 免費 | 每 100 萬 tokens $1.50 |
+| 思考輸出（含思考內容與函式呼叫） | 免費 | 每 100 萬 tokens $7.50 |
+| 上下文快取（思考輸入） | 免費 | 每 100 萬 tokens $0.075（僅支援隱含快取，95% 折扣） |
+| 使用 Google 搜尋接地 | 支援 | 每月 5,000 次免費搜尋請求（所有 Gemini 3 及更新模型共用），其後每 1,000 次請求 $14（受[每日上限](/docs/pricing/#pricing-for-tools)限制，每日 1,500 次請求）。 |
+| 用於改善我們的產品 | [是](/docs/terms/) | [否](/docs/terms/) |
+
+
+* `gemini-live-duplex-1`（在 `v1beta` 上發佈）於免費級與付費級皆可使用，不適合全天候常開的應用程式。並行工作階段上限請參閱[速率限制](/docs/rate-limits/#gemini-live-duplex-1)。
+
+### 計費方式 {#duplex-billing}
+
+`gemini-live-duplex-1` 依兩個計量項目計費：即時對話的**工作階段時間**，以及背景推理與工具呼叫的**思考 tokens**。
+
+*   **工作階段時間：**自工作階段連線起至中斷為止，按秒付費（無條件捨去至整秒）。涵蓋模型聽到、看到與說出的所有內容，包括工作階段開啟期間的沉默。每一秒若有啟用的 1 FPS 影片畫格，則改按音訊＋影片費率計費，而非音訊費率。
+*   **思考 tokens：**模型在背景推理或呼叫工具時，該推理以文字輸入、快取輸入與輸出 tokens 計費（含思考內容與函式呼叫）。模型已在工作階段中處理的音訊與影片不會再以 token 重複計費。
+*   **使用 Google 搜尋接地：**依上述費率按搜尋查詢計費。
+
+| 情況 | 您支付的費用 |
+| --- | --- |
+| 已連線，正在交談或沉默 | 音訊（或音訊＋影片）費率，按秒計費 |
+| 已結束（`interaction.complete`）或已分離（`interaction.disconnect`） | $0 |
+| WebRTC 工作階段結束且無對話 | 最低 15 秒，每個 `interaction.id` 收取一次 |
+| WebSocket 工作階段 | 實際整秒數（無最低秒數） |
+| 設定失敗（容量、驗證或無效要求） | $0 |
+
+**範例：**10 分鐘的純音訊通話，工作階段時間費用為 $0.90，另加所使用的思考 tokens。
+
+**追蹤用量：**伺服器會在 `interaction.status_update`（約每 15 秒）以及最終的 `interaction.completed` 或 `interaction.cancelled` 事件上，回報累計的 `total_audio_seconds`、`total_audio_video_seconds` 與思考 token 數量。
+
+### 待機計費（即將推出） {#standby-billing}
+
+較低的待機費率（每分鐘 $0.02）即將推出。您可以選擇啟用閒置逾時：對話安靜達該時長後，工作階段會進入待機，並在使用者開口或您的應用程式傳送輸入時自動喚醒。待機將先於 WebRTC 推出，其後為 WebSocket。
+
+在待機功能推出之前，即使沒有人說話，開啟的工作階段仍按完整工作階段費率計費。若要控制成本，請在對話結束或使用者離開時呼叫 `interaction.complete`（`session.complete()`）（閒置或已分離的 `gemini-live-duplex-1` 工作階段也會在 60 秒的 `session_idle_timeout` 後自動終止）。
 
 ## Gemini 4 Live {#gemini-4-live}
 
@@ -455,100 +564,6 @@ Live API 上的低延遲串流語音轉文字模型，支援 8 kHz 與 16 kHz PC
 
 
 * 估計價格以輸入每秒 25 個音訊 token、輸出每分鐘 175 個文字 token 計算，Gemini Transcribe Live 1 的有效混合費率約為每分鐘 $0.0064（每小時 $0.38）。
-
-## Gemini 4 Argon {#gemini-4-argon}
-
-
-  
-  *[`gemini-4-argon`](/docs/models/gemini-4-argon/)*
-
-
----
-
-
-!!! note " "
-
-      Gemini 4 Argon（`gemini-4-argon`）已[淘汰](/docs/deprecations/#gemini-4-models)。自 2026 年 12 月 15 日起，Google AI Studio 中將不再提供選取。傳送至 `gemini-4-argon` 的 API 要求將自動轉向 [Gemini 4 Carbon（`gemini-4-carbon`）](/docs/models/gemini-4-carbon/)，並依 [Gemini 4 Carbon 費率](/docs/pricing/#gemini-4-carbon)計費。如需更快的回應速度與更低的每輪 token 花費，請考慮 [Gemini 4 Neon（`gemini-4-neon`）](/docs/pricing/#gemini-4-neon)。
-
-      [Contributor Tier](/docs/logs-policy/#contributor-tier) 資格會另外管理，不會隨轉向自動轉移。
-
-
-Gemini 4 Argon 是已淘汰的 Gemini 4 前沿推理模型。自 2026 年 12 月 15 日起，請求會自動轉向 [Gemini 4 Carbon](/docs/pricing/#gemini-4-carbon)。
-
-
-!!! note " "
-
-      Gemini 4 Argon 不提供免費級。模型處理的每一個 token 都會計算並收費，包括思考 token，以及使用接地時的內部工具系統指令與函式宣告。
-
-
-=== "標準"
-
-
-    | 功能 | 免費級 | 付費級，每 100 萬 tokens（美元） |
-    | --- | --- | --- |
-    | 輸入價格 | 不提供 | $4.00 |
-    | 輸出價格（含思考 token） | 不提供 | $20.00 |
-    | 上下文快取價格 | 不提供 | $0.20 僅支援隱含快取（不支援明確快取）。 |
-    | 使用 Google 搜尋接地* | 不提供 | 每月 5,000 次免費搜尋請求（所有 Gemini 3 及更新模型共用），其後每 1,000 次請求 $14（受[每日上限](/docs/pricing/#pricing-for-tools)限制，每日 1,500 次請求）。 |
-    | 使用 Google 地圖接地 | 不提供 | 每月 5,000 次請求（免費，所有 Gemini 3 及更新模型共用），其後每 1,000 次搜尋查詢 $14。 |
-    | 用於改善我們的產品 | 不提供 | [否](/docs/terms/) |
-
-
-      * 客戶提交給 Gemini 的請求可能會產生一或多個 Google 搜尋查詢。每一次個別搜尋查詢都會向您收費。
-
-=== "批次"
-
-
-    | 功能 | 免費級 | 付費級，每 100 萬 tokens（美元） |
-    | --- | --- | --- |
-    | 輸入價格 | 不提供 | $2.00 |
-    | 輸出價格（含思考 token） | 不提供 | $10.00 |
-    | 上下文快取價格 | 不提供 | $0.10 僅支援隱含快取（不支援明確快取）。 |
-    | 用於改善我們的產品 | 不提供 | [否](/docs/terms/) |
-
-=== "彈性"
-
-
-    | 功能 | 免費級 | 付費級，每 100 萬 tokens（美元） |
-    | --- | --- | --- |
-    | 輸入價格 | 不提供 | $2.00 |
-    | 輸出價格（含思考 token） | 不提供 | $10.00 |
-    | 上下文快取價格 | 不提供 | $0.10 僅支援隱含快取（不支援明確快取）。 |
-    | 用於改善我們的產品 | 不提供 | [否](/docs/terms/) |
-
-=== "優先"
-
-
-    | 功能 | 免費級 | 付費級，每 100 萬 tokens（美元） |
-    | --- | --- | --- |
-    | 輸入價格 | 不提供 | $7.20 |
-    | 輸出價格（含思考 token） | 不提供 | $36.00 |
-    | 上下文快取價格 | 不提供 | $0.36 僅支援隱含快取（不支援明確快取）。 |
-    | 使用 Google 搜尋接地* | 不提供 | 每月 5,000 次免費搜尋請求（所有 Gemini 3 及更新模型共用），其後每 1,000 次請求 $14（受[每日上限](/docs/pricing/#pricing-for-tools)限制，每日 1,500 次請求）。 |
-    | 使用 Google 地圖接地 | 不提供 | 每月 5,000 次請求（免費，所有 Gemini 3 及更新模型共用），其後每 1,000 次搜尋查詢 $14。 |
-    | 用於改善我們的產品 | 不提供 | [否](/docs/terms/) |
-
-
-      * 客戶提交給 Gemini 的請求可能會產生一或多個 Google 搜尋查詢。每一次個別搜尋查詢都會向您收費。
-
-=== "貢獻者"
-
-
-    !!! note " "
-
-          Gemini API Contributor Tier 以非公開預覽形式提供，僅限受邀者。速度與可靠性與 [Standard Tier 推論](/docs/optimization/) 相同。符合資格的使用者將收到電子郵件邀請，並在 AI Studio 中看到提示。
-
-
-    | 功能 | 免費級 | 付費級，每 100 萬 tokens（美元）* |
-    | --- | --- | --- |
-    | 輸入價格 | 不提供 | $2.00 |
-    | 輸出價格（含思考 token） | 不提供 | $10.00 |
-    | 上下文快取價格 | 不提供 | $0.10 僅支援隱含快取（不支援明確快取）。 |
-    | 用於改善我們的產品 | 不提供 | [是](/docs/logs-policy/#contributor-tier) |
-
-
-      * 折扣與模型供應情況可能變更。
-
 
 ## Gemini 3.8 Flash {#gemini-3.8-flash}
 
@@ -1825,6 +1840,27 @@ Gemini 3.1 Flash Lite Image 模型是圖片生成家族中的效率專家，專�
     | 用於改善我們的產品 | [是](/docs/terms/) | [否](/docs/terms/) |
 
 
+## Lyria 4 {#lyria-4}
+
+*[`lyria-4`](/docs/models/lyria-4/)*
+
+[在 AI Studio 中試用](https://ai.studio/lyria4)
+
+
+---
+
+
+Google 的音樂生成與編輯模型，可製作最長 5 分鐘的 48 kHz 立體聲歌曲、純器樂音訊參考，以及反覆進行歌曲與分軌編輯。
+
+
+| 功能 | 免費級 | 付費級，每次請求（美元） |
+| --- | --- | --- |
+| Lyria 4（完整歌曲） | 不提供 | 每首歌曲 $0.10* |
+| 用於改善我們的產品 | 不提供 | [否](/docs/terms/) |
+
+
+* 按請求計費，包括每一輪編輯。遭封鎖的請求不計費。請參閱[定價與計費](/docs/music-generation/#billing)。
+
 ## Lyria 3.5 {#lyria-3-5}
 
 *[`lyria-3.5`](/docs/models/lyria-3.5/)*
@@ -1859,6 +1895,39 @@ Google 的舊版音樂生成模型系列。
 | Lyria 3 Clip Preview（30 秒） | 不提供 | 每首歌曲 $0.04 |
 | Lyria 3 Pro Preview（完整歌曲） | 不提供 | 每首歌曲 $0.08 |
 | 用於改善我們的產品 | [是](/docs/terms/) | [否](/docs/terms/) |
+
+
+## Gemini Decision 2 {#gemini-decision-2}
+
+
+  
+  *[`gemini-decision-2`](/docs/models/gemini-decision-2/)*
+
+  
+
+  
+  [試用 API](/docs/decisions-api/)
+
+  
+
+
+---
+
+
+我們最新的多模態決策模型，透過 [Decisions API](/docs/decisions-api/)，針對文字、圖片、影片、音訊與 PDF 進行是/否、選擇與分數評估。
+
+每個請求不論問題數量多少，共用的輸入 tokens 只計費一次。每個問題會依其自身的指令、標準與格式增加 token，並產生零個輸出 tokens。不支援 [Batch API](/docs/batch-api/)。
+
+
+=== "標準"
+
+
+    | 功能 | 免費級 | 付費級，每 100 萬 tokens（美元） |
+    | --- | --- | --- |
+    | 輸入價格（文字、圖片、影片、音訊、PDF） | 免費 | $0.10 |
+    | 輸出價格 | 不適用（0 個輸出 tokens） | 不適用（0 個輸出 tokens） |
+    | 上下文快取價格 | 不提供 | 不提供 |
+    | 用於改善我們的產品 | [是](/docs/terms/) | [否](/docs/terms/) |
 
 
 ## Gemini Decision 1 {#gemini-decision}

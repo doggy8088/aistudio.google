@@ -9,6 +9,12 @@ Gemini 4 Live 還新增了擴充語音庫（超過 2,000 種預設語音）、�
 
 [在 Google AI Studio 中試用](https://aistudio.google.com/live?model=gemini-4-live)
 
+
+!!! note " "
+
+    [Gemini Live 1](/docs/models/gemini-live-1/) (`gemini-live-1`) 現為建議使用的正式環境 Live 模型。如需全雙工音訊與影片，請參閱 [Gemini Live Duplex 1](/docs/models/gemini-live-duplex-1/)。`gemini-4-live` 仍可供現有的 `BidiGenerateContent` 整合使用，且未宣布停用日期。
+
+
 ## 文件 {#documentation}
 
 請參閱 [Live API](/docs/live-api/)、[Live API 功能](/docs/live-api/capabilities/)與 [Live API 中的推理](/docs/live-api/thinking/) 指南，瞭解串流設定、語音選擇、主動式影片與工具使用方式。

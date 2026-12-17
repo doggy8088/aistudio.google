@@ -172,6 +172,42 @@ Gemini Deep Research 代理能自主規劃、執行並彙整多步驟的研究�
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using System.Text.Json;
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+      var interaction = (await client.Interactions.CreateAsync(new CreateAgentInteraction
+      {
+          Agent = "deep-research-preview-04-2026",
+          Input = InteractionsInput.CreateStr("Research the history of Google TPUs."),
+          Background = true,
+      })).Interaction!;
+
+      Console.WriteLine($"Research started: {interaction.Id}");
+
+      while (true)
+      {
+          interaction = (await client.Interactions.GetAsync(interaction.Id!)).Interaction!;
+          if (interaction.Status == InteractionStatus.Completed)
+          {
+              Console.WriteLine(interaction.OutputText);
+              break;
+          }
+          if (interaction.Status == InteractionStatus.Failed)
+          {
+              Console.WriteLine($"Research failed: {JsonSerializer.Serialize(interaction.Errors)}");
+              break;
+          }
+          await Task.Delay(TimeSpan.FromSeconds(10));
+      }
+      ```
+
+
 === "REST"
 
       ```bash
@@ -384,6 +420,42 @@ Deep Research 代理共有兩個版本：
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+      // First interaction: request a research plan
+      var planInteraction = (await client.Interactions.CreateAsync(new CreateAgentInteraction
+      {
+          Agent = "deep-research-preview-04-2026",
+          Input = InteractionsInput.CreateStr("Do some research on Google TPUs."),
+          AgentConfig = new DeepResearchAgentConfig
+          {
+              ThinkingSummaries = ThinkingSummaries.Auto,
+              CollaborativePlanning = true,
+          },
+          Background = true,
+      })).Interaction!;
+
+      // Wait for and retrieve the plan
+      Interaction result;
+      while ((result = (await client.Interactions.GetAsync(planInteraction.Id!)).Interaction!).Status == InteractionStatus.InProgress
+          || result.Status == InteractionStatus.Queued)
+      {
+          await Task.Delay(TimeSpan.FromSeconds(5));
+      }
+      if (result.Status != InteractionStatus.Completed)
+      {
+          throw new Exception($"Interaction ended with status: {result.Status}");
+      }
+      Console.WriteLine(result.OutputText);
+      ```
+
+
 === "REST"
 
       ```bash
@@ -577,6 +649,44 @@ Deep Research 代理共有兩個版本：
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+      const string planInteractionId = "PLAN_INTERACTION_ID";
+
+      // Second interaction: refine the plan
+      var refinedPlan = (await client.Interactions.CreateAsync(new CreateAgentInteraction
+      {
+          Agent = "deep-research-preview-04-2026",
+          Input = InteractionsInput.CreateStr(
+              "Focus more on the differences between Google TPUs and competitor hardware, and less on the history."),
+          AgentConfig = new DeepResearchAgentConfig
+          {
+              ThinkingSummaries = ThinkingSummaries.Auto,
+              CollaborativePlanning = true,
+          },
+          PreviousInteractionId = planInteractionId,
+          Background = true,
+      })).Interaction!;
+
+      Interaction result;
+      while ((result = (await client.Interactions.GetAsync(refinedPlan.Id!)).Interaction!).Status == InteractionStatus.InProgress
+          || result.Status == InteractionStatus.Queued)
+      {
+          await Task.Delay(TimeSpan.FromSeconds(5));
+      }
+      if (result.Status != InteractionStatus.Completed)
+      {
+          throw new Exception($"Interaction ended with status: {result.Status}");
+      }
+      Console.WriteLine(result.OutputText);
+      ```
+
+
 === "REST"
 
       ```bash
@@ -757,6 +867,43 @@ Deep Research 代理共有兩個版本：
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+      const string refinedPlanId = "REFINED_PLAN_ID";
+
+      // Third interaction: approve the plan and kick off research
+      var finalReport = (await client.Interactions.CreateAsync(new CreateAgentInteraction
+      {
+          Agent = "deep-research-preview-04-2026",
+          Input = InteractionsInput.CreateStr("Plan looks good!"),
+          AgentConfig = new DeepResearchAgentConfig
+          {
+              ThinkingSummaries = ThinkingSummaries.Auto,
+              CollaborativePlanning = false,
+          },
+          PreviousInteractionId = refinedPlanId,
+          Background = true,
+      })).Interaction!;
+
+      Interaction result;
+      while ((result = (await client.Interactions.GetAsync(finalReport.Id!)).Interaction!).Status == InteractionStatus.InProgress
+          || result.Status == InteractionStatus.Queued)
+      {
+          await Task.Delay(TimeSpan.FromSeconds(5));
+      }
+      if (result.Status != InteractionStatus.Completed)
+      {
+          throw new Exception($"Interaction ended with status: {result.Status}");
+      }
+      Console.WriteLine(result.OutputText);
+      ```
+
 
 === "REST"
 
@@ -1000,6 +1147,60 @@ Deep Research 代理共有兩個版本：
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+      var interaction = (await client.Interactions.CreateAsync(new CreateAgentInteraction
+      {
+          Agent = "deep-research-preview-04-2026",
+          Input = InteractionsInput.CreateStr(
+              "Analyze global semiconductor market trends. Include graphics showing market share changes."),
+          AgentConfig = new DeepResearchAgentConfig
+          {
+              Visualization = Visualization.Auto,
+          },
+          Background = true,
+      })).Interaction!;
+
+      Console.WriteLine($"Research started: {interaction.Id}");
+
+      Interaction result;
+      while ((result = (await client.Interactions.GetAsync(interaction.Id!)).Interaction!).Status == InteractionStatus.InProgress
+          || result.Status == InteractionStatus.Queued)
+      {
+          await Task.Delay(TimeSpan.FromSeconds(5));
+      }
+      if (result.Status != InteractionStatus.Completed)
+      {
+          throw new Exception($"Interaction ended with status: {result.Status}");
+      }
+
+      foreach (var step in result.Steps ?? [])
+      {
+          if (step.ModelOutputStep?.Content != null)
+          {
+              foreach (var contentItem in step.ModelOutputStep.Content)
+              {
+                  if (contentItem.TextContent is { } textContent)
+                  {
+                      Console.WriteLine(textContent.Text);
+                  }
+                  else if (contentItem.ImageContent?.Data != null)
+                  {
+                      var imageBytes = Convert.FromBase64String(contentItem.ImageContent.Data);
+                      Console.WriteLine($"Received image: {imageBytes.Length} bytes");
+                  }
+              }
+          }
+      }
+      ```
+
+
 === "REST"
 
       ```bash
@@ -1121,6 +1322,24 @@ Deep Research 支援多種內建與外部工具。預設情況下（未提供 `t
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+      var interaction = (await client.Interactions.CreateAsync(new CreateAgentInteraction
+      {
+          Agent = "deep-research-preview-04-2026",
+          Input = InteractionsInput.CreateStr("What are the latest developments in quantum computing?"),
+          Tools = new List<Tool> { Tool.CreateGoogleSearch(new GoogleSearch()) },
+          Background = true,
+      })).Interaction!;
+      ```
+
+
 === "REST"
 
       ```bash
@@ -1235,6 +1454,24 @@ Deep Research 支援多種內建與外部工具。預設情況下（未提供 `t
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+      var interaction = (await client.Interactions.CreateAsync(new CreateAgentInteraction
+      {
+          Agent = "deep-research-preview-04-2026",
+          Input = InteractionsInput.CreateStr("Summarize the content of https://www.wikipedia.org/."),
+          Tools = new List<Tool> { Tool.CreateUrlContext(new URLContext()) },
+          Background = true,
+      })).Interaction!;
+      ```
+
+
 === "REST"
 
       ```bash
@@ -1340,6 +1577,24 @@ Deep Research 支援多種內建與外部工具。預設情況下（未提供 `t
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+      var interaction = (await client.Interactions.CreateAsync(new CreateAgentInteraction
+      {
+          Agent = "deep-research-preview-04-2026",
+          Input = InteractionsInput.CreateStr("Calculate the 50th Fibonacci number."),
+          Tools = new List<Tool> { Tool.CreateCodeExecution(new CodeExecution()) },
+          Background = true,
+      })).Interaction!;
+      ```
+
 
 === "REST"
 
@@ -1490,6 +1745,35 @@ Deep Research 支援多種內建與外部工具。預設情況下（未提供 `t
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+      var interaction = (await client.Interactions.CreateAsync(new CreateAgentInteraction
+      {
+          Agent = "deep-research-preview-04-2026",
+          Input = InteractionsInput.CreateStr("Check the status of my last server deployment."),
+          Tools = new List<Tool>
+          {
+              Tool.CreateMcpServer(new MCPServer
+              {
+                  Name = "Deployment Tracker",
+                  Url = "https://mcp.example.com/mcp",
+                  Headers = new Dictionary<string, string>
+                  {
+                      ["Authorization"] = "Bearer my-token",
+                  },
+              }),
+          },
+          Background = true,
+      })).Interaction!;
+      ```
+
+
 === "REST"
 
       ```bash
@@ -1622,6 +1906,31 @@ Deep Research 支援多種內建與外部工具。預設情況下（未提供 `t
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+      var interaction = (await client.Interactions.CreateAsync(new CreateAgentInteraction
+      {
+          Agent = "deep-research-preview-04-2026",
+          Input = InteractionsInput.CreateStr(
+              "Compare our 2025 fiscal year report against current public web news."),
+          Tools = new List<Tool>
+          {
+              Tool.CreateFileSearch(new FileSearch
+              {
+                  FileSearchStoreNames = new List<string> { "fileSearchStores/my-store-name" },
+              }),
+          },
+          Background = true,
+      })).Interaction!;
+      ```
+
 
 === "REST"
 
@@ -1757,6 +2066,32 @@ Deep Research 支援多種內建與外部工具。預設情況下（未提供 `t
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+      var prompt = """
+      Research the competitive landscape of EV batteries.
+
+      Format the output as a technical report with the following structure:
+      1. Executive Summary
+      2. Key Players (Must include a data table comparing capacity and chemistry)
+      3. Supply Chain Risks
+      """;
+
+      var interaction = (await client.Interactions.CreateAsync(new CreateAgentInteraction
+      {
+          Agent = "deep-research-preview-04-2026",
+          Input = InteractionsInput.CreateStr(prompt),
+          Background = true,
+      })).Interaction!;
+      ```
+
 
 === "REST"
 
@@ -2009,6 +2344,57 @@ Deep Research 支援多模態輸入，包括圖片與文件（PDF），讓代理
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using System.Text.Json;
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+      var prompt = "Analyze the interspecies dynamics and behavioral risks present " +
+          "in the provided image of the African watering hole. Specifically, investigate " +
+          "the symbiotic relationship between the avian species and the pachyderms " +
+          "shown, and conduct a risk assessment for the reticulated giraffes based on " +
+          "their drinking posture relative to the specific predator visible in the " +
+          "foreground.";
+
+      var interaction = (await client.Interactions.CreateAsync(new CreateAgentInteraction
+      {
+          Agent = "deep-research-preview-04-2026",
+          Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+          {
+              Content.CreateText(new TextContent { Text = prompt }),
+              Content.CreateImage(new ImageContent
+              {
+                  MimeType = ImageContentMimeType.ImageJpeg,
+                  Uri = "https://storage.googleapis.com/generativeai-downloads/images/generated_elephants_giraffes_zebras_sunset.jpg",
+              }),
+          }),
+          Background = true,
+      })).Interaction!;
+
+      Console.WriteLine($"Research started: {interaction.Id}");
+
+      while (true)
+      {
+          interaction = (await client.Interactions.GetAsync(interaction.Id!)).Interaction!;
+          if (interaction.Status == InteractionStatus.Completed)
+          {
+              Console.WriteLine(interaction.OutputText);
+              break;
+          }
+          if (interaction.Status == InteractionStatus.Failed)
+          {
+              Console.WriteLine($"Research failed: {JsonSerializer.Serialize(interaction.Errors)}");
+              break;
+          }
+          await Task.Delay(TimeSpan.FromSeconds(10));
+      }
+      ```
+
+
 === "REST"
 
       ```bash
@@ -2170,6 +2556,31 @@ Deep Research 支援多模態輸入，包括圖片與文件（PDF），讓代理
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+      var interaction = (await client.Interactions.CreateAsync(new CreateAgentInteraction
+      {
+          Agent = "deep-research-preview-04-2026",
+          Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+          {
+              Content.CreateText(new TextContent { Text = "What is this document about?" }),
+              Content.CreateDocument(new DocumentContent
+              {
+                  Uri = "https://arxiv.org/pdf/1706.03762",
+                  MimeType = DocumentContentMimeType.ApplicationPdf,
+              }),
+          }),
+          Background = true,
+      })).Interaction!;
+      ```
+
 
 === "REST"
 
@@ -2517,6 +2928,95 @@ Deep Research 支援串流，可即時接收研究進度的更新，包括思考
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+      using Google.GenAI.Interactions.Models.Requests;
+
+      var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+      string? interactionId = null;
+      string? lastEventId = null;
+      var isComplete = false;
+
+      async Task ProcessStreamAsync(IAsyncEnumerable<InteractionSSEStreamEvent>? stream)
+      {
+          if (stream == null) return;
+          await foreach (var sseEvent in stream)
+          {
+              if (sseEvent.GetDataInteractionCreated() is { } created)
+              {
+                  interactionId = created.Interaction.Id;
+                  if (created.EventId != null) lastEventId = created.EventId;
+              }
+              else if (sseEvent.GetDataStepDelta() is { } stepDelta)
+              {
+                  if (stepDelta.EventId != null) lastEventId = stepDelta.EventId;
+                  if (stepDelta.GetDeltaText() is { } textDelta)
+                  {
+                      Console.Write(textDelta.Text);
+                  }
+                  else if (stepDelta.GetDeltaThoughtSummary()?.Content?.TextContent is { } thoughtText)
+                  {
+                      Console.WriteLine($"Thought: {thoughtText.Text}");
+                  }
+              }
+              else if (sseEvent.GetDataInteractionCompleted() != null || sseEvent.GetDataError() != null)
+              {
+                  isComplete = true;
+              }
+          }
+      }
+
+      var initialResponse = await client.Interactions.CreateAsync(new CreateAgentInteraction
+      {
+          Agent = "deep-research-preview-04-2026",
+          Input = InteractionsInput.CreateStr("Research the history of Google TPUs."),
+          Background = true,
+          Stream = true,
+          AgentConfig = new DeepResearchAgentConfig
+          {
+              ThinkingSummaries = ThinkingSummaries.Auto,
+          },
+      });
+      try
+      {
+          await ProcessStreamAsync(initialResponse.InteractionSSEStreamEvent);
+      }
+      catch (Exception ex)
+      {
+          Console.WriteLine($"Stream interrupted: {ex.Message}. Reconnecting...");
+      }
+
+      // Reconnect if the connection drops
+      while (!isComplete && interactionId != null)
+      {
+          try
+          {
+              await Task.Delay(TimeSpan.FromSeconds(2));
+
+              var status = (await client.Interactions.GetAsync(interactionId)).Interaction!;
+              if (status.Status != InteractionStatus.InProgress) break;
+
+              var resumeResponse = await client.Interactions.GetAsync(
+                  interactionId,
+                  new GetInteractionByIdOptions
+                  {
+                      Stream = true,
+                      LastEventId = lastEventId,
+                  });
+              await ProcessStreamAsync(resumeResponse.InteractionSSEStreamEvent);
+          }
+          catch (Exception ex)
+          {
+              Console.WriteLine($"Reconnection failed: {ex.Message}. Retrying...");
+          }
+      }
+      ```
+
+
 === "REST"
 
       ```bash
@@ -2651,6 +3151,25 @@ Deep Research 支援串流，可即時接收研究進度的更新，包括思考
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-carbon",
+          Input = InteractionsInput.CreateStr("Can you elaborate on the second point in the report?"),
+          PreviousInteractionId = "COMPLETED_INTERACTION_ID",
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
 
 === "REST"
 
@@ -2805,6 +3324,29 @@ Deep Research 使用 `agent_config` 參數來控制行為。請以字典形式�
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+      var interaction = (await client.Interactions.CreateAsync(new CreateAgentInteraction
+      {
+          Agent = "deep-research-preview-04-2026",
+          Input = InteractionsInput.CreateStr("Research the competitive landscape of cloud GPUs."),
+          AgentConfig = new DeepResearchAgentConfig
+          {
+              ThinkingSummaries = ThinkingSummaries.Auto,
+              Visualization = Visualization.Auto,
+              CollaborativePlanning = false,
+          },
+          Background = true,
+      })).Interaction!;
+      ```
+
 
 === "REST"
 

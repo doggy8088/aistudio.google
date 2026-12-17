@@ -52,6 +52,8 @@ Interactions API 與 `generateContent`：
 | [系統指令](/docs/text-generation/#system-instructions) | 支援 | 支援 |
 | [音訊輸出（語音設定）](/docs/speech-generation/) |  | 支援 |
 | [音訊轉錄（轉錄設定）](/docs/transcribe/) |  | 支援 |
+| [音樂生成（Lyria）](/docs/music-generation/) |  | 支援 |
+| [互動式世界生成（Genie 4）](/docs/genie/)（僅限 Interactions API） |  | 支援 |
 | [服務層級（Priority／Flex）](/docs/optimization/#inference-tiers) | 支援 | 支援 |
 | **工具** |  |  |
 | [程式碼執行工具](/docs/code-execution/) | 支援 | 支援 |
@@ -69,6 +71,7 @@ Interactions API 與 `generateContent`：
 | [Files 服務路由](/docs/files/) | 支援 | 支援 |
 | [File Search Stores 路由](/docs/file-search/#file-search-stores) | 支援 | 支援 |
 | [Agents API](/docs/agents/) |  | 支援 |
+| [Decisions API](/docs/decisions-api/) |  | 支援 |
 | [Webhooks API](/docs/webhooks/) | 支援 | 支援 |
 | [顯式上下文快取](/docs/caching/?generate-content=true#explicit-caching) |  | 支援 |
 
@@ -198,5 +201,23 @@ Interactions API 與 `generateContent`：
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateStr("Explain how AI works"),
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
 
 

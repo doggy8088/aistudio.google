@@ -116,6 +116,10 @@ API 傳遞錯誤的方式會因您發出的是標準 HTTP 請求還是串流（S
 
 完整的 SSE 事件結構請參閱 [Interactions API Reference](/api-reference/interactions-api/)。
 
+### Live Interactions API（WebRTC 與 WebSocket）{#live-interactions-errors}
+
+在 [Live Interactions API](/docs/live-api/live-interactions/)（`gemini-live-1` 與 `gemini-live-duplex-1`）上，通訊協定與執行階段錯誤會以 JSON `error` 事件的形式，透過 WebSocket 或 WebRTC `"events"` DataChannel 傳送。在伺服器預定重新啟動之前，伺服器會先送出 `interaction.requires_reconnection`，再以 WebSocket 代碼 `1000` 乾淨地關閉。在 `gemini-live-1` 上，閒置連線會自動暫停底層模型串流，並在用戶端有新輸入時恢復（分離狀態保留最長 1 小時）。在 `gemini-live-duplex-1` 上，閒置或分離的工作階段會在 60 秒的 `session_idle_timeout` 後終止，因此直接使用 WebSocket 的用戶端必須持續串流連續的零 PCM `input.audio.append` 區塊（請參閱[直接 WebSocket 要求](/docs/live-api/duplex/#websocket-keepalive)）。
+
 ## Live API WebSocket 關閉代碼 {#live-api-websocket-close-codes}
 
 [Live API](/docs/live-api/)（`BidiGenerateContent` / `BidiGenerateContentConstrained`）透過持久性 WebSocket 通訊，並將後端 HTTP/gRPC 狀態對應至標準 RFC 6455 WebSocket 關閉代碼。請務必處理 `onclose` 與 `onerror` 回呼（Python 中為 `APIError` 例外），並同時檢視關閉的 `code` 與 `reason`。
@@ -125,15 +129,15 @@ API 傳遞錯誤的方式會因您發出的是標準 HTTP 請求還是串流（S
 | `1000` | Normal Closure | `200 OK`、`499 CANCELLED` | 用戶端正常主動關閉（`session.close()`、`websocket.close(1000)`），或伺服器串流乾淨地完成。 | 無錯誤。需要時開啟新工作階段即可。 |
 | `1006` | Abnormal Closure | 傳輸層中斷（無關閉框架） | 網路中斷、中介 Proxy 中斷，或未經 WebSocket 關閉交握即突然關閉 TCP。 | 以指數退避重新連線。若已啟用[工作階段恢復](/docs/live-api/session-management/#session-resumption)，請傳入最新的恢復 token。 |
 | `1007` | Invalid Frame Payload Data | `400 INVALID_ARGUMENT`、`400 FAILED_PRECONDITION` | JSON 格式錯誤，或不支援的設定／執行階段參數（例如無效的 BCP-47 `targetLanguageCode`、不支援的語音 ID，或將文字輸入傳送給 `gemini-4-live-translate` 這類僅接受音訊的模型）。 | 重新連線前先修正設定酬載或輸入模態。不要重試同一個無效的要求。 |
-| `1008` | Policy Violation | `401 UNAUTHENTICATED`、`403 PERMISSION_DENIED`、`404 NOT_FOUND`、`409 ABORTED`、`409 ALREADY_EXISTS`、`412 Precondition Failed`、`501 UNIMPLEMENTED` | **120 秒用戶端閒置逾時**（`"Session closed due to client inactivity."`、`409 ABORTED`）、在 `gemini-4-live-translate` 與 `gemini-3.1-flash-live-preview` 等模型上未理會 `GoAway` 且超過排空期限（`409 ABORTED`）、API 金鑰或臨時 token 無效／已過期、不支援的模型／地區，或同一恢復 handle 上有重複的並行工作階段（`409 ALREADY_EXISTS`）。 | 檢視關閉的 `reason`。閒置逾時請在暫停期間關閉工作階段、需要時再重新連線（[閒置逾時指南](/docs/live-api/session-management/#inactivity-timeout)）。驗證／設定錯誤請確認憑證與模型存取權限。 |
-| `1011` | Internal Error | `429 RESOURCE_EXHAUSTED`、`500 INTERNAL`、`503 UNAVAILABLE`、`504 DEADLINE_EXCEEDED` | 工作階段超過最長持續時間，或在 `gemini-4-live` 等模型上未理會 `GoAway` 且超過排空期限（`504 DEADLINE_EXCEEDED`）、超過速率／配額上限，或暫時性的伺服器錯誤。 | 等待後以指數退避重新連線；確認[速率限制](/docs/rate-limits/)，並在達到工作階段最長持續時間前處理 [`GoAway`](/docs/live-api/session-management/#goaway-message) 通知。 |
+| `1008` | Policy Violation | `401 UNAUTHENTICATED`、`403 PERMISSION_DENIED`、`404 NOT_FOUND`、`409 ABORTED`、`409 ALREADY_EXISTS`、`412 Precondition Failed`、`501 UNIMPLEMENTED` | **用戶端閒置逾時**（120 秒；`"Session closed due to client inactivity."`、`409 ABORTED`）、在 `gemini-4-live-translate` 與 `gemini-3.1-flash-live-preview` 等模型上未理會 `GoAway` 且超過排空期限（`409 ABORTED`）、API 金鑰或臨時 token 無效／已過期、不支援的模型／地區，或同一恢復 handle 上有重複的並行工作階段（`409 ALREADY_EXISTS`）。 | 檢視關閉的 `reason`。閒置逾時請在暫停期間關閉工作階段、需要時再重新連線（[閒置逾時指南](/docs/live-api/session-management/#inactivity-timeout)）。驗證／設定錯誤請確認憑證與模型存取權限。 |
+| `1011` | Internal Error | `429 RESOURCE_EXHAUSTED`、`500 INTERNAL`、`503 UNAVAILABLE`、`504 DEADLINE_EXCEEDED` | 工作階段超過最長持續時間，或在 `gemini-live-1` 與 `gemini-4-live` 等模型上未理會 `GoAway` 且超過排空期限（`504 DEADLINE_EXCEEDED`）、超過速率／配額上限，或暫時性的伺服器錯誤。 | 等待後以指數退避重新連線；確認[速率限制](/docs/rate-limits/)，並在達到工作階段最長持續時間前處理 [`GoAway`](/docs/live-api/session-management/#goaway-message) 通知。 |
 
 ### Live API `409`（`ABORTED` 與 `ALREADY_EXISTS`）狀況 {#live-api-409-aborted}
 
 在 Live API 工作階段的 API 記錄與遙測資料中，HTTP `409`（透過 WebSocket 以關閉代碼 `1008` 傳遞）主要發生於以下情境：
 
-* **用戶端閒置逾時（120 秒，`409 ABORTED`）**：設定完成後 120 秒內未收到用戶端訊息（或用戶端輸入後模型未持續輸出）。會立即以 `1008` 關閉（`"Session closed due to client inactivity."`），且**不傳送 `GoAway` 訊息**。通訊協定層級的 WebSocket Ping/Pong 框架不會重設計時器。請參閱[用戶端閒置逾時](/docs/live-api/session-management/#inactivity-timeout)。
-* **`GoAway` 後的工作階段期限（`409 ABORTED` / `504 DEADLINE_EXCEEDED`）**：在 [`GoAway`](/docs/live-api/session-management/#goaway-message) 訊息所指示的 `timeLeft` 排空時間窗過後仍保持連線，在 `gemini-4-live-translate` 與 `gemini-3.1-flash-live-preview` 等模型上會以 `409 ABORTED`（WebSocket `1008`）關閉，在 `gemini-4-live` 等模型上則以 `504 DEADLINE_EXCEEDED`（WebSocket `1011`）關閉。
+* **用戶端閒置逾時（120 秒；`409 ABORTED`）**：設定完成後未在 120 秒逾時時間窗內收到用戶端訊息（或用戶端輸入後模型未持續輸出）。會立即以 `1008` 關閉（`"Session closed due to client inactivity."`），且**不傳送 `GoAway` 訊息**。通訊協定層級的 WebSocket Ping/Pong 框架不會重設計時器。請參閱[用戶端閒置逾時](/docs/live-api/session-management/#inactivity-timeout)。
+* **`GoAway` 後的工作階段期限（`409 ABORTED` / `504 DEADLINE_EXCEEDED`）**：在 [`GoAway`](/docs/live-api/session-management/#goaway-message) 訊息所指示的 `timeLeft` 排空時間窗過後仍保持連線，在 `gemini-4-live-translate` 與 `gemini-3.1-flash-live-preview` 等模型上會以 `409 ABORTED`（WebSocket `1008`）關閉，在 `gemini-live-1` 與 `gemini-4-live` 等模型上則以 `504 DEADLINE_EXCEEDED`（WebSocket `1011`）關閉。
 * **並行工作階段衝突（`409 ALREADY_EXISTS`）**：第二條連線嘗試附加到對話式 Live 模型上已啟用的工作階段恢復 handle。
 
 ## 下一步 {#whats-next}

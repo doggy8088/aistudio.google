@@ -58,14 +58,14 @@ Gemini 3.7 Flash 為日常工程工作流程帶來明顯的改進與紀律。
 
 3.7 Flash 達到更高的首次通過程式碼準確率，在生成可投入生產的程式碼方面表現也有提升，如 DeepSWE v1.1（**65.3%**，3.6 Flash 為 49.0%）與 FrontierCode 1.1 Main（**43.6%**，3.6 Flash 為 34.4%）所示。這些可靠性提升直接帶來更好的複雜多輪任務處理、更少的建置失敗，以及更少監督代理程式設計工作階段所花的時間。
 
-[https://www.gstatic.com/aistudio-static/editorial/videos/07565e8f-fe82-4ebe-a8db-616b8b746c80.mp4](https://www.gstatic.com/aistudio-static/editorial/videos/07565e8f-fe82-4ebe-a8db-616b8b746c80.mp4)
+[https://www.gstatic.com/cloud-cms/7156a0d80b1da0c86ead0b12474c3cb1.mp4](https://www.gstatic.com/cloud-cms/7156a0d80b1da0c86ead0b12474c3cb1.mp4)
 
 ## 網頁開發與 UI 設計 {#web-development-and-ui-design}
 
 在 LMArena 的 WebDev Arena 上，Gemini 3.7 Flash 取得 1588 的 Elo 分數（3.6 Flash 為 1538）。除了標準的前端生成之外，開發者將 3.7 Flash 連接到 Google Stitch 等設計工具時，在設計還原度與一致性方面看到顯著提升。
 這個模型擅長雙向設計工作流程：直接從設計工具取得 UI 設計稿，生成桌面與網頁應用程式碼；也能稽核現有程式碼庫與設計稿的對照，驗證 1:1 設計一致性。
 
-[https://www.gstatic.com/aistudio-static/editorial/videos/29d0edaa-3361-4c67-b61b-7316a78663a6.mp4](https://www.gstatic.com/aistudio-static/editorial/videos/29d0edaa-3361-4c67-b61b-7316a78663a6.mp4)
+[https://www.gstatic.com/cloud-cms/503037a60d5d0782087e2bfe71b60593.mp4](https://www.gstatic.com/cloud-cms/503037a60d5d0782087e2bfe71b60593.mp4)
 
 ## 了解思考等級 {#understanding-thinking-levels}
 

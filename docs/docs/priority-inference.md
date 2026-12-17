@@ -114,6 +114,25 @@ Interactions API 的各個端點都可使用 Priority 推論。
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateStr("Triage this critical customer support ticket immediately."),
+          ServiceTier = ServiceTier.Priority,
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
+
 === "REST"
 
       ```shell
@@ -168,12 +187,12 @@ Priority 的用量會計入[整體互動流量速率限制](https://aistudio.goo
 
 ### 平順降級邏輯 {#downgrade}
 
-若因壅塞而超過 Priority 上限，溢出的請求會**自動且平順地**降級為標準處理，而不是以 503 或 429 錯誤失敗。降級後的請求按標準費率計費，不收取 Priority 的高階費率。
+若因壅塞而超過 Priority 上限，溢出的請求會**自動且平順地**降級為標準處理，而不是以 503 或 429 錯誤失敗。降級後的請求按 Standard 費率計費，不收取 Priority 的高階費率。若你在不支援、僅提供 Standard 的模型上要求 `priority`，API 可能會以 Standard 費率靜默退回 `standard`，或回傳 `400 invalid_request`。
 
 ### 用戶端責任 {#client}
 
-* **回應監控**：開發人員應監控 API 回應中的 `x-gemini-service-tier`
-  標頭，以偵測請求是否經常被降級為 `standard`。
+* **回應監控**：監控 API 回應中的 `service_tier` 欄位，
+  以確認請求是否經常降級為 `standard`。
 
 * **重試**：用戶端必須針對標準錯誤（例如 `DEADLINE_EXCEEDED`）實作重試邏輯／指數退避。
 
@@ -189,10 +208,11 @@ Priority 推論的價格比[標準 API](/docs/pricing/) 高 75-100%，並按 tok
 | 模型 | Priority 推論 |
 | --- | :---: |
 | [Gemini 4 Carbon](/docs/models/gemini-4-carbon/) | ✔️ |
-| [Gemini 4 Argon](/docs/models/gemini-4-argon/) | ✔️ |
 | [Gemini 4 Neon](/docs/models/gemini-4-neon/) | ✔️ |
 | [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen/) | ✔️ |
 | [Gemini 3.8 Flash](/docs/models/gemini-3.8-flash/) | ✔️ |
+| [Gemini 3.8 Flash TTS](/docs/models/gemini-3.8-flash-tts/) | ✔️ |
+| [Gemini 3.8 Flash-Lite TTS](/docs/models/gemini-3.8-flash-lite-tts/) | ✔️ |
 | [Gemini 3.6 Flash](/docs/models/gemini-3.6-flash/) | ✔️ |
 | [Gemini 3.5 Flash-Lite](/docs/models/gemini-3.5-flash-lite/) | ✔️ |
 | [Gemini 3.1 Flash-Lite](/docs/models/gemini-3.1-flash-lite/) | ✔️ |

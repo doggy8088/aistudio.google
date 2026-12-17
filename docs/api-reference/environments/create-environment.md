@@ -312,6 +312,33 @@
           }
           ```
 
+    === "C#"
+
+          ```csharp
+          using System;
+          using Google.GenAI;
+          using Google.GenAI.Interactions.Models.Environments;
+          using Google.GenAI.Interactions.Models.Interactions;
+          using HttpOptions = Google.GenAI.Types.HttpOptions;
+
+          var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });
+          var response = await client.Environments.CreateEnvironmentAsync(new CreateEnvironmentRequest
+          {
+              Sources =
+              [
+                  new Source
+                  {
+                      Type = SourceType.Inline,
+                      Target = "main.py",
+                      Content = "print('Hello, World!')",
+                  },
+              ],
+          });
+          var envId = response.EnvironmentResource?.Id;
+          Console.WriteLine(envId);
+          ```
+
+
 === "複製"
 
 
@@ -415,6 +442,26 @@
               }
           }
           ```
+
+    === "C#"
+
+          ```csharp
+          using System;
+          using Google.GenAI;
+          using Google.GenAI.Interactions.Models.Environments;
+          using HttpOptions = Google.GenAI.Types.HttpOptions;
+
+          var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });
+
+
+          var response = await client.Environments.CreateEnvironmentAsync(new CreateEnvironmentRequest
+          {
+              FromEnvironment = sourceEnvId,
+          });
+          var envId = response.EnvironmentResource?.Id;
+          Console.WriteLine(envId);
+          ```
+
 
 
   

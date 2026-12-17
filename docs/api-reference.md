@@ -101,6 +101,7 @@ POST /v1beta/agents
     | API | 端點 | 說明 |
     | --- | --- | --- |
     | [Interactions API](/api-reference/interactions-api/) | `POST` `/v1beta/interactions` | 文字、多模態提示詞、思考、工具、有狀態輪次、背景工作與 SSE 串流。 |
+    | [Decisions API](/api-reference/decisions/) | `POST` `/v1beta/decisions` | 針對文字與多模態輸入進行校準的是／否、選擇與評分標準分數評估，輸出 token 為零。 |
     | [Live API](/api-reference/live/) | `WSS` `BidiGenerateContent` | 低延遲 WebSocket 工作階段，適用於雙向語音、影片與工具呼叫。 |
     | [Models API](/api-reference/models/) | `GET` `/v1beta/models` | 列出模型、檢視 token 上限，或執行媒體預測（[`predict`](https://aistudio.google.com/api-reference/models/predict)、[`predictLongRunning`](https://aistudio.google.com/api-reference/models/predict-long-running)）。 |
 

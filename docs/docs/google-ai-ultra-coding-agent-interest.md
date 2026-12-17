@@ -1,4 +1,4 @@
-# Connect with Gemini 意願表單
+# 第三方程式設計代理中的 AI Ultra：合作夥伴意願表單
 
 讓使用者以其個人 Google 帳戶登入你的應用程式，並使用其 Google AI Ultra
 方案存取 Gemini 模型。當使用者連結其方案後，你的應用程式發出的 Gemini API
@@ -7,7 +7,7 @@ Google Cloud 專案。
 
 
 
-**[一次登入](/docs/google-ai-ultra-coding-app-interest/#how-it-works)**
+**[一次登入](/docs/google-ai-ultra-coding-agent-interest/#how-it-works)**
 
 使用者直接在你的應用程式中連結與其 Google AI Ultra 方案綁定的個人
 Google 帳戶。
@@ -46,7 +46,7 @@ Google 帳戶中斷連結你的應用程式。
 *   以 Gemini 為核心功能的本機桌面應用程式
 
 開放原始碼專案與商業應用程式皆歡迎申請。正在打造其他類型的應用程式？
-請在[以下表單](/docs/google-ai-ultra-coding-app-interest/#register-interest)
+請在[以下表單](/docs/google-ai-ultra-coding-agent-interest/#register-interest)
 登記意願，以協助規劃後續梯次。如果你為其他開發者打造工具，也請參閱
 [合作夥伴與程式庫整合](/docs/partner-integration/)。
 

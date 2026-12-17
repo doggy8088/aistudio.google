@@ -388,7 +388,7 @@ Gemini 4 Hydrogen 採用與 Carbon 和 Argon 相同的 Gemini 4 API 設計。從
 
 ### 從其他 Gemini 4 模型遷移或與其搭配 {#migrate-from-gemini-4-argon}
 
-如果您目前執行的是 `gemini-4-carbon`、`gemini-4-neon` 或 `gemini-4-argon`，新增或切換到 `gemini-4-hydrogen` 時，不需要變更要求結構描述：
+如果您執行的是 `gemini-4-carbon` 或 `gemini-4-neon`，切換到 `gemini-4-hydrogen` 時不需要變更要求結構描述。如果您仍從既有專案呼叫 `gemini-4-argon`，要求會路由至 `gemini-4-carbon`，您也可以直接切換到 `gemini-4-hydrogen`。新專案無法呼叫 `gemini-4-argon`。
 
 * **更新模型 ID**：在獨立要求或子代理輪次中，將 `model` 設為 `gemini-4-hydrogen`。
 * **檢查預設思考層級**：Hydrogen 與 Neon 預設為 `high` 並支援 `xhigh`，而 Carbon 與 Argon 預設為 `medium`，上限為 `high`。設定 `thinking_level`，即可取得 `medium` 或 `xhigh` 的行為。
@@ -459,7 +459,6 @@ Gemini 4 Hydrogen 採用與 Carbon 和 Argon 相同的 Gemini 4 API 設計。從
 * [選擇模型](/docs/choosing-a-model/)
 * [最新 Gemini 模型](/docs/latest-model/)
 * [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon/)
-* [Gemini 4 Argon](/docs/whats-new-gemini-4-argon/)
 * [Gemini 4 Neon](/docs/whats-new-gemini-4-neon/)
 * [Gemini 3.8 Flash](/docs/whats-new-gemini-3.8/)
 * [Gemini 3.6 Flash 與 3.5 Flash-Lite](/docs/whats-new-gemini-3.6/)

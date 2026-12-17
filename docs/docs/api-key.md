@@ -37,6 +37,8 @@ API 金鑰可讓您存取 Gemini API，但兩者的安全特性不同。為了�
 
 * **Existing projects**：如果您已有 Google Cloud 帳戶，AI Studio 不會建立預設專案；您必須改為匯入現有的專案。
 
+* **Starter Tier projects**：用於 Build mode 發布、由 Google 管理的 [Starter Tier 專案](/docs/aistudio-deploying/#starter-tier-limitations)不會出現在 AI Studio 的 **Projects** 頁面上。若要就地升級，請在 Google Cloud 主控台開啟 `https://console.cloud.google.com/welcome?project={PROJECT_ID}`。
+
 
 ### 匯入專案 {#import-projects}
 
@@ -273,6 +275,24 @@ Google AI Studio 只會顯示未受限制，或僅限於 Gemini API 的金鑰。
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client(apiKey: "YOUR_API_KEY");
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateStr("Explain how AI works in a few sentences."),
+      });
+
+      Console.WriteLine(response.Interaction?.OutputText);
+      ```
+
 
 === "REST"
 

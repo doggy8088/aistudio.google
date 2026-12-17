@@ -3,9 +3,9 @@
 
 !!! note " "
 
-      [Gemini 4 Live](/docs/models/gemini-4-live/) (`gemini-4-live`) 現已推出，
-      在單一端點上統一了快速預設模式與可設定的推理層級（`LOW`、`MEDIUM`、`HIGH`）。請參閱
-      [移轉指南](/docs/models/gemini-4-live/#migrating).
+      [Gemini Live 1](/docs/models/gemini-live-1/) (`gemini-live-1`) 現已推出，
+      在 Live Interactions API 與 `BidiGenerateContent` 上統一了快速預設模式與可設定的思考層級（`LOW`、`MEDIUM`、`HIGH`）。請參閱
+      [移轉指南](/docs/models/gemini-live-1/#migrating)。
 
 
 Gemini 3.8 Live Extended Thinking（`gemini-3.8-live-extended-thinking`）是我們

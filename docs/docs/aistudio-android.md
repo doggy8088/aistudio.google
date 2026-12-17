@@ -37,6 +37,12 @@ Google AI Studio 與 [Firebase](https://firebase.google.com/docs/ai-assistance/a
 
 你可以從要求這些功能時在聊天中出現的設定卡片啟用 Firebase，或隨時在 **Settings > Integrations** 下啟用。如需專案設定、共用配額與 App Check 生命週期的詳細資訊，請參閱 [Add Firebase to your Google AI Studio app](https://firebase.google.com/docs/ai-assistance/ai-studio-integration)。
 
+!!! note " "
+
+    Google Cloud Starter Tier 不適用於 Android 應用程式。使用 Firebase 的
+    Android 應用程式需要標準的 Google Cloud 與 Firebase 專案。
+
+
 ## 瀏覽器型 Android 模擬器 {#emulator}
 
 Android 模擬器完全在雲端執行，並串流到你的瀏覽器。你不需要安裝 Android SDK、Android Studio 或本機模擬器。

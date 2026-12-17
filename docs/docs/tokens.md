@@ -142,6 +142,31 @@ Gemini API 的所有輸入與輸出都會經過 Tokenizer 處理，包括文字�
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+      const string prompt = "The quick brown fox jumps over the lazy dog.";
+
+      // Count tokens before sending
+      var countResponse = await client.Models.CountTokensAsync("gemini-4-hydrogen", prompt);
+      Console.WriteLine($"total_tokens: {countResponse.TotalTokens}");
+
+      // Get usage from interaction
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateStr(prompt),
+      });
+
+      var usage = response.Interaction?.Usage;
+      Console.WriteLine($"Input: {usage?.TotalInputTokens}, Output: {usage?.TotalOutputTokens}, Total: {usage?.TotalTokens}");
+      ```
+
+
 === "REST"
 
       ```shell
@@ -308,6 +333,37 @@ Gemini API 的所有輸入與輸出都會經過 Tokenizer 處理，包括文字�
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      // First interaction
+      var response1 = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateStr("Hi, my name is Bob"),
+      });
+
+      // Second interaction continues the conversation
+      var response2 = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateStr("What's my name?"),
+          PreviousInteractionId = response1.Interaction?.Id,
+      });
+
+      // Usage includes tokens from both turns
+      var usage = response2.Interaction?.Usage;
+      Console.WriteLine($"Input tokens: {usage?.TotalInputTokens}");
+      Console.WriteLine($"Output tokens: {usage?.TotalOutputTokens}");
+      Console.WriteLine($"Total tokens: {usage?.TotalTokens}");
+      ```
+
 
 
 ### 計算多模態 token {#multimodal-tokens}
@@ -484,6 +540,55 @@ Gemini API 的所有輸入都會經過 Tokenizer 處理，包括圖片、影片�
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+      using Types = Google.GenAI.Types;
+
+      var client = new Client();
+
+      var uploadedFile = await client.Files.UploadAsync(
+          "path/to/image.jpg",
+          new Types.UploadFileConfig { MimeType = "image/jpeg" }
+      );
+
+      // Count tokens for image + text
+      var countResponse = await client.Models.CountTokensAsync(
+          "gemini-4-hydrogen",
+          new List<Types.Content>
+          {
+              new Types.Content
+              {
+                  Parts = new List<Types.Part>
+                  {
+                      Types.Part.FromText("Tell me about this image"),
+                      Types.Part.FromUri(uploadedFile.Uri!, uploadedFile.MimeType ?? "image/jpeg"),
+                  },
+              },
+          }
+      );
+      Console.WriteLine($"Total tokens: {countResponse.TotalTokens}");
+
+      // Generate with image
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+          {
+              Content.CreateText(new TextContent { Text = "Tell me about this image" }),
+              Content.CreateImage(new ImageContent
+              {
+                  Uri = uploadedFile.Uri,
+                  MimeType = ImageContentMimeType.Of(uploadedFile.MimeType ?? "image/jpeg"),
+              }),
+          }),
+      });
+      Console.WriteLine($"Total tokens: {response.Interaction?.Usage?.TotalTokens}");
+      ```
+
+
 
 **內嵌資料範例**：
 
@@ -550,6 +655,35 @@ Gemini API 的所有輸入都會經過 Tokenizer 處理，包括圖片、影片�
           client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
       System.out.println(interaction.usage().orElse(null));
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      byte[] imageBytes = await File.ReadAllBytesAsync("image.jpg");
+      string base64Image = Convert.ToBase64String(imageBytes);
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+          {
+              Content.CreateText(new TextContent { Text = "Describe this image" }),
+              Content.CreateImage(new ImageContent
+              {
+                  Data = base64Image,
+                  MimeType = ImageContentMimeType.ImageJpeg,
+              }),
+          }),
+      });
+
+      Console.WriteLine($"Total tokens: {response.Interaction?.Usage?.TotalTokens}");
+      ```
+
 
 
 #### 影片 token {#video}
@@ -676,6 +810,63 @@ Gemini API 的所有輸入都會經過 Tokenizer 處理，包括圖片、影片�
       System.out.println(interaction.usage().orElse(null));
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+      using Types = Google.GenAI.Types;
+
+      var client = new Client();
+
+      var videoFile = await client.Files.UploadAsync(
+          "path/to/video.mp4",
+          new Types.UploadFileConfig { MimeType = "video/mp4" }
+      );
+
+      // Wait for processing
+      while (videoFile.State == Types.FileState.Processing)
+      {
+          Console.WriteLine("Processing video...");
+          await Task.Delay(TimeSpan.FromSeconds(5));
+          videoFile = await client.Files.GetAsync(videoFile.Name!);
+      }
+
+      // A 60-second video is approximately 100 * 60 = 6,000 tokens
+      var countResponse = await client.Models.CountTokensAsync(
+          "gemini-4-hydrogen",
+          new List<Types.Content>
+          {
+              new Types.Content
+              {
+                  Parts = new List<Types.Part>
+                  {
+                      Types.Part.FromText("Summarize this video"),
+                      Types.Part.FromUri(videoFile.Uri!, videoFile.MimeType ?? "video/mp4"),
+                  },
+              },
+          }
+      );
+      Console.WriteLine($"Total tokens: {countResponse.TotalTokens}");
+
+      // Generate with video
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+          {
+              Content.CreateText(new TextContent { Text = "Summarize this video" }),
+              Content.CreateVideo(new VideoContent
+              {
+                  Uri = videoFile.Uri,
+                  MimeType = VideoContentMimeType.Of(videoFile.MimeType ?? "video/mp4"),
+              }),
+          }),
+      });
+      Console.WriteLine($"Total tokens: {response.Interaction?.Usage?.TotalTokens}");
+      ```
+
+
 
 #### 音訊 token {#audio}
 
@@ -761,6 +952,55 @@ Gemini API 的所有輸入都會經過 Tokenizer 處理，包括圖片、影片�
       System.out.println(interaction.usage().orElse(null));
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+      using Types = Google.GenAI.Types;
+
+      var client = new Client();
+
+      var audioFile = await client.Files.UploadAsync(
+          "path/to/audio.mp3",
+          new Types.UploadFileConfig { MimeType = "audio/mp3" }
+      );
+
+      // A 60-second audio clip is approximately 32 * 60 = 1,920 tokens
+      var countResponse = await client.Models.CountTokensAsync(
+          "gemini-4-hydrogen",
+          new List<Types.Content>
+          {
+              new Types.Content
+              {
+                  Parts = new List<Types.Part>
+                  {
+                      Types.Part.FromText("Transcribe this audio"),
+                      Types.Part.FromUri(audioFile.Uri!, audioFile.MimeType ?? "audio/mp3"),
+                  },
+              },
+          }
+      );
+      Console.WriteLine($"Total tokens: {countResponse.TotalTokens}");
+
+      // Generate with audio
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+          {
+              Content.CreateText(new TextContent { Text = "Transcribe this audio" }),
+              Content.CreateAudio(new AudioContent
+              {
+                  Uri = audioFile.Uri,
+                  MimeType = AudioContentMimeType.Of(audioFile.MimeType ?? "audio/mp3"),
+              }),
+          }),
+      });
+      Console.WriteLine($"Total tokens: {response.Interaction?.Usage?.TotalTokens}");
+      ```
+
+
 
 ### 計算系統指令的 token {#system-instructions}
 
@@ -809,6 +1049,26 @@ Gemini API 的所有輸入都會經過 Tokenizer 處理，包括圖片、影片�
             "Input tokens: " + interaction.usage().get().totalInputTokens().orElse(0));
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateStr("Hello!"),
+          SystemInstruction = "You are a helpful assistant who speaks like a pirate.",
+      });
+
+      // system_instruction tokens included in TotalInputTokens
+      Console.WriteLine($"Input tokens: {response.Interaction?.Usage?.TotalInputTokens}");
+      ```
+
 
 
 ### 計算工具的 token {#tools}
@@ -896,12 +1156,47 @@ Gemini API 的所有輸入都會經過 Tokenizer 處理，包括圖片、影片�
       }
       ```
 
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+      using Google.GenAI.Interactions.Models.Interactions;
+
+      var client = new Client();
+
+      var weatherTool = Tool.CreateFunction(new Function
+      {
+          Name = "get_weather",
+          Description = "Get current weather",
+          Parameters = new Dictionary<string, object>
+          {
+              ["type"] = "object",
+              ["properties"] = new Dictionary<string, object>
+              {
+                  ["location"] = new Dictionary<string, object> { ["type"] = "string" },
+              },
+          },
+      });
+
+      var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+      {
+          Model = "gemini-4-hydrogen",
+          Input = InteractionsInput.CreateStr("What's the weather in Tokyo?"),
+          Tools = new List<Tool> { weatherTool },
+      });
+
+      var usage = response.Interaction?.Usage;
+      Console.WriteLine($"Input tokens: {usage?.TotalInputTokens}");
+      Console.WriteLine($"Tool use tokens: {usage?.TotalToolUseTokens}");
+      ```
+
+
 
 ## 上下文視窗 {#context-window}
 
 每個 Gemini 模型都有可處理的 token 數量上限。
 
-* **Gemini 4 模型（`gemini-4-carbon`、`gemini-4-argon`、`gemini-4-neon` 與 `gemini-4-hydrogen`）**：輸入、思考與輸出 tokens 共用單一 100 萬 tokens 的上下文視窗（`1,048,576` 個 token）。同步回應（`background=False`，無論串流或非串流）預設的輸出 token 上限為 `65,536` 個，你也可以使用 [long decode](/docs/long-decode/) 生成最多 `1,048,576` 個 token。若輸入 tokens 加上 `max_output_tokens` 超過 1,048,576 tokens，API 會自動將輸出上限設為上下文視窗的剩餘空間（`1,048,576` 減去輸入 token 數）。
+* **Gemini 4 模型（`gemini-4-carbon`、`gemini-4-neon` 與 `gemini-4-hydrogen`）**：輸入、思考與輸出 tokens 共用單一 100 萬 tokens 的上下文視窗（`1,048,576` 個 token）。同步回應（`background=False`，無論串流或非串流）預設的輸出 token 上限為 `65,536` 個，你也可以使用 [long decode](/docs/long-decode/) 生成最多 `1,048,576` 個 token。若輸入 tokens 加上 `max_output_tokens` 超過 1,048,576 tokens，API 會自動將輸出上限設為上下文視窗的剩餘空間（`1,048,576` 減去輸入 token 數）。
 * **Gemini 3 與 2.5 模型**：輸入（`1,048,576` 個 token）與輸出（`65,536` 個 token）各自有獨立的預算。
 
 ### 以程式方式取得上下文視窗大小 {#get-context-window}
@@ -1010,6 +1305,19 @@ Gemini API 的所有輸入都會經過 Tokenizer 處理，包括圖片、影片�
           }
       }
       ```
+
+=== "C#"
+
+      ```csharp
+      using Google.GenAI;
+
+      var client = new Client();
+
+      var modelInfo = await client.Models.GetAsync("gemini-4-hydrogen");
+      Console.WriteLine($"Input token limit: {modelInfo.InputTokenLimit}");
+      Console.WriteLine($"Output token limit: {modelInfo.OutputTokenLimit}");
+      ```
+
 
 
 各模型的上下文視窗大小請見 [models](/docs/models/) 頁面。

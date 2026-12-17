@@ -43,7 +43,7 @@
 
   
 
-**[Gemini 4 Argon Builders Showcase](/learn/gemini-4-argon-showcase/)**
+**[Gemini 4 Carbon 應用程式展示](/learn/gemini-4-carbon-showcase/)**
 
 遊玩並 Remix 互動式入門應用程式
 

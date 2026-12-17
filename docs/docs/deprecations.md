@@ -15,11 +15,11 @@
 
 !!! note " "
 
-      `gemini-4-argon` 已淘汰。自 2026 年 12 月 15 日起，將無法再於 Google AI Studio
-      中選用。傳送至 `gemini-4-argon` 的 API 要求會自動轉向
+      `gemini-4-argon` 已淘汰，已無法在 Google AI Studio 中選用。自 2026 年 12 月
+      15 日起，既有專案傳送至 `gemini-4-argon` 的 API 要求會自動轉向
       [`gemini-4-carbon`](/docs/models/gemini-4-carbon/)，並依 [Gemini 4 Carbon
-      費率](/docs/pricing/#gemini-4-carbon) 計費。請將模型字串更新為 `gemini-4-carbon`，或使用
-      [`gemini-4-neon`](/docs/models/gemini-4-neon/) 以獲得更快的回應。請在 2026 年 12 月 15 日前詳閱
+      費率](/docs/pricing/#gemini-4-carbon) 計費。新專案無法呼叫 `gemini-4-argon`。請將模型字串更新為 `gemini-4-carbon`，或使用
+      [`gemini-4-neon`](/docs/models/gemini-4-neon/) 以獲得更快的回應。請詳閱
       [Gemini 4 Carbon 遷移指南](/docs/whats-new-gemini-4-carbon/#migrate-from-gemini-4-argon) 或
       [Gemini 4 Neon 遷移指南](/docs/whats-new-gemini-4-neon/#migrate-from-gemini-4)。
 
@@ -31,7 +31,14 @@
 | `gemini-4-neon` | 2026 年 11 月 18 日 | 尚未公布關閉日期 |  |
 | `gemini-4-hydrogen` | 2026 年 11 月 12 日 | 尚未公布關閉日期 |  |
 | `gemini-4-carbon` | 2026 年 11 月 10 日 | 尚未公布關閉日期 |  |
-| `gemini-4-argon` | 2026 年 10 月 13 日 | 2026 年 12 月 15 日 | `gemini-4-carbon`（`gemini-4-argon` 已淘汰。自 2026 年 12 月 15 日起，API 要求會自動轉向 `gemini-4-carbon`。若要更快的回應，請考慮 `gemini-4-neon`。） |
+
+
+### 已淘汰模型 {#gemini-4-deprecated-models}
+
+
+| 模型 | 發布日期 | 關閉日期 | 建議替代模型 |
+| --- | --- | --- | --- |
+| `gemini-4-argon` | 2026 年 10 月 13 日 | 2026 年 12 月 15 日 | `gemini-4-carbon`（`gemini-4-argon` 已淘汰，已無法在 Google AI Studio 中選用。自 2026 年 12 月 15 日起，既有專案傳送至 `gemini-4-argon` 的 API 要求會自動轉向 `gemini-4-carbon`。新專案無法呼叫 `gemini-4-argon`。若要更快的回應，請使用 `gemini-4-neon`。） |
 
 
 ## Gemini 3 模型 {#gemini-3-models}
@@ -41,8 +48,8 @@
 | --- | --- | --- | --- |
 | `gemini-3.8-flash-tts` | 2026 年 9 月 22 日 | 尚未公布關閉日期 |  |
 | `gemini-3.8-flash-lite-tts` | 2026 年 9 月 22 日 | 尚未公布關閉日期 |  |
-| `gemini-3.8-live` | 2026 年 9 月 15 日 | 尚未公布關閉日期 | `gemini-4-live` |
-| `gemini-3.8-live-extended-thinking` | 2026 年 9 月 15 日 | 尚未公布關閉日期 | `gemini-4-live` |
+| `gemini-3.8-live` | 2026 年 9 月 15 日 | 尚未公布關閉日期 | `gemini-live-1` |
+| `gemini-3.8-live-extended-thinking` | 2026 年 9 月 15 日 | 尚未公布關閉日期 | `gemini-live-1` |
 | `gemini-3.8-flash` | 2026 年 9 月 2 日 | 尚未公布關閉日期 |  |
 | `gemini-3.7-flash` | 2026 年 8 月 13 日 | N/A | `gemini-3.8-flash`（`gemini-3.7-flash` 已無法在 Google AI Studio 中選用；端點並未關閉，API 要求會自動導向 `gemini-3.8-flash`） |
 | `gemini-3.6-flash` | 2026 年 7 月 21 日 | 尚未公布關閉日期 |  |
@@ -134,22 +141,24 @@
 
 | 模型 | 發布日期 | 關閉日期 | 建議替代模型 |
 | --- | --- | --- | --- |
+| `gemini-live-1` | 2026 年 12 月 16 日 | 尚未公布關閉日期 |  |
+| `gemini-live-duplex-1` (`v1beta`) | 2026 年 12 月 16 日 | 尚未公布關閉日期 |  |
 | `gemini-transcribe-live-1` | 2026 年 12 月 10 日 | 尚未公布關閉日期 |  |
 | `gemini-4-live` | 2026 年 12 月 2 日 | 尚未公布關閉日期 |  |
 | `gemini-4-live-translate` | 2026 年 12 月 2 日 | 尚未公布關閉日期 |  |
-| `gemini-3.8-live` | 2026 年 9 月 15 日 | 尚未公布關閉日期 | `gemini-4-live` |
-| `gemini-3.8-live-extended-thinking` | 2026 年 9 月 15 日 | 尚未公布關閉日期 | `gemini-4-live` |
+| `gemini-3.8-live` | 2026 年 9 月 15 日 | 尚未公布關閉日期 | `gemini-live-1` |
+| `gemini-3.8-live-extended-thinking` | 2026 年 9 月 15 日 | 尚未公布關閉日期 | `gemini-live-1` |
 | `gemini-3.5-transcribe-live` | 2026 年 8 月 | 尚未公布關閉日期 | `gemini-transcribe-live-1` |
 
 
-### 預覽模型 {#live-api-preview-models}
+### 預覽與實驗模型 {#live-api-preview-models}
 
 
 | 模型 | 發布日期 | 關閉日期 | 建議替代模型 |
 | --- | --- | --- | --- |
 | `gemini-3.5-live-translate-preview` | 2026 年 6 月 | 尚未公布關閉日期 | `gemini-4-live-translate` |
-| `gemini-3.1-flash-live-preview` | 2026 年 3 月 11 日 | 尚未公布關閉日期 | `gemini-4-live` |
-| `gemini-2.5-flash-native-audio-preview-12-2025` | 2025 年 12 月 12 日 | 2027 年 3 月 31 日 | `gemini-4-live` |
+| `gemini-3.1-flash-live-preview` | 2026 年 3 月 11 日 | 尚未公布關閉日期 | `gemini-live-1` |
+| `gemini-2.5-flash-native-audio-preview-12-2025` | 2025 年 12 月 12 日 | 2027 年 3 月 31 日 | `gemini-live-1` |
 
 
 ### 已淘汰模型 {#live-api-deprecated-models}
