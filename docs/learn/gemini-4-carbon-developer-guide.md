@@ -186,7 +186,7 @@ print("Usage:", interaction.usage)
 如果你已經在使用 `gemini-4-argon`，切換到 `gemini-4-carbon` 只需改一個模型字串，即可沿用相同的 `thinking_level` 控制項、透過 Gemini API 的 1M 上下文視窗與定價。如果你是從 Gemini 3 或更早的模型遷移，請清理以下參數：
 
 * **以 `thinking_level` 取代 `thinking_budget`**：`thinking_budget` 已淘汰，使用時會傳回警告。
-* **移除 `temperature`、`top_p` 與 `top_k`**：`gemini-4-carbon` 會忽略自訂取樣值，並傳回淘汰警告。
+* **移除 `temperature`、`top_p` 與 `top_k`**：`gemini-4-carbon` 會默默忽略範圍內的 `temperature` 與 `top_p` 值，並傳回 HTTP `200` 且不顯示警告。在 Interactions API 傳入 `top_k`，或傳入任何超出範圍的值，都會傳回 `400` 錯誤。
 * **停用顯式上下文快取**：移除建立或傳入顯式 `cached_content` 的呼叫。隱式快取會自動啟用，快取的輸入 token 享有 **95% 折扣**。
 * **拉長用戶端逾時**：艱難的推理提示詞可能需要數分鐘。請在 Interactions API 上使用 `background=True`，或把 HTTP 用戶端逾時設為至少 15 到 20 分鐘。
 

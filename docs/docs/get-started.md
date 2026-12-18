@@ -39,7 +39,7 @@ Interactions API 可透過 [Python](https://github.com/googleapis/python-genai)�
 *   額外建立的專案，以及從 Google Cloud 匯入的專案，可能需要先完成
     [專案驗證](/docs/verification/)，才能使用免費層級。
 
-[Create a Gemini API Key](https://aistudio.google.com/apikey)
+[Get API key](https://aistudio.google.com/apikey)
 
 將金鑰設定為環境變數：
 

@@ -455,7 +455,7 @@ Gemini 模型通常預設啟用[「思考」](/docs/thinking/)，讓模型在回
 
 !!! note " "
 
-      Gemini 4 與 Gemini 3.6+ 模型會忽略 `temperature`、`top_p` 與 `top_k` 的自訂值，並傳回淘汰警告標頭。請從你的請求中移除這些取樣參數。
+      Gemini 3.5 Flash、Gemini 3.5 Flash-Lite、Gemini 3.6 Flash、Gemini 3.7 Flash、Gemini 3.8 Flash、所有 Gemini 4 模型及未來版本均已淘汰 `temperature`、`top_p` 與 `top_k`。這些模型會靜默忽略範圍內的自訂值，並傳回 HTTP `200` 且不顯示警告（在 Interactions API 上，`top_k` 會傳回 `400`）。超出範圍的值會傳回 `400`，未來模型對任何自訂值都可能傳回 `400`。請從你的請求中移除這些參數，或在較早期的 Gemini 3 模型上保持預設值。
 
 
 === "Python"

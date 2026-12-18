@@ -96,7 +96,7 @@
               Body: operations.NewCreateInteractionRequestBody(
                   interactions.CreateModelInteraction{
                       Model: interactions.Model("gemini-4-hydrogen"),
-                      Input: interactions.NewInteractionsInput("Who won the euro 2024?"),
+                      Input: genai.Ptr(interactions.NewInteractionsInput("Who won the euro 2024?")),
                       Tools: []interactions.Tool{
                           interactions.NewTool(interactions.GoogleSearch{}),
                       },
@@ -107,7 +107,9 @@
               log.Fatal(err)
           }
 
-          fmt.Println(resp.Interaction.GetOutputText())
+          if text := resp.Interaction.GetOutputText(); text != nil {
+              fmt.Println(*text)
+          }
       }
       ```
 
@@ -378,7 +380,7 @@ API 會在文字內容區塊上傳回行內 `url_citation` 註解，讓你完全
               Body: operations.NewCreateInteractionRequestBody(
                   interactions.CreateModelInteraction{
                       Model: interactions.Model("gemini-4-hydrogen"),
-                      Input: interactions.NewInteractionsInput("Who won the euro 2024?"),
+                      Input: genai.Ptr(interactions.NewInteractionsInput("Who won the euro 2024?")),
                       Tools: []interactions.Tool{
                           interactions.NewTool(interactions.GoogleSearch{}),
                       },

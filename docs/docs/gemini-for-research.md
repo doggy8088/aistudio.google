@@ -1,6 +1,6 @@
 # 運用 Gemini for Research 加速探索
 
-[取得 Gemini API 金鑰](https://aistudio.google.com/apikey)
+[取得 API 金鑰](https://aistudio.google.com/apikey)
 
 Gemini 模型可用於推動各學科的基礎研究。以下列出幾種將 Gemini 運用於研究的方式：
 

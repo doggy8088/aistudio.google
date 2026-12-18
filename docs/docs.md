@@ -6,7 +6,7 @@
     運用 Gemini 處理複雜的程式設計與多模態推理，透過 Decisions API 取得經校準的決策結果，或將多步驟工作交給受管理代理完成。
     透過 Live API 串流語音與影片，或使用 Nano Banana 生成圖片、使用 Gemini Omni 生成影片、使用 Lyria 生成音樂。
 
-  [開始使用](/docs/get-started/) [建立 API 金鑰](https://aistudio.google.com/apikey)
+  [開始使用](/docs/get-started/) [取得 API 金鑰](https://aistudio.google.com/apikey) 複製代理提示詞
 
   
 

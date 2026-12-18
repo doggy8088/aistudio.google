@@ -151,14 +151,14 @@ Gemini 3.6 Flash 在 Gemini Managed Agents 中導入了 [Antigravity 代理](/do
 
 自 Gemini 3.6 Flash 與 Gemini 3.5 Flash-Lite 起，下列 API 變更適用於這些模型，以及未來所有的 Gemini 模型版本。
 
-* **取樣參數淘汰**：`temperature`、`top_p` 與 `top_k` 已淘汰。API 會忽略這些參數，並在未來的模型世代中傳回錯誤。
+* **取樣參數淘汰**：`temperature`、`top_p` 與 `top_k` 已淘汰。Interactions API 會靜默忽略範圍內的 `temperature` 與 `top_p` 值，並傳回 HTTP `200` 且不顯示警告。傳入 `top_k` 或超出範圍的值會傳回 `400`。未來模型對任何自訂值都可能傳回 `400`。
 * **預填模型回合驗證**：不再支援預填模型回合。如果要求中最後一個非空白回合是 `model` 回合，API 會傳回 `400` 錯誤。
 
 以下各節針對每項 API 變更提供詳細說明與程式碼範例。
 
 ### 1. 取樣參數淘汰（temperature、top_p、top_k） {#sampling-parameter-deprecation}
 
-`temperature`、`top_p` 與 `top_k` 已淘汰且會被忽略。在未來的模型世代中，提供這些參數會傳回 HTTP 400 錯誤。**請從所有要求中移除這些參數。**
+Gemini 3.5 Flash、Gemini 3.5 Flash-Lite、Gemini 3.6 Flash、Gemini 3.7 Flash、Gemini 3.8 Flash 與所有 Gemini 4 模型均已淘汰 `temperature`、`top_p` 與 `top_k`。Interactions API 會靜默忽略範圍內的 `temperature` 與 `top_p` 值，並傳回 HTTP `200` 且不顯示警告。傳入 `top_k` 或超出範圍的值會傳回 HTTP `400`。未來模型對任何自訂值都可能傳回 HTTP `400`。**請從所有要求中移除這些參數。**
 
 ```python
 # ⚠️ Remove these parameters (deprecated)

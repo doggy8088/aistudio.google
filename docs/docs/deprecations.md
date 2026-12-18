@@ -63,7 +63,7 @@
 
 | 模型 | 發布日期 | 關閉日期 | 建議替代模型 |
 | --- | --- | --- | --- |
-| `gemini-3.1-flash-tts-preview` | 2026 年 2 月 26 日 | 2026 年 12 月 18 日 | `gemini-3.8-flash-tts` 或 `gemini-3.8-flash-lite-tts` |
+| `gemini-3.1-flash-tts-preview` | 2026 年 2 月 26 日 | 2027 年 1 月 30 日 | `gemini-3.8-flash-tts` 或 `gemini-3.8-flash-lite-tts` |
 | `gemini-3.1-pro-preview` | 2026 年 2 月 19 日 | 尚未公布關閉日期 |  |
 | `gemini-3-flash-preview` | 2025 年 12 月 17 日 | 尚未公布關閉日期 | `gemini-3.6-flash` |
 
@@ -184,8 +184,8 @@
 
 | 模型 | 發布日期 | 關閉日期 | 建議替代模型 |
 | --- | --- | --- | --- |
-| `gemini-2.5-flash-preview-tts` | 2025 年 5 月 20 日 | 2026 年 12 月 18 日 | `gemini-3.8-flash-tts` 或 `gemini-3.8-flash-lite-tts` |
-| `gemini-2.5-pro-preview-tts` | 2025 年 5 月 20 日 | 2026 年 12 月 18 日 | `gemini-3.8-flash-tts` 或 `gemini-3.8-flash-lite-tts` |
+| `gemini-2.5-flash-preview-tts` | 2025 年 5 月 20 日 | 2027 年 1 月 30 日 | `gemini-3.8-flash-tts` 或 `gemini-3.8-flash-lite-tts` |
+| `gemini-2.5-pro-preview-tts` | 2025 年 5 月 20 日 | 2027 年 1 月 30 日 | `gemini-3.8-flash-tts` 或 `gemini-3.8-flash-lite-tts` |
 
 
 ## 嵌入模型 {#embedding-models}

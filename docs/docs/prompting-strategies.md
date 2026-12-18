@@ -395,11 +395,7 @@ Check that the Ethernet cable is connected to both your router and your modem an
 
 !!! note " "
 
-      ```
-      Note: <!-- disableFinding(LINE_OVER_80) -->
-      ```
-
-      `temperature`、`top_p` 與 `top_k` 參數控制較早期模型產生回應的方式。Gemini 4 與 Gemini 3.6 以上版本會忽略 `temperature`、`top_p` 與 `top_k` 的自訂值，並回傳淘汰警告標頭（未來版本將回傳 `400` 錯誤）。請從你的請求設定中移除 `temperature`、`top_p` 與 `top_k`。對於較早期的 Gemini 3 模型，請將這些參數保持在預設值，以免推理效能下降。
+      Gemini 3.5 Flash、Gemini 3.5 Flash-Lite、Gemini 3.6 Flash、Gemini 3.7 Flash、Gemini 3.8 Flash、所有 Gemini 4 模型及未來版本均已淘汰 `temperature`、`top_p` 與 `top_k`。這些模型會靜默忽略範圍內的自訂值，並傳回 HTTP `200` 且不顯示警告（在 Interactions API 上，`top_k` 會傳回 `400`）。超出範圍的值會傳回 `400`，未來模型對任何自訂值都可能傳回 `400`。請從你的請求中移除這些參數，或在較早期的 Gemini 3 模型上保持預設值。
 
 
 1.  **`topK`**：`topK` 參數會改變模型選取輸出 tokens 的方式。`topK` 為 1 表示所選 token 是模型詞彙表中機率最高的 token（也稱為貪婪解碼）；`topK` 為 3 則表示下一個 token 會依溫度從機率最高的 3 tokens 中選出。在每個 token 選取步驟中，會先對機率最高的 `topK` 個 token 進行取樣，接著再依 `topP` 進一步篩選，最終 token 則透過溫度取樣選出。

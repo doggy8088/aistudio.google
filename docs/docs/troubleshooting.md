@@ -56,9 +56,10 @@ Gemini API 的官方用戶端 SDK（例如 [Python SDK](https://github.com/googl
 | **Model parameter** | **Values (range)** |
 | :--- | :--- |
 | 候選數量 | 1-8（整數，Gemini 3 與 4 不支援） |
-| Temperature | 0.0-1.0（Gemini 3.6+ 與 4 會忽略；在舊版 Gemini 3 模型上保持預設值） |
+| Temperature | 0.0-2.0。Gemini 3.5 Flash、Gemini 3.5 Flash-Lite、Gemini 3.6 Flash、Gemini 3.7 Flash、Gemini 3.8 Flash 與 Gemini 4 模型會靜默忽略範圍內的值（HTTP `200`，不顯示警告）。在較早期的 Gemini 3 模型上保持預設值。 |
 | 輸出 token 數量上限 | 使用[模型頁面](/docs/models/)確認你所用模型的 token 數量上限。 |
-| TopP | 0.0-1.0（Gemini 3.6+ 與 4 會忽略；在舊版 Gemini 3 模型上保持預設值） |
+| TopP | 0.0-1.0。Gemini 3.5 Flash、Gemini 3.5 Flash-Lite、Gemini 3.6 Flash、Gemini 3.7 Flash、Gemini 3.8 Flash 與 Gemini 4 模型會靜默忽略範圍內的值（HTTP `200`，不顯示警告）。在較早期的 Gemini 3 模型上保持預設值。 |
+| TopK | 非負整數（僅限 `generateContent`）。Gemini 3.5 Flash、Gemini 3.5 Flash-Lite、Gemini 3.6 Flash、Gemini 3.7 Flash、Gemini 3.8 Flash 與 Gemini 4 模型會靜默忽略範圍內的值（HTTP `200`，不顯示警告）。Interactions API 對 `top_k` 會傳回 `400`。在較早期的 Gemini 3 模型上保持預設值。 |
 
 除了檢查參數值之外，也請確認你使用的是正確的 [API 版本](/api-reference/api-versions/)（例如 `/v1` 或 `/v1beta`），以及支援所需功能的模型。例如，如果某項功能處於 Beta 版，則僅能在 `/v1beta` API 版本中使用。
 
@@ -89,7 +90,7 @@ Gemini API 的官方用戶端 SDK（例如 [Python SDK](https://github.com/googl
 
 !!! note " "
 
-      `temperature`、`top_p` 與 `top_k` 參數控制舊版模型生成回應的方式。Gemini 4 與 Gemini 3.6+ 模型會忽略 `temperature`、`top_p` 與 `top_k` 的自訂值，並傳回淘汰警告標頭（且在未來版本中將傳回 `400` 錯誤）。請從你的要求設定中移除 `temperature`、`top_p` 與 `top_k`。對於舊版 Gemini 3 模型，請將這些參數保持為預設值，以避免推理效能下降。
+      Gemini 3.5 Flash、Gemini 3.5 Flash-Lite、Gemini 3.6 Flash、Gemini 3.7 Flash、Gemini 3.8 Flash、所有 Gemini 4 模型及未來版本均已淘汰 `temperature`、`top_p` 與 `top_k`。這些模型會靜默忽略範圍內的自訂值，並傳回 HTTP `200` 且不顯示警告（在 Interactions API 上，`top_k` 會傳回 `400`）。超出範圍的值會傳回 `400`，未來模型對任何自訂值都可能傳回 `400`。請從你的要求中移除這些參數，或在較早期的 Gemini 3 模型上保持預設值。
 
 
 ## 重複 token 問題 {#repetitive-tokens}

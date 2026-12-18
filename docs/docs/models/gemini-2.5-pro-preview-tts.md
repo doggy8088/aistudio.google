@@ -1,5 +1,17 @@
 # Gemini 2.5 Pro 文字轉語音
 
+
+!!! warning " "
+
+      `gemini-2.5-pro-preview-tts` 將於 2027 年 1 月 30 日上午 9:00 PT 關閉，
+      屆時請求將傳回錯誤。請遷移至
+      [Gemini 3.8 Flash TTS](/docs/models/gemini-3.8-flash-tts/)
+      (`gemini-3.8-flash-tts`) 或
+      [Gemini 3.8 Flash-Lite TTS](/docs/models/gemini-3.8-flash-lite-tts/)
+      (`gemini-3.8-flash-lite-tts`)。請參閱[淘汰時程](/docs/deprecations/#audio-preview-models)
+      與[遷移指南](/docs/speech-generation/#migration)。
+
+
 我們錄音室級語音合成的頂級引擎，提供高傳真且精緻的音訊生成。Gemini 2.5 Pro TTS 最適合長篇內容、專業旁白，以及需要最高水準聲音清晰度與自然韻律的複雜創意工作流程。
 
 [在 Google AI Studio 中試用](https://aistudio.google.com?model=gemini-2.5-pro-preview-tts)

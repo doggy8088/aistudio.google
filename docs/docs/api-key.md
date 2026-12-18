@@ -2,7 +2,7 @@
 
 若要使用 Gemini API，您必須驗證您的請求。您可以使用標準 API 金鑰或授權 API 金鑰進行驗證。
 
-[Create or view a Gemini API Key](https://aistudio.google.com/apikey)
+[Get API key](https://aistudio.google.com/apikey)
 
 ## API 金鑰類型：標準金鑰與授權金鑰 {#api-keys}
 

@@ -1,5 +1,17 @@
 # Gemini 2.5 Flash 文字轉語音
 
+
+!!! warning " "
+
+      `gemini-2.5-flash-preview-tts` 將於 2027 年 1 月 30 日上午 9:00 PT 關閉，
+      屆時請求將傳回錯誤。請遷移至
+      [Gemini 3.8 Flash-Lite TTS](/docs/models/gemini-3.8-flash-lite-tts/)
+      (`gemini-3.8-flash-lite-tts`) 或
+      [Gemini 3.8 Flash TTS](/docs/models/gemini-3.8-flash-tts/)
+      (`gemini-3.8-flash-tts`)。請參閱[淘汰時程](/docs/deprecations/#audio-preview-models)
+      與[遷移指南](/docs/speech-generation/#migration)。
+
+
 我們最快的高傳真語音合成引擎，提供低延遲且具成本效益的音訊生成。Gemini 2.5 Flash TTS 最適合即時助理、大量旁白，以及需要精細控制語音風格與節奏的對話式使用案例。
 
 [在 Google AI Studio 中試用](https://aistudio.google.com?model=gemini-2.5-flash-preview-tts)

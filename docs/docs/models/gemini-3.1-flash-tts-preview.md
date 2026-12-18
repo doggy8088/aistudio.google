@@ -1,15 +1,15 @@
 # Gemini 3.1 Flash TTS (text-to-speech) preview
 
 
-!!! note " "
+!!! warning " "
 
-      `gemini-3.1-flash-tts-preview` 是舊版預覽模型。對於新工作負載與正式環境
-      工作負載，請遷移至
+      `gemini-3.1-flash-tts-preview` 將於 2027 年 1 月 30 日上午 9:00 PT 關閉，
+      屆時請求將傳回錯誤。請遷移至
       [Gemini 3.8 Flash TTS](/docs/models/gemini-3.8-flash-tts/)
       (`gemini-3.8-flash-tts`) 或
       [Gemini 3.8 Flash-Lite TTS](/docs/models/gemini-3.8-flash-lite-tts/)
-      (`gemini-3.8-flash-lite-tts`)。請參閱
-      [遷移指南](/docs/speech-generation/#migration)。
+      (`gemini-3.8-flash-lite-tts`)。請參閱[淘汰時程](/docs/deprecations/#gemini-3-preview-models)
+      與[遷移指南](/docs/speech-generation/#migration)。
 
 
 Gemini 3.1 Flash TTS Preview 模型提供強大、低延遲的語音生成，輸出自然，並支援可引導的提示詞與富表現力的音訊標籤，可精確控制旁白。

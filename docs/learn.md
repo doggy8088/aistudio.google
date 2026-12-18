@@ -11,7 +11,7 @@
   
 
   
-![Google AI Studio 中的 Gemini 4](https://www.gstatic.com/cloud-cms/b0ffb6ec7f2cb67d86b7e5283ef492fe.jpg)  
+![深空螺旋星系與半透明霧面玻璃數字 4](https://www.gstatic.com/cloud-cms/5da389ccba10db44539a52660ac20e95.jpg)  
 
 
 ## Gemini 4 {#gemini-4}
@@ -32,14 +32,14 @@
 
 為正式環境工作流程設定思考層級、長解碼與 Managed Agents。
 
-![以 Gemini 4 Carbon 建置的 Family Historian 3D 地球應用程式](https://www.gstatic.com/cloud-cms/710f9bd76674920a12ade4c7d95ebebc.webp)
+![未經雕琢的多面鑽石水晶漂浮在藍寶石與冰川藍的深空星雲中](https://www.gstatic.com/cloud-cms/0ed4afb617242ab22b85abb3952cb93a.jpg)
 
 
 **[Gemini 4 Neon 的新功能](/docs/whats-new-gemini-4-neon/)** — 新
 
 前沿智慧，在程式設計、研究與科學領域快速完成端到端執行。
 
-![霧面玻璃 Gemini 稜鏡與幾何形狀](https://www.gstatic.com/cloud-cms/f2397ad8ba3b917b0128ea083f8796f2.jpg)
+![溫暖金琥珀色彎曲玻璃四角星芒霓虹燈管，置於幽暗宇宙塵埃中](https://www.gstatic.com/cloud-cms/dfe4fef43f832dc71c2c856877e8942d.jpg)
 
 
   
@@ -48,7 +48,7 @@
 
 為日常程式設計與代理式工作流程帶來速度與效率，具 100 萬 token 上下文視窗。
 
-![具霧面速度漣漪與稜鏡光暈的珍珠陶瓷球體](https://www.gstatic.com/cloud-cms/79e35055a9c1e7986226bb3af188b07e.jpg)
+![半透明液態玻璃球漂浮在天藍色漸層上](https://www.gstatic.com/cloud-cms/5c20e2e1823b66fb1d89152172e1d980.jpg)
 
 
   

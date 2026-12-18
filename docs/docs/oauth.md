@@ -131,19 +131,31 @@ curl -X GET https://generativelanguage.googleapis.com/v1/models \
 
 ### Python {#python}
 
-在 Python 中，用戶端程式庫應該會自動找到它：
+在 Python 中，`google-auth` 可以自動找到應用程式預設憑證：
 
 ```bash
-pip install google-genai
+pip install google-auth requests
 ```
 
 一個可用於測試的最小指令碼如下：
 
 ```python
-from google import genai
+import google.auth
+from google.auth.transport.requests import AuthorizedSession
 
-client = genai.Client()
-print('Available base models:', [m.name for m in client.models.list()])
+creds, _ = google.auth.default()
+authed_session = AuthorizedSession(creds)
+
+response = authed_session.get(
+    'https://generativelanguage.googleapis.com/v1beta/models'
+)
+response.raise_for_status()
+
+print('Available base models:', [
+    m['name']
+    for m in response.json().get('models', [])
+    if 'generateContent' in m.get('supportedGenerationMethods', [])
+])
 ```
 
 ## 自行管理憑證 [Python] {#manage-credentials}
@@ -153,20 +165,18 @@ print('Available base models:', [m.name for m in client.models.list()])
 
 ### 1. 安裝必要的程式庫 {#install-libs}
 
-安裝 Google 的 Python 用戶端程式庫，以及 Gemini 用戶端程式庫。
+安裝 Google 的 Python 用戶端與驗證程式庫。
 
 ```posix-terminal
 pip install --upgrade -q google-api-python-client google-auth-httplib2 google-auth-oauthlib
-
-pip install google-genai
 ```
 
 ### 2. 撰寫憑證管理程式 {#write-credentials}
 
 為了盡量減少你必須點選授權畫面的次數，請在工作目錄中建立一個名為 `load_creds.py` 的檔案，由它快取一份 `token.json` 檔案，供日後重複使用，或在到期時重新整理。
 
-先使用下列程式碼，將 `client_secret.json` 檔案轉換為可供
-`genai.configure` 使用的 token：
+先使用下列程式碼，將 `client_secret.json` 檔案轉換為可搭配
+`AuthorizedSession` 使用的憑證：
 
 ```python
 import os.path
@@ -208,16 +218,22 @@ def load_creds():
 接著建立你的 `script.py`：
 
 ```python
-import pprint
-from google import genai
+from google.auth.transport.requests import AuthorizedSession
 from load_creds import load_creds
 
 creds = load_creds()
+authed_session = AuthorizedSession(creds)
 
-client = genai.Client(credentials=creds)
+response = authed_session.get(
+    'https://generativelanguage.googleapis.com/v1beta/models'
+)
+response.raise_for_status()
 
-print()
-print('Available base models:', [m.name for m in client.models.list()])
+print('Available base models:', [
+    m['name']
+    for m in response.json().get('models', [])
+    if 'generateContent' in m.get('supportedGenerationMethods', [])
+])
 ```
 
 ### 4. 執行你的程式 {#run-program}

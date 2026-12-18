@@ -89,11 +89,16 @@ Interactions API 以一項核心資源為中心：[**`Interaction`**](/api-refer
 
       ```java
       import com.google.genai.Client;
+      import com.google.genai.gaos.models.interactions.Content;
       import com.google.genai.gaos.models.interactions.CreateModelInteraction;
       import com.google.genai.gaos.models.interactions.Interaction;
       import com.google.genai.gaos.models.interactions.InteractionsInput;
       import com.google.genai.gaos.models.interactions.Model;
+      import com.google.genai.gaos.models.interactions.ModelOutputStep;
+      import com.google.genai.gaos.models.interactions.Step;
+      import com.google.genai.gaos.models.interactions.TextContent;
       import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+      import java.util.Collections;
 
       Client client = new Client();
 
@@ -106,7 +111,15 @@ Interactions API 以一項核心資源為中心：[**`Interaction`**](/api-refer
       Interaction interaction =
           client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
 
-      System.out.println(interaction.outputText().orElse(""));
+      for (Step step : interaction.steps().orElse(Collections.emptyList())) {
+        if (step instanceof ModelOutputStep outputStep) {
+          for (Content contentBlock : outputStep.content().orElse(Collections.emptyList())) {
+            if (contentBlock instanceof TextContent textContent) {
+              System.out.println(textContent.text().orElse(""));
+            }
+          }
+        }
+      }
       ```
 
 === "Go"
@@ -134,14 +147,20 @@ Interactions API 以一項核心資源為中心：[**`Interaction`**](/api-refer
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
                   Model: interactions.Model("gemini-4-hydrogen"),
-                  Input: interactions.NewInteractionsInput("Tell me a short story about a time-traveling lighthouse."),
+                  Input: genai.Ptr(interactions.NewInteractionsInput("Tell me a short story about a time-traveling lighthouse.")),
               }),
           })
           if err != nil {
               log.Fatal(err)
           }
-          if res.Interaction.OutputText != nil {
-              fmt.Println(*res.Interaction.OutputText)
+          for _, step := range res.Interaction.Steps {
+              if step.ModelOutputStep != nil {
+                  for _, block := range step.ModelOutputStep.Content {
+                      if block.TextContent != nil {
+                          fmt.Println(block.TextContent.Text)
+                      }
+                  }
+              }
           }
       }
       ```
@@ -238,11 +257,16 @@ Interactions API 以一項核心資源為中心：[**`Interaction`**](/api-refer
 
       ```java
       import com.google.genai.Client;
+      import com.google.genai.gaos.models.interactions.Content;
       import com.google.genai.gaos.models.interactions.CreateModelInteraction;
       import com.google.genai.gaos.models.interactions.Interaction;
       import com.google.genai.gaos.models.interactions.InteractionsInput;
       import com.google.genai.gaos.models.interactions.Model;
+      import com.google.genai.gaos.models.interactions.ModelOutputStep;
+      import com.google.genai.gaos.models.interactions.Step;
+      import com.google.genai.gaos.models.interactions.TextContent;
       import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+      import java.util.Collections;
 
       Client client = new Client();
 
@@ -273,7 +297,15 @@ Interactions API 以一項核心資源為中心：[**`Interaction`**](/api-refer
               .interaction()
               .get();
 
-      System.out.println(turn2.outputText().orElse(""));
+      for (Step step : turn2.steps().orElse(Collections.emptyList())) {
+        if (step instanceof ModelOutputStep outputStep) {
+          for (Content contentBlock : outputStep.content().orElse(Collections.emptyList())) {
+            if (contentBlock instanceof TextContent textContent) {
+              System.out.println(textContent.text().orElse(""));
+            }
+          }
+        }
+      }
       ```
 
 === "Go"
@@ -302,7 +334,7 @@ Interactions API 以一項核心資源為中心：[**`Interaction`**](/api-refer
           turn1, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
                   Model: interactions.Model("gemini-4-hydrogen"),
-                  Input: interactions.NewInteractionsInput("Hi, my name is Phil."),
+                  Input: genai.Ptr(interactions.NewInteractionsInput("Hi, my name is Phil.")),
               }),
           })
           if err != nil {
@@ -313,15 +345,21 @@ Interactions API 以一項核心資源為中心：[**`Interaction`**](/api-refer
           turn2, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
                   Model:                 interactions.Model("gemini-4-hydrogen"),
-                  Input:                 interactions.NewInteractionsInput("What is my name?"),
+                  Input:                 genai.Ptr(interactions.NewInteractionsInput("What is my name?")),
                   PreviousInteractionID: turn1.Interaction.ID,
               }),
           })
           if err != nil {
               log.Fatal(err)
           }
-          if turn2.Interaction.OutputText != nil {
-              fmt.Println(*turn2.Interaction.OutputText)
+          for _, step := range turn2.Interaction.Steps {
+              if step.ModelOutputStep != nil {
+                  for _, block := range step.ModelOutputStep.Content {
+                      if block.TextContent != nil {
+                          fmt.Println(block.TextContent.Text)
+                      }
+                  }
+              }
           }
       }
       ```
