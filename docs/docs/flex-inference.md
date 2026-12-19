@@ -21,7 +21,7 @@ Gemini Flex API 是一個推論層級，以標準費率五折的價格，換取�
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="Analyze this dataset for trends...",
           service_tier='flex'
       )
@@ -37,7 +37,7 @@ Gemini Flex API 是一個推論層級，以標準費率五折的價格，換取�
 
       async function main() {
           const interaction = await client.interactions.create({
-              model: 'gemini-4-hydrogen',
+              model: 'gemini-helium',
               input: 'Analyze this dataset for trends...',
               service_tier: 'flex'
           });
@@ -61,7 +61,7 @@ Gemini Flex API 是一個推論層級，以標準費率五折的價格，換取�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of("Analyze this dataset for trends..."))
               .serviceTier(ServiceTier.FLEX)
               .build();
@@ -96,7 +96,7 @@ Gemini Flex API 是一個推論層級，以標準費率五折的價格，換取�
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model:       interactions.Model("gemini-4-hydrogen"),
+                  Model:       interactions.Model("gemini-helium"),
                   Input:       interactions.NewInteractionsInput("Analyze this dataset for trends..."),
                   ServiceTier: interactions.ServiceTierFlex.ToPointer(),
               }),
@@ -120,7 +120,7 @@ Gemini Flex API 是一個推論層級，以標準費率五折的價格，換取�
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("Analyze this dataset for trends..."),
           ServiceTier = ServiceTier.Flex,
       });
@@ -137,7 +137,7 @@ Gemini Flex API 是一個推論層級，以標準費率五折的價格，換取�
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-            "model": "gemini-4-hydrogen",
+            "model": "gemini-helium",
             "input": "Analyze this dataset for trends...",
             "service_tier": "flex"
         }'
@@ -206,7 +206,7 @@ Flex 流量的優先順序較低。若標準流量突然暴增，Flex 請求可�
       client = genai.Client(http_options={"timeout": 900000})
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="why is the sky blue?",
           service_tier="flex",
       )
@@ -221,7 +221,7 @@ Flex 流量的優先順序較低。若標準流量突然暴增，Flex 請求可�
 
       async function main() {
           const interaction = await client.interactions.create({
-              model: "gemini-4-hydrogen",
+              model: "gemini-helium",
               input: "why is the sky blue?",
               service_tier: "flex",
           }, {timeout: 900000});
@@ -249,7 +249,7 @@ Flex 流量的優先順序較低。若標準流量突然暴增，Flex 請求可�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of("why is the sky blue?"))
               .serviceTier(ServiceTier.FLEX)
               .build();
@@ -286,7 +286,7 @@ Flex 流量的優先順序較低。若標準流量突然暴增，Flex 請求可�
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model:       interactions.Model("gemini-4-hydrogen"),
+                  Model:       interactions.Model("gemini-helium"),
                   Input:       interactions.NewInteractionsInput("why is the sky blue?"),
                   ServiceTier: interactions.ServiceTierFlex.ToPointer(),
               }),
@@ -308,7 +308,7 @@ Flex 流量的優先順序較低。若標準流量突然暴增，Flex 請求可�
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("why is the sky blue?"),
           ServiceTier = ServiceTier.Flex,
       });
@@ -333,7 +333,7 @@ Flex 流量的優先順序較低。若標準流量突然暴增，Flex 請求可�
           for attempt in range(max_retries):
               try:
                   return client.interactions.create(
-                      model="gemini-4-hydrogen",
+                      model="gemini-helium",
                       input="Analyze this batch statement.",
                       service_tier="flex",
                   )
@@ -345,7 +345,7 @@ Flex 流量的優先順序較低。若標準流量突然暴增，Flex 請求可�
                   else:
                       print("Flex exhausted, falling back to Standard...")
                       return client.interactions.create(
-                          model="gemini-4-hydrogen",
+                          model="gemini-helium",
                           input="Analyze this batch statement."
                       )
 
@@ -369,7 +369,7 @@ Flex 流量的優先順序較低。若標準流量突然暴增，Flex 請求可�
           try {
             console.log(`Attempt ${attempt + 1}: Calling Flex tier...`);
             const interaction = await ai.interactions.create({
-              model: "gemini-4-hydrogen",
+              model: "gemini-helium",
               input: "Analyze this batch statement.",
               service_tier: 'flex',
             });
@@ -382,7 +382,7 @@ Flex 流量的優先順序較低。若標準流量突然暴增，Flex 請求可�
             } else {
               console.log("Flex exhausted, falling back to Standard...");
               return await ai.interactions.create({
-                model: "gemini-4-hydrogen",
+                model: "gemini-helium",
                 input: "Analyze this batch statement.",
               });
             }
@@ -420,7 +420,7 @@ Flex 流量的優先順序較低。若標準流量突然暴增，Flex 請求可�
         try {
           CreateModelInteraction flexParams =
               CreateModelInteraction.builder()
-                  .model(Model.of("gemini-4-hydrogen"))
+                  .model(Model.of("gemini-helium"))
                   .input(InteractionsInput.of("Analyze this batch statement."))
                   .serviceTier(ServiceTier.FLEX)
                   .build();
@@ -436,7 +436,7 @@ Flex 流量的優先順序較低。若標準流量突然暴增，Flex 請求可�
             System.out.println("Flex exhausted, falling back to Standard...");
             CreateModelInteraction standardParams =
                 CreateModelInteraction.builder()
-                    .model(Model.of("gemini-4-hydrogen"))
+                    .model(Model.of("gemini-helium"))
                     .input(InteractionsInput.of("Analyze this batch statement."))
                     .build();
             interaction =
@@ -484,7 +484,7 @@ Flex 流量的優先順序較低。若標準流量突然暴增，Flex 請求可�
           for attempt := 0; attempt < maxRetries; attempt++ {
               res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
                   Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                      Model:       interactions.Model("gemini-4-hydrogen"),
+                      Model:       interactions.Model("gemini-helium"),
                       Input:       interactions.NewInteractionsInput("Analyze this batch statement."),
                       ServiceTier: interactions.ServiceTierFlex.ToPointer(),
                   }),
@@ -502,7 +502,7 @@ Flex 流量的優先順序較低。若標準流量突然暴增，Flex 請求可�
                   fmt.Println("Flex exhausted, falling back to Standard...")
                   stdRes, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
                       Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                          Model: interactions.Model("gemini-4-hydrogen"),
+                          Model: interactions.Model("gemini-helium"),
                           Input: interactions.NewInteractionsInput("Analyze this batch statement."),
                       }),
                   })
@@ -537,7 +537,7 @@ Flex 流量的優先順序較低。若標準流量突然暴增，Flex 請求可�
           {
               var response = await client.Interactions.CreateAsync(new CreateModelInteraction
               {
-                  Model = "gemini-4-hydrogen",
+                  Model = "gemini-helium",
                   Input = InteractionsInput.CreateStr("Analyze this batch statement."),
                   ServiceTier = ServiceTier.Flex,
               });
@@ -557,7 +557,7 @@ Flex 流量的優先順序較低。若標準流量突然暴增，Flex 請求可�
                   Console.WriteLine("Flex exhausted, falling back to Standard...");
                   var response = await client.Interactions.CreateAsync(new CreateModelInteraction
                   {
-                      Model = "gemini-4-hydrogen",
+                      Model = "gemini-helium",
                       Input = InteractionsInput.CreateStr("Analyze this batch statement."),
                   });
                   interaction = response.Interaction;
@@ -580,9 +580,10 @@ Flex 推論的價格為[標準 API](/docs/pricing/)的 50%，並依 token 計費
 
 | 模型 | Flex 推論 |
 | --- | :---: |
-| [Gemini 4 Carbon](/docs/models/gemini-4-carbon/) | ✔️ |
-| [Gemini 4 Neon](/docs/models/gemini-4-neon/) | ✔️ |
-| [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen/) | ✔️ |
+| [Gemini Carbon](/docs/models/gemini-4-carbon/) | ✔️ |
+| [Gemini Neon](/docs/models/gemini-4-neon/) | ✔️ |
+| [Gemini Helium](/docs/models/gemini-helium/) | ✔️ |
+| [Gemini Hydrogen](/docs/models/gemini-4-hydrogen/) | ✔️ |
 | [Gemini 3.8 Flash](/docs/models/gemini-3.8-flash/) | ✔️ |
 | [Gemini 3.8 Flash TTS](/docs/models/gemini-3.8-flash-tts/) | ✔️ |
 | [Gemini 3.8 Flash-Lite TTS](/docs/models/gemini-3.8-flash-lite-tts/) | ✔️ |

@@ -19,7 +19,7 @@
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="Who won the euro 2024?",
           tools=[{"type": "google_search"}]
       )
@@ -35,7 +35,7 @@
       const client = new GoogleGenAI({});
 
       const interaction = await client.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: "Who won the euro 2024?",
           tools: [{ type: "google_search" }]
       });
@@ -59,7 +59,7 @@
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of("Who won the euro 2024?"))
               .tools(Arrays.asList(GoogleSearch.builder().build()))
               .build();
@@ -95,7 +95,7 @@
           resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(
                   interactions.CreateModelInteraction{
-                      Model: interactions.Model("gemini-4-hydrogen"),
+                      Model: interactions.Model("gemini-helium"),
                       Input: genai.Ptr(interactions.NewInteractionsInput("Who won the euro 2024?")),
                       Tools: []interactions.Tool{
                           interactions.NewTool(interactions.GoogleSearch{}),
@@ -123,7 +123,7 @@
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("Who won the euro 2024?"),
           Tools = new List<Tool>
           {
@@ -143,7 +143,7 @@
         -H "Content-Type: application/json" \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": "Who won the euro 2024?",
           "tools": [{"type": "google_search"}]
         }'
@@ -310,7 +310,7 @@ API 會在文字內容區塊上傳回行內 `url_citation` 註解，讓你完全
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of("Who won the euro 2024?"))
               .tools(Arrays.asList(GoogleSearch.builder().build()))
               .build();
@@ -379,7 +379,7 @@ API 會在文字內容區塊上傳回行內 `url_citation` 註解，讓你完全
           resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(
                   interactions.CreateModelInteraction{
-                      Model: interactions.Model("gemini-4-hydrogen"),
+                      Model: interactions.Model("gemini-helium"),
                       Input: genai.Ptr(interactions.NewInteractionsInput("Who won the euro 2024?")),
                       Tools: []interactions.Tool{
                           interactions.NewTool(interactions.GoogleSearch{}),
@@ -444,7 +444,7 @@ API 會在文字內容區塊上傳回行內 `url_citation` 註解，讓你完全
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("Who won the euro 2024?"),
           Tools = new List<Tool>
           {
@@ -533,9 +533,10 @@ API](/docs/google-search/?generate-content=true#counting-billed-search-queries) 
 
 | 模型 | Google 搜尋接地 |
 | --- | :---: |
-| Gemini 4 Carbon | ✔️ |
-| Gemini 4 Neon | ✔️ |
-| Gemini 4 Hydrogen | ✔️ |
+| Gemini Carbon | ✔️ |
+| Gemini Neon | ✔️ |
+| Gemini Helium | ✔️ |
+| Gemini Hydrogen | ✔️ |
 | Gemini 3.8 Flash | ✔️ |
 | Gemini 3.6 Flash | ✔️ |
 | Gemini 3.5 Flash-Lite | ✔️ |

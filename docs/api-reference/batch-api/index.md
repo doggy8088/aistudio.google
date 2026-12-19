@@ -288,6 +288,7 @@ Gemini API 支援批次 API，可讓你在單次呼叫中處理多個要求。�
                                             - `MEDIA_PROCESSING_UNSPECIFIED`：預設為模型專屬的處理方式。
                                             - `STATIC`：固定速率擷取影格，所有影格都放入上下文。
                                             - `AGENTIC`：由模型驅動的動態導覽。建議用於大多數使用情境。
+                                            - `AUTO`：伺服器會依每部影片的長度，為其選擇 STATIC 或 AGENTIC。短影片以靜態方式處理，長影片以代理式方式處理。
 
 
 
@@ -590,6 +591,7 @@ Gemini API 支援批次 API，可讓你在單次呼叫中處理多個要求。�
                                 - `MEDIA_PROCESSING_UNSPECIFIED`：預設為模型專屬的處理方式。
                                 - `STATIC`：固定速率擷取影格，所有影格都放入上下文。
                                 - `AGENTIC`：由模型驅動的動態導覽。建議用於大多數使用情境。
+                                - `AUTO`：伺服器會依每部影片的長度，為其選擇 STATIC 或 AGENTIC。短影片以靜態方式處理，長影片以代理式方式處理。
 
 
 
@@ -880,6 +882,7 @@ Gemini API 支援批次 API，可讓你在單次呼叫中處理多個要求。�
                                             - `MEDIA_PROCESSING_UNSPECIFIED`：預設為模型專屬的處理方式。
                                             - `STATIC`：固定速率擷取影格，所有影格都放入上下文。
                                             - `AGENTIC`：由模型驅動的動態導覽。建議用於大多數使用情境。
+                                            - `AUTO`：伺服器會依每部影片的長度，為其選擇 STATIC 或 AGENTIC。短影片以靜態方式處理，長影片以代理式方式處理。
 
 
 
@@ -1182,6 +1185,7 @@ Gemini API 支援批次 API，可讓你在單次呼叫中處理多個要求。�
                                 - `MEDIA_PROCESSING_UNSPECIFIED`：預設為模型專屬的處理方式。
                                 - `STATIC`：固定速率擷取影格，所有影格都放入上下文。
                                 - `AGENTIC`：由模型驅動的動態導覽。建議用於大多數使用情境。
+                                - `AUTO`：伺服器會依每部影片的長度，為其選擇 STATIC 或 AGENTIC。短影片以靜態方式處理，長影片以代理式方式處理。
 
 
 
@@ -2514,6 +2518,7 @@ Gemini API 支援批次 API，可讓你在單次呼叫中處理多個要求。�
                                                     - `MEDIA_PROCESSING_UNSPECIFIED`：預設為模型專屬的處理方式。
                                                     - `STATIC`：固定速率擷取影格，所有影格都放入上下文。
                                                     - `AGENTIC`：由模型驅動的動態導覽。建議用於大多數使用情境。
+                                                    - `AUTO`：伺服器會依每部影片的長度，為其選擇 STATIC 或 AGENTIC。短影片以靜態方式處理，長影片以代理式方式處理。
 
 
 
@@ -2816,6 +2821,7 @@ Gemini API 支援批次 API，可讓你在單次呼叫中處理多個要求。�
                                         - `MEDIA_PROCESSING_UNSPECIFIED`：預設為模型專屬的處理方式。
                                         - `STATIC`：固定速率擷取影格，所有影格都放入上下文。
                                         - `AGENTIC`：由模型驅動的動態導覽。建議用於大多數使用情境。
+                                        - `AUTO`：伺服器會依每部影片的長度，為其選擇 STATIC 或 AGENTIC。短影片以靜態方式處理，長影片以代理式方式處理。
 
 
 
@@ -3245,6 +3251,7 @@ Gemini API 支援批次 API，可讓你在單次呼叫中處理多個要求。�
                                                         - `MEDIA_PROCESSING_UNSPECIFIED`：預設為模型專屬的處理方式。
                                                         - `STATIC`：固定速率擷取影格，所有影格都放入上下文。
                                                         - `AGENTIC`：由模型驅動的動態導覽。建議用於大多數使用情境。
+                                                        - `AUTO`：伺服器會依每部影片的長度，為其選擇 STATIC 或 AGENTIC。短影片以靜態方式處理，長影片以代理式方式處理。
 
 
 
@@ -3547,6 +3554,7 @@ Gemini API 支援批次 API，可讓你在單次呼叫中處理多個要求。�
                                             - `MEDIA_PROCESSING_UNSPECIFIED`：預設為模型專屬的處理方式。
                                             - `STATIC`：固定速率擷取影格，所有影格都放入上下文。
                                             - `AGENTIC`：由模型驅動的動態導覽。建議用於大多數使用情境。
+                                            - `AUTO`：伺服器會依每部影片的長度，為其選擇 STATIC 或 AGENTIC。短影片以靜態方式處理，長影片以代理式方式處理。
 
 
 

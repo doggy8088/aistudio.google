@@ -31,7 +31,7 @@ Gemini API 上的受管代理提供可設定的代理框架。只要一次 API �
 
 ## 可用的受管代理 {#managed-agents}
 
-* **[Antigravity agent](/docs/antigravity-agent/)**：以 Gemini 4 Hydrogen 建構的通用受管代理。能在 Google 代管的安全 Linux 沙箱中執行程式碼、管理檔案並搜尋網頁。你可以加上自己的指令、技能與資料來延伸它，[建構自訂代理](/docs/custom-agents/)。
+* **[Antigravity agent](/docs/antigravity-agent/)**：以 Gemini Hydrogen 建構的通用受管代理。能在 Google 代管的安全 Linux 沙箱中執行程式碼、管理檔案並搜尋網頁。你可以加上自己的指令、技能與資料來延伸它，[建構自訂代理](/docs/custom-agents/)。
 
 * **[Deep Research](/docs/deep-research/)**：自主研究代理，能規劃、執行並彙整多步驟研究任務，適用於市場分析、盡職調查與文獻回顧等情境。
 

@@ -7,11 +7,11 @@
 
   
 
-**Gemini 4 Carbon**
+**Gemini Carbon**
 
-我們最強大的推理模型，專為複雜的軟體工程、多模態知識工作、科學推理與網路安全防禦而打造。
+我們最強大的推理模型，專為複雜的軟體工程、多模態知識工作、科學與網路安全防禦而打造。
 
-*   *Model code* **gemini-4-carbon**
+*   *Model code* `gemini-4-carbon`
   *   *Context* **1M tokens**
   *   *Max output* **64K / 1M tokens**
   *   *Modalities* **Text, Image, Audio, Video, Documents (PDF, Office, OpenDocument)**
@@ -24,11 +24,11 @@
 
   
 
-**Gemini 4 Neon**
+**Gemini Neon**
 
-具備前沿級智慧，端到端任務完成速度快，適用於複雜的軟體工程、知識工作與科學工作流程。
+具備前沿級智慧，任務完成速度快，適用於複雜的軟體工程、知識工作與科學工作流程。
 
-*   *Model code* **gemini-4-neon**
+*   *Model code* `gemini-4-neon`
   *   *Context* **1M tokens**
   *   *Max output* **64K / 1M tokens**
   *   *Modalities* **Text, Image, Audio, Video, Documents (PDF, Office, OpenDocument)**
@@ -41,11 +41,11 @@
 
   
 
-**Gemini 4 Hydrogen**
+**Gemini Helium**
 
-將尖端智慧帶給所有人，兼具速度與效率，適合日常程式設計與代理工作流程。
+同級最佳的智慧，兼具速度與效率，適合高量工作負載、平行子代理與複雜的日常任務。
 
-*   *Model code* **gemini-4-hydrogen**
+*   *Model code* `gemini-helium`
   *   *Context* **1M tokens**
   *   *Max output* **64K / 1M tokens**
   *   *Modalities* **Text, Image, Audio, Video, Documents (PDF, Office, OpenDocument)**
@@ -53,16 +53,16 @@
   
 
   
-  [在 AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-4-hydrogen) [/docs/models/gemini-4-hydrogen](/docs/models/gemini-4-hydrogen/)
+  [在 AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-helium) [/docs/models/gemini-helium](/docs/models/gemini-helium/)
 
 
   
 
 **Gemini Live 1**
 
-正式環境即時對話音訊與影片模型，支援 70 多種語言與超過 2,000 種富有表現力的語音，具備可設定的思考與 WebRTC 支援。
+即時對話音訊與影片，支援 70 多種語言與 2,000 多種富有表現力的語音，具備思考與 WebRTC 支援。
 
-*   *Model code* **gemini-live-1**
+*   *Model code* `gemini-live-1`
   *   *API* **Live Interactions (WebRTC/WS) & BidiGenerateContent**
   *   *Context* **128K tokens**
   *   *Max output* **64K tokens**
@@ -78,9 +78,9 @@
 
 **Gemini Live Duplex 1**
 
-全雙工音訊與視覺同儕模型，於 v1beta 發佈，能同時聆聽、觀看 1 FPS 即時影片並說話，支援附和回應與流暢插話。
+v1beta 上的全雙工音訊與視覺同儕模型，能聆聽、觀看 1 FPS 影片並同時說話，支援附和回應與插話。
 
-*   *Model code* **gemini-live-duplex-1**
+*   *Model code* `gemini-live-duplex-1`
   *   *Release* **v1beta (Free & Paid tiers)**
   *   *API* **Live Interactions (WebRTC & WebSocket) only**
   *   *Modalities* **Streaming Audio & 1 FPS Video**
@@ -95,9 +95,9 @@
 
 **Gemini 4 Live Translate**
 
-跨 70 多種語言的即時語音對語音翻譯，不到兩秒即可開始，並提供即時語音複製或超過 2,000 種預設語音。
+跨 70 多種語言的即時語音對語音翻譯，不到兩秒即可開始，並提供語音複製或 2,000 多種語音。
 
-*   *Model code* **gemini-4-live-translate**
+*   *Model code* `gemini-4-live-translate`
   *   *API* **Live API (WebSocket) only**
   *   *Context* **16K tokens**
   *   *Max output* **32K tokens**
@@ -114,14 +114,15 @@
 
 !!! note " "
 
-      `gemini-4-argon` 已[淘汰](/docs/deprecations/#gemini-4-models)，已無法再於 Google AI Studio 中選取。自 2026 年 12 月 15 日起，現有專案發往 `gemini-4-argon` 的 API 要求會自動路由至 [`gemini-4-carbon`](/docs/models/gemini-4-carbon/)，並按 [Gemini 4 Carbon 計價](/docs/pricing/#gemini-4-carbon)收費。新專案無法呼叫 `gemini-4-argon`。請將模型字串更新為 `gemini-4-carbon`，或使用 [`gemini-4-neon`](/docs/models/gemini-4-neon/) 以獲得更快的回應。請參閱 [Gemini 4 Carbon 移轉指南](/docs/whats-new-gemini-4-carbon/#migrate-from-gemini-4-argon)或 [Gemini 4 Neon 移轉指南](/docs/whats-new-gemini-4-neon/#migrate-from-gemini-4)。
+      `gemini-4-argon` 已[淘汰](/docs/deprecations/#gemini-4-models)，已無法再於 Google AI Studio 中選取。自 2026 年 12 月 15 日起，現有專案發往 `gemini-4-argon` 的 API 要求會自動路由至 [`gemini-4-carbon`](/docs/models/gemini-4-carbon/)，並按 [Gemini Carbon 計價](/docs/pricing/#gemini-4-carbon)收費。新專案無法呼叫 `gemini-4-argon`。請將模型字串更新為 `gemini-4-carbon`，或使用 [`gemini-4-neon`](/docs/models/gemini-4-neon/) 以獲得更快的回應。請參閱 [Gemini Carbon 移轉指南](/docs/whats-new-gemini-4-carbon/#migrate-from-gemini-4-argon)或 [Gemini Neon 移轉指南](/docs/whats-new-gemini-4-neon/#migrate-from-gemini-4)。
 
 
 | 模型 | 端點 |
 | --- | --- |
-| [Gemini 4 Carbon](/docs/models/gemini-4-carbon/) | `gemini-4-carbon` |
-| [Gemini 4 Neon](/docs/models/gemini-4-neon/) | `gemini-4-neon` |
-| [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen/) | `gemini-4-hydrogen` |
+| [Gemini Carbon](/docs/models/gemini-4-carbon/) | `gemini-4-carbon` |
+| [Gemini Neon](/docs/models/gemini-4-neon/) | `gemini-4-neon` |
+| [Gemini Helium](/docs/models/gemini-helium/) | `gemini-helium` |
+| [Gemini Hydrogen](/docs/models/gemini-4-hydrogen/) | `gemini-4-hydrogen` |
 | [Gemini Live 1](/docs/models/gemini-live-1/)（Live Interactions API 與 `BidiGenerateContent`） | `gemini-live-1` |
 | [Gemini Live Duplex 1](/docs/models/gemini-live-duplex-1/)（Live Interactions API，`v1beta`） | `gemini-live-duplex-1` |
 | [Gemini 4 Live](/docs/models/gemini-4-live/)（僅限 Live API / WebSocket） | `gemini-4-live` |
@@ -340,7 +341,7 @@ Live API 上的低延遲即時串流語音轉文字模型，支援 8 kHz 電話�
 
 !!! note " "
 
-      為確保所有人都能獲得可靠的效能，我們將 2.5 模型的存取限制為過去曾實際使用過的使用者。`gemini-2.5-flash-lite` 並未淘汰，在另行通知前將持續透過 API 提供服務。新專案請使用我們的最新模型：Gemini 4 Hydrogen 或 3.5 Flash-Lite。這有助於我們為既有的舊版工作流程與新應用維持足夠的容量。
+      為確保所有人都能獲得可靠的效能，我們將 2.5 模型的存取限制為過去曾實際使用過的使用者。`gemini-2.5-flash-lite` 並未淘汰，在另行通知前將持續透過 API 提供服務。新專案請使用我們的最新模型：Gemini Helium 或 3.5 Flash-Lite。這有助於我們為既有的舊版工作流程與新應用維持足夠的容量。
 
 
 | 模型 | 說明 | 端點 |

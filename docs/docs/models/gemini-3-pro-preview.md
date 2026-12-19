@@ -3,7 +3,7 @@
 
 !!! warning " "
 
-      Gemini 3 Pro Preview 已[淘汰](/docs/deprecations/)，並已於 2026 年 3 月 9 日關閉。請遷移至 [Gemini 4 Carbon](/docs/models/gemini-4-carbon/)，以免服務中斷。
+      Gemini 3 Pro Preview 已[淘汰](/docs/deprecations/)，並已於 2026 年 3 月 9 日關閉。請遷移至 [Gemini Carbon](/docs/models/gemini-4-carbon/)，以免服務中斷。
 
 
 ## gemini-3-pro-preview {#gemini-3-pro-preview}

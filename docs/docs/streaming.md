@@ -11,7 +11,7 @@
       client = genai.Client()
 
       stream = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="Count from 1 to 25.",
           stream=True,
       )
@@ -29,7 +29,7 @@
       const client = new GoogleGenAI({});
 
       const stream = await client.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: "Count from 1 to 25.",
           stream: true,
       });
@@ -62,7 +62,7 @@
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of("Count from 1 to 25."))
               .stream(true)
               .build();
@@ -107,7 +107,7 @@
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model:  interactions.Model("gemini-4-hydrogen"),
+                  Model:  interactions.Model("gemini-helium"),
                   Input:  interactions.NewInteractionsInput("Explain quantum computing in simple terms."),
                   Stream: genai.Ptr(true),
               }),
@@ -142,7 +142,7 @@
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("Count from 1 to 25."),
           Stream = true,
       });
@@ -169,7 +169,7 @@
         -H "Content-Type: application/json" \
         --no-buffer \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": "Count from 1 to 25.",
           "stream": true
         }'
@@ -178,7 +178,7 @@
 
 ```none
 event: interaction.created
-data: {"interaction":{"id":"v1_...","status":"in_progress","object":"interaction","model":"gemini-4-hydrogen"},"event_type":"interaction.created"}
+data: {"interaction":{"id":"v1_...","status":"in_progress","object":"interaction","model":"gemini-helium"},"event_type":"interaction.created"}
 
 event: interaction.status_update
 data: {"interaction_id":"v1_...","status":"in_progress","event_type":"interaction.status_update"}
@@ -207,7 +207,7 @@ event: step.stop
 data: {"index":1,"event_type":"step.stop"}
 
 event: interaction.completed
-data: {"interaction":{"id":"v1_...","status":"completed","usage":{"total_tokens":346,"total_input_tokens":11,"input_tokens_by_modality":[{"modality":"text","tokens":11}],"total_cached_tokens":0,"total_output_tokens":90,"total_tool_use_tokens":0,"total_thought_tokens":245},"created":"2026-05-12T18:44:51Z","updated":"2026-05-12T18:44:51Z","service_tier":"standard","object":"interaction","model":"gemini-4-hydrogen"},"event_type":"interaction.completed"}
+data: {"interaction":{"id":"v1_...","status":"completed","usage":{"total_tokens":346,"total_input_tokens":11,"input_tokens_by_modality":[{"modality":"text","tokens":11}],"total_cached_tokens":0,"total_output_tokens":90,"total_tool_use_tokens":0,"total_thought_tokens":245},"created":"2026-05-12T18:44:51Z","updated":"2026-05-12T18:44:51Z","service_tier":"standard","object":"interaction","model":"gemini-helium"},"event_type":"interaction.completed"}
 
 event: done
 data: [DONE]
@@ -235,7 +235,7 @@ data: [DONE]
 
 ```none
 event: interaction.created
-data: {"interaction": {"id": "...", "model": "gemini-4-hydrogen", "status": "in_progress", "object": "interaction"}, "event_type": "interaction.created"}
+data: {"interaction": {"id": "...", "model": "gemini-helium", "status": "in_progress", "object": "interaction"}, "event_type": "interaction.created"}
 ```
 
 ### `interaction.status_update` {#event-interaction-status-update}
@@ -386,7 +386,7 @@ Interactions API 支援在單一請求中同時搭配用戶端工具（函式呼
 
       # Turn 1: Request function call
       stream = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           tools=[weather_tool],
           input="What is the weather in Paris right now?",
           stream=True,
@@ -417,7 +417,7 @@ Interactions API 支援在單一請求中同時搭配用戶端工具（函式呼
           }
 
           stream2 = client.interactions.create(
-              model="gemini-4-hydrogen",
+              model="gemini-helium",
               previous_interaction_id=first_interaction_id,
               input=[{
                   "type": "function_result",
@@ -459,7 +459,7 @@ Interactions API 支援在單一請求中同時搭配用戶端工具（函式呼
 
       // Turn 1: Request function call
       const stream = await client.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           tools: [
           {
             type: "function",
@@ -506,7 +506,7 @@ Interactions API 支援在單一請求中同時搭配用戶端工具（函式呼
           };
 
           const stream2 = await client.interactions.create({
-              model: "gemini-4-hydrogen",
+              model: "gemini-helium",
               previous_interaction_id: firstInteractionId,
               input: [{
                   type: "function_result",
@@ -580,7 +580,7 @@ Interactions API 支援在單一請求中同時搭配用戶端工具（函式呼
       // Turn 1: Request function call
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .tools(Arrays.asList(weatherTool))
               .input(InteractionsInput.of("What is the weather in Paris right now?"))
               .stream(true)
@@ -628,7 +628,7 @@ Interactions API 支援在單一請求中同時搭配用戶端工具（函式呼
 
         CreateModelInteraction params2 =
             CreateModelInteraction.builder()
-                .model(Model.of("gemini-4-hydrogen"))
+                .model(Model.of("gemini-helium"))
                 .previousInteractionId(firstInteractionId)
                 .input(InteractionsInput.ofStep(Arrays.asList(resultStep)))
                 .stream(true)
@@ -740,7 +740,7 @@ Interactions API 支援在單一請求中同時搭配用戶端工具（函式呼
       // Turn 1: Request function call
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Tools = new List<Tool> { Tool.CreateFunction(weatherTool) },
           Input = InteractionsInput.CreateStr("What is the weather in Paris right now?"),
           Stream = true,
@@ -790,7 +790,7 @@ Interactions API 支援在單一請求中同時搭配用戶端工具（函式呼
 
           var response2 = await client.Interactions.CreateAsync(new CreateModelInteraction
           {
-              Model = "gemini-4-hydrogen",
+              Model = "gemini-helium",
               PreviousInteractionId = firstInteractionId,
               Input = InteractionsInput.CreateArrayOfStep(new List<Step> { resultStep }),
               Stream = true,
@@ -822,7 +822,7 @@ Interactions API 支援在單一請求中同時搭配用戶端工具（函式呼
         -H "Content-Type: application/json" \
         --no-buffer \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": "What is the weather in Paris right now?",
           "stream": true,
           "tools": [
@@ -853,7 +853,7 @@ Interactions API 支援在單一請求中同時搭配用戶端工具（函式呼
         -H "Content-Type: application/json" \
         --no-buffer \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "previous_interaction_id": "v1_ChdGUVFJYXBXVUdLVEF4TjhQ...",
           "stream": true,
           "input": [
@@ -905,7 +905,7 @@ Interactions API 支援在單一請求中同時搭配用戶端工具（函式呼
       ]
 
       stream = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           tools=tools,
           input="Search what is the largest mountain in Europe and what the weather is there right now?",
           stream=True,
@@ -942,7 +942,7 @@ Interactions API 支援在單一請求中同時搭配用戶端工具（函式呼
       const client = new GoogleGenAI({});
 
       const stream = await client.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           tools: [
               { type: "google_search" },
               {
@@ -1051,7 +1051,7 @@ Interactions API 支援在單一請求中同時搭配用戶端工具（函式呼
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .tools(tools)
               .input(
                   InteractionsInput.of(
@@ -1144,7 +1144,7 @@ Interactions API 支援在單一請求中同時搭配用戶端工具（函式呼
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model:  interactions.Model("gemini-4-hydrogen"),
+                  Model:  interactions.Model("gemini-helium"),
                   Input:  interactions.NewInteractionsInput("What is the weather in Tokyo and Paris?"),
                   Tools:  []interactions.Tool{weatherTool},
                   Stream: genai.Ptr(true),
@@ -1218,7 +1218,7 @@ Interactions API 支援在單一請求中同時搭配用戶端工具（函式呼
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Tools = tools,
           Input = InteractionsInput.CreateStr(
               "Search what is the largest mountain in Europe and what the weather is there right now?"),
@@ -1282,7 +1282,7 @@ Interactions API 支援在單一請求中同時搭配用戶端工具（函式呼
         -H "Content-Type: application/json" \
         --no-buffer \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": "Search what is the largest mountain in Europe and what the weather is there right now?",
           "stream": true,
           "tools": [
@@ -1309,7 +1309,7 @@ Interactions API 支援在單一請求中同時搭配用戶端工具（函式呼
 
 ```none
 event: interaction.created
-data: {"interaction":{"id":"v1_...","status":"in_progress","object":"interaction","model":"gemini-4-hydrogen"},"event_type":"interaction.created"}
+data: {"interaction":{"id":"v1_...","status":"in_progress","object":"interaction","model":"gemini-helium"},"event_type":"interaction.created"}
 
 event: interaction.status_update
 data: {"interaction_id":"v1_...","status":"in_progress","event_type":"interaction.status_update"}
@@ -1351,7 +1351,7 @@ event: step.stop
 data: {"index":3,"event_type":"step.stop"}
 
 event: interaction.completed
-data: {"interaction":{"id":"v1_...","status":"requires_action","usage":{"total_tokens":299,"total_input_tokens":138,"input_tokens_by_modality":[{"modality":"text","tokens":138}],"total_cached_tokens":0,"total_output_tokens":20,"total_tool_use_tokens":0,"total_thought_tokens":141},"created":"2026-05-12T17:24:26Z","updated":"2026-05-12T17:24:26Z","service_tier":"standard","object":"interaction","model":"gemini-4-hydrogen"},"event_type":"interaction.completed"}
+data: {"interaction":{"id":"v1_...","status":"requires_action","usage":{"total_tokens":299,"total_input_tokens":138,"input_tokens_by_modality":[{"modality":"text","tokens":138}],"total_cached_tokens":0,"total_output_tokens":20,"total_tool_use_tokens":0,"total_thought_tokens":141},"created":"2026-05-12T17:24:26Z","updated":"2026-05-12T17:24:26Z","service_tier":"standard","object":"interaction","model":"gemini-helium"},"event_type":"interaction.completed"}
 
 event: done
 data: [DONE]
@@ -1370,7 +1370,7 @@ data: [DONE]
       client = genai.Client()
 
       stream = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="What is the greatest common divisor of 1071 and 462?",
           generation_config={
               "thinking_summaries": "auto"
@@ -1396,7 +1396,7 @@ data: [DONE]
       const client = new GoogleGenAI({});
 
       const stream = await client.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: "What is the greatest common divisor of 1071 and 462?",
           generation_config: {
               thinking_summaries: "auto",
@@ -1445,7 +1445,7 @@ data: [DONE]
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of("What is the greatest common divisor of 1071 and 462?"))
               .generationConfig(
                   GenerationConfig.builder().thinkingSummaries(ThinkingSummaries.AUTO).build())
@@ -1502,7 +1502,7 @@ data: [DONE]
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput("What are the top news stories in AI today, and calculate 2^64 - 1?"),
                   Tools: []interactions.Tool{
                       interactions.NewTool(interactions.GoogleSearch{}),
@@ -1559,7 +1559,7 @@ data: [DONE]
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("What is the greatest common divisor of 1071 and 462?"),
           GenerationConfig = new GenerationConfig
           {
@@ -1600,7 +1600,7 @@ data: [DONE]
         -H "Content-Type: application/json" \
         --no-buffer \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": "What is the greatest common divisor of 1071 and 462?",
           "stream": true,
           "generation_config": {
@@ -1612,7 +1612,7 @@ data: [DONE]
 
 ```none
 event: interaction.created
-data: {"interaction":{"id":"v1_...","status":"in_progress","object":"interaction","model":"gemini-4-hydrogen"},"event_type":"interaction.created"}
+data: {"interaction":{"id":"v1_...","status":"in_progress","object":"interaction","model":"gemini-helium"},"event_type":"interaction.created"}
 
 event: interaction.status_update
 data: {"interaction_id":"v1_...","status":"in_progress","event_type":"interaction.status_update"}

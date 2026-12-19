@@ -1,7 +1,7 @@
-# 探索以 Gemini 4 Carbon 建置的應用程式
+# 探索以 Gemini Carbon 建置的應用程式
 
 
-**試試 Gemini 4 Carbon**
+**試試 Gemini Carbon**
 
 在 Playground 測試提示詞，或在 Build 中建立應用程式。
 
@@ -12,14 +12,14 @@
 
 **相關指南**
 
-**[Gemini 4 Carbon 開發者指南](/learn/gemini-4-carbon-developer-guide/)**
+**[Gemini Carbon 開發者指南](/learn/gemini-4-carbon-developer-guide/)**
 
 思考等級、Long Decode 與 SDK
 
 
   
 
-**[Gemini 4 Hydrogen 新功能](/docs/whats-new-gemini-4-hydrogen/)**
+**[Gemini Hydrogen 新功能](/docs/whats-new-gemini-4-hydrogen/)**
 
 快速程式設計與代理工作流程
 
@@ -31,13 +31,13 @@
 把提示詞或草圖變成網頁應用程式
 
 
-Gemini 4 Carbon 現已推出，隨時可以接受考驗，協助你實現應用程式構想。Carbon 為持續性的代理式程式設計、多模態知識工作、網路安全與科學推理而生。模型會花更多時間推理，探索假設、檢查邊界情況，並驗證程式碼與渲染後的 UI 元素。它能把雄心勃勃的提示詞變成完整、可運作的應用程式。
+Gemini Carbon 現已推出，隨時可以接受考驗，協助你實現應用程式構想。Carbon 為持續性的代理式程式設計、多模態知識工作、網路安全與科學推理而生。模型會花更多時間推理，探索假設、檢查邊界情況，並驗證程式碼與渲染後的 UI 元素。它能把雄心勃勃的提示詞變成完整、可運作的應用程式。
 
-來探索我們最喜歡的八個以 Gemini 4 Carbon 建置的應用程式。啟動任一應用程式快速試玩，或在 [Google AI Studio Build](/apps?model=gemini-4-carbon) 中混搭改作並自訂，讓它成為你自己的。
+來探索我們最喜歡的八個以 Gemini Carbon 建置的應用程式。啟動任一應用程式快速試玩，或在 [Google AI Studio Build](/apps?model=gemini-4-carbon) 中混搭改作並自訂，讓它成為你自己的。
 
 ## 遊戲、3D 世界與模擬 {#games-3d-worlds-and-simulations}
 
-Gemini 4 Carbon 的前沿推理能力，加上它能建置並驗證自己成果的能力，在打造應用程式時特別實用，尤其是涉及空間推理、物理與互動式視覺元件的應用程式。
+Gemini Carbon 的前沿推理能力，加上它能建置並驗證自己成果的能力，在打造應用程式時特別實用，尤其是涉及空間推理、物理與互動式視覺元件的應用程式。
 
 來遊玩並自訂六款遊戲、3D 世界與聲音模擬：
 
@@ -74,7 +74,7 @@ Gemini 4 Carbon 的前沿推理能力，加上它能建置並驗證自己成果�
 
 ## 互動式網頁設計與店面 {#interactive-web-design-and-storefronts}
 
-Gemini 4 Carbon 將視覺設計工藝與自訂著色器及動態效果結合，打造表現力豐富的網頁介面與互動式店面原型。
+Gemini Carbon 將視覺設計工藝與自訂著色器及動態效果結合，打造表現力豐富的網頁介面與互動式店面原型。
 
 搭配我們的[前端設計技能](https://github.com/google-gemini/demolab)或 Nano Banana 2.1，讓 Carbon 在打造品味出眾的網站與設計時更上一層樓。
 
@@ -86,7 +86,7 @@ Gemini 4 Carbon 將視覺設計工藝與自訂著色器及動態效果結合，�
 
 ## 以 Gemini Managed Agents 進行知識工作 {#knowledge-work-with-gemini-managed-agents}
 
-Gemini 4 Carbon 透過 [Gemini Managed Agents](https://aistudio.google.com/managed-agents) 支援跨來源與工作流程的多步驟研究。
+Gemini Carbon 透過 [Gemini Managed Agents](https://aistudio.google.com/managed-agents) 支援跨來源與工作流程的多步驟研究。
 
 
 **[Family Historian](/apps/bundled/family-tree?showAssistant=true)**
@@ -104,9 +104,9 @@ Gemini 4 Carbon 透過 [Gemini Managed Agents](https://aistudio.google.com/manag
 
   
 
-2. **向 Gemini 4 Carbon 描述變更**
+2. **向 Gemini Carbon 描述變更**
 
-告訴 Gemini 4 Carbon 重新設計外觀與風格、調整物理效果，或新增功能。
+告訴 Gemini Carbon 重新設計外觀與風格、調整物理效果，或新增功能。
 
 
   
@@ -118,7 +118,7 @@ Gemini 4 Carbon 透過 [Gemini Managed Agents](https://aistudio.google.com/manag
 
 **把你的下一個構想變成可運作的應用程式**
 
-從空白畫布開始，或在 Build 模式中以 Gemini 4 Carbon 自訂任何精選應用程式。
+從空白畫布開始，或在 Build 模式中以 Gemini Carbon 自訂任何精選應用程式。
 
 [開啟 Build 模式](/apps)
 

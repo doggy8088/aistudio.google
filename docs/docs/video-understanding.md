@@ -42,7 +42,7 @@ Gemini 模型可以處理影片，讓許多過去需要專門領域模型才能�
           myfile = client.files.get(name=myfile.name)
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=[
               {"type": "video", "uri": myfile.uri, "mime_type": myfile.mime_type},
               {"type": "text", "text": "Summarize this video. Then create a quiz with an answer key based on the information in this video."}
@@ -80,7 +80,7 @@ Gemini 模型可以處理影片，讓許多過去需要專門領域模型才能�
         }
 
         const interaction = await ai.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: [
             { type: "video", uri: myfile.uri, mime_type: myfile.mimeType },
             { type: "text", text: "Summarize this video. Then create a quiz with an answer key based on the information in this video." }
@@ -139,7 +139,7 @@ Gemini 模型可以處理影片，讓許多過去需要專門領域模型才能�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.ofContent(contents))
               .build();
 
@@ -200,7 +200,7 @@ Gemini 模型可以處理影片，讓許多過去需要專門領域模型才能�
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput(contents),
               }),
           })
@@ -240,7 +240,7 @@ Gemini 模型可以處理影片，讓許多過去需要專門領域模型才能�
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateVideo(new VideoContent
@@ -316,7 +316,7 @@ Gemini 模型可以處理影片，讓許多過去需要專門領域模型才能�
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H 'Content-Type: application/json' \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": [
             {"type": "video", "uri": "'${file_uri}'", "mime_type": "'${MIME_TYPE}'"},
             {"type": "text", "text": "Summarize this video. Then create a quiz with an answer key based on the information in this video."}
@@ -359,7 +359,7 @@ Gemini 模型可以處理影片，讓許多過去需要專門領域模型才能�
 
       client = genai.Client()
       interaction = client.interactions.create(
-          model='gemini-4-hydrogen',
+          model='gemini-helium',
           input=[
               {"type": "text", "text": "Please summarize the video in 3 sentences."},
               {
@@ -384,7 +384,7 @@ Gemini 模型可以處理影片，讓許多過去需要專門領域模型才能�
       });
 
       const interaction = await ai.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         input: [
           { type: "text", text: "Please summarize the video in 3 sentences." },
           {
@@ -434,7 +434,7 @@ Gemini 模型可以處理影片，讓許多過去需要專門領域模型才能�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.ofContent(contents))
               .build();
 
@@ -487,7 +487,7 @@ Gemini 模型可以處理影片，讓許多過去需要專門領域模型才能�
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput(contents),
               }),
           })
@@ -515,7 +515,7 @@ Gemini 模型可以處理影片，讓許多過去需要專門領域模型才能�
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateText(new TextContent { Text = "Please summarize the video in 3 sentences." }),
@@ -552,7 +552,7 @@ Gemini 模型可以處理影片，讓許多過去需要專門領域模型才能�
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H 'Content-Type: application/json' \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": [
             {"type": "text", "text": "Please summarize the video in 3 sentences."},
             {
@@ -590,7 +590,7 @@ Gemini 模型可以處理影片，讓許多過去需要專門領域模型才能�
 
       client = genai.Client()
       interaction = client.interactions.create(
-          model='gemini-4-hydrogen',
+          model='gemini-helium',
           input=[
               {"type": "text", "text": "Please summarize the video in 3 sentences."},
               {
@@ -610,7 +610,7 @@ Gemini 模型可以處理影片，讓許多過去需要專門領域模型才能�
       const ai = new GoogleGenAI({});
 
       const interaction = await ai.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         input: [
           { type: "text", text: "Please summarize the video in 3 sentences." },
           {
@@ -650,7 +650,7 @@ Gemini 模型可以處理影片，讓許多過去需要專門領域模型才能�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.ofContent(contents))
               .build();
 
@@ -693,7 +693,7 @@ Gemini 模型可以處理影片，讓許多過去需要專門領域模型才能�
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput(contents),
               }),
           })
@@ -717,7 +717,7 @@ Gemini 模型可以處理影片，讓許多過去需要專門領域模型才能�
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateText(new TextContent { Text = "Please summarize the video in 3 sentences." }),
@@ -739,7 +739,7 @@ Gemini 模型可以處理影片，讓許多過去需要專門領域模型才能�
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H 'Content-Type: application/json' \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": [
             {"type": "text", "text": "Please summarize the video in 3 sentences."},
             {
@@ -767,31 +767,45 @@ Gemini 模型可以處理影片，讓許多過去需要專門領域模型才能�
 
 ## 代理式影片理解 {#agentic-video-understanding}
 
-預設情況下，所有模型（包括 Gemini 4）的影片輸入都使用靜態處理（以 1 FPS 擷取影格）。Gemini 4 Carbon、Gemini 4 Argon、Gemini 4 Neon、Gemini 4 Hydrogen、3.8 Flash、3.6 Flash 與 3.5 Flash Lite 模型也支援**代理式影片理解**；這是一種可選擇啟用的模式，模型會依提示詞動態探索影片時間軸、選擇性檢視字幕稿，並即時調整影格率與解析度。
+Gemini 模型支援三種影片處理模式：**auto**、**static** 與 **agentic**。[Gemini Helium](/docs/models/gemini-helium/) 預設使用 auto 處理，較早的 Gemini 模型則預設使用靜態處理（以 1 FPS 擷取影格）。Gemini Carbon、Gemini Neon、Gemini Helium、Gemini Hydrogen、3.8 Flash、3.6 Flash 與 3.5 Flash Lite 支援**代理式影片理解**與 **auto** 路由，模型會依提示詞動態探索影片時間軸、選擇性檢視字幕稿，並即時調整影格率與解析度。
 
 | **模式** | **說明** | **支援的模型** |
 | --- | --- | --- |
-| **Static**（預設） | 以固定速率（1 FPS）擷取影格，一次全部放入上下文。所有 Gemini 模型（包括 Gemini 4）的預設模式。 | 所有 Gemini 模型 |
-| **Agentic** | 模型會依提示詞動態瀏覽影片時間軸，只載入需要的內容。處理長篇內容時，token 效率最高可提升 88%，品質約高出 7%。 | Gemini 4 Carbon、Gemini 4 Argon、Gemini 4 Neon、Gemini 4 Hydrogen、3.8 Flash、3.6 Flash、3.5 Flash Lite |
+| **Auto** | 依影片長度自動路由：短片使用靜態處理，長片使用代理式處理。Gemini Helium 的預設模式；較早支援代理式處理的模型可選擇啟用。 | Gemini Carbon、Gemini Neon、Gemini Helium、Gemini Hydrogen、3.8 Flash、3.6 Flash、3.5 Flash Lite |
+| **Static** | 以固定速率（1 FPS）擷取影格，一次全部放入上下文。Gemini Helium 之前的 Gemini 模型的預設模式。 | 所有 Gemini 模型 |
+| **Agentic** | 依提示詞動態瀏覽影片時間軸，只載入需要的內容。處理長篇內容時，token 效率最高可提升 88%，品質約高出 7%。 | Gemini Carbon、Gemini Neon、Gemini Helium、Gemini Hydrogen、3.8 Flash、3.6 Flash、3.5 Flash Lite |
 
 ### 選擇處理模式 {#when-to-use}
 
 請依影片長度與查詢類型選擇合適的處理模式：
 
-- **Static（預設）**：最適合短片（5 分鐘以下）、整部影片都相關的廣泛全片摘要、對延遲敏感的查詢，或需要全片逐格精確度的情況。對於短片，或需要檢視大部分影片的廣泛提示詞，靜態處理可避免時間軸瀏覽所產生的額外思考 token（`total_thought_tokens`）與工具呼叫往返（`total_tool_use_tokens`）。
-- **Agentic**：最適合長篇影片（超過 5 到 10 分鐘）、大海撈針式的檢索，或針對特定時刻或主題的查詢。模型會先檢視字幕稿，僅在需要時載入相關的視覺片段，在不塞滿上下文視窗的情況下，最多可減少 88% 的影片輸入 token 用量。
+- **Auto（建議的起點）**：最適合長短不一的影片工作負載。伺服器會檢視每部影片的長度，將短片送往靜態處理（避免額外延遲與工具呼叫負擔），長片則送往代理式處理（降低 token 成本並提升準確度），用戶端無須自行檢查長度。`"auto"` 僅接受字串形式，不接受自訂處理參數。
+- **Static**：最適合短片、整部影片都相關的廣泛全片摘要、對延遲敏感的查詢，或需要自訂 `start_offset`、`end_offset`、`fps` 或 `content_layers` 的要求。對於短片，或需要檢視大部分影片的廣泛提示詞，靜態處理可避免時間軸瀏覽所產生的額外思考 token（`total_thought_tokens`）與工具呼叫往返（`total_tool_use_tokens`）。
+- **Agentic**：最適合長篇影片、大海撈針式的檢索、針對特定時刻或主題的查詢，或動作快速、需要細緻視覺計數的短片（動態影格縮放可提升準確度）。模型會先檢視字幕稿，僅在需要時載入相關的視覺片段，在不塞滿上下文視窗的情況下，最多可減少 88% 的影片輸入 token 用量。
 
 
 !!! note " "
 
-      對於代理式處理需要較多時間的長影片或複雜提示詞，請使用串流或[背景執行](/docs/background-execution/)。這樣可以保持連線、顯示中間的推理步驟，並避免連線或驗證逾時。
+      對於代理式處理（或長影片上的 `"auto"` 路由）需要較多時間的長影片或複雜提示詞，請使用串流或[背景執行](/docs/background-execution/)。這樣可以保持連線、顯示中間的推理步驟，並避免連線或驗證逾時。
 
 
 ### 設定處理模式 {#set-processing-mode}
 
-如要使用代理式影片理解，請在 `input` 陣列的影片部分設定 `"processing": "agentic"`。
+請在 `input` 陣列的每個影片部分，將 `"processing"` 設為 `"auto"`、`"agentic"` 或 `"static"`。每個影片部分各自設定，沒有要求層級的開關。在影片部分明確設定 `"static"` 或 `"agentic"` 會覆寫模型預設值。
 
-代理式影片處理在長影片上可能需要較多時間，因為模型會多次檢視以瀏覽時間軸。為避免網路連線中斷時遺失進度，下列範例使用 `background` 參數，在伺服器上以非同步方式執行工作。你也可以省略 `background` 參數，同步執行要求，這種方式很適合較短的影片。
+在省略 `processing` 時預設為 `"auto"` 的模型上，自動路由僅適用於受支援的 Google GenAI SDK 版本發出的要求：
+
+| SDK | 最低版本 |
+| --- | --- |
+| Python（`google-genai`） | `2.34.0` |
+| JavaScript 與 TypeScript（`@google/genai`） | `2.32.0` |
+| Go | `1.77.0` |
+| Java | `1.69.0` |
+| .NET | `2.6.0` |
+
+較舊的 SDK 版本、未列出的語言、未經驗證的第三方 SDK 與直接使用 REST 的呼叫者，預設會退回 `"static"`，以保護不會重播 `processing_call` 與 `processing_result` 步驟的多輪用戶端。將 `background` 設為 `true` 的要求，在省略 `processing` 時也會退回 `"static"`。明確傳入 `"processing": "auto"`，即可不論用戶端、SDK 版本或 `background` 設定都使用自動路由。
+
+影片以代理式模式執行時，模型會多次檢視以瀏覽時間軸。為避免長影片在網路連線中斷時遺失進度，下列範例明確設定 `"processing": "auto"`，並將 `background` 設為 `true`，讓工作在伺服器上以非同步方式執行。你也可以省略 `background` 參數同步執行要求，這種方式很適合較短的影片。
 
 如要瞭解輪詢、擷取結果與管理背景工作的詳細資訊，請參閱[背景執行](/docs/background-execution/)指南。
 
@@ -804,22 +818,22 @@ Gemini 模型可以處理影片，讓許多過去需要專門領域模型才能�
 
       client = genai.Client()
 
-      # Upload a long video
+      # Upload a video
       video_file = client.files.upload(file="path/to/lecture.mp4")
 
       while video_file.state.name == "PROCESSING":
           time.sleep(2)
           video_file = client.files.get(name=video_file.name)
 
-      # Use agentic processing with background execution
+      # Use auto processing ("auto", "agentic", or "static") with background execution
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=[
               {
                   "type": "video",
                   "uri": video_file.uri,
                   "mime_type": video_file.mime_type,
-                  "processing": "agentic"
+                  "processing": "auto"
               },
               {"type": "text", "text": "What are the three main arguments presented?"}
           ],
@@ -840,7 +854,7 @@ Gemini 模型可以處理影片，讓許多過去需要專門領域模型才能�
 
       const ai = new GoogleGenAI({});
 
-      // Upload a long video
+      // Upload a video
       let videoFile = await ai.files.upload({
         file: "path/to/lecture.mp4",
         config: { mimeType: "video/mp4" }
@@ -851,15 +865,15 @@ Gemini 模型可以處理影片，讓許多過去需要專門領域模型才能�
         videoFile = await ai.files.get({ name: videoFile.name || '' });
       }
 
-      // Use agentic processing with background execution
+      // Use auto processing ("auto", "agentic", or "static") with background execution
       let interaction = await ai.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         input: [
           {
             type: "video",
             uri: videoFile.uri,
             mime_type: videoFile.mimeType,
-            processing: "agentic"
+            processing: "auto"
           },
           { type: "text", text: "What are the three main arguments presented?" }
         ],
@@ -897,7 +911,7 @@ Gemini 模型可以處理影片，讓許多過去需要專門領域模型才能�
       // Use agentic processing with background execution
       var createResponse = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateVideo(new VideoContent
@@ -931,13 +945,13 @@ Gemini 模型可以處理影片，讓許多過去需要專門領域模型才能�
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H 'Content-Type: application/json' \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": [
             {
               "type": "video",
               "uri": "'${file_uri}'",
               "mime_type": "video/mp4",
-              "processing": "agentic"
+              "processing": "auto"
             },
             {"type": "text", "text": "What are the three main arguments presented?"}
           ],
@@ -960,8 +974,8 @@ Gemini 模型可以處理影片，讓許多過去需要專門領域模型才能�
 
       ```bash
       FILE=$(gemini-api files upload path/to/lecture.mp4 --wait)
-      ID=$(gemini-api agent run -m gemini-4-hydrogen --background --stream=false --jq '.id' --body '{"input": [
-        {"type": "video", "uri": "'"$FILE"'", "mime_type": "video/mp4", "processing": "agentic"},
+      ID=$(gemini-api agent run -m gemini-helium --background --stream=false --jq '.id' --body '{"input": [
+        {"type": "video", "uri": "'"$FILE"'", "mime_type": "video/mp4", "processing": "auto"},
         {"type": "text", "text": "What are the three main arguments presented?"}
       ]}')
       gemini-api agent status "$ID" --stream
@@ -970,7 +984,7 @@ Gemini 模型可以處理影片，讓許多過去需要專門領域模型才能�
 
 !!! note " "
 
-      如要確認是否使用了代理式處理，請檢視 `interaction.steps`。若其中出現 `processing_call` 與 `processing_result`，即表示模型曾動態瀏覽影片。
+      如要確認影片是否使用了代理式處理（包括明確設定 `"auto"`，或其為模型預設值的情況），請檢視 `interaction.steps`。若其中出現 `processing_call` 與 `processing_result`，即表示模型曾動態瀏覽影片。
 
 
 ### 回應步驟 {#response-steps}
@@ -1052,7 +1066,7 @@ Gemini 模型可以處理影片，讓許多過去需要專門領域模型才能�
 
 ### 在多部影片間混用處理模式 {#mix-processing-modes}
 
-在同一個要求中，為每部影片設定不同的處理模式：
+每個影片部分各自路由。你可以在同一個要求中混用 `"auto"`、`"agentic"` 與 `"static"`，或針對特定影片覆寫模型預設值：
 
 
 === "Python"
@@ -1068,7 +1082,7 @@ Gemini 模型可以處理影片，讓許多過去需要專門領域模型才能�
 
       # Use agentic processing with background execution
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=[
               {
                   "type": "video",
@@ -1112,7 +1126,7 @@ Gemini 模型可以處理影片，讓許多過去需要專門領域模型才能�
 
       // Use agentic processing with background execution
       let interaction = await ai.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         input: [
           {
             type: "video",
@@ -1159,7 +1173,7 @@ Gemini 模型可以處理影片，讓許多過去需要專門領域模型才能�
       // Use agentic processing with background execution
       var createResponse = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateVideo(new VideoContent
@@ -1199,7 +1213,7 @@ Gemini 模型可以處理影片，讓許多過去需要專門領域模型才能�
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H 'Content-Type: application/json' \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": [
             {
               "type": "video",
@@ -1233,7 +1247,7 @@ Gemini 模型可以處理影片，讓許多過去需要專門領域模型才能�
 
 ### 多輪影片對話 {#multi-turn-video}
 
-影片上下文會在對話的各輪之間保留。使用代理式處理時：
+影片上下文會在對話的各輪之間保留。使用 `"auto"` 時（無論是明確設定或作為模型預設值），在較早輪次以代理式模式瀏覽的影片，在後續輪次仍會維持代理式模式。影片以代理式模式執行時：
 
 - **有狀態模式**（使用 `previous_interaction_id`）：伺服器會保留影片上下文，不需要額外處理。
 - **無狀態模式**（使用 `step_list`）：在無狀態模式下，回應會包含 `processing_call` 與 `processing_result` 步驟，其中編碼了影片上下文。你必須將回應中的所有步驟都納入下一個要求的 `step_list`，才能保留影片上下文。省略這些步驟目前不會造成 API 錯誤，但影片上下文會遺失，後續問題的回應品質會大幅降低。請注意，在後續要求中送出的回傳步驟會計入輸入 token 數量。
@@ -1329,7 +1343,7 @@ Gemini 模型能同時處理**音訊與視覺**串流中的資訊，提供強大
 
 ## 自訂影片處理 {#customize-video-processing}
 
-在 `"static"` 模式下，你可以剪輯影片區間、設定自訂影格取樣率（`fps` 介於 `(0, 24]` 之間），並選擇 `content_layers`。Gemini 只會針對剪輯後的區間與選取的圖層收取 token 費用。
+在 `"static"` 模式下，你可以剪輯影片區間、設定自訂影格取樣率（`fps` 介於 `(0, 24]` 之間），並選擇 `content_layers`。Gemini 只會針對剪輯後的區間與選取的圖層收取 token 費用。自訂處理選項僅支援 `"static"` 模式，不能與 `"processing": "auto"` 併用。
 
 ### 設定剪輯區間 {#clipping-intervals}
 
@@ -1340,7 +1354,7 @@ Gemini 模型能同時處理**音訊與視覺**串流中的資訊，提供強大
 
       ```python
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=[
               {
                   "type": "video",
@@ -1362,7 +1376,7 @@ Gemini 模型能同時處理**音訊與視覺**串流中的資訊，提供強大
 
       ```javascript
       const interaction = await ai.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         input: [
           {
             type: "video",
@@ -1385,7 +1399,7 @@ Gemini 模型能同時處理**音訊與視覺**串流中的資訊，提供強大
       ```csharp
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateVideo(new VideoContent
@@ -1413,7 +1427,7 @@ Gemini 模型能同時處理**音訊與視覺**串流中的資訊，提供強大
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H 'Content-Type: application/json' \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": [
             {
               "type": "video",
@@ -1434,7 +1448,7 @@ Gemini 模型能同時處理**音訊與視覺**串流中的資訊，提供強大
 
       ```bash
       FILE=$(gemini-api files upload path/to/sample.mp4 --wait)
-      gemini-api generate -m gemini-4-hydrogen --body '{"input": [
+      gemini-api generate -m gemini-helium --body '{"input": [
         {"type": "video", "uri": "'"$FILE"'", "mime_type": "video/mp4",
          "processing": {"type": "static", "start_offset": "1200s", "end_offset": "1500s"}},
         {"type": "text", "text": "Summarize this section of the video."}
@@ -1451,7 +1465,7 @@ Gemini 模型能同時處理**音訊與視覺**串流中的資訊，提供強大
 
       ```python
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=[
               {
                   "type": "video",
@@ -1472,7 +1486,7 @@ Gemini 模型能同時處理**音訊與視覺**串流中的資訊，提供強大
 
       ```javascript
       const interaction = await ai.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         input: [
           {
             type: "video",
@@ -1494,7 +1508,7 @@ Gemini 模型能同時處理**音訊與視覺**串流中的資訊，提供強大
       ```csharp
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateVideo(new VideoContent
@@ -1521,7 +1535,7 @@ Gemini 模型能同時處理**音訊與視覺**串流中的資訊，提供強大
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H 'Content-Type: application/json' \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": [
             {
               "type": "video",
@@ -1560,7 +1574,7 @@ Gemini 模型能同時處理**音訊與視覺**串流中的資訊，提供強大
 
       # 1. Scan the transcript first at low token cost.
       transcript_turn = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=[
               {
                   "type": "video",
@@ -1581,7 +1595,7 @@ Gemini 模型能同時處理**音訊與視覺**串流中的資訊，提供強大
 
       # 2. Zoom into the matching clip with frames.
       detail_turn = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=[
               {
                   "type": "video",
@@ -1619,7 +1633,7 @@ Gemini 模型能同時處理**音訊與視覺**串流中的資訊，提供強大
 
       // 1. Scan the transcript first at low token cost.
       const transcriptTurn = await ai.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         input: [
           {
             type: "video",
@@ -1640,7 +1654,7 @@ Gemini 模型能同時處理**音訊與視覺**串流中的資訊，提供強大
 
       // 2. Zoom into the matching clip with frames.
       const detailTurn = await ai.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         input: [
           {
             type: "video",
@@ -1680,7 +1694,7 @@ Gemini 模型能同時處理**音訊與視覺**串流中的資訊，提供強大
       // 1. Scan the transcript first at low token cost.
       var transcriptTurn = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateVideo(new VideoContent
@@ -1706,7 +1720,7 @@ Gemini 模型能同時處理**音訊與視覺**串流中的資訊，提供強大
       // 2. Zoom into the matching clip with frames.
       var detailTurn = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateVideo(new VideoContent
@@ -1743,7 +1757,7 @@ Gemini 模型能同時處理**音訊與視覺**串流中的資訊，提供強大
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H 'Content-Type: application/json' \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": [
             {
               "type": "video",
@@ -1763,7 +1777,7 @@ Gemini 模型能同時處理**音訊與視覺**串流中的資訊，提供強大
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H 'Content-Type: application/json' \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": [
             {
               "type": "video",
@@ -1802,9 +1816,10 @@ Gemini 支援下列影片格式 MIME 類型：
 - **支援的模型與上下文**：所有 Gemini 模型都能處理影片資料。
   -   具備 1M 上下文視窗的模型，預設（低媒體解析度）可處理長達 3 小時的影片，高媒體解析度下則可處理長達 1 小時的影片。
 
-- **處理模式**：Gemini 4 Carbon、Gemini 4 Argon、Gemini 4 Neon、Gemini 4 Hydrogen、3.8 Flash、3.6 Flash、3.5 Flash Lite 及後續模型支援兩種影片處理模式：
-  -   **Static**：以 1 FPS 擷取影格並放入上下文（所有模型的預設模式）。音訊以 1Kbps（單聲道）處理。每秒加入時間戳記。最適合短片，或每個影格都很重要的情況（例如逐格檢視）。請注意，由於取樣率為 1 FPS，快速動作片段可能會遺失細節。
-  -   **Agentic**：模型會動態瀏覽影片，依需求載入字幕稿及／或影格及／或音訊。處理長篇內容時，使用的 token 最多可減少 88%；不過由於內部推理與工具往返，瀏覽可能會增加短片（<5 分鐘）或廣泛查詢的首 token 時間（TTFT）與總 token 用量。最適合長篇影片與針對性查詢，可最佳化 token 成本與回應品質。支援 Gemini 4 Carbon、Gemini 4 Argon、Gemini 4 Neon、Gemini 4 Hydrogen、3.8 Flash、3.6 Flash 與 3.5 Flash Lite。詳情請參閱 [Agentic video understanding](/docs/video-understanding/#agentic-video-understanding)。
+- **處理模式**：Gemini Carbon、Gemini Neon、Gemini Helium、Gemini Hydrogen、3.8 Flash、3.6 Flash、3.5 Flash Lite 及後續模型支援三種影片處理模式：
+  -   **Auto**：依影片長度自動路由每部影片，短片使用靜態處理，長片使用代理式處理。Gemini Helium 的預設模式，較早支援代理式處理的模型可選擇啟用。`"auto"` 僅接受字串形式，不接受自訂處理參數。
+  -   **Static**：以 1 FPS 擷取影格並放入上下文（Gemini Helium 之前模型的預設模式）。音訊以 1Kbps（單聲道）處理。每秒加入時間戳記。最適合短片，或每個影格都很重要的情況（例如逐格檢視）。請注意，由於取樣率為 1 FPS，快速動作片段可能會遺失細節。
+  -   **Agentic**：模型會動態瀏覽影片，依需求載入字幕稿、影格或音訊。處理長篇內容時，使用的 token 最多可減少 88%；不過由於內部推理與工具往返，瀏覽可能會增加短片或廣泛查詢的首 token 時間（TTFT）與總 token 用量。最適合長篇影片、針對性查詢，或動態影格縮放有幫助的高速短片。支援 Gemini Carbon、Gemini Neon、Gemini Helium、Gemini Hydrogen、3.8 Flash、3.6 Flash 與 3.5 Flash Lite。詳情請參閱 [Agentic video understanding](/docs/video-understanding/#agentic-video-understanding)。
 
 - **token 計算（靜態模式）**：每秒影片的 Tokenizer 方式如下：
   -   個別影格（以 1 FPS 取樣）：

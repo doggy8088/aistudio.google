@@ -38,7 +38,7 @@ Gemini 允許在單一互動中結合[內建工具](/docs/tools/)（例如 `goog
       # The Interactions API manages context automatically across tool calls.
       # The model will first use Google Search, then call getWeather.
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="What is the northernmost city in the United States? What's the weather like there today?",
           tools=[
               {"type": "google_search"},
@@ -65,7 +65,7 @@ Gemini 允許在單一互動中結合[內建工具](/docs/tools/)（例如 `goog
       // The Interactions API manages context automatically across tool calls.
       // The model will first use Google Search, then call getWeather.
       const interaction = await client.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: "What is the northernmost city in the United States? What's the weather like there today?",
           tools: [
               { type: "google_search" },
@@ -121,7 +121,7 @@ Gemini 允許在單一互動中結合[內建工具](/docs/tools/)（例如 `goog
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of("What is the weather like where I am right now?"))
               .tools(Arrays.asList(customFunc, new GoogleSearch()))
               .build();
@@ -164,7 +164,7 @@ Gemini 允許在單一互動中結合[內建工具](/docs/tools/)（例如 `goog
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput("What is the weather like where I am right now?"),
                   Tools: []interactions.Tool{
                       customFunc,
@@ -213,7 +213,7 @@ Gemini 允許在單一互動中結合[內建工具](/docs/tools/)（例如 `goog
       // The model will first use Google Search, then call getWeather.
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr(
               "What is the northernmost city in the United States? What's the weather like there today?"),
           Tools = new List<Tool>
@@ -245,7 +245,7 @@ Gemini 允許在單一互動中結合[內建工具](/docs/tools/)（例如 `goog
       -H "x-goog-api-key: $GEMINI_API_KEY" \
       -H "Api-Revision: 2026-05-20" \
       -d '{
-        "model": "gemini-4-hydrogen",
+        "model": "gemini-helium",
         "input": "What is the northernmost city in the United States? What'\''s the weather like there today?",
         "tools": [
           { "type": "google_search" },

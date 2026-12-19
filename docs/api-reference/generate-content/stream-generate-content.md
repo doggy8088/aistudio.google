@@ -2373,6 +2373,7 @@
                     - `MEDIA_PROCESSING_UNSPECIFIED`：預設為模型專屬的處理方式。
                     - `STATIC`：固定速率影格擷取。所有影格都放入上下文。
                     - `AGENTIC`：模型驅動的動態導覽。建議用於大多數使用情境。
+                    - `AUTO`：伺服器會依每部影片的長度，為其選擇 STATIC 或 AGENTIC。短影片以靜態方式處理，長影片以代理式方式處理。
 
 
                 ??? note "**mediaResolution**：`MediaResolution` 選填。輸入媒體的媒體解析度。"
@@ -2640,6 +2641,7 @@
         - `MEDIA_PROCESSING_UNSPECIFIED`：預設為模型專屬的處理方式。
         - `STATIC`：固定速率影格擷取。所有影格都放入上下文。
         - `AGENTIC`：模型驅動的動態導覽。建議用於大多數使用情境。
+        - `AUTO`：伺服器會依每部影片的長度，為其選擇 STATIC 或 AGENTIC。短影片以靜態方式處理，長影片以代理式方式處理。
 
 
     ??? note "**audioTranscription**：`AudioTranscription` 選填。音訊（輸入或輸出）轉錄。僅在此 Part 包含音訊資料時才會設定。"

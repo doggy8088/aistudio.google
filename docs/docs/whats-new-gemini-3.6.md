@@ -396,9 +396,9 @@ interaction = client.interactions.create(
 
 *   [選擇模型](/docs/choosing-a-model/)
 *   [最新 Gemini 模型](/docs/latest-model/)
-*   [Gemini 4 Neon](/docs/whats-new-gemini-4-neon/)
-*   [Gemini 4 Hydrogen](/docs/whats-new-gemini-4-hydrogen/)
-*   [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon/)
+*   [Gemini Neon](/docs/whats-new-gemini-4-neon/)
+*   [Gemini Hydrogen](/docs/whats-new-gemini-4-hydrogen/)
+*   [Gemini Carbon](/docs/whats-new-gemini-4-carbon/)
 *   [Gemini 3.8 Flash](/docs/whats-new-gemini-3.8/)
 *   [查看所有模型](/docs/models/)
 

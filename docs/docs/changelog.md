@@ -2,6 +2,34 @@
 
 本頁記錄 Gemini API 的更新內容。
 
+## 2026 年 12 月 18 日 {#12-18-2026}
+
+*   **Gemini Helium（`gemini-helium`）正式推出（GA）**：在 Google AI Studio 與
+    Gemini API 的免費與付費層級推出
+    [Gemini Helium](/docs/models/gemini-helium/)（`gemini-helium`）（同時支援
+    Interactions API 與 `generateContent`）。Helium 接替 `gemini-4-hydrogen`，
+    具備同級最佳的智慧，兼具速度與效率，適合高量工作負載、平行子代理、
+    電腦操作、程式設計與複雜的日常任務。它提供統一的 100 萬 token 上下文視窗
+    （每個要求的預設值為 64K token）、五種可設定的
+    [思考層級](/docs/thinking/)（`minimal` 用於近乎關閉思考、`low`、
+    `medium`、預設的 `high` 與 `xhigh`）、預設的 `"auto"` 影片處理，
+    以及簡化的預設 PDF 頁面圖片擷取（預設只擷取 `page_image`；將
+    `content_layers` 設為 `["page_image", "page_text"]` 可在頁面圖片之外
+    一併包含擷取的文字——只傳入 `["page_text"]` 會省略算繪後的頁面圖片，
+    明確要求 `page_text` 時，擷取文字的 token 會收費）。請參閱
+    [Gemini Helium 新功能](/docs/whats-new-gemini-helium/)、
+    [定價](/docs/pricing/#gemini-helium)與
+    [Batch API 速率限制](/docs/rate-limits/#batch-api)。
+
+*   **自動（`AUTO`）影片處理模式**：新增 `"auto"`
+    （在 `generateContent` 上為 `media_processing="AUTO"`）影片處理，
+    讓伺服器將短片段送往靜態處理、長影片送往代理式處理，用戶端無需
+    自行檢查長度。受支援的 Google GenAI SDK 版本在 `gemini-helium` 上
+    預設使用 `"auto"`，你也可以在較早、具備代理能力的模型上明確選擇啟用。
+    請參閱[代理式影片理解](/docs/video-understanding/#agentic-video-understanding)
+    與 [token](/docs/tokens/#video)。
+
+
 ## 2026 年 12 月 16 日 {#12-16-2026}
 
 *   **Gemini Live 1（`gemini-live-1`）正式推出（GA）**：推出
@@ -42,10 +70,10 @@
     [淘汰](/docs/deprecations/#gemini-4-models)，在 Google AI Studio 中已無法
     選取。自 2026 年 12 月 15 日起，現有專案對 `gemini-4-argon` 的 API 要求
     會自動路由至 [`gemini-4-carbon`](/docs/models/gemini-4-carbon/)，並依
-    [Gemini 4 Carbon 費率](/docs/pricing/#gemini-4-carbon)計費。新專案無法
+    [Gemini Carbon 費率](/docs/pricing/#gemini-4-carbon)計費。新專案無法
     呼叫 `gemini-4-argon`。請將模型字串更新為 `gemini-4-carbon`，或使用
     [`gemini-4-neon`](/docs/models/gemini-4-neon/) 以獲得更快的回應。請檢閱
-    [Gemini 4 Carbon 遷移指南](/docs/whats-new-gemini-4-carbon/#migrate-from-gemini-4-argon)。
+    [Gemini Carbon 遷移指南](/docs/whats-new-gemini-4-carbon/#migrate-from-gemini-4-argon)。
 
 *   **Gemini Decision 2（`gemini-decision-2`）**：在
     [Decisions API](/docs/decisions-api/)（`v1beta`）上推出
@@ -235,10 +263,10 @@
     [`gemini-4-argon`](/docs/models/gemini-4-argon/) 已
     [淘汰](/docs/deprecations/#gemini-4-models)。自 2026 年 12 月 15 日起，Gemini 4 Argon 將不再開放於 Google AI Studio 中選取。傳送至 `gemini-4-argon` 的所有 API 要求將自動轉向
     [`gemini-4-carbon`](/docs/models/gemini-4-carbon/)，並依
-    [Gemini 4 Carbon 費率](/docs/pricing/#gemini-4-carbon)計費。兩個模型共用相同的 API 結構描述與速率限制，因此現有整合可繼續運作。標準、批次、彈性與優先費率也相同（標準層級為每 100 萬個輸入 tokens $4.00、每 100 萬個輸出 tokens $20.00）。`gemini-4-carbon` 在複雜任務上可能花費更多思考 token，提高每次請求的輸出 token 花費與延遲。請在 2026 年 12 月 15 日前檢查您的 `thinking_level`、`max_output_tokens` 與用戶端逾時設定。請參閱
-    [Gemini 4 Carbon 遷移指南](/docs/whats-new-gemini-4-carbon/#migrate-from-gemini-4-argon)。
+    [Gemini Carbon 費率](/docs/pricing/#gemini-4-carbon)計費。兩個模型共用相同的 API 結構描述與速率限制，因此現有整合可繼續運作。標準、批次、彈性與優先費率也相同（標準層級為每 100 萬個輸入 tokens $4.00、每 100 萬個輸出 tokens $20.00）。`gemini-4-carbon` 在複雜任務上可能花費更多思考 token，提高每次請求的輸出 token 花費與延遲。請在 2026 年 12 月 15 日前檢查您的 `thinking_level`、`max_output_tokens` 與用戶端逾時設定。請參閱
+    [Gemini Carbon 遷移指南](/docs/whats-new-gemini-4-carbon/#migrate-from-gemini-4-argon)。
     如需更快的回應速度與更低的每輪 token 花費，請參閱
-    [Gemini 4 Neon 遷移指南](/docs/whats-new-gemini-4-neon/#migrate-from-gemini-4)
+    [Gemini Neon 遷移指南](/docs/whats-new-gemini-4-neon/#migrate-from-gemini-4)
     （`gemini-4-neon`）。
 *   **Gemini 2.5 Pro 已淘汰並自動轉向**：
     [`gemini-2.5-pro`](/docs/models/gemini-2.5-pro/) 已
@@ -259,12 +287,12 @@
     [Gemini 3.5 Flash-Lite 遷移指南](/docs/whats-new-gemini-3.6/#migrate-to-gemini-3-5-flash-lite)，瞭解不相容的
     API 變更。
     [`gemini-2.5-flash-lite`](/docs/models/gemini-2.5-flash-lite/) 並未淘汰，仍可透過 API 使用。
-*   **Gemini 4 Carbon 與 Gemini 4 Argon 標準定價**：[Gemini 4 Carbon](/docs/models/gemini-4-carbon/)
+*   **Gemini Carbon 與 Gemini 4 Argon 標準定價**：[Gemini Carbon](/docs/models/gemini-4-carbon/)
     （`gemini-4-carbon`）與 [Gemini 4 Argon](/docs/models/gemini-4-argon/)
     （`gemini-4-argon`）的優惠定價期間已於 2026 年 11 月 30 日結束。標準付費層級費率現為每
     100 萬個輸入 tokens $4.00、每 100 萬個輸出 tokens $20.00（含思考 token），以及每 100 萬個快取輸入
     tokens $0.20，並有相應的批次、彈性與優先費率。請參閱
-    [Gemini 4 Carbon 定價](/docs/pricing/#gemini-4-carbon)與
+    [Gemini Carbon 定價](/docs/pricing/#gemini-4-carbon)與
     [Gemini 4 Argon](/docs/models/gemini-4-argon/)。
 
 ## 2026 年 11 月 19 日 {#11-19-2026}
@@ -290,15 +318,15 @@
 
 ## 2026 年 11 月 18 日 {#11-18-2026}
 
-*   **Gemini 4 Neon（`gemini-4-neon`）正式推出（GA）**：推出
-    [Gemini 4 Neon](/docs/models/gemini-4-neon/)（`gemini-4-neon`），帶來
+*   **Gemini Neon（`gemini-4-neon`）正式推出（GA）**：推出
+    [Gemini Neon](/docs/models/gemini-4-neon/)（`gemini-4-neon`），帶來
     前沿級智慧，端到端任務完成速度快，適用於複雜的軟體工程、知識工作與
     科學工作流程。付費層級的[定價](/docs/pricing/#gemini-4-neon)為每 100 萬個
     輸入 tokens $3.00、每 100 萬個輸出 tokens $15.00，`gemini-4-neon` 支援四種
     [思考等級](/docs/thinking/#understanding-thinking-levels)
     （`low`、`medium`、預設的 `high` 與 `xhigh`）、統一的 100 萬 tokens 上下文
     視窗，以及最高 100 萬 tokens 的長解碼。請參閱
-    [Gemini 4 Neon 的新功能](/docs/whats-new-gemini-4-neon/)開始使用。
+    [Gemini Neon 的新功能](/docs/whats-new-gemini-4-neon/)開始使用。
 
 *   **多模態檔案處理與切片**：現在可以直接將 Microsoft Office 與
     OpenDocument 檔案（Word、PowerPoint 與 Excel）直接傳給 Gemini API，
@@ -323,8 +351,8 @@
 
 ## 2026 年 11 月 12 日 {#11-12-2026}
 
-*   **Gemini 4 Hydrogen（`gemini-4-hydrogen`）正式推出（GA）**：推出
-    [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen/)（`gemini-4-hydrogen`），
+*   **Gemini Hydrogen（`gemini-4-hydrogen`）正式推出（GA）**：推出
+    [Gemini Hydrogen](/docs/models/gemini-4-hydrogen/)（`gemini-4-hydrogen`），
     以速度與效率支援日常程式設計與代理工作流程，將尖端智慧帶給所有人。
     此模型提供免費層級，付費層級的[定價](/docs/pricing/#gemini-4-hydrogen)為每 100 萬個輸入 tokens $1.50、
     每 100 萬個輸出 tokens $7.50；`gemini-4-hydrogen` 新增第四個
@@ -332,7 +360,7 @@
     `medium` 及預設的 `high` 並列，現已成為 Gemini Managed Agents 中
     [Antigravity agent](/docs/antigravity-agent/) 的預設模型。如需 API
     變更與從 Gemini 3.8 Flash 遷移的指引，請參閱
-    [Gemini 4 Hydrogen 的新功能](/docs/whats-new-gemini-4-hydrogen/)。
+    [Gemini Hydrogen 的新功能](/docs/whats-new-gemini-4-hydrogen/)。
 
 ## 2026 年 11 月 11 日 {#11-11-2026}
 
@@ -345,12 +373,12 @@
 
 ## 2026 年 11 月 10 日 {#11-10-2026}
 
-*   **Gemini 4 Carbon（`gemini-4-carbon`）正式推出（GA）**：推出
-    [Gemini 4 Carbon](/docs/models/gemini-4-carbon/)（`gemini-4-carbon`），這是我們
+*   **Gemini Carbon（`gemini-4-carbon`）正式推出（GA）**：推出
+    [Gemini Carbon](/docs/models/gemini-4-carbon/)（`gemini-4-carbon`），這是我們
     能力最強的推理模型，專為長時間的代理程式設計、多模態知識工作、科學推理與網路安全防禦而打造，
     在 2026 年 11 月 30 日前提供優惠[定價](/docs/pricing/#gemini-4-carbon)：每 100 萬個
     輸入 tokens $2.00、每 100 萬個輸出 tokens $10.00。如需開始使用，請參閱
-    [Gemini 4 Carbon 的新功能](/docs/whats-new-gemini-4-carbon/)。
+    [Gemini Carbon 的新功能](/docs/whats-new-gemini-4-carbon/)。
 
 ## 2026 年 11 月 6 日 {#11-06-2026}
 

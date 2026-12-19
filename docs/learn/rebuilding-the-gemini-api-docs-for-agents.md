@@ -38,7 +38,7 @@
 從終端機呼叫 Gemini 模型與媒體
 
 
-想像一下，Gemini 4 Neon 這類新模型上線那天。你打開程式設計代理試用它。也許你根本沒打開文件，你的代理就自行決定去找文件、前往正確的頁面，並寫好你的程式碼。或者你打開了文件，複製連結，把 URL 丟給你的代理。
+想像一下，Gemini Neon 這類新模型上線那天。你打開程式設計代理試用它。也許你根本沒打開文件，你的代理就自行決定去找文件、前往正確的頁面，並寫好你的程式碼。或者你打開了文件，複製連結，把 URL 丟給你的代理。
 
 不論哪一種，你的代理都和你一起在閱讀文件。今天，造訪我們文件的所有 HTTP 要求中，超過半數來自代理、CLI 與自動化工具，而非網頁瀏覽器。
 
@@ -60,9 +60,9 @@
 
 為此，我們在 AI Studio 儲存庫中維持 docs-as-code 工作流程，並搭配無頭 CMS。我們以 Markdoc 撰寫，讓程式碼分頁與模型卡片等互動元件共用同一份定義，團隊需要任何元件時也能快速建立。每次提交都會在合併前檢查連結與路由，再把每個頁面編譯為結構化語法樹，連同其 Markdown 來源一起儲存。
 
-從這裡開始，AI Studio 網頁應用程式只是其中一個用戶端。網站從語法樹渲染互動式 HTML，代理則從同一來源取得對應的 Markdown。例如，推出 Gemini 4 Neon 時，一次發佈就同時更新了網站、每一個 Markdown URL、`/llms.txt`、`/llms-full.txt`，以及我們的內部知識 API。由於內容與網頁版面脫鉤，我們日後還能新增渲染器，例如結構化 JSON 或具型別的工具結構描述，而不必重寫任何頁面。
+從這裡開始，AI Studio 網頁應用程式只是其中一個用戶端。網站從語法樹渲染互動式 HTML，代理則從同一來源取得對應的 Markdown。例如，推出 Gemini Neon 時，一次發佈就同時更新了網站、每一個 Markdown URL、`/llms.txt`、`/llms-full.txt`，以及我們的內部知識 API。由於內容與網頁版面脫鉤，我們日後還能新增渲染器，例如結構化 JSON 或具型別的工具結構描述，而不必重寫任何頁面。
 
-![圖表顯示從舊版 ai.google.dev 的轉變：過去各代理輸出管道各自獨立、逐漸失同步，現在改為單一無頭 CMS 來源，同時更新網站與代理格式，服務 Gemini 4 Neon。](https://www.gstatic.com/cloud-cms/1ceaf0579bbb3353efc7d11facecd18c.gif)
+![圖表顯示從舊版 ai.google.dev 的轉變：過去各代理輸出管道各自獨立、逐漸失同步，現在改為單一無頭 CMS 來源，同時更新網站與代理格式，服務 Gemini Neon。](https://www.gstatic.com/cloud-cms/1ceaf0579bbb3353efc7d11facecd18c.gif)
 
 ### 自動提供 Markdown，必要時附上指引 {#automatic-markdown-with-signposts-just-in-case}
 

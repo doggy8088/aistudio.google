@@ -12,7 +12,7 @@
 
   * 有效的 Google AI Pro 或 Ultra
   * 個人 `@gmail.com` 帳戶
-  * 用於 $5 存款的付款方式
+  * 用於首次 [Prepay 儲值](/docs/billing/#buy-credits)（通常 $5）的付款方式
 
   
 
@@ -52,7 +52,7 @@ Prepay、Postpay 與支出上限
 在 AI Studio 中的引導設定
 
 
-**$5 存款**
+**通常 $5**
 
 最低初始 Prepay 金額
 
@@ -111,11 +111,11 @@ Google AI Plus 與 Google Workspace 帳戶不包含每月 API 點數。請選擇
 
   
 
-**以 $5 存款設定 Prepay 計費**
+**以首次儲值設定 Prepay 計費**
 
-Gemini API 採依用量付費，與你的 Google AI 訂閱分開計算。點選 **Set up billing** 連結 Cloud Billing 帳戶，並購買至少 **$5** 的 Prepay 點數，以啟用你的付費餘額。
+Gemini API 採依用量付費，與你的 Google AI 訂閱分開計算。點選 **Set up billing** 連結 Cloud Billing 帳戶，並購買規定的最低 Prepay 點數（通常為 **$5**，但可能適用更高的首次最低金額），以啟用你的付費餘額。
 
-  只要你的付費餘額維持在 $0 以上，每月促銷點數會先於你的 $5 存款被使用。詳情請參閱 [Gemini API 計費](/docs/billing/#billing-plans)。
+  只要你的付費餘額維持在 $0 以上，每月促銷點數會先於你的儲值金被使用。詳情請參閱 [Prepay 最低金額](/docs/billing/#buy-credits) 與 [Gemini API 計費](/docs/billing/#billing-plans)。
 
 ![「領取 Google Cloud 點數」對話方塊中的設定計費步驟](https://www.gstatic.com/cloud-cms/725941ef744d4301df338930f6cb1030.webp)
 
@@ -166,10 +166,10 @@ Gemini API 採依用量付費，與你的 Google AI 訂閱分開計算。點選 
 
   
 
-??? note "**為什麼我需要存入 $5 Prepay 存款？**"
+??? note "**為什麼我需要首次 Prepay 儲值？**"
 
 
-      Prepay Cloud Billing 帳戶需要先購買至少 $5，促銷 Google Cloud 點數才能套用。你的每月點數會優先使用，$5 存款會留在你的帳戶中，直到點數用完為止。只有在你的付費 Prepay 餘額維持在 $0 以上時，促銷點數才會套用。請參閱 [Gemini API 計費](/docs/billing/#billing-plans)。
+      Prepay Cloud Billing 帳戶需要先首次購買點數，促銷 Google Cloud 點數才能套用。標準最低金額通常為 $5，但可能適用更高的首次最低金額。你的每月點數會優先使用，全部儲值金會留在你的帳戶中，直到點數用完為止。只有在你的付費 Prepay 餘額維持在 $0 以上時，促銷點數才會套用。詳情請參閱[購買點數](/docs/billing/#buy-credits)。
 
 
   
@@ -193,7 +193,7 @@ Gemini API 採依用量付費，與你的 Google AI 訂閱分開計算。點選 
 ??? note "**點數用完時會發生什麼事？我可以設定支出上限嗎？**"
 
 
-      每月點數用完後，API 要求會從你的 $5 Prepay 餘額與你新增的任何資金中扣除。在[支出頁面](/spend)設定每月專案支出上限，即可在達到你的上限時停止付費要求（約有 10 分鐘的計費延遲）。請參閱[專案支出上限](/docs/billing/#project-spend-caps)。
+      每月點數用完後，API 要求會從你的首次 Prepay 儲值金與你新增的任何資金中扣除。在[支出頁面](/spend)設定每月專案支出上限，即可在達到你的上限時停止付費要求（約有 10 分鐘的計費延遲）。請參閱[專案支出上限](/docs/billing/#project-spend-caps)。
 
 
   

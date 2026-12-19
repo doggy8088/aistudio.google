@@ -44,7 +44,7 @@ Gemini API 透過 File Search 工具實現檢索增強生成（RAG）。File Sea
           operation = client.operations.get(operation)
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="Can you tell me about [insert question]",
           tools=[{
               "type": "file_search",
@@ -93,7 +93,7 @@ Gemini API 透過 File Search 工具實現檢索增強生成（RAG）。File Sea
         }
 
         const interaction = await ai.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: "Can you tell me about [insert question]",
           tools: [{
             type: "file_search",
@@ -167,7 +167,7 @@ Gemini API 透過 File Search 工具實現檢索增強生成（RAG）。File Sea
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of("Can you tell me about [insert question]"))
               .tools(
                   Arrays.asList(
@@ -262,7 +262,7 @@ Gemini API 透過 File Search 工具實現檢索增強生成（RAG）。File Sea
           resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(
                   interactions.CreateModelInteraction{
-                      Model: interactions.Model("gemini-4-hydrogen"),
+                      Model: interactions.Model("gemini-helium"),
                       Input: interactions.NewInteractionsInput("Can you tell me about [insert question]"),
                       Tools: []interactions.Tool{
                           interactions.NewTool(interactions.FileSearch{
@@ -316,7 +316,7 @@ Gemini API 透過 File Search 工具實現檢索增強生成（RAG）。File Sea
       // Query an existing File Search store (create and upload files to stores via the REST API).
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("Can you tell me about [insert question]"),
           Tools = new List<Tool>
           {
@@ -390,7 +390,7 @@ Gemini API 透過 File Search 工具實現檢索增強生成（RAG）。File Sea
           operation = client.operations.get(operation)
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="Can you tell me about [insert question]",
           tools=[{
               "type": "file_search",
@@ -436,7 +436,7 @@ Gemini API 透過 File Search 工具實現檢索增強生成（RAG）。File Sea
         }
 
         const interaction = await ai.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: "Can you tell me about [insert question]",
           tools: [{
             type: "file_search",
@@ -503,7 +503,7 @@ Gemini API 透過 File Search 工具實現檢索增強生成（RAG）。File Sea
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of("Can you tell me about [insert question]"))
               .tools(
                   Arrays.asList(
@@ -586,7 +586,7 @@ Gemini API 透過 File Search 工具實現檢索增強生成（RAG）。File Sea
           resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(
                   interactions.CreateModelInteraction{
-                      Model: interactions.Model("gemini-4-hydrogen"),
+                      Model: interactions.Model("gemini-helium"),
                       Input: interactions.NewInteractionsInput("Can you tell me about [insert question]"),
                       Tools: []interactions.Tool{
                           interactions.NewTool(interactions.FileSearch{
@@ -655,7 +655,7 @@ Gemini API 透過 File Search 工具實現檢索增強生成（RAG）。File Sea
       // 3. Query the File Search store with the Interactions API
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("Can you tell me about [insert question]"),
           Tools = new List<Tool>
           {
@@ -1324,7 +1324,7 @@ File Search store 是存放文件嵌入的容器。透過 File API 上傳的原�
 
       ```python
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="Tell me about the book 'I, Claudius'",
           tools=[{
               "type": "file_search",
@@ -1344,7 +1344,7 @@ File Search store 是存放文件嵌入的容器。透過 File API 上傳的原�
 
       ```javascript
       const interaction = await ai.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         input: "Tell me about the book 'I, Claudius'",
         tools: [{
           type: "file_search",
@@ -1384,7 +1384,7 @@ File Search store 是存放文件嵌入的容器。透過 File API 上傳的原�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of("Tell me about the book 'I, Claudius'"))
               .tools(
                   Arrays.asList(
@@ -1439,7 +1439,7 @@ File Search store 是存放文件嵌入的容器。透過 File API 上傳的原�
           resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(
                   interactions.CreateModelInteraction{
-                      Model: interactions.Model("gemini-4-hydrogen"),
+                      Model: interactions.Model("gemini-helium"),
                       Input: interactions.NewInteractionsInput("Tell me about the book 'I, Claudius'"),
                       Tools: []interactions.Tool{
                           interactions.NewTool(interactions.FileSearch{
@@ -1476,7 +1476,7 @@ File Search store 是存放文件嵌入的容器。透過 File API 上傳的原�
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("Tell me about the book 'I, Claudius'"),
           Tools = new List<Tool>
           {
@@ -1501,7 +1501,7 @@ File Search store 是存放文件嵌入的容器。透過 File API 上傳的原�
           -H "Api-Revision: 2026-05-20" \
           -X POST \
           -d '{
-                  "model": "gemini-4-hydrogen",
+                  "model": "gemini-helium",
                   "input": [{"type": "text", "text": "Tell me about the book I, Claudius"}],
                   "tools": [{
                       "type": "file_search",
@@ -1687,7 +1687,7 @@ File Search store 是存放文件嵌入的容器。透過 File API 上傳的原�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of("Can you tell me about [insert question]"))
               .tools(
                   Arrays.asList(
@@ -1743,7 +1743,7 @@ File Search store 是存放文件嵌入的容器。透過 File API 上傳的原�
           resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(
                   interactions.CreateModelInteraction{
-                      Model: interactions.Model("gemini-4-hydrogen"),
+                      Model: interactions.Model("gemini-helium"),
                       Input: interactions.NewInteractionsInput("Can you tell me about [insert question]"),
                       Tools: []interactions.Tool{
                           interactions.NewTool(interactions.FileSearch{
@@ -1780,7 +1780,7 @@ File Search store 是存放文件嵌入的容器。透過 File API 上傳的原�
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("Can you tell me about [insert question]"),
           Tools = new List<Tool>
           {
@@ -1867,7 +1867,7 @@ File Search store 是存放文件嵌入的容器。透過 File API 上傳的原�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of("Can you tell me about [insert question]"))
               .tools(
                   Arrays.asList(
@@ -1930,7 +1930,7 @@ File Search store 是存放文件嵌入的容器。透過 File API 上傳的原�
           resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(
                   interactions.CreateModelInteraction{
-                      Model: interactions.Model("gemini-4-hydrogen"),
+                      Model: interactions.Model("gemini-helium"),
                       Input: interactions.NewInteractionsInput("Can you tell me about [insert question]"),
                       Tools: []interactions.Tool{
                           interactions.NewTool(interactions.FileSearch{
@@ -1970,7 +1970,7 @@ File Search store 是存放文件嵌入的容器。透過 File API 上傳的原�
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("Can you tell me about [insert question]"),
           Tools = new List<Tool>
           {
@@ -2088,7 +2088,7 @@ File Search store 是存放文件嵌入的容器。透過 File API 上傳的原�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of("Can you tell me about [insert question]"))
               .tools(
                   Arrays.asList(
@@ -2153,7 +2153,7 @@ File Search store 是存放文件嵌入的容器。透過 File API 上傳的原�
           resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(
                   interactions.CreateModelInteraction{
-                      Model: interactions.Model("gemini-4-hydrogen"),
+                      Model: interactions.Model("gemini-helium"),
                       Input: interactions.NewInteractionsInput("Can you tell me about [insert question]"),
                       Tools: []interactions.Tool{
                           interactions.NewTool(interactions.FileSearch{
@@ -2198,7 +2198,7 @@ File Search store 是存放文件嵌入的容器。透過 File API 上傳的原�
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("Can you tell me about [insert question]"),
           Tools = new List<Tool>
           {
@@ -2256,7 +2256,7 @@ File Search store 是存放文件嵌入的容器。透過 File API 上傳的原�
 
       ```python
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="Tell me about [insert question]",
           tools=[{
               "type": "file_search",
@@ -2276,7 +2276,7 @@ File Search store 是存放文件嵌入的容器。透過 File API 上傳的原�
 
       ```javascript
       const interaction = await ai.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         input: "Tell me about [insert question]",
         tools: [{
           type: "file_search",
@@ -2318,7 +2318,7 @@ File Search store 是存放文件嵌入的容器。透過 File API 上傳的原�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of("Tell me about [insert question]"))
               .tools(
                   Arrays.asList(
@@ -2376,7 +2376,7 @@ File Search store 是存放文件嵌入的容器。透過 File API 上傳的原�
           resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(
                   interactions.CreateModelInteraction{
-                      Model: interactions.Model("gemini-4-hydrogen"),
+                      Model: interactions.Model("gemini-helium"),
                       Input: interactions.NewInteractionsInput("Tell me about [insert question]"),
                       Tools: []interactions.Tool{
                           interactions.NewTool(interactions.FileSearch{
@@ -2415,7 +2415,7 @@ File Search store 是存放文件嵌入的容器。透過 File API 上傳的原�
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("Tell me about [insert question]"),
           Tools = new List<Tool>
           {
@@ -2454,7 +2454,7 @@ File Search store 是存放文件嵌入的容器。透過 File API 上傳的原�
         -H "Api-Revision: 2026-05-20" \
         -X POST \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": "Tell me about [insert question]",
           "tools": [{
             "type": "file_search",
@@ -2509,7 +2509,7 @@ File Search store 是存放文件嵌入的容器。透過 File API 上傳的原�
           currency: str = Field(description="The currency of amount.")
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="What is the minimum hourly wage in Tokyo right now?",
           tools=[{
               "type": "file_search",
@@ -2543,7 +2543,7 @@ File Search store 是存放文件嵌入的容器。透過 File API 上傳的原�
 
       async function run() {
         const interaction = await ai.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: "What is the minimum hourly wage in Tokyo right now?",
           tools: [{
             type: "file_search",
@@ -2610,7 +2610,7 @@ File Search store 是存放文件嵌入的容器。透過 File API 上傳的原�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of("What is the minimum hourly wage in Tokyo right now?"))
               .tools(
                   Arrays.asList(
@@ -2673,7 +2673,7 @@ File Search store 是存放文件嵌入的容器。透過 File API 上傳的原�
           resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(
                   interactions.CreateModelInteraction{
-                      Model: interactions.Model("gemini-4-hydrogen"),
+                      Model: interactions.Model("gemini-helium"),
                       Input: interactions.NewInteractionsInput("What is the minimum hourly wage in Tokyo right now?"),
                       Tools: []interactions.Tool{
                           interactions.NewTool(interactions.FileSearch{
@@ -2721,7 +2721,7 @@ File Search store 是存放文件嵌入的容器。透過 File API 上傳的原�
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("What is the minimum hourly wage in Tokyo right now?"),
           Tools = new List<Tool>
           {
@@ -2751,7 +2751,7 @@ File Search store 是存放文件嵌入的容器。透過 File API 上傳的原�
         -H "Api-Revision: 2026-05-20" \
         -X POST \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": "What is the minimum hourly wage in Tokyo right now?",
           "tools": [{
             "type": "file_search",
@@ -2779,9 +2779,10 @@ File Search store 是存放文件嵌入的容器。透過 File API 上傳的原�
 
 | 模型 | File Search |
 | --- | :---: |
-| [Gemini 4 Carbon](/docs/models/gemini-4-carbon/) | ✔️ |
-| [Gemini 4 Neon](/docs/models/gemini-4-neon/) | ✔️ |
-| [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen/) | ✔️ |
+| [Gemini Carbon](/docs/models/gemini-4-carbon/) | ✔️ |
+| [Gemini Neon](/docs/models/gemini-4-neon/) | ✔️ |
+| [Gemini Helium](/docs/models/gemini-helium/) | ✔️ |
+| [Gemini Hydrogen](/docs/models/gemini-4-hydrogen/) | ✔️ |
 | [Gemini 3.8 Flash](/docs/models/gemini-3.8-flash/) | ✔️ |
 | [Gemini 3.6 Flash](/docs/models/gemini-3.6-flash/) | ✔️ |
 | [Gemini 3.5 Flash-Lite](/docs/models/gemini-3.5-flash-lite/) | ✔️ |

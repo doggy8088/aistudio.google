@@ -63,7 +63,7 @@ Interactions API 以一項核心資源為中心：[**`Interaction`**](/api-refer
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="Tell me a short story about a time-traveling lighthouse."
       )
 
@@ -78,7 +78,7 @@ Interactions API 以一項核心資源為中心：[**`Interaction`**](/api-refer
       const client = new GoogleGenAI();
 
       const interaction = await client.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         input: "Tell me a short story about a time-traveling lighthouse.",
       });
 
@@ -104,7 +104,7 @@ Interactions API 以一項核心資源為中心：[**`Interaction`**](/api-refer
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of("Tell me a short story about a time-traveling lighthouse."))
               .build();
 
@@ -146,7 +146,7 @@ Interactions API 以一項核心資源為中心：[**`Interaction`**](/api-refer
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: genai.Ptr(interactions.NewInteractionsInput("Tell me a short story about a time-traveling lighthouse.")),
               }),
           })
@@ -175,7 +175,7 @@ Interactions API 以一項核心資源為中心：[**`Interaction`**](/api-refer
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("Tell me a short story about a time-traveling lighthouse."),
       });
 
@@ -190,7 +190,7 @@ Interactions API 以一項核心資源為中心：[**`Interaction`**](/api-refer
         -H "Content-Type: application/json" \
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": "Tell me a short story about a time-traveling lighthouse."
         }'
       ```
@@ -216,13 +216,13 @@ Interactions API 以一項核心資源為中心：[**`Interaction`**](/api-refer
 
       # 1. First turn
       turn1 = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="Hi, my name is Phil."
       )
 
       # 2. Second turn (chained using previous_interaction_id)
       turn2 = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="What is my name?",
           previous_interaction_id=turn1.id
       )
@@ -239,13 +239,13 @@ Interactions API 以一項核心資源為中心：[**`Interaction`**](/api-refer
 
       // 1. First turn
       const turn1 = await client.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         input: "Hi, my name is Phil.",
       });
 
       // 2. Second turn (chained using previous_interaction_id)
       const turn2 = await client.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         input: "What is my name?",
         previous_interaction_id: turn1.id,
       });
@@ -277,7 +277,7 @@ Interactions API 以一項核心資源為中心：[**`Interaction`**](/api-refer
               .create(
                   CreateInteractionRequestBody.of(
                       CreateModelInteraction.builder()
-                          .model(Model.of("gemini-4-hydrogen"))
+                          .model(Model.of("gemini-helium"))
                           .input(InteractionsInput.of("Hi, my name is Phil."))
                           .build()))
               .interaction()
@@ -290,7 +290,7 @@ Interactions API 以一項核心資源為中心：[**`Interaction`**](/api-refer
               .create(
                   CreateInteractionRequestBody.of(
                       CreateModelInteraction.builder()
-                          .model(Model.of("gemini-4-hydrogen"))
+                          .model(Model.of("gemini-helium"))
                           .input(InteractionsInput.of("What is my name?"))
                           .previousInteractionId(turn1.id().get())
                           .build()))
@@ -333,7 +333,7 @@ Interactions API 以一項核心資源為中心：[**`Interaction`**](/api-refer
           // 1. First turn
           turn1, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: genai.Ptr(interactions.NewInteractionsInput("Hi, my name is Phil.")),
               }),
           })
@@ -344,7 +344,7 @@ Interactions API 以一項核心資源為中心：[**`Interaction`**](/api-refer
           // 2. Second turn (chained using PreviousInteractionID)
           turn2, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model:                 interactions.Model("gemini-4-hydrogen"),
+                  Model:                 interactions.Model("gemini-helium"),
                   Input:                 genai.Ptr(interactions.NewInteractionsInput("What is my name?")),
                   PreviousInteractionID: turn1.Interaction.ID,
               }),
@@ -375,14 +375,14 @@ Interactions API 以一項核心資源為中心：[**`Interaction`**](/api-refer
       // 1. First turn
       var turn1 = (await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("Hi, my name is Phil."),
       })).Interaction!;
 
       // 2. Second turn (chained using PreviousInteractionId)
       var turn2 = (await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("What is my name?"),
           PreviousInteractionId = turn1.Id,
       })).Interaction!;
@@ -399,7 +399,7 @@ Interactions API 以一項核心資源為中心：[**`Interaction`**](/api-refer
         -H "Content-Type: application/json" \
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": "What is my name?",
           "previous_interaction_id": "PREVIOUS_INTERACTION_ID"
         }'
@@ -445,15 +445,16 @@ Interaction 物件會依照[條款](/docs/terms/)處理。
 ## 最佳做法 {#best-practices}
 
 *   **快取命中率**：有狀態與無狀態模式都支援隱式快取（請參閱[快速入門](/docs/get-started/#4-multi-turn-conversations)）。使用 `previous_interaction_id`（有狀態）延續對話，能讓系統更容易運用隱式快取處理對話歷程，進而提升效能並降低成本。
-*   **混用互動**：你可以在一段對話中靈活混用代理互動與模型互動。例如，先使用 Deep Research 代理這類專門代理進行初步資料蒐集，再使用標準 Gemini 模型處理摘要或重新格式化等後續任務，並以 `previous_interaction_id` 將這些步驟串連起來。
+*   **混用互動**：你可以在一段對話中靈活混用代理互動與模型互動。例如，先使用 Deep Research 代理這類專門代理進行初步資料蒐集，再使用標準 Gemini 模型處理摘要或重新格式化等後續任務，並以 `previous_interaction_id` 將這些步驟串連起來。跨輪次切換模型時的模態相容性，請參閱[在多步驟工作流程中搭配使用模型](/docs/choosing-a-model/#pair-models)。
 
 ## 支援的模型與代理 {#supported-models-agents}
 
 | 模型名稱 | 類型 | 模型 ID |
 | :--- | :--- | :--- |
-| Gemini 4 Carbon | Model | `gemini-4-carbon` |
-| Gemini 4 Neon | Model | `gemini-4-neon` |
-| Gemini 4 Hydrogen | Model | `gemini-4-hydrogen` |
+| Gemini Carbon | Model | `gemini-4-carbon` |
+| Gemini Neon | Model | `gemini-4-neon` |
+| Gemini Helium | Model | `gemini-helium` |
+| Gemini Hydrogen | Model | `gemini-4-hydrogen` |
 | Gemini 3.8 Flash | Model | `gemini-3.8-flash` |
 | Gemini 3.6 Flash | Model | `gemini-3.6-flash` |
 | Gemini 3.1 Pro Preview | Model | `gemini-3.1-pro-preview` |
@@ -497,14 +498,7 @@ Interaction 物件會依照[條款](/docs/terms/)處理。
 
 ## 限制 {#limitations}
 
-*   **遠端 MCP**：Gemini 3 尚不支援遠端 MCP，此功能即將推出。
-*   **多輪模型相容性**：在一段對話中混用不同模型時（不論有狀態或無狀態），後續模型必須能將先前模型的輸出模態作為輸入。例如，如果你使用 `gemini-nano-banana-3` 產生圖片，就無法用不接受圖片輸入的模型（例如純文字模型，或 Lyria 這類音樂生成模型）延續該段對話。
-
-下列功能已由 [`generateContent`](/docs/text-generation/?generate-content=true) API 支援，但在 Interactions API 中**尚未提供**：
-
-*   **[Batch API](/docs/batch-api/)**
-*   **[自動函式呼叫（Python）](/docs/function-calling/?example=meeting&generate-content=true#automatic_function_calling_python_only)**
-    *   **[顯式快取](/docs/caching/)**：請注意，Interactions API 可透過 `previous_interaction_id` 使用伺服器端隱式快取。
+Interactions API 尚不支援批次要求。請改用 [Batch API](/docs/batch-api/) 搭配 [`generateContent`](/docs/text-generation/?generate-content=true) API。
 
 
 ## 意見回饋 {#feedback}

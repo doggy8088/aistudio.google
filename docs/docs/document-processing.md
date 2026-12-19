@@ -29,7 +29,7 @@ Gemini 模型會處理 PDF、Microsoft Office 檔案與 OpenDocument 檔案，�
           pdf_bytes = f.read()
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=[
               {
                   "type": "document",
@@ -57,7 +57,7 @@ Gemini 模型會處理 PDF、Microsoft Office 檔案與 OpenDocument 檔案，�
           });
 
           const interaction = await ai.interactions.create({
-              model: "gemini-4-hydrogen",
+              model: "gemini-helium",
               input: [
                   { type: "text", text: "Summarize this document" },
                   {
@@ -108,7 +108,7 @@ Gemini 模型會處理 PDF、Microsoft Office 檔案與 OpenDocument 檔案，�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.ofContent(contents))
               .build();
 
@@ -149,7 +149,7 @@ Gemini 模型會處理 PDF、Microsoft Office 檔案與 OpenDocument 檔案，�
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: genai.Ptr(interactions.NewInteractionsInput([]interactions.Content{
                       interactions.NewContent(interactions.DocumentContent{
                           Data:     genai.Ptr(base64Pdf),
@@ -183,7 +183,7 @@ Gemini 模型會處理 PDF、Microsoft Office 檔案與 OpenDocument 檔案，�
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateDocument(new DocumentContent
@@ -215,7 +215,7 @@ Gemini 模型會處理 PDF、Microsoft Office 檔案與 OpenDocument 檔案，�
       -H 'Content-Type: application/json' \
       -H "Api-Revision: 2026-05-20" \
       -d '{
-        "model": "gemini-4-hydrogen",
+        "model": "gemini-helium",
         "input": [
           {
             "type": "document",
@@ -247,7 +247,7 @@ Gemini 模型會處理 PDF、Microsoft Office 檔案與 OpenDocument 檔案，�
       uploaded_file = client.files.upload(file="file.pdf")
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=[
               {"type": "document", "uri": uploaded_file.uri, "mime_type": uploaded_file.mime_type},
               {"type": "text", "text": "Summarize this document"}
@@ -270,7 +270,7 @@ Gemini 模型會處理 PDF、Microsoft Office 檔案與 OpenDocument 檔案，�
           });
 
           const interaction = await ai.interactions.create({
-              model: "gemini-4-hydrogen",
+              model: "gemini-helium",
               input: [
                   { type: "text", text: "Summarize this document" },
                   {
@@ -322,7 +322,7 @@ Gemini 模型會處理 PDF、Microsoft Office 檔案與 OpenDocument 檔案，�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.ofContent(contents))
               .build();
 
@@ -362,7 +362,7 @@ Gemini 模型會處理 PDF、Microsoft Office 檔案與 OpenDocument 檔案，�
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: genai.Ptr(interactions.NewInteractionsInput([]interactions.Content{
                       interactions.NewContent(interactions.DocumentContent{
                           URI:      genai.Ptr(uploadedFile.URI),
@@ -398,7 +398,7 @@ Gemini 模型會處理 PDF、Microsoft Office 檔案與 OpenDocument 檔案，�
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateDocument(new DocumentContent
@@ -471,7 +471,7 @@ Gemini 模型會處理 PDF、Microsoft Office 檔案與 OpenDocument 檔案，�
       prompt = "Summarize this document"
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=[
               {"type": "document", "uri": sample_doc.uri, "mime_type": sample_doc.mime_type},
               {"type": "text", "text": prompt}
@@ -515,7 +515,7 @@ Gemini 模型會處理 PDF、Microsoft Office 檔案與 OpenDocument 檔案，�
           }
 
           const interaction = await ai.interactions.create({
-              model: 'gemini-4-hydrogen',
+              model: 'gemini-helium',
               input: [
                   { type: "document", uri: file.uri, mime_type: file.mimeType },
                   { type: "text", text: "Summarize this document" }
@@ -587,7 +587,7 @@ Gemini 模型會處理 PDF、Microsoft Office 檔案與 OpenDocument 檔案，�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.ofContent(contents))
               .build();
 
@@ -656,7 +656,7 @@ Gemini 模型會處理 PDF、Microsoft Office 檔案與 OpenDocument 檔案，�
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: genai.Ptr(interactions.NewInteractionsInput([]interactions.Content{
                       interactions.NewContent(interactions.DocumentContent{
                           URI:      genai.Ptr(sampleDoc.URI),
@@ -710,7 +710,7 @@ Gemini 模型會處理 PDF、Microsoft Office 檔案與 OpenDocument 檔案，�
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateDocument(new DocumentContent
@@ -766,7 +766,7 @@ Gemini 模型會處理 PDF、Microsoft Office 檔案與 OpenDocument 檔案，�
 
       cat << EOF > payload.json
       {
-      "model": "gemini-4-hydrogen",
+      "model": "gemini-helium",
       "input": [
         {"type": "text", "text": "${PROMPT}"},
         {"type": "document", "uri": "${file_uri}", "mime_type": "application/pdf"}
@@ -825,7 +825,7 @@ Gemini 模型會處理 PDF、Microsoft Office 檔案與 OpenDocument 檔案，�
           raise Exception(f"File processing failed: {sample_file.state.name}")
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=[
               {"type": "document", "uri": sample_file.uri, "mime_type": sample_file.mime_type},
               {"type": "text", "text": "Summarize this document"}
@@ -863,7 +863,7 @@ Gemini 模型會處理 PDF、Microsoft Office 檔案與 OpenDocument 檔案，�
           }
 
           const interaction = await ai.interactions.create({
-              model: 'gemini-4-hydrogen',
+              model: 'gemini-helium',
               input: [
                   { type: "document", uri: file.uri, mime_type: file.mimeType },
                   { type: "text", text: "Summarize this document" }
@@ -925,7 +925,7 @@ Gemini 模型會處理 PDF、Microsoft Office 檔案與 OpenDocument 檔案，�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.ofContent(contents))
               .build();
 
@@ -978,7 +978,7 @@ Gemini 模型會處理 PDF、Microsoft Office 檔案與 OpenDocument 檔案，�
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: genai.Ptr(interactions.NewInteractionsInput([]interactions.Content{
                       interactions.NewContent(interactions.DocumentContent{
                           URI:      genai.Ptr(sampleFile.URI),
@@ -1026,7 +1026,7 @@ Gemini 模型會處理 PDF、Microsoft Office 檔案與 OpenDocument 檔案，�
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateDocument(new DocumentContent
@@ -1077,7 +1077,7 @@ Gemini 模型會處理 PDF、Microsoft Office 檔案與 OpenDocument 檔案，�
         -H "Api-Revision: 2026-05-20" \
         -X POST \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": [
             {"type": "document", "uri": '$file_uri', "mime_type": "application/pdf"},
             {"type": "text", "text": "Can you add a few more lines to this poem?"}
@@ -1255,7 +1255,7 @@ Gemini 模型會處理 PDF、Microsoft Office 檔案與 OpenDocument 檔案，�
       prompt = "What is the difference between each of the main benchmarks between these two papers? Output these in a table."
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=[
               {"type": "document", "uri": sample_pdf_1.uri, "mime_type": sample_pdf_1.mime_type},
               {"type": "document", "uri": sample_pdf_2.uri, "mime_type": sample_pdf_2.mime_type},
@@ -1307,7 +1307,7 @@ Gemini 模型會處理 PDF、Microsoft Office 檔案與 OpenDocument 檔案，�
           const file2 = await uploadRemotePDF("https://arxiv.org/pdf/2403.05530", "PDF 2");
 
           const interaction = await ai.interactions.create({
-              model: 'gemini-4-hydrogen',
+              model: 'gemini-helium',
               input: [
                   { type: "document", uri: file1.uri, mime_type: file1.mimeType },
                   { type: "document", uri: file2.uri, mime_type: file2.mimeType },
@@ -1384,7 +1384,7 @@ Gemini 模型會處理 PDF、Microsoft Office 檔案與 OpenDocument 檔案，�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.ofContent(contents))
               .build();
 
@@ -1458,7 +1458,7 @@ Gemini 模型會處理 PDF、Microsoft Office 檔案與 OpenDocument 檔案，�
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: genai.Ptr(interactions.NewInteractionsInput([]interactions.Content{
                       interactions.NewContent(interactions.DocumentContent{
                           URI:      genai.Ptr(samplePdf1.URI),
@@ -1511,7 +1511,7 @@ Gemini 模型會處理 PDF、Microsoft Office 檔案與 OpenDocument 檔案，�
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateDocument(new DocumentContent
@@ -1590,7 +1590,7 @@ Gemini 模型會處理 PDF、Microsoft Office 檔案與 OpenDocument 檔案，�
 
       cat << EOF > payload_multi.json
       {
-      "model": "gemini-4-hydrogen",
+      "model": "gemini-helium",
       "input": [
         {"type": "document", "uri": "${file_uri_1}", "mime_type": "application/pdf"},
         {"type": "document", "uri": "${file_uri_2}", "mime_type": "application/pdf"},
@@ -1672,7 +1672,7 @@ Gemini 模型處理 Microsoft Office 與 OpenDocument 檔案的方式與 PDF 相
       )
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=[
               {"type": "document", "uri": deck.uri, "mime_type": deck.mime_type},
               {"type": "text", "text": "Summarize the key takeaways from each slide."},
@@ -1699,7 +1699,7 @@ Gemini 模型處理 Microsoft Office 與 OpenDocument 檔案的方式與 PDF 相
         });
 
         const interaction = await ai.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: [
             { type: "document", uri: deck.uri, mime_type: deck.mimeType },
             { type: "text", text: "Summarize the key takeaways from each slide." },
@@ -1729,7 +1729,7 @@ Gemini 模型處理 Microsoft Office 與 OpenDocument 檔案的方式與 PDF 相
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateDocument(new DocumentContent
@@ -1752,7 +1752,7 @@ Gemini 模型處理 Microsoft Office 與 OpenDocument 檔案的方式與 PDF 相
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H 'Content-Type: application/json' \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": [
             {
               "type": "document",
@@ -1789,7 +1789,7 @@ Gemini 只會計算並收取你傳送的切割範圍的 token 費用。模型還
 | --- | --- |
 | `start_page` | 要納入的第一頁（以 1 為起始，包含該頁）。設定 `end_page` 時預設為 1。值為 0 或更小會回傳無效引數錯誤；超過檔案結尾的值會回傳空的切割範圍。 |
 | `end_page` | 要納入的最後一頁（以 1 為起始，包含該頁）。設定 `start_page` 時預設為最後一頁，若高於最後一頁則箝制為最後一頁。必須至少為 `start_page`。 |
-| `content_layers` | 要擷取的圖層清單：`page_image` 為算繪後的頁面圖片，`page_text` 為擷取的文字，或兩者皆選。設定 `processing` 時預設為 `page_image`。 |
+| `content_layers` | 要擷取的圖層清單：`page_image` 為算繪後的頁面圖片，`page_text` 為擷取的文字，或兩者皆選。設定 `processing` 時預設為 `["page_image"]`（在新發佈的模型上，即使省略 `processing`，預設也是如此）。傳入 `["page_image", "page_text"]` 可包含兩個圖層；只傳入 `["page_text"]` 則會省略算繪後的頁面圖片。 |
 | `resolution` | 在外層 document 區塊上設為 `low`（每頁約 280 tokens）、`medium`（預設，每頁約 560 tokens）或 `high`（每頁約 1,120 tokens）。 |
 
 
@@ -1808,7 +1808,7 @@ Gemini 只會計算並收取你傳送的切割範圍的 token 費用。模型還
       uploaded_doc = client.files.upload(file="quarterly_report.pdf")
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=[
               {
                   "type": "document",
@@ -1847,7 +1847,7 @@ Gemini 只會計算並收取你傳送的切割範圍的 token 費用。模型還
       });
 
       const interaction = await ai.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         input: [
           {
             type: "document",
@@ -1928,7 +1928,7 @@ Gemini 只會計算並收取你傳送的切割範圍的 token 費用。模型還
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.ofContent(content))
               .build();
 
@@ -1990,7 +1990,7 @@ Gemini 只會計算並收取你傳送的切割範圍的 token 費用。模型還
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: genai.Ptr(interactions.NewInteractionsInput(contents)),
               }),
           })
@@ -2018,7 +2018,7 @@ Gemini 只會計算並收取你傳送的切割範圍的 token 費用。模型還
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateDocument(new DocumentContent
@@ -2057,7 +2057,7 @@ Gemini 只會計算並收取你傳送的切割範圍的 token 費用。模型還
         -H "Content-Type: application/json" \
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": [
             {
               "type": "document",
@@ -2104,7 +2104,7 @@ Gemini 只會計算並收取你傳送的切割範圍的 token 費用。模型還
       workbook = client.files.upload(file="financial_model.xlsx")
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=[
               {
                   "type": "document",
@@ -2146,7 +2146,7 @@ Gemini 只會計算並收取你傳送的切割範圍的 token 費用。模型還
       });
 
       const interaction = await ai.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         input: [
           {
             type: "document",
@@ -2235,7 +2235,7 @@ Gemini 只會計算並收取你傳送的切割範圍的 token 費用。模型還
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.ofContent(content))
               .build();
 
@@ -2299,7 +2299,7 @@ Gemini 只會計算並收取你傳送的切割範圍的 token 費用。模型還
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: genai.Ptr(interactions.NewInteractionsInput(contents)),
               }),
           })
@@ -2330,7 +2330,7 @@ Gemini 只會計算並收取你傳送的切割範圍的 token 費用。模型還
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateDocument(new DocumentContent
@@ -2371,7 +2371,7 @@ Gemini 只會計算並收取你傳送的切割範圍的 token 費用。模型還
         -H "Content-Type: application/json" \
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": [
             {
               "type": "document",
@@ -2409,7 +2409,7 @@ Gemini 只會計算並收取你傳送的切割範圍的 token 費用。模型還
 
 * Gemini 4 與 Gemini 3 模型：頁面圖片的 token 數量取決於 `resolution`。`low` 每頁約 280 tokens、`medium`（預設）約 560 tokens，`high` 約 1,120 tokens。詳情請見[媒體解析度](/docs/media-resolution/)。
 * Gemini 2.5 模型：每頁固定 258 tokens。
-* PDF 原生文字與用量回報：預設 PDF 處理（未設定 `processing` 選項）時，內嵌的 PDF 文字會與頁面圖片一併擷取，不另收 token 費用。頁面圖片 token 會在 `usage.input_tokens_by_modality` 中以 `image` 模態呈現。
+* PDF 內嵌文字與用量回報：省略 `processing` 選項時，其他 Gemini 4、Gemini 3 與 Gemini 2.5 模型會在算繪後的頁面圖片之外，一併擷取內嵌的 PDF 文字，不另收 token 費用。[Gemini Helium](/docs/models/gemini-helium/) 預設只傳送算繪後的頁面圖片（`page_image`）——Gemini 仍會從這些 288 DPI 的算繪頁面圖片中以視覺方式讀取文字。若要在算繪後的頁面圖片之外一併包含擷取的 PDF 文字，請如[切割頁面並選取內容圖層](/docs/document-processing/#page-options)所示，將 `content_layers` 設為 `["page_image", "page_text"]`（只傳入 `["page_text"]` 會省略算繪後的頁面圖片）。明確要求 `page_text` 時，擷取文字的 token 會收費。頁面圖片 token 會在 `usage.input_tokens_by_modality` 中以 `image` 模態呈現。
 * 切割計費：設定 `processing` 選項時，Gemini 只會計算並收取傳送給模型的選取頁面、工作表與內容圖層的費用。
 
 ## 最佳做法 {#best-practices}

@@ -19,23 +19,23 @@
 以 Gemini 4 系列建置的發表展示、開發人員指南與互動世界。
 
 
-**[探索以 Gemini 4 Carbon 建置的應用程式](/learn/gemini-4-carbon-showcase/)**
+**[探索以 Gemini Carbon 建置的應用程式](/learn/gemini-4-carbon-showcase/)**
 
 遊玩並混搭 8 個在 AI Studio 中建置的互動式 3D 世界、遊戲與 Managed Agent 應用程式。
 
-![在 Google AI Studio 中以 Gemini 4 Carbon 建置的 Alpine Peak 3D 世界](https://www.gstatic.com/cloud-cms/d14cfeb70b9a03b76a0624f36ed6c707.png)
+![在 Google AI Studio 中以 Gemini Carbon 建置的 Alpine Peak 3D 世界](https://www.gstatic.com/cloud-cms/d14cfeb70b9a03b76a0624f36ed6c707.png)
 
 
   
 
-**[Gemini 4 Carbon：開發人員指南](/learn/gemini-4-carbon-developer-guide/)**
+**[Gemini Carbon：開發人員指南](/learn/gemini-4-carbon-developer-guide/)**
 
 為正式環境工作流程設定思考層級、長解碼與 Managed Agents。
 
 ![未經雕琢的多面鑽石水晶漂浮在藍寶石與冰川藍的深空星雲中](https://www.gstatic.com/cloud-cms/0ed4afb617242ab22b85abb3952cb93a.jpg)
 
 
-**[Gemini 4 Neon 的新功能](/docs/whats-new-gemini-4-neon/)** — 新
+**[Gemini Neon 的新功能](/docs/whats-new-gemini-4-neon/)** — 新
 
 前沿智慧，在程式設計、研究與科學領域快速完成端到端執行。
 
@@ -44,20 +44,20 @@
 
   
 
-**[Gemini 4 Hydrogen 的新功能](/docs/whats-new-gemini-4-hydrogen/)** — 新
+**[Gemini Helium 的新功能](/docs/whats-new-gemini-helium/)** — 新
 
-為日常程式設計與代理式工作流程帶來速度與效率，具 100 萬 token 上下文視窗。
+同級最佳智慧，兼具速度與效率，適用於高流量工作負載、平行子代理與複雜的日常任務。
 
-![半透明液態玻璃球漂浮在天藍色漸層上](https://www.gstatic.com/cloud-cms/5c20e2e1823b66fb1d89152172e1d980.jpg)
+![深色背景上發光的梅紫色光環](https://www.gstatic.com/cloud-cms/a8dc9267653a81eb39bcb478d2e8ef5c.jpg)
 
 
   
 
 **[選擇模型](/docs/choosing-a-model/)**
 
-依推理深度、速度與定價比較 Gemini 4 Hydrogen、Neon 與 Carbon。
+依推理深度、速度與定價比較 Gemini Helium、Neon 與 Carbon。
 
-![Gemini 4 Hydrogen、Neon 與 Carbon 比較圖表](https://www.gstatic.com/cloud-cms/6821a266ea67ae8725bd6984479b0625.png)
+![Gemini Helium、Neon 與 Carbon 比較圖表](https://www.gstatic.com/cloud-cms/c70a194a142a4dbf43e823953872079b.png)
 
 
 ## 在 AI Studio 中建置應用程式 {#build-apps-in-ai-studio}

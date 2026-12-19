@@ -13,7 +13,7 @@ Gemini API 可以根據文字、圖片、影片與音訊輸入，產生文字輸
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="How does AI work?"
       )
       print(interaction.output_text)
@@ -28,7 +28,7 @@ Gemini API 可以根據文字、圖片、影片與音訊輸入，產生文字輸
 
       async function main() {
         const interaction = await ai.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: "How does AI work?",
         });
         console.log(interaction.output_text);
@@ -51,7 +51,7 @@ Gemini API 可以根據文字、圖片、影片與音訊輸入，產生文字輸
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of("How does AI work?"))
               .build();
 
@@ -85,7 +85,7 @@ Gemini API 可以根據文字、圖片、影片與音訊輸入，產生文字輸
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput("How does AI work?"),
               }),
           })
@@ -109,7 +109,7 @@ Gemini API 可以根據文字、圖片、影片與音訊輸入，產生文字輸
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("How does AI work?"),
       });
 
@@ -125,7 +125,7 @@ Gemini API 可以根據文字、圖片、影片與音訊輸入，產生文字輸
         -H 'Content-Type: application/json' \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": "How does AI work?"
         }'
       ```
@@ -156,7 +156,7 @@ Gemini 模型通常預設啟用[「思考」](/docs/thinking/)，讓模型在回
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="How does AI work?",
           generation_config={
               "thinking_level": "high"
@@ -174,7 +174,7 @@ Gemini 模型通常預設啟用[「思考」](/docs/thinking/)，讓模型在回
 
       async function main() {
         const interaction = await ai.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: "How does AI work?",
           generation_config: {
             thinking_level: "high",
@@ -202,7 +202,7 @@ Gemini 模型通常預設啟用[「思考」](/docs/thinking/)，讓模型在回
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of("How does AI work?"))
               .generationConfig(GenerationConfig.builder().thinkingLevel(ThinkingLevel.HIGH).build())
               .build();
@@ -237,7 +237,7 @@ Gemini 模型通常預設啟用[「思考」](/docs/thinking/)，讓模型在回
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput("How does AI work?"),
                   GenerationConfig: &interactions.GenerationConfig{
                       ThinkingLevel: interactions.ThinkingLevelHigh.ToPointer(),
@@ -264,7 +264,7 @@ Gemini 模型通常預設啟用[「思考」](/docs/thinking/)，讓模型在回
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("How does AI work?"),
           GenerationConfig = new GenerationConfig
           {
@@ -284,7 +284,7 @@ Gemini 模型通常預設啟用[「思考」](/docs/thinking/)，讓模型在回
         -H 'Content-Type: application/json' \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": "How does AI work?",
           "generation_config": {
             "thinking_level": "high"
@@ -296,7 +296,7 @@ Gemini 模型通常預設啟用[「思考」](/docs/thinking/)，讓模型在回
 
       ```bash
       gemini-api generate "How does AI work?" \
-        -m gemini-4-hydrogen \
+        -m gemini-helium \
         --body '{"generation_config": {"thinking_level": "high"}}'
       ```
 
@@ -314,7 +314,7 @@ Gemini 模型通常預設啟用[「思考」](/docs/thinking/)，讓模型在回
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           system_instruction="You are a cat. Your name is Neko.",
           input="Hello there"
       )
@@ -331,7 +331,7 @@ Gemini 模型通常預設啟用[「思考」](/docs/thinking/)，讓模型在回
 
       async function main() {
         const interaction = await ai.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: "Hello there",
           system_instruction: "You are a cat. Your name is Neko.",
         });
@@ -355,7 +355,7 @@ Gemini 模型通常預設啟用[「思考」](/docs/thinking/)，讓模型在回
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .systemInstruction("You are a cat. Your name is Neko.")
               .input(InteractionsInput.of("Hello there"))
               .build();
@@ -390,7 +390,7 @@ Gemini 模型通常預設啟用[「思考」](/docs/thinking/)，讓模型在回
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model:             interactions.Model("gemini-4-hydrogen"),
+                  Model:             interactions.Model("gemini-helium"),
                   Input:             interactions.NewInteractionsInput("Hello there"),
                   SystemInstruction: genai.Ptr("You are a cat. Your name is Neko."),
               }),
@@ -415,7 +415,7 @@ Gemini 模型通常預設啟用[「思考」](/docs/thinking/)，讓模型在回
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           SystemInstruction = "You are a cat. Your name is Neko.",
           Input = InteractionsInput.CreateStr("Hello there"),
       });
@@ -432,7 +432,7 @@ Gemini 模型通常預設啟用[「思考」](/docs/thinking/)，讓模型在回
         -H 'Content-Type: application/json' \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "system_instruction": "You are a cat. Your name is Neko.",
           "input": "Hello there"
         }'
@@ -466,7 +466,7 @@ Gemini 模型通常預設啟用[「思考」](/docs/thinking/)，讓模型在回
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="Explain how AI works",
           generation_config={
               "max_output_tokens": 500
@@ -484,7 +484,7 @@ Gemini 模型通常預設啟用[「思考」](/docs/thinking/)，讓模型在回
 
       async function main() {
         const interaction = await ai.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: "Explain how AI works",
           generation_config: {
             max_output_tokens: 500,
@@ -511,7 +511,7 @@ Gemini 模型通常預設啟用[「思考」](/docs/thinking/)，讓模型在回
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of("Explain how AI works"))
               .generationConfig(GenerationConfig.builder().maxOutputTokens(500).build())
               .build();
@@ -546,7 +546,7 @@ Gemini 模型通常預設啟用[「思考」](/docs/thinking/)，讓模型在回
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput("Explain the concept of Occam's Razor and provide a simple, everyday example."),
                   GenerationConfig: &interactions.GenerationConfig{
                       MaxOutputTokens: genai.Ptr(500),
@@ -573,7 +573,7 @@ Gemini 模型通常預設啟用[「思考」](/docs/thinking/)，讓模型在回
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("Explain how AI works"),
           GenerationConfig = new GenerationConfig
           {
@@ -593,7 +593,7 @@ Gemini 模型通常預設啟用[「思考」](/docs/thinking/)，讓模型在回
         -H 'Content-Type: application/json' \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": "Explain how AI works",
           "generation_config": {
             "max_output_tokens": 1000
@@ -626,7 +626,7 @@ Gemini API 支援多模態輸入，讓你可以將文字與媒體檔案結合使
       uploaded_file = client.files.upload(file="path/to/organ.jpg")
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=[
               {"type": "text", "text": "Tell me about this instrument"},
               {
@@ -653,7 +653,7 @@ Gemini API 支援多模態輸入，讓你可以將文字與媒體檔案結合使
         });
 
         const interaction = await ai.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: [
             {type: "text", text: "Tell me about this instrument"},
             {
@@ -694,7 +694,7 @@ Gemini API 支援多模態輸入，讓你可以將文字與媒體檔案結合使
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(
                   InteractionsInput.ofContent(
                       Arrays.asList(
@@ -744,7 +744,7 @@ Gemini API 支援多模態輸入，讓你可以將文字與媒體檔案結合使
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput([]interactions.Content{
                       interactions.NewContent(interactions.TextContent{
                           Text: "Tell me about this instrument",
@@ -778,7 +778,7 @@ Gemini API 支援多模態輸入，讓你可以將文字與媒體檔案結合使
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateText(new TextContent { Text = "Tell me about this instrument" }),
@@ -803,7 +803,7 @@ Gemini API 支援多模態輸入，讓你可以將文字與媒體檔案結合使
         -H 'Content-Type: application/json' \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": [
             {"type": "text", "text": "Tell me about this instrument"},
             {
@@ -839,7 +839,7 @@ Gemini API 支援多模態輸入，讓你可以將文字與媒體檔案結合使
       client = genai.Client()
 
       stream = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="Explain how AI works",
           stream=True
       )
@@ -858,7 +858,7 @@ Gemini API 支援多模態輸入，讓你可以將文字與媒體檔案結合使
 
       async function main() {
         const stream = await ai.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: "Explain how AI works",
           stream: true,
         });
@@ -895,7 +895,7 @@ Gemini API 支援多模態輸入，讓你可以將文字與媒體檔案結合使
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of("Explain how AI works"))
               .stream(true)
               .build();
@@ -940,7 +940,7 @@ Gemini API 支援多模態輸入，讓你可以將文字與媒體檔案結合使
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model:  interactions.Model("gemini-4-hydrogen"),
+                  Model:  interactions.Model("gemini-helium"),
                   Input:  interactions.NewInteractionsInput("Explain how AI works"),
                   Stream: genai.Ptr(true),
               }),
@@ -975,7 +975,7 @@ Gemini API 支援多模態輸入，讓你可以將文字與媒體檔案結合使
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("Explain how AI works"),
           Stream = true,
       });
@@ -1003,7 +1003,7 @@ Gemini API 支援多模態輸入，讓你可以將文字與媒體檔案結合使
         -H "Api-Revision: 2026-05-20" \
         --no-buffer \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": "Explain how AI works",
           "stream": true
         }'
@@ -1035,13 +1035,13 @@ Interactions API 支援多輪對話，透過 `previous_interaction_id` 將多次
       client = genai.Client()
 
       interaction1 = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="I have 2 dogs in my house.",
       )
       print(interaction1.output_text)
 
       interaction2 = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="How many paws are in my house?",
           previous_interaction_id=interaction1.id,
       )
@@ -1057,13 +1057,13 @@ Interactions API 支援多輪對話，透過 `previous_interaction_id` 將多次
 
       async function main() {
         const interaction1 = await ai.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: "I have 2 dogs in my house.",
         });
         console.log("Response 1:", interaction1.output_text);
 
         const interaction2 = await ai.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: "How many paws are in my house?",
           previous_interaction_id: interaction1.id,
         });
@@ -1087,7 +1087,7 @@ Interactions API 支援多輪對話，透過 `previous_interaction_id` 將多次
 
       CreateModelInteraction params1 =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of("I have 2 dogs in my house."))
               .build();
 
@@ -1097,7 +1097,7 @@ Interactions API 支援多輪對話，透過 `previous_interaction_id` 將多次
 
       CreateModelInteraction params2 =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of("How many paws are in my house?"))
               .previousInteractionId(interaction1.id().orElse(""))
               .build();
@@ -1132,7 +1132,7 @@ Interactions API 支援多輪對話，透過 `previous_interaction_id` 將多次
           // First turn
           turn1, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput("Hello, I have 2 dogs in my house."),
               }),
           })
@@ -1146,7 +1146,7 @@ Interactions API 支援多輪對話，透過 `previous_interaction_id` 將多次
           // Second turn (chained using PreviousInteractionID)
           turn2, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model:                 interactions.Model("gemini-4-hydrogen"),
+                  Model:                 interactions.Model("gemini-helium"),
                   PreviousInteractionID: turn1.Interaction.ID,
                   Input:                 interactions.NewInteractionsInput("How many paws are in my house?"),
               }),
@@ -1170,14 +1170,14 @@ Interactions API 支援多輪對話，透過 `previous_interaction_id` 將多次
 
       var response1 = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("I have 2 dogs in my house."),
       });
       Console.WriteLine($"Response 1: {response1.Interaction?.OutputText}");
 
       var response2 = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("How many paws are in my house?"),
           PreviousInteractionId = response1.Interaction?.Id,
       });
@@ -1193,7 +1193,7 @@ Interactions API 支援多輪對話，透過 `previous_interaction_id` 將多次
         -H 'Content-Type: application/json' \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": "I have 2 dogs in my house."
         }')
 
@@ -1204,7 +1204,7 @@ Interactions API 支援多輪對話，透過 `previous_interaction_id` 將多次
         -H 'Content-Type: application/json' \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": "I have two dogs in my house. How many paws are in my house?",
           "previous_interaction_id": "'$INTERACTION_ID'"
         }'
@@ -1229,13 +1229,13 @@ Interactions API 支援多輪對話，透過 `previous_interaction_id` 將多次
       client = genai.Client()
 
       interaction1 = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="I have 2 dogs in my house.",
       )
       print(interaction1.output_text)
 
       stream = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="How many paws are in my house?",
           previous_interaction_id=interaction1.id,
           stream=True
@@ -1255,13 +1255,13 @@ Interactions API 支援多輪對話，透過 `previous_interaction_id` 將多次
 
       async function main() {
         const interaction1 = await ai.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: "I have 2 dogs in my house.",
         });
         console.log("Response 1:", interaction1.output_text);
 
         const stream = await ai.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: "How many paws are in my house?",
           previous_interaction_id: interaction1.id,
           stream: true,
@@ -1299,7 +1299,7 @@ Interactions API 支援多輪對話，透過 `previous_interaction_id` 將多次
 
       CreateModelInteraction params1 =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of("I have 2 dogs in my house."))
               .build();
 
@@ -1309,7 +1309,7 @@ Interactions API 支援多輪對話，透過 `previous_interaction_id` 將多次
 
       CreateModelInteraction params2 =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of("How many paws are in my house?"))
               .previousInteractionId(interaction1.id().orElse(""))
               .stream(true)
@@ -1355,7 +1355,7 @@ Interactions API 支援多輪對話，透過 `previous_interaction_id` 將多次
 
           turn1, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput("Hello, I have 2 dogs in my house."),
               }),
           })
@@ -1365,7 +1365,7 @@ Interactions API 支援多輪對話，透過 `previous_interaction_id` 將多次
 
           res2, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model:                 interactions.Model("gemini-4-hydrogen"),
+                  Model:                 interactions.Model("gemini-helium"),
                   PreviousInteractionID: turn1.Interaction.ID,
                   Input:                 interactions.NewInteractionsInput("How many paws are in my house?"),
                   Stream:                genai.Ptr(true),
@@ -1401,14 +1401,14 @@ Interactions API 支援多輪對話，透過 `previous_interaction_id` 將多次
 
       var response1 = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("I have 2 dogs in my house."),
       });
       Console.WriteLine($"Response 1: {response1.Interaction?.OutputText}");
 
       var response2 = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("How many paws are in my house?"),
           PreviousInteractionId = response1.Interaction?.Id,
           Stream = true,
@@ -1436,7 +1436,7 @@ Interactions API 支援多輪對話，透過 `previous_interaction_id` 將多次
         -H 'Content-Type: application/json' \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": "I have 2 dogs in my house."
         }')
       INTERACTION_ID=$(echo "$RESPONSE1" | jq -r '.id')
@@ -1447,7 +1447,7 @@ Interactions API 支援多輪對話，透過 `previous_interaction_id` 將多次
         -H "Api-Revision: 2026-05-20" \
         --no-buffer \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": "How many paws are in my house?",
           "previous_interaction_id": "'$INTERACTION_ID'",
           "stream": true
@@ -1486,7 +1486,7 @@ Interactions API 支援多輪對話，透過 `previous_interaction_id` 將多次
       ]
 
       interaction1 = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           store=False,
           input=history
       )
@@ -1501,7 +1501,7 @@ Interactions API 支援多輪對話，透過 `previous_interaction_id` 將多次
       })
 
       interaction2 = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           store=False,
           input=history
       )
@@ -1524,7 +1524,7 @@ Interactions API 支援多輪對話，透過 `previous_interaction_id` 將多次
         ];
 
         const interaction1 = await ai.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           store: false,
           input: history
         });
@@ -1538,7 +1538,7 @@ Interactions API 支援多輪對話，透過 `previous_interaction_id` 將多次
         });
 
         const interaction2 = await ai.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           store: false,
           input: history
         });
@@ -1574,7 +1574,7 @@ Interactions API 支援多輪對話，透過 `previous_interaction_id` 將多次
 
       CreateModelInteraction params1 =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .store(false)
               .input(InteractionsInput.ofStep(history))
               .build();
@@ -1592,7 +1592,7 @@ Interactions API 支援多輪對話，透過 `previous_interaction_id` 將多次
 
       CreateModelInteraction params2 =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .store(false)
               .input(InteractionsInput.ofStep(history))
               .build();
@@ -1626,7 +1626,7 @@ Interactions API 支援多輪對話，透過 `previous_interaction_id` 將多次
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput([]interactions.Step{
                       interactions.NewStep(interactions.UserInputStep{
                           Content: []interactions.Content{
@@ -1683,7 +1683,7 @@ Interactions API 支援多輪對話，透過 `previous_interaction_id` 將多次
 
       var response1 = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Store = false,
           Input = InteractionsInput.CreateArrayOfStep(history),
       });
@@ -1704,7 +1704,7 @@ Interactions API 支援多輪對話，透過 `previous_interaction_id` 將多次
 
       var response2 = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Store = false,
           Input = InteractionsInput.CreateArrayOfStep(history),
       });
@@ -1721,7 +1721,7 @@ Interactions API 支援多輪對話，透過 `previous_interaction_id` 將多次
         -H 'Content-Type: application/json' \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "store": false,
           "input": [
             {
@@ -1750,7 +1750,7 @@ Interactions API 支援多輪對話，透過 `previous_interaction_id` 將多次
         -H 'Content-Type: application/json' \
         -H "Api-Revision: 2026-05-20" \
         -d "{
-          \"model\": \"gemini-4-hydrogen\",
+          \"model\": \"gemini-helium\",
           \"store\": false,
           \"input\": $HISTORY
         }"

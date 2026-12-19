@@ -252,7 +252,7 @@ normals = np.stack([-v[..., 0], v[..., 1], v[..., 2]], axis=-1)  # (H, W, 3)
 | --- | --- | --- | --- |
 | [**DIS-VD**](https://arxiv.org/abs/2203.03041) **（bbox 提示詞）** | mBIoU ↑ | **88.7%** | 66.2% ([HQ-SAM](https://arxiv.org/abs/2306.01567)) |
 | [**RefCOCOg**](https://openaccess.thecvf.com/content_cvpr_2016/html/Mao_Generation_and_Comprehension_CVPR_2016_paper.html) **val** | cIoU ↑ | **78.5%** | 73.8% ([Vision Banana](https://arxiv.org/abs/2604.20329)) |
-| [**ReasonSeg**](https://arxiv.org/abs/2308.00692) **val** | gIoU ↑ | **81.9%** | 81.4% (Gemini 4 Hydrogen + [SAM 3](https://arxiv.org/abs/2511.16719)) |
+| [**ReasonSeg**](https://arxiv.org/abs/2308.00692) **val** | gIoU ↑ | **81.9%** | 81.4% (Gemini Hydrogen + [SAM 3](https://arxiv.org/abs/2511.16719)) |
 | [**Cityscapes**](https://arxiv.org/abs/1604.01685) **val** | mIoU ↑ | **76.6%** | 73.0% ([ActiveSAM](https://arxiv.org/abs/2606.16996)) |
 | [**PBench**](https://arxiv.org/abs/2603.27365) | Mask F1 ↑ | **67.1%** | 59.4% ([Falcon Perception-HD](https://arxiv.org/abs/2608.18881)) |
 | [**SA-Co/Gold**](https://arxiv.org/abs/2511.16719) | cgF1 ↑ | **57.6%** | 47.5% (Gemini 3.1 Flash-Lite + [Vision Banana](https://arxiv.org/abs/2604.20329)) |

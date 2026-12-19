@@ -30,7 +30,7 @@ Gemini 能同時處理多種類型的輸入資料，包括文字、圖片和音�
       myfile = client.files.upload(file="path/to/sample.mp3")
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=[
               {"type": "text", "text": "Describe this audio clip"},
               {"type": "audio", "uri": myfile.uri, "mime_type": myfile.mime_type}
@@ -54,7 +54,7 @@ Gemini 能同時處理多種類型的輸入資料，包括文字、圖片和音�
         });
 
         const interaction = await client.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: [
             { type: "text", text: "Describe this audio clip" },
             { type: "audio", uri: myfile.uri, mime_type: myfile.mimeType }
@@ -102,7 +102,7 @@ Gemini 能同時處理多種類型的輸入資料，包括文字、圖片和音�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.ofContent(contents))
               .build();
 
@@ -143,7 +143,7 @@ Gemini 能同時處理多種類型的輸入資料，包括文字、圖片和音�
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput([]interactions.Content{
                       interactions.NewContent(interactions.TextContent{
                           Text: "Describe this audio clip",
@@ -179,7 +179,7 @@ Gemini 能同時處理多種類型的輸入資料，包括文字、圖片和音�
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateText(new TextContent { Text = "Describe this audio clip" }),
@@ -236,7 +236,7 @@ Gemini 能同時處理多種類型的輸入資料，包括文字、圖片和音�
           -H 'Content-Type: application/json' \
           -H "Api-Revision: 2026-05-20" \
           -d '{
-            "model": "gemini-4-hydrogen",
+            "model": "gemini-helium",
             "input": [
               {"type": "text", "text": "Describe this audio clip"},
               {"type": "audio", "uri": '$file_uri', "mime_type": "'${MIME_TYPE}'"}
@@ -253,7 +253,7 @@ Gemini 能同時處理多種類型的輸入資料，包括文字、圖片和音�
 
       ```bash
       FILE=$(gemini-api files upload path/to/sample.mp3 --wait)
-      gemini-api generate "Describe this audio clip" -m gemini-4-hydrogen -i "$FILE"
+      gemini-api generate "Describe this audio clip" -m gemini-helium -i "$FILE"
       ```
 
 

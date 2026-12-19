@@ -13,7 +13,7 @@
   * **方案越高，點數越多**：升級至符合資格的 Google AI 方案，即可取得更多每月 Google Cloud 點數。
 
 
-**想試用 Gemini 4 Carbon 嗎？**
+**想試用 Gemini Carbon 嗎？**
 
 使用你的每月 API 點數（適用於符合資格的 Google AI 方案）來測試 gemini-4-carbon。
 
@@ -73,14 +73,14 @@ Google AI Pro 與 Ultra 方案包含每月 Google Cloud 點數。本頁說明如
 
   
 
-**3. 在 Google AI Studio 設定計費並存入至少 $5**
+**3. 在 Google AI Studio 設定計費並加入初始點數**
 
-前往計費頁面、選擇預付計費，並存入 $5 或更多：[aistudio.google.com/billing](/billing)
+前往計費頁面、選擇預付計費，並存入初始存款（通常為 $5 或更多）：[aistudio.google.com/billing](/billing)
 
-  **為什麼需要 $5 存款？**
-    你需要先完成最低金額的交易，才能使用 Google Cloud 促銷點數。啟用後，促銷點數會先於你的預付餘額被兌換使用。
+  **為什麼需要初始存款？**
+    你需要先完成[最低初始預付款](/docs/billing/#buy-credits)，才能使用 Google Cloud 促銷點數。標準最低金額通常為 $5，但可能適用更高的初始最低金額。啟用後，促銷點數會先於你的預付餘額被兌換使用。
 
-![在 Google AI Studio 設定計費並存入至少 $5](https://www.gstatic.com/cloud-cms/f8a0404797eea387be799a88f98afa59.webp)
+![在 Google AI Studio 設定計費](https://www.gstatic.com/cloud-cms/f8a0404797eea387be799a88f98afa59.webp)
 
 
   
@@ -128,15 +128,15 @@ Google AI Pro 與 Ultra 方案包含每月 Google Cloud 點數。本頁說明如
 ??? note "**我可以使用 Google AI 訂閱取得 AI Studio 中的 Gemini API 點數嗎？**"
 
 
-      可以。Google AI Pro（每月 $10）與 Google AI Ultra（Ultra 5x 每月 $40、Ultra 20x 每月 $100）訂閱透過 Google Developer Program 包含每月 Google Cloud 點數，可作為 Google AI Studio 中的 Gemini API 點數使用。在存入 $5 預付存款並連結後，你的每月 Developer Program 發放點數會先抵扣依用量計算的 token 支出，然後才動用你的預付餘額。（一般消費者的 Google One AI 點數是另一套點數系統，不支援在 AI Studio 中使用。）
+      可以。Google AI Pro（每月 $10）與 Google AI Ultra（Ultra 5x 每月 $40、Ultra 20x 每月 $100）訂閱透過 Google Developer Program 包含每月 Google Cloud 點數，可作為 Google AI Studio 中的 Gemini API 點數使用。在存入初始[預付存款](/docs/billing/#buy-credits)（通常最低 $5）並連結後，你的每月 Developer Program 發放點數會先抵扣依用量計算的 token 支出，然後才動用你的預付餘額。（一般消費者的 Google One AI 點數是另一套點數系統，不支援在 AI Studio 中使用。）
 
 
   
 
-??? note "**為什麼我需要存入 $5？**"
+??? note "**為什麼我需要存入初始存款？**"
 
 
-      在使用訂閱附帶的 Google Cloud 促銷點數之前，需要先完成至少 $5 的交易。啟用後，只要你的預付餘額維持在 $0 以上，促銷點數就會先於預付餘額被使用。
+      在使用訂閱附帶的 Google Cloud 促銷點數之前，需要先完成最低初始預付款。標準最低金額通常為 $5，但可能適用更高的初始最低金額。詳情請參閱[購買點數](/docs/billing/#buy-credits)。啟用後，只要你的預付餘額維持在 $0 以上，促銷點數就會先於預付餘額被使用。
 
 
   

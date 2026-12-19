@@ -31,7 +31,7 @@ Gemini platform 提供完整的企業級功能與服務生態系，可用於建�
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="Explain how AI works in a few words",
       )
       print(interaction.output_text)
@@ -47,7 +47,7 @@ Gemini platform 提供完整的企業級功能與服務生態系，可用於建�
       )
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="Explain how AI works in a few words",
       )
       print(interaction.output_text)
@@ -67,7 +67,7 @@ Gemini platform 提供完整的企業級功能與服務生態系，可用於建�
       const ai = new GoogleGenAI({});
 
       const interaction = await ai.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         input: "Explain how AI works in a few words",
       });
       console.log(interaction.output_text);
@@ -85,7 +85,7 @@ Gemini platform 提供完整的企業級功能與服務生態系，可用於建�
       });
 
       const interaction = await ai.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         input: "Explain how AI works in a few words",
       });
       console.log(interaction.output_text);
@@ -109,7 +109,7 @@ Interactions API 是新專案的建議選擇，但 `generateContent` API 仍持�
       client = genai.Client()
 
       response = client.models.generate_content(
-          model="gemini-4-hydrogen", contents="Explain how AI works in a few words"
+          model="gemini-helium", contents="Explain how AI works in a few words"
       )
       print(response.text)
       ```
@@ -124,7 +124,7 @@ Interactions API 是新專案的建議選擇，但 `generateContent` API 仍持�
       )
 
       response = client.models.generate_content(
-          model="gemini-4-hydrogen", contents="Explain how AI works in a few words"
+          model="gemini-helium", contents="Explain how AI works in a few words"
       )
       print(response.text)
       ```
@@ -144,7 +144,7 @@ Interactions API 是新專案的建議選擇，但 `generateContent` API 仍持�
 
       async function main() {
         const response = await ai.models.generateContent({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           contents: "Explain how AI works in a few words",
         });
         console.log(response.text);
@@ -165,7 +165,7 @@ Interactions API 是新專案的建議選擇，但 `generateContent` API 仍持�
 
        async function main() {
          const response = await ai.models.generateContent({
-           model: "gemini-4-hydrogen",
+           model: "gemini-helium",
            contents: "Explain how AI works in a few words",
          });
          console.log(response.text);
@@ -202,7 +202,7 @@ Interactions API 是新專案的建議選擇，但 `generateContent` API 仍持�
         }
 
         // Call the GenerateContent method.
-        result, err := client.Models.GenerateContent(ctx, "gemini-4-hydrogen", genai.Text("Tell me about New York?"), nil)
+        result, err := client.Models.GenerateContent(ctx, "gemini-helium", genai.Text("Tell me about New York?"), nil)
 
       }
       ```
@@ -234,7 +234,7 @@ Interactions API 是新專案的建議選擇，但 `generateContent` API 仍持�
         })
 
         // Call the GenerateContent method.
-        result, err := client.Models.GenerateContent(ctx, "gemini-4-hydrogen", genai.Text("Tell me about New York?"), nil)
+        result, err := client.Models.GenerateContent(ctx, "gemini-helium", genai.Text("Tell me about New York?"), nil)
 
       }
       ```

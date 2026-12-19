@@ -189,7 +189,7 @@ Google AI Studio 只會顯示未受限制，或僅限於 Gemini API 的金鑰。
       client = genai.Client(api_key="YOUR_API_KEY")
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="Explain how AI works in a few words"
       )
       print(interaction.output_text)
@@ -204,7 +204,7 @@ Google AI Studio 只會顯示未受限制，或僅限於 Gemini API 的金鑰。
 
       async function main() {
         const interaction = await ai.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: "Explain how AI works in a few words",
         });
         console.log(interaction.output_text);
@@ -227,7 +227,7 @@ Google AI Studio 只會顯示未受限制，或僅限於 Gemini API 的金鑰。
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of("Explain how AI works in a few sentences."))
               .build();
 
@@ -263,7 +263,7 @@ Google AI Studio 只會顯示未受限制，或僅限於 Gemini API 的金鑰。
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput("Explain how AI works in a few sentences."),
               }),
           })
@@ -286,7 +286,7 @@ Google AI Studio 只會顯示未受限制，或僅限於 Gemini API 的金鑰。
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("Explain how AI works in a few sentences."),
       });
 
@@ -303,7 +303,7 @@ Google AI Studio 只會顯示未受限制，或僅限於 Gemini API 的金鑰。
         -H "Api-Revision: 2026-05-20" \
         -X POST \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": "Explain how AI works in a few words"
         }'
       ```

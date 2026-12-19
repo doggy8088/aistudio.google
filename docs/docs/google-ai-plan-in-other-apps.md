@@ -126,7 +126,7 @@ Earendil
 1. 在符合資格的程式設計代理的模型供應商設定中，選擇 **Google AI Ultra plan**（部分 CLI 選單會顯示 **Sign in with Google (AI Ultra)** 或 **Continue with Google**）。
 2. 在你的系統瀏覽器中，選擇與你的 Google AI Ultra 方案綁定的個人 Google 帳號（`@gmail.com`）。
 3. 確認同意畫面顯示符合資格應用程式的名稱與標誌，然後選擇 **Connect**，授予其以你的方案存取 Gemini 模型、且僅限推論的存取權限。
-4. 返回應用程式，並在 **Google AI Ultra plan** 下挑選一個 Gemini 4 模型。
+4. 返回應用程式，並在 **Google AI Ultra plan** 下挑選一個 Gemini 模型。
 
 
 !!! note " "
@@ -159,12 +159,13 @@ Earendil
 
 | 可用模型 | 模型 ID | 最適合 |
 | :--- | :--- | :--- |
-| [Gemini 4 Neon](/docs/models/gemini-4-neon/) | `gemini-4-neon` | 深度推理，且在軟體工程、知識工作與科學領域都能快速完成端到端工作。 |
-| [Gemini 4 Carbon](/docs/models/gemini-4-carbon/) | `gemini-4-carbon` | 推理能力最強的模型，適合最困難的長程專案、深度除錯與複雜研究。 |
-| [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen/) | `gemini-4-hydrogen` | 速度與效率兼具，適合日常互動式程式設計與代理工作流程。 |
+| [Gemini Helium](/docs/models/gemini-helium/) | `gemini-helium` | 兼具頂尖智慧、速度與效率，適合日常互動式程式設計、平行子代理與代理工作流程。 |
+| [Gemini Neon](/docs/models/gemini-4-neon/) | `gemini-4-neon` | 深度推理，且在軟體工程、知識工作與科學領域都能快速完成端到端工作。 |
+| [Gemini Carbon](/docs/models/gemini-4-carbon/) | `gemini-4-carbon` | 推理能力最強的模型，適合最困難的長程專案、深度除錯與複雜研究。 |
+| [Gemini Hydrogen](/docs/models/gemini-4-hydrogen/) | `gemini-4-hydrogen` | 速度與效率兼具，適合日常互動式程式設計與代理工作流程。 |
 | [Gemini 3.5 Flash-Lite](/docs/models/gemini-3.5-flash-lite/) | `gemini-flash-lite-latest`、`gemini-3.5-flash-lite` | 低延遲、高輸送量的效能，適合快速搜尋與輕量背景工作。 |
 
-所有可用模型共用你的每月第三方配額額度，較大的推理模型消耗額度的速度也較快。切換工作時請開啟新的工作階段，並使用 Gemini 4 Hydrogen 或 Gemini 3.5 Flash-Lite 處理例行工作，以延長配額的使用時間。
+所有可用模型共用你的每月第三方配額額度，較大的推理模型消耗額度的速度也較快。切換工作時請開啟新的工作階段，並使用 Gemini Helium、Gemini Hydrogen 或 Gemini 3.5 Flash-Lite 處理例行工作，以延長配額的使用時間。
 
 
 !!! note " "

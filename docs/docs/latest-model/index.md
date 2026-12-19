@@ -1,6 +1,6 @@
 # 最新 Gemini 模型
 
-透過單一整合式 API，使用 Google 最新模型進行推理、程式設計與原生媒體生成。先從 `gemini-4-hydrogen` 開始，適用於快速、可靠的程式設計、代理工作流程與多模態知識工作。若需要深度的前沿推理，可使用 `gemini-4-carbon` 或 `gemini-4-neon`，或從下方挑選專用模型。
+透過單一整合式 API，使用 Google 最新模型進行推理、程式設計與原生媒體生成。先從 `gemini-helium` 開始，它兼具同級最佳的智慧、速度與效率，適用於高流量工作負載、平行子代理與複雜的日常任務。若需要深度的前沿推理，可使用 `gemini-4-carbon` 或 `gemini-4-neon`，或從下方挑選專用模型。
 
 [選擇模型](/docs/choosing-a-model/) [查看所有模型](/docs/models/)
 
@@ -11,9 +11,9 @@
 
   
 
-**Gemini 4 Carbon**
+**Gemini Carbon**
 
-*   *模型 ID* **`gemini-4-carbon`**
+*   *模型 ID* `gemini-4-carbon`
   *   *價格（1M）* **$4.00 / $20.00**
   *   *速度* **Deliberate**
   *   *上下文* **1M 統一 token**
@@ -28,9 +28,9 @@
 
   
 
-**Gemini 4 Neon**
+**Gemini Neon**
 
-*   *模型 ID* **`gemini-4-neon`**
+*   *模型 ID* `gemini-4-neon`
   *   *價格（1M）* **$3.00 / $15.00**
   *   *速度* **Moderate**
   *   *上下文* **1M 統一 token**
@@ -45,26 +45,26 @@
 
   
 
-**Gemini 4 Hydrogen**
+**Gemini Helium**
 
-*   *模型 ID* **`gemini-4-hydrogen`**
+*   *模型 ID* `gemini-helium`
   *   *價格（1M）* **$1.50 / $7.50**
   *   *速度* **Fast**
   *   *上下文* **1M 統一 token**
-  *   *最大輸出* **預設 64K / 1M [長解碼](/docs/long-decode/)**
-  *   *思考* **`low`、`medium`、`high`（預設）、`xhigh`**
+  *   *最大輸出* **預設 64K / 最高 1M**
+  *   *思考* **`minimal`、`low`、`medium`、`high`（預設）、`xhigh`**
 
   
 
   
-  [在 AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-4-hydrogen) [/docs/models/gemini-4-hydrogen](/docs/models/gemini-4-hydrogen/)
+  [在 AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-helium) [/docs/models/gemini-helium](/docs/models/gemini-helium/)
 
 
   
 
 **Gemini 3.5 Flash-Lite**
 
-*   *模型 ID* **`gemini-3.5-flash-lite`**
+*   *模型 ID* `gemini-3.5-flash-lite`
   *   *價格（1M）* **$0.30 / $2.50**
   *   *速度* **Fastest**
   *   *上下文* **1M 輸入 tokens**
@@ -84,23 +84,23 @@
 
   
 
-**[Gemini 4 Carbon 新功能](/docs/whats-new-gemini-4-carbon/)**
+**[Gemini Carbon 新功能](/docs/whats-new-gemini-4-carbon/)**
 
 我們最強大的推理模型，適用於代理程式設計、多模態精準處理，以及科學與安全推理。
 
 
   
 
-**[Gemini 4 Neon 新功能](/docs/whats-new-gemini-4-neon/)**
+**[Gemini Neon 新功能](/docs/whats-new-gemini-4-neon/)**
 
 具備前沿等級的智慧，能在複雜的軟體工程、知識工作與科學工作流程中快速完成端對端任務。
 
 
   
 
-**[Gemini 4 Hydrogen 新功能](/docs/whats-new-gemini-4-hydrogen/)**
+**[Gemini Helium 新功能](/docs/whats-new-gemini-helium/)**
 
-兼具尖端智慧、速度與效率，適用於日常程式設計與代理工作流程，並提供最高達 xhigh 的四種思考等級。
+兼具同級最佳的智慧、速度與效率，適用於高流量工作負載、平行子代理與複雜的日常任務。
 
 
   
@@ -122,13 +122,13 @@
 多模態理解、軟體工程、結構化擷取，以及會使用工具的代理。
 
 *   *旗艦推理* **[`gemini-4-carbon`](/docs/models/gemini-4-carbon/)、[`gemini-4-neon`](/docs/models/gemini-4-neon/)**
-  *   *預設通用模型* **[`gemini-4-hydrogen`](/docs/models/gemini-4-hydrogen/)**
+  *   *預設通用模型* **[`gemini-helium`](/docs/models/gemini-helium/)**
   *   *大量與低成本* **[`gemini-3.5-flash-lite`](/docs/models/gemini-3.5-flash-lite/)**
 
   
 
   
-  [在 AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-4-hydrogen) [/docs/text-generation](/docs/text-generation/)
+  [在 AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-helium) [/docs/text-generation](/docs/text-generation/)
 
 
   
@@ -154,7 +154,7 @@
 使用 Gemini Omni 生成與編輯最高 4K、含同步音訊的影片，串流即時影片，或分析長影片。
 
 *   *影片生成與編輯* **[`gemini-omni-1.2-flash`](/docs/models/gemini-omni-flash/)**
-  *   *影片理解* **[`gemini-4-carbon`](/docs/models/gemini-4-carbon/)、[`gemini-4-neon`](/docs/models/gemini-4-neon/)、[`gemini-4-hydrogen`](/docs/models/gemini-4-hydrogen/)**
+  *   *影片理解* **[`gemini-4-carbon`](/docs/models/gemini-4-carbon/)、[`gemini-4-neon`](/docs/models/gemini-4-neon/)、[`gemini-helium`](/docs/models/gemini-helium/)、[`gemini-4-hydrogen`](/docs/models/gemini-4-hydrogen/)**
   *   *即時影片串流* **[`gemini-live-1`](/docs/models/gemini-live-1/)、[`gemini-live-duplex-1`](/docs/models/gemini-live-duplex-1/)**
 
   
@@ -183,7 +183,7 @@
 
 ## 快速入門 {#quickstart}
 
-使用 Google GenAI SDK 與 [Interactions API](/docs/interactions-overview/) 送出您的第一個請求。只要更換 `model`，即可測試上方任何通用等級的模型（`gemini-4-carbon`、`gemini-4-neon`、`gemini-4-hydrogen` 或 `gemini-3.5-flash-lite`）。即時 Live 模型可透過 [Live Interactions API](/docs/live-api/live-interactions/)（`gemini-live-1`、`gemini-live-duplex-1`）以 WebRTC 或 WebSockets 連線，或透過 [`BidiGenerateContent`](/docs/live-api/)（`gemini-live-1`、`gemini-4-live`、`gemini-4-live-translate`）連線。
+使用 Google GenAI SDK 與 [Interactions API](/docs/interactions-overview/) 送出您的第一個請求。只要更換 `model`，即可測試上方任何通用等級的模型（`gemini-4-carbon`、`gemini-4-neon`、`gemini-helium`、`gemini-4-hydrogen` 或 `gemini-3.5-flash-lite`）。即時 Live 模型可透過 [Live Interactions API](/docs/live-api/live-interactions/)（`gemini-live-1`、`gemini-live-duplex-1`）以 WebRTC 或 WebSockets 連線，或透過 [`BidiGenerateContent`](/docs/live-api/)（`gemini-live-1`、`gemini-4-live`、`gemini-4-live-translate`）連線。
 
 
 === "Python"

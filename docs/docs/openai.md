@@ -14,7 +14,7 @@
       )
 
       response = client.chat.completions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           messages=[
               {   "role": "system",
                   "content": "You are a helpful assistant."
@@ -40,7 +40,7 @@
       });
 
       const response = await openai.chat.completions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           messages: [
               {   role: "system",
                   content: "You are a helpful assistant."
@@ -62,7 +62,7 @@
         -H "Content-Type: application/json" \
         -H "Authorization: Bearer $GEMINI_API_KEY" \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "messages": [
             {
               "role": "user",
@@ -78,7 +78,7 @@
 
       * **`base_url="https://generativelanguage.googleapis.com/v1beta/openai/"`**：這會讓 OpenAI 程式庫將要求送往 Gemini API 端點，而不是預設的 URL。
 
-      * **`model="gemini-4-hydrogen"`**：選擇相容的 Gemini 模型
+      * **`model="gemini-helium"`**：選擇相容的 Gemini 模型
 
 
 ## 思考 {#thinking}
@@ -89,11 +89,16 @@ Gemini 模型經過訓練，能思考複雜問題，推理能力因此大幅提�
 
 | reasoning_effort (OpenAI) | thinking_level (Gemini 4) | thinking_level (Gemini 3.1 Flash-Lite) | thinking_level (Gemini 3 Flash) | thinking_budget (Gemini 2.5) |
 | :--- | :--- | :--- | :--- | :--- |
-| `minimal` | `low` | `minimal` | `minimal` | `1,024` |
+| `minimal` | `minimal`（`gemini-helium`），不支援（其他 Gemini 4 模型） | `minimal` | `minimal` | `1,024` |
 | `low` | `low` | `low` | `low` | `1,024` |
 | `medium` | `medium` | `medium` | `medium` | `8,192` |
 | `high` | `high` | `high` | `high` | `24,576` |
-| `xhigh` | `xhigh`（僅 `gemini-4-neon` 與 `gemini-4-hydrogen`） | 不支援 | 不支援 | 不支援 |
+| `xhigh` | `xhigh`（僅 `gemini-4-neon`、`gemini-helium` 與 `gemini-4-hydrogen`） | 不支援 | 不支援 | 不支援 |
+
+!!! note " "
+
+    將 `reasoning_effort` 設為 `"minimal"` 在 `gemini-helium` 上受支援（用於近乎關閉思考），在其他 Gemini 4 模型（`gemini-4-carbon`、`gemini-4-neon` 與 `gemini-4-hydrogen`）上則會回傳 `400 INVALID_ARGUMENT` 錯誤。
+
 
 若未指定 `reasoning_effort`，Gemini 會使用模型的預設[等級或預算](/docs/thinking/#thinking-levels)。
 
@@ -111,7 +116,7 @@ Gemini 模型經過訓練，能思考複雜問題，推理能力因此大幅提�
       )
 
       response = client.chat.completions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           reasoning_effort="low",
           messages=[
               {   "role": "system",
@@ -138,7 +143,7 @@ Gemini 模型經過訓練，能思考複雜問題，推理能力因此大幅提�
       });
 
       const response = await openai.chat.completions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           reasoning_effort: "low",
           messages: [
               {   role: "system",
@@ -161,7 +166,7 @@ Gemini 模型經過訓練，能思考複雜問題，推理能力因此大幅提�
         -H "Content-Type: application/json" \
         -H "Authorization: Bearer $GEMINI_API_KEY" \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "reasoning_effort": "low",
           "messages": [
             {
@@ -187,7 +192,7 @@ Gemini 模型經過訓練，能思考複雜問題，推理能力因此大幅提�
       )
 
       response = client.chat.completions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           messages=[{"role": "user", "content": "Explain to me how AI works"}],
           extra_body={
             'extra_body': {
@@ -215,7 +220,7 @@ Gemini 模型經過訓練，能思考複雜問題，推理能力因此大幅提�
       });
 
       const response = await openai.chat.completions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           messages: [{role: "user", content: "Explain to me how AI works",}],
           extra_body: {
             "google": {
@@ -237,7 +242,7 @@ Gemini 模型經過訓練，能思考複雜問題，推理能力因此大幅提�
         -H "Content-Type: application/json" \
         -H "Authorization: Bearer GEMINI_API_KEY" \
         -d '{
-            "model": "gemini-4-hydrogen",
+            "model": "gemini-helium",
               "messages": [{"role": "user", "content": "Explain to me how AI works"}],
               "extra_body": {
                 "google": {
@@ -269,7 +274,7 @@ Gemini API 支援[串流回應](/docs/text-generation/#streaming-responses)。
       )
 
       response = client.chat.completions.create(
-        model="gemini-4-hydrogen",
+        model="gemini-helium",
         messages=[
           {
               "role": "system",
@@ -298,7 +303,7 @@ Gemini API 支援[串流回應](/docs/text-generation/#streaming-responses)。
 
       async function main() {
         const completion = await openai.chat.completions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           messages: [
             {
                 "role": "system",
@@ -327,7 +332,7 @@ Gemini API 支援[串流回應](/docs/text-generation/#streaming-responses)。
         -H "Content-Type: application/json" \
         -H "Authorization: Bearer GEMINI_API_KEY" \
         -d '{
-            "model": "gemini-4-hydrogen",
+            "model": "gemini-helium",
             "messages": [
                 {"role": "user", "content": "Explain to me how AI works"}
             ],
@@ -374,7 +379,7 @@ Gemini API 支援[串流回應](/docs/text-generation/#streaming-responses)。
 
       messages = [{"role": "user", "content": "What's the weather like in Chicago today?"}]
       response = client.chat.completions.create(
-        model="gemini-4-hydrogen",
+        model="gemini-helium",
         messages=messages,
         tools=tools,
         tool_choice="auto"
@@ -417,7 +422,7 @@ Gemini API 支援[串流回應](/docs/text-generation/#streaming-responses)。
         ];
 
         const response = await openai.chat.completions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           messages: messages,
           tools: tools,
           tool_choice: "auto",
@@ -436,7 +441,7 @@ Gemini API 支援[串流回應](/docs/text-generation/#streaming-responses)。
       -H "Content-Type: application/json" \
       -H "Authorization: Bearer GEMINI_API_KEY" \
       -d '{
-        "model": "gemini-4-hydrogen",
+        "model": "gemini-helium",
         "messages": [
           {
             "role": "user",
@@ -496,7 +501,7 @@ Gemini 模型原生支援多模態，在[許多常見的視覺任務](/docs/imag
       base64_image = encode_image("Path/to/agi/image.jpeg")
 
       response = client.chat.completions.create(
-        model="gemini-4-hydrogen",
+        model="gemini-helium",
         messages=[
           {
             "role": "user",
@@ -564,7 +569,7 @@ Gemini 模型原生支援多模態，在[許多常見的視覺任務](/docs/imag
 
         try {
           const response = await openai.chat.completions.create({
-            model: "gemini-4-hydrogen",
+            model: "gemini-helium",
             messages: messages,
           });
 
@@ -586,7 +591,7 @@ Gemini 模型原生支援多模態，在[許多常見的視覺任務](/docs/imag
           -H "Content-Type: application/json" \
           -H "Authorization: Bearer GEMINI_API_KEY" \
           -d "{
-            \"model\": \"gemini-4-hydrogen\",
+            \"model\": \"gemini-helium\",
             \"messages\": [
               {
                 \"role\": \"user\",
@@ -708,7 +713,7 @@ Gemini 模型原生支援多模態，在[許多常見的視覺任務](/docs/imag
         base64_audio = base64.b64encode(audio_file.read()).decode('utf-8')
 
       response = client.chat.completions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           messages=[
           {
             "role": "user",
@@ -748,7 +753,7 @@ Gemini 模型原生支援多模態，在[許多常見的視覺任務](/docs/imag
 
       async function main() {
         const response = await client.chat.completions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           messages: [
             {
               role: "user",
@@ -786,7 +791,7 @@ Gemini 模型原生支援多模態，在[許多常見的視覺任務](/docs/imag
           -H "Content-Type: application/json" \
           -H "Authorization: Bearer GEMINI_API_KEY" \
           -d "{
-            \"model\": \"gemini-4-hydrogen\",
+            \"model\": \"gemini-helium\",
             \"messages\": [
               {
                 \"role\": \"user\",
@@ -829,7 +834,7 @@ Gemini 模型能以[你定義的任何結構](/docs/structured-output/)輸出 JS
           participants: list[str]
 
       completion = client.beta.chat.completions.parse(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           messages=[
               {"role": "system", "content": "Extract the event information."},
               {"role": "user", "content": "John and Susan are going to an AI conference on Friday."},
@@ -859,7 +864,7 @@ Gemini 模型能以[你定義的任何結構](/docs/structured-output/)輸出 JS
       });
 
       const completion = await openai.chat.completions.parse({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         messages: [
           { role: "system", content: "Extract the event information." },
           { role: "user", content: "John and Susan are going to an AI conference on Friday" },
@@ -937,8 +942,8 @@ Gemini 模型能以[你定義的任何結構](/docs/structured-output/)輸出 JS
 你需要先以 OpenAI 輸入格式準備 JSONL 檔案。例如：
 
 ```json
-{"custom_id": "request-1", "method": "POST", "url": "/v1/chat/completions", "body": {"model": "gemini-4-hydrogen", "messages": [{"role": "user", "content": "Tell me a one-sentence joke."}]}}
-{"custom_id": "request-2", "method": "POST", "url": "/v1/chat/completions", "body": {"model": "gemini-4-hydrogen", "messages": [{"role": "user", "content": "Why is the sky blue?"}]}}
+{"custom_id": "request-1", "method": "POST", "url": "/v1/chat/completions", "body": {"model": "gemini-helium", "messages": [{"role": "user", "content": "Tell me a one-sentence joke."}]}}
+{"custom_id": "request-2", "method": "POST", "url": "/v1/chat/completions", "body": {"model": "gemini-helium", "messages": [{"role": "user", "content": "Why is the sky blue?"}]}}
 ```
 
 Batch 的 OpenAI 相容性支援建立批次、監控工作狀態，以及查看批次結果。
@@ -1026,7 +1031,7 @@ Gemini API 的 `service_tier` 參數在名稱與邏輯上都與 OpenAI 一致，
       )
 
       completion = client.chat.completions.create(
-        model="gemini-4-hydrogen",
+        model="gemini-helium",
         messages=[
           {"role": "user", "content": "Write a short poem about clouds."}
         ],
@@ -1157,7 +1162,7 @@ Gemini 支援數項 OpenAI 模型沒有的功能，可透過 `extra_body` 欄位
         base_url="https://generativelanguage.googleapis.com/v1beta/openai/"
       )
 
-      model = client.models.retrieve("gemini-4-hydrogen")
+      model = client.models.retrieve("gemini-helium")
       print(model.id)
       ```
 
@@ -1172,7 +1177,7 @@ Gemini 支援數項 OpenAI 模型沒有的功能，可透過 `extra_body` 欄位
       });
 
       async function main() {
-        const model = await openai.models.retrieve("gemini-4-hydrogen");
+        const model = await openai.models.retrieve("gemini-helium");
         console.log(model.id);
       }
 
@@ -1182,7 +1187,7 @@ Gemini 支援數項 OpenAI 模型沒有的功能，可透過 `extra_body` 欄位
 === "REST"
 
       ```bash
-      curl https://generativelanguage.googleapis.com/v1beta/openai/models/gemini-4-hydrogen \
+      curl https://generativelanguage.googleapis.com/v1beta/openai/models/gemini-helium \
       -H "Authorization: Bearer GEMINI_API_KEY"
       ```
 

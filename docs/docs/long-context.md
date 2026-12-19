@@ -12,7 +12,7 @@
 
 使用 Gemini 模型的基本方式，是將資訊（上下文）傳給模型，模型隨後產生回應。上下文視窗可以用短期記憶來比喻。人的短期記憶能儲存的資訊量有限，生成式模型也是如此。
 
-在 Gemini 4（`gemini-4-carbon`、`gemini-4-neon` 與 `gemini-4-hydrogen`）中，100 萬 tokens 的上下文視窗會由**輸入、思考與輸出 tokens 共同使用**，且模型可透過[長解碼](/docs/long-decode/)產生最多 100 萬個輸出 tokens。若你的輸入 tokens 加上 `max_output_tokens` 超過 1,048,576 tokens，API 會自動將輸出上限設為上下文視窗的剩餘空間（`1,048,576` 減去你的輸入 token 數）。早期的 Gemini 3 與 2.5 模型則採用各自獨立的 100 萬輸入預算與 64K 輸出預算。
+在 Gemini 4（`gemini-helium`、`gemini-4-carbon`、`gemini-4-neon` 與 `gemini-4-hydrogen`）中，100 萬 tokens 的上下文視窗會由**輸入、思考與輸出 tokens 共同使用**，且模型可透過[長解碼](/docs/long-decode/)產生最多 100 萬個輸出 tokens。若你的輸入 tokens 加上 `max_output_tokens` 超過 1,048,576 tokens，API 會自動將輸出上限設為上下文視窗的剩餘空間（`1,048,576` 減去你的輸入 token 數）。早期的 Gemini 3 與 2.5 模型則採用各自獨立的 100 萬輸入預算與 64K 輸出預算。
 
 如需進一步了解模型如何運作，請參閱我們的[生成式模型指南](/docs/prompting-strategies/)。
 

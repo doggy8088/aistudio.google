@@ -25,7 +25,7 @@ Gemini API 提供可在原型開發階段調整的安全設定，讓你判斷應
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="Some potentially unsafe prompt.",
           safety_settings=[
               {
@@ -47,7 +47,7 @@ Gemini API 提供可在原型開發階段調整的安全設定，讓你判斷應
 
       async function main() {
         const interaction = await ai.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: "Some potentially unsafe prompt.",
           safety_settings: [
             {
@@ -86,7 +86,7 @@ Gemini API 提供可在原型開發階段調整的安全設定，讓你判斷應
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of("Some potentially unsafe prompt."))
               .safetySettings(List.of(hateSpeechSafety))
               .build();
@@ -121,7 +121,7 @@ Gemini API 提供可在原型開發階段調整的安全設定，讓你判斷應
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput("Some potentially unsafe prompt."),
                   SafetySettings: []interactions.SafetySetting{
                       {
@@ -151,7 +151,7 @@ Gemini API 提供可在原型開發階段調整的安全設定，讓你判斷應
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("Some potentially unsafe prompt."),
           SafetySettings = new List<SafetySetting>
           {
@@ -175,7 +175,7 @@ Gemini API 提供可在原型開發階段調整的安全設定，讓你判斷應
         -H 'Content-Type: application/json' \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": "Some potentially unsafe prompt.",
           "safety_settings": [
             {"type": "hate_speech", "threshold": "block_low_and_above"}

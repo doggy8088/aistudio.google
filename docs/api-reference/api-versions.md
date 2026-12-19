@@ -100,7 +100,7 @@ Interactions API 與 `generateContent`：
       client = genai.Client(http_options={"api_version": "v1beta"})
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="Explain how AI works",
       )
 
@@ -118,7 +118,7 @@ Interactions API 與 `generateContent`：
 
       async function main() {
         const interaction = await ai.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: "Explain how AI works",
         });
         console.log(interaction.output_text);
@@ -134,7 +134,7 @@ Interactions API 與 `generateContent`：
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": "Explain how AI works"
         }'
       ```
@@ -212,7 +212,7 @@ Interactions API 與 `generateContent`：
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("Explain how AI works"),
       });
 

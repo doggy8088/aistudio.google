@@ -1,7 +1,7 @@
 # 使用 Gemini 4 Argon 打造 3D 遊戲與程序化世界
 
 
-**試用 Gemini 4 Carbon**
+**試用 Gemini Carbon**
 
 在 Playground 中測試提示詞，或在 Build 中建立應用程式。
 
@@ -33,7 +33,7 @@ thinking_level、長解碼與 SDK
 
 !!! note " "
 
-    Gemini 4 Argon（`gemini-4-argon`）已淘汰，且不再於 Google AI Studio 中提供。來自既有專案的 API 要求會自動路由至 Gemini 4 Carbon（`gemini-4-carbon`）。新專案無法呼叫 `gemini-4-argon`。詳情請參閱 [Gemini 淘汰資訊](/docs/deprecations/#gemini-4-models)頁面與 [Gemini 4 Carbon 開發者指南](/learn/gemini-4-carbon-developer-guide/)。
+    Gemini 4 Argon（`gemini-4-argon`）已淘汰，且不再於 Google AI Studio 中提供。來自既有專案的 API 要求會自動路由至 Gemini Carbon（`gemini-4-carbon`）。新專案無法呼叫 `gemini-4-argon`。詳情請參閱 [Gemini 淘汰資訊](/docs/deprecations/#gemini-4-models)頁面與 [Gemini Carbon 開發者指南](/learn/gemini-4-carbon-developer-guide/)。
 
 
 [以 Gemini 4 Argon 用迴圈建置的高度精細寶塔（及周邊環境）模型。](https://www.gstatic.com/cloud-cms/2433fe9735c4084145cc757b5ddd606c.mp4)
@@ -209,10 +209,10 @@ I want you to use whichever 3D tools are most suitable to create a playable go-c
 
 ## 可用性與後續步驟 {#availability-next-steps}
 
-Gemini 4 Argon（`gemini-4-argon`）已淘汰，且不再於 Google AI Studio 中提供，也無法供新專案使用。請改在 Google 的開發者平台上使用 **Gemini 4 Carbon**（`gemini-4-carbon`）建置：
+Gemini 4 Argon（`gemini-4-argon`）已淘汰，且不再於 Google AI Studio 中提供，也無法供新專案使用。請改在 Google 的開發者平台上使用 **Gemini Carbon**（`gemini-4-carbon`）建置：
 
 * **Google AI Studio**：在 [Playground](/prompts/new_chat?model=gemini-4-carbon) 中以 `gemini-4-carbon` 測試提示詞，或在 [Google AI Studio Build](/apps) 中打造全端應用程式（開放給擁有 Google AI Ultra 方案或付費 Gemini API 金鑰的開發者）。
 * **Gemini API**：在 [Interactions API](/docs/) 中使用 `gemini-4-carbon`，`google-genai` SDK 皆支援，也可在[受管理代理](/docs/custom-agents/)中使用。
-* **Google Antigravity**：對於 Google AI Ultra 訂閱者，在 [Google Antigravity](https://antigravity.google/) 中選取 **Gemini 4 Carbon**（`gemini-4-carbon`）作為你的使用中模型，用於複雜規劃、`/goal` 執行與多代理協調。
-* **開發者文件與發表應用程式**：閱讀 [Gemini 4 Carbon 開發者指南](/learn/gemini-4-carbon-developer-guide/)與[最新 Gemini 模型](/docs/latest-model/)，或探索我們的 [Gemini 4 Carbon 應用程式展示](/learn/gemini-4-carbon-showcase/)與[互動式 3D 發表應用程式](/learn/gemini-4-argon-showcase/)。
+* **Google Antigravity**：對於 Google AI Ultra 訂閱者，在 [Google Antigravity](https://antigravity.google/) 中選取 **Gemini Carbon**（`gemini-4-carbon`）作為你的使用中模型，用於複雜規劃、`/goal` 執行與多代理協調。
+* **開發者文件與發表應用程式**：閱讀 [Gemini Carbon 開發者指南](/learn/gemini-4-carbon-developer-guide/)與[最新 Gemini 模型](/docs/latest-model/)，或探索我們的 [Gemini Carbon 應用程式展示](/learn/gemini-4-carbon-showcase/)與[互動式 3D 發表應用程式](/learn/gemini-4-argon-showcase/)。
 * **Gemini API 技能**：在你的程式設計代理中安裝 [`gemini-api-dev` 技能](/docs/coding-agents/#gemini-api-dev)，並請它把你的程式碼庫從 `gemini-4-argon` 遷移到 `gemini-4-carbon`。

@@ -57,8 +57,8 @@ Gemini Contributor Tier 讓開發者能以折扣價格使用特定模型的 toke
 
 | 模型 | Contributor Tier |
 | --- | :---: |
-| [Gemini 4 Carbon](/docs/pricing/#gemini-4-carbon) | ✔️ |
-| [Gemini 4 Neon](/docs/pricing/#gemini-4-neon) | ✔️ |
+| [Gemini Carbon](/docs/pricing/#gemini-4-carbon) | ✔️ |
+| [Gemini Neon](/docs/pricing/#gemini-4-neon) | ✔️ |
 
 *   **參與模型與退出：** 對於已加入的專案，Contributor Tier 定價與 [Unpaid Services](/docs/terms/#unpaid-services) 條款僅適用於上方列出的模型。向其他模型提出的要求，會依 Paid Services 條款以標準 Paid Tier 費率計費。你可以隨時在 Google AI Studio 的 [Logs](https://aistudio.google.com/logs) 頁面設定中關閉 Contributor Tier。
 *   **折扣：** 50% 折扣僅適用於 token 費用；工具費用（例如使用 Google 搜尋接地與 Google Maps）以標準費率計費。

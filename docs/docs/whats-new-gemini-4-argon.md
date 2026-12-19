@@ -3,10 +3,10 @@
 
 !!! note " "
 
-      Gemini 4 Argon（`gemini-4-argon`）已[淘汰](/docs/deprecations/#gemini-4-models)，Google AI Studio 中已不再提供選取。自 2026 年 12 月 15 日起，現有專案傳送至 `gemini-4-argon` 的 API 要求會自動轉向 [Gemini 4 Carbon（`gemini-4-carbon`）](/docs/whats-new-gemini-4-carbon/)，並依 [Gemini 4 Carbon 費率](/docs/pricing/#gemini-4-carbon)計費。新專案無法呼叫 `gemini-4-argon`。請將模型字串更新為 `gemini-4-carbon`，或使用 [Gemini 4 Neon（`gemini-4-neon`）](/docs/whats-new-gemini-4-neon/) 以獲得更快的回應速度。請查看 [Gemini 4 Carbon 遷移指南](/docs/whats-new-gemini-4-carbon/#migrate-from-gemini-4-argon)或 [Gemini 4 Neon 遷移指南](/docs/whats-new-gemini-4-neon/#migrate-from-gemini-4)。
+      Gemini 4 Argon（`gemini-4-argon`）已[淘汰](/docs/deprecations/#gemini-4-models)，Google AI Studio 中已不再提供選取。自 2026 年 12 月 15 日起，現有專案傳送至 `gemini-4-argon` 的 API 要求會自動轉向 [Gemini Carbon（`gemini-4-carbon`）](/docs/whats-new-gemini-4-carbon/)，並依 [Gemini Carbon 費率](/docs/pricing/#gemini-4-carbon)計費。新專案無法呼叫 `gemini-4-argon`。請將模型字串更新為 `gemini-4-carbon`，或使用 [Gemini Neon（`gemini-4-neon`）](/docs/whats-new-gemini-4-neon/) 以獲得更快的回應速度。請查看 [Gemini Carbon 遷移指南](/docs/whats-new-gemini-4-carbon/#migrate-from-gemini-4-argon)或 [Gemini Neon 遷移指南](/docs/whats-new-gemini-4-neon/#migrate-from-gemini-4)。
 
 
-Gemini 4 Argon（`gemini-4-argon`）是已淘汰的 Gemini 4 前沿推理模型。現有專案的 API 要求會自動轉向 [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon/)。新專案無法呼叫 `gemini-4-argon`。它支援統一的 1Mtokens上下文視窗、最長可達 1Mtokens的長解碼，以及可調整的思考層級（`low`、`medium`、`high`）。
+Gemini 4 Argon（`gemini-4-argon`）是已淘汰的 Gemini 4 前沿推理模型。現有專案的 API 要求會自動轉向 [Gemini Carbon](/docs/whats-new-gemini-4-carbon/)。新專案無法呼叫 `gemini-4-argon`。它支援統一的 1Mtokens上下文視窗、最長可達 1Mtokens的長解碼，以及可調整的思考層級（`low`、`medium`、`high`）。
 
 本指南僅供參考，說明 Gemini 4 Argon 的功能、API 變更、程式碼範例，以及遷移詳情。
 
@@ -14,9 +14,9 @@ Gemini 4 Argon（`gemini-4-argon`）是已淘汰的 Gemini 4 前沿推理模型�
 
 | 模型 | 模型 ID | 預設思考層級 | 定價 | 說明 |
 | :--- | :--- | :---: | :--- | :--- |
-| Gemini 4 Argon（已淘汰） | `gemini-4-argon` | `medium` | 請參閱 [Gemini 4 Carbon 費率](/docs/pricing/#gemini-4-carbon)。 | 已淘汰的 Gemini 4 前沿推理模型。自 2026 年 12 月 15 日起，現有專案的 API 要求會自動轉向 [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon/)。新專案無法呼叫 `gemini-4-argon`。 |
+| Gemini 4 Argon（已淘汰） | `gemini-4-argon` | `medium` | 請參閱 [Gemini Carbon 費率](/docs/pricing/#gemini-4-carbon)。 | 已淘汰的 Gemini 4 前沿推理模型。自 2026 年 12 月 15 日起，現有專案的 API 要求會自動轉向 [Gemini Carbon](/docs/whats-new-gemini-4-carbon/)。新專案無法呼叫 `gemini-4-argon`。 |
 
-如需完整詳情，請參閱 [Gemini 4 Argon 模型頁面](/docs/models/gemini-4-argon/)與[最新 Gemini 模型](/docs/latest-model/)。如需目前費率，請參閱 [Gemini 4 Carbon 定價](/docs/pricing/#gemini-4-carbon)。
+如需完整詳情，請參閱 [Gemini 4 Argon 模型頁面](/docs/models/gemini-4-argon/)與[最新 Gemini 模型](/docs/latest-model/)。如需目前費率，請參閱 [Gemini Carbon 定價](/docs/pricing/#gemini-4-carbon)。
 
 ## 快速入門 {#quickstart}
 
@@ -74,17 +74,17 @@ Gemini 4 Argon（`gemini-4-argon`）是已淘汰的 Gemini 4 前沿推理模型�
 * **代理式影片理解：** [代理式影片理解](/docs/video-understanding/#agentic-video-understanding)現已正式推出。
 * **支援 Managed Agents：** Gemini Managed Agents 中的 [Antigravity 代理](/docs/antigravity-agent/)現已支援 Gemini 4 Argon。
 
-如需更多詳情，請參閱 [Gemini 4 Argon 模型頁面](/docs/models/gemini-4-argon/)。如需目前費率，請參閱 [Gemini 4 Carbon 定價](/docs/pricing/#gemini-4-carbon)。
+如需更多詳情，請參閱 [Gemini 4 Argon 模型頁面](/docs/models/gemini-4-argon/)。如需目前費率，請參閱 [Gemini Carbon 定價](/docs/pricing/#gemini-4-carbon)。
 
 ## 在 Carbon、Argon 與其他模型之間做選擇 {#choosing-between-models}
 
-Gemini 4 Argon 與 [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon/) 共用相同的 1M 統一上下文視窗、內建工具與每 token 定價。主要差異在於每個模型每回合花費的思考 token 數量：
+Gemini 4 Argon 與 [Gemini Carbon](/docs/whats-new-gemini-4-carbon/) 共用相同的 1M 統一上下文視窗、內建工具與每 token 定價。主要差異在於每個模型每回合花費的思考 token 數量：
 
-* **Gemini 4 Carbon（`gemini-4-carbon`）：** 專為挑戰推理深度極限的任務而打造。Carbon 每回合會花費更多思考 token，進行徹底探索並驗證其工作成果，因此與 Argon 相比，每回合的 token 用量與延遲都會增加。適用於複雜的根本原因除錯、架構設計、密集的多模態整合、科學證明與安全稽核。
+* **Gemini Carbon（`gemini-4-carbon`）：** 專為挑戰推理深度極限的任務而打造。Carbon 每回合會花費更多思考 token，進行徹底探索並驗證其工作成果，因此與 Argon 相比，每回合的 token 用量與延遲都會增加。適用於複雜的根本原因除錯、架構設計、密集的多模態整合、科學證明與安全稽核。
 
 * **Gemini 4 Argon（`gemini-4-argon`）：** 我們高效能的 Gemini 4 前沿推理模型，適合大多數進階軟體工程與知識工作任務。與 Carbon 相比，它在互動式程式設計、日常功能開發與快速生產迴圈中，能以更快的回應速度和更低的每回合 token 消耗，提供 Gemini 4 等級的智慧。
 
-* **Gemini 4 Hydrogen（`gemini-4-hydrogen`）：** 速度快且具成本效益（每 100 萬 tokens $1.50 / $7.50，另提供免費層級），適用於日常程式設計、互動式應用程式、多模態文件與平行子代理執行。
+* **Gemini Hydrogen（`gemini-4-hydrogen`）：** 速度快且具成本效益（每 100 萬 tokens $1.50 / $7.50，另提供免費層級），適用於日常程式設計、互動式應用程式、多模態文件與平行子代理執行。
 
 
 如需並排比較與多模型協調範例，請參閱[選擇模型](/docs/choosing-a-model/)與[最新 Gemini 模型](/docs/latest-model/#compare-models)。
@@ -368,16 +368,16 @@ Gemini Managed Agents 中的 [Antigravity 代理](/docs/antigravity-agent/)支�
 
 Gemini 4 Argon 已淘汰，因此本頁不再列出遷移至該模型的步驟。請改為參考以下其中一篇指南：
 
-* [從 Gemini 4 Argon 遷移至 Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon/#migrate-from-gemini-4-argon)
-* [遷移至 Gemini 4 Neon](/docs/whats-new-gemini-4-neon/#migrate-from-gemini-4)
+* [從 Gemini 4 Argon 遷移至 Gemini Carbon](/docs/whats-new-gemini-4-carbon/#migrate-from-gemini-4-argon)
+* [遷移至 Gemini Neon](/docs/whats-new-gemini-4-neon/#migrate-from-gemini-4)
 
 ## 其他模型 {#other-models}
 
 * [選擇模型](/docs/choosing-a-model/)
 * [最新 Gemini 模型](/docs/latest-model/)
-* [Gemini 4 Neon](/docs/whats-new-gemini-4-neon/)
-* [Gemini 4 Hydrogen](/docs/whats-new-gemini-4-hydrogen/)
-* [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon/)
+* [Gemini Neon](/docs/whats-new-gemini-4-neon/)
+* [Gemini Hydrogen](/docs/whats-new-gemini-4-hydrogen/)
+* [Gemini Carbon](/docs/whats-new-gemini-4-carbon/)
 * [Gemini 3.8 Flash](/docs/whats-new-gemini-3.8/)
 * [Gemini 3.6 Flash 與 3.5 Flash-Lite](/docs/whats-new-gemini-3.6/)
 * [查看所有模型](/docs/models/)
@@ -387,4 +387,4 @@ Gemini 4 Argon 已淘汰，因此本頁不再列出遷移至該模型的步驟�
 * 閱讀[長解碼指南](/docs/long-decode/)，了解串流、重新連線與 token 計算。
 * 在[思考指南](/docs/thinking/)中了解思考層級與思考摘要的運作方式。
 * 在[背景執行指南](/docs/background-execution/)中了解長時間執行的工作。
-* 使用 Gemini 4 Carbon 在 [Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-4-carbon) 中測試並調整提示詞。
+* 使用 Gemini Carbon 在 [Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-4-carbon) 中測試並調整提示詞。

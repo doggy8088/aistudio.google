@@ -14,7 +14,7 @@ Gemini 可以分析音訊輸入，並產生文字回應。
       uploaded_file = client.files.upload(file="path/to/sample.mp3")
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=[
               {"type": "text", "text": "Describe this audio clip"},
               {
@@ -40,7 +40,7 @@ Gemini 可以分析音訊輸入，並產生文字回應。
       });
 
       const interaction = await client.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: [
               {type: "text", text: "Describe this audio clip"},
               {
@@ -88,7 +88,7 @@ Gemini 可以分析音訊輸入，並產生文字回應。
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.ofContent(contents))
               .build();
 
@@ -139,7 +139,7 @@ Gemini 可以分析音訊輸入，並產生文字回應。
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput(contents),
               }),
           })
@@ -168,7 +168,7 @@ Gemini 可以分析音訊輸入，並產生文字回應。
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateText(new TextContent { Text = "Describe this audio clip" }),
@@ -192,7 +192,7 @@ Gemini 可以分析音訊輸入，並產生文字回應。
         -H 'Content-Type: application/json' \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": [
             {"type": "text", "text": "Describe this audio clip"},
             {
@@ -281,7 +281,7 @@ Gemini 可以分析並理解音訊輸入，再產生文字回應，支援以下�
       }
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=[
               {"type": "video", "uri": YOUTUBE_URL, "mime_type": "video/mp4"},
               {"type": "text", "text": prompt}
@@ -344,7 +344,7 @@ Gemini 可以分析並理解音訊輸入，再產生文字回應，支援以下�
       };
 
       const interaction = await client.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: [
               { type: "video", uri: YOUTUBE_URL, mime_type: "video/mp4" },
               { type: "text", text: prompt }
@@ -438,7 +438,7 @@ Gemini 可以分析並理解音訊輸入，再產生文字回應，支援以下�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.ofContent(contents))
               .responseFormat(
                   CreateModelInteractionResponseFormat.of(
@@ -525,7 +525,7 @@ Gemini 可以分析並理解音訊輸入，再產生文字回應，支援以下�
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput(contents),
                   ResponseFormat: genai.Ptr(interactions.NewCreateModelInteractionResponseFormat(
                       interactions.NewResponseFormat(interactions.TextResponseFormat{
@@ -601,7 +601,7 @@ Gemini 可以分析並理解音訊輸入，再產生文字回應，支援以下�
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateVideo(new VideoContent
@@ -632,7 +632,7 @@ Gemini 可以分析並理解音訊輸入，再產生文字回應，支援以下�
         -H 'Content-Type: application/json' \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": [
             {
               "type": "video",
@@ -747,7 +747,7 @@ Gemini 可以分析並理解音訊輸入，再產生文字回應，支援以下�
       uploaded_file = client.files.upload(file="path/to/sample.mp3")
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=[
               {"type": "text", "text": "Describe this audio clip"},
               {
@@ -773,7 +773,7 @@ Gemini 可以分析並理解音訊輸入，再產生文字回應，支援以下�
       });
 
       const interaction = await client.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: [
               {type: "text", text: "Describe this audio clip"},
               {
@@ -822,7 +822,7 @@ Gemini 可以分析並理解音訊輸入，再產生文字回應，支援以下�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.ofContent(contents))
               .build();
 
@@ -874,7 +874,7 @@ Gemini 可以分析並理解音訊輸入，再產生文字回應，支援以下�
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput(contents),
               }),
           })
@@ -904,7 +904,7 @@ Gemini 可以分析並理解音訊輸入，再產生文字回應，支援以下�
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateText(new TextContent { Text = "Describe this audio clip" }),
@@ -928,7 +928,7 @@ Gemini 可以分析並理解音訊輸入，再產生文字回應，支援以下�
         -H 'Content-Type: application/json' \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": [
             {"type": "text", "text": "Describe this audio clip"},
             {
@@ -965,7 +965,7 @@ Gemini 可以分析並理解音訊輸入，再產生文字回應，支援以下�
           audio_bytes = f.read()
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=[
               {"type": "text", "text": "Describe this audio clip"},
               {
@@ -991,7 +991,7 @@ Gemini 可以分析並理解音訊輸入，再產生文字回應，支援以下�
       });
 
       const interaction = await client.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: [
               {type: "text", text: "Describe this audio clip"},
               {
@@ -1039,7 +1039,7 @@ Gemini 可以分析並理解音訊輸入，再產生文字回應，支援以下�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.ofContent(contents))
               .build();
 
@@ -1091,7 +1091,7 @@ Gemini 可以分析並理解音訊輸入，再產生文字回應，支援以下�
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput(contents),
               }),
           })
@@ -1118,7 +1118,7 @@ Gemini 可以分析並理解音訊輸入，再產生文字回應，支援以下�
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateText(new TextContent { Text = "Describe this audio clip" }),
@@ -1150,7 +1150,7 @@ Gemini 可以分析並理解音訊輸入，再產生文字回應，支援以下�
         -H 'Content-Type: application/json' \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": [
             {"type": "text", "text": "Describe this audio clip"},
             {
@@ -1183,7 +1183,7 @@ Gemini 可以分析並理解音訊輸入，再產生文字回應，支援以下�
 
       ```python
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=[
               {"type": "text", "text": "Generate a transcript of the speech."},
               {
@@ -1200,7 +1200,7 @@ Gemini 可以分析並理解音訊輸入，再產生文字回應，支援以下�
 
       ```javascript
       const interaction = await client.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: [
               { type: "text", text: "Generate a transcript of the speech." },
               {
@@ -1248,7 +1248,7 @@ Gemini 可以分析並理解音訊輸入，再產生文字回應，支援以下�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.ofContent(contents))
               .build();
 
@@ -1299,7 +1299,7 @@ Gemini 可以分析並理解音訊輸入，再產生文字回應，支援以下�
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput(contents),
               }),
           })
@@ -1328,7 +1328,7 @@ Gemini 可以分析並理解音訊輸入，再產生文字回應，支援以下�
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateText(new TextContent { Text = "Generate a transcript of the speech." }),
@@ -1362,7 +1362,7 @@ Gemini 可以分析並理解音訊輸入，再產生文字回應，支援以下�
 
       ```python
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=[
               {"type": "text", "text": "Provide a transcript from 02:30 to 03:29."},
               {
@@ -1378,7 +1378,7 @@ Gemini 可以分析並理解音訊輸入，再產生文字回應，支援以下�
 
       ```javascript
       const interaction = await client.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: [
               { type: "text", text: "Provide a transcript from 02:30 to 03:29." },
               { type: "audio", uri: uploadedFile.uri, mime_type: "audio/mp3" }
@@ -1422,7 +1422,7 @@ Gemini 可以分析並理解音訊輸入，再產生文字回應，支援以下�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.ofContent(contents))
               .build();
 
@@ -1473,7 +1473,7 @@ Gemini 可以分析並理解音訊輸入，再產生文字回應，支援以下�
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput(contents),
               }),
           })
@@ -1502,7 +1502,7 @@ Gemini 可以分析並理解音訊輸入，再產生文字回應，支援以下�
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateText(new TextContent { Text = "Provide a transcript from 02:30 to 03:29." }),
@@ -1544,7 +1544,7 @@ Gemini 可以分析並理解音訊輸入，再產生文字回應，支援以下�
       uploaded_file = client.files.upload(file="interview.mp3")
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=[
               {
                   "type": "audio",
@@ -1576,7 +1576,7 @@ Gemini 可以分析並理解音訊輸入，再產生文字回應，支援以下�
       });
 
       const interaction = await ai.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         input: [
           {
             type: "audio",
@@ -1613,7 +1613,7 @@ Gemini 可以分析並理解音訊輸入，再產生文字回應，支援以下�
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateAudio(new AudioContent
@@ -1644,7 +1644,7 @@ Gemini 可以分析並理解音訊輸入，再產生文字回應，支援以下�
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H 'Content-Type: application/json' \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": [
             {
               "type": "audio",
@@ -1671,7 +1671,7 @@ Gemini 可以分析並理解音訊輸入，再產生文字回應，支援以下�
 
       ```python
       response = client.models.count_tokens(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           contents=[uploaded_file]
       )
       print(response)
@@ -1681,7 +1681,7 @@ Gemini 可以分析並理解音訊輸入，再產生文字回應，支援以下�
 
       ```javascript
       const response = await client.models.countTokens({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           contents: [
               { fileData: { fileUri: uploadedFile.uri, mimeType: uploadedFile.mimeType } }
           ]
@@ -1708,7 +1708,7 @@ Gemini 可以分析並理解音訊輸入，再產生文字回應，支援以下�
 
       CountTokensResponse response =
           client.models.countTokens(
-              "gemini-4-hydrogen",
+              "gemini-helium",
               Arrays.asList(
                   Content.fromParts(
                       Part.fromUri(uploadedFile.uri().get(), uploadedFile.mimeType().get()))),
@@ -1746,7 +1746,7 @@ Gemini 可以分析並理解音訊輸入，再產生文字回應，支援以下�
 
           response, err := client.Models.CountTokens(
               ctx,
-              "gemini-4-hydrogen",
+              "gemini-helium",
               []*genai.Content{
                   genai.NewContentFromURI(uploadedFile.URI, uploadedFile.MIMEType, genai.RoleUser),
               },
@@ -1774,7 +1774,7 @@ Gemini 可以分析並理解音訊輸入，再產生文字回應，支援以下�
       );
 
       var response = await client.Models.CountTokensAsync(
-          "gemini-4-hydrogen",
+          "gemini-helium",
           new Content
           {
               Parts = new List<Part>

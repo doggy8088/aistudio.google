@@ -44,14 +44,14 @@ Gemini API 的所有輸入與輸出都會經過 Tokenizer 處理，包括文字�
 
       # Count tokens before sending
       total_tokens = client.models.count_tokens(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           contents=prompt
       )
       print("total_tokens:", total_tokens.total_tokens)
 
       # Get usage from interaction
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=prompt
       )
       print(interaction.usage)
@@ -68,14 +68,14 @@ Gemini API 的所有輸入與輸出都會經過 Tokenizer 處理，包括文字�
 
       // Count tokens before sending
       const countResponse = await client.models.countTokens({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           contents: prompt,
       });
       console.log(countResponse.totalTokens);
 
       // Get usage from interaction
       const interaction = await client.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: prompt,
       });
       console.log(interaction.usage);
@@ -97,13 +97,13 @@ Gemini API 的所有輸入與輸出都會經過 Tokenizer 處理，包括文字�
 
       // Count tokens before sending
       CountTokensResponse countResponse =
-          client.models.countTokens("gemini-4-hydrogen", prompt, null);
+          client.models.countTokens("gemini-helium", prompt, null);
       System.out.println("total_tokens: " + countResponse.totalTokens().orElse(0));
 
       // Get usage from interaction
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of(prompt))
               .build();
 
@@ -132,7 +132,7 @@ Gemini API 的所有輸入與輸出都會經過 Tokenizer 處理，包括文字�
               log.Fatal(err)
           }
 
-          modelInfo, err := client.Models.Get(ctx, "gemini-4-hydrogen", nil)
+          modelInfo, err := client.Models.Get(ctx, "gemini-helium", nil)
           if err != nil {
               log.Fatal(err)
           }
@@ -152,13 +152,13 @@ Gemini API 的所有輸入與輸出都會經過 Tokenizer 處理，包括文字�
       const string prompt = "The quick brown fox jumps over the lazy dog.";
 
       // Count tokens before sending
-      var countResponse = await client.Models.CountTokensAsync("gemini-4-hydrogen", prompt);
+      var countResponse = await client.Models.CountTokensAsync("gemini-helium", prompt);
       Console.WriteLine($"total_tokens: {countResponse.TotalTokens}");
 
       // Get usage from interaction
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr(prompt),
       });
 
@@ -171,7 +171,7 @@ Gemini API 的所有輸入與輸出都會經過 Tokenizer 處理，包括文字�
 
       ```shell
       # Specifies the API revision to avoid breaking changes when they become default
-      curl -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:countTokens" \
+      curl -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-helium:countTokens" \
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H "Content-Type: application/json" \
         -H "Api-Revision: 2026-05-20" \
@@ -190,13 +190,13 @@ Gemini API 的所有輸入與輸出都會經過 Tokenizer 處理，包括文字�
       # This will only work for SDK newer than 2.0.0
       # First interaction
       interaction1 = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="Hi, my name is Bob"
       )
 
       # Second interaction continues the conversation
       interaction2 = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="What's my name?",
           previous_interaction_id=interaction1.id
       )
@@ -213,13 +213,13 @@ Gemini API 的所有輸入與輸出都會經過 Tokenizer 處理，包括文字�
       // This will only work for SDK newer than 2.0.0
       // First interaction
       const interaction1 = await client.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: "Hi, my name is Bob"
       });
 
       // Second interaction continues the conversation
       const interaction2 = await client.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: "What's my name?",
           previous_interaction_id: interaction1.id
       });
@@ -244,7 +244,7 @@ Gemini API 的所有輸入與輸出都會經過 Tokenizer 處理，包括文字�
       // First interaction
       CreateModelInteraction params1 =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of("Hi, my name is Bob"))
               .build();
 
@@ -254,7 +254,7 @@ Gemini API 的所有輸入與輸出都會經過 Tokenizer 處理，包括文字�
       // Second interaction continues the conversation
       CreateModelInteraction params2 =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of("What's my name?"))
               .previousInteractionId(interaction1.id().orElse(""))
               .build();
@@ -296,7 +296,7 @@ Gemini API 的所有輸入與輸出都會經過 Tokenizer 處理，包括文字�
           prompt := "The quick brown fox jumps over the lazy dog."
 
           // Count input tokens before sending
-          totalTokens, err := client.Models.CountTokens(ctx, "gemini-4-hydrogen", genai.Text(prompt), nil)
+          totalTokens, err := client.Models.CountTokens(ctx, "gemini-helium", genai.Text(prompt), nil)
           if err != nil {
               log.Fatal(err)
           }
@@ -305,7 +305,7 @@ Gemini API 的所有輸入與輸出都會經過 Tokenizer 處理，包括文字�
           // Create the interaction and inspect the returned usage metadata
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput(prompt),
               }),
           })
@@ -345,14 +345,14 @@ Gemini API 的所有輸入與輸出都會經過 Tokenizer 處理，包括文字�
       // First interaction
       var response1 = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("Hi, my name is Bob"),
       });
 
       // Second interaction continues the conversation
       var response2 = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("What's my name?"),
           PreviousInteractionId = response1.Interaction?.Id,
       });
@@ -391,14 +391,14 @@ Gemini API 的所有輸入都會經過 Tokenizer 處理，包括圖片、影片�
 
       # Count tokens for image + text
       total_tokens = client.models.count_tokens(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           contents=["Tell me about this image", uploaded_file]
       )
       print(f"Total tokens: {total_tokens}")
 
       # Generate with image
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=[
               {"type": "text", "text": "Tell me about this image"},
               {"type": "image", "uri": uploaded_file.uri, "mime_type": uploaded_file.mime_type}
@@ -418,7 +418,7 @@ Gemini API 的所有輸入都會經過 Tokenizer 處理，包括圖片、影片�
 
       // Count tokens
       const countResponse = await client.models.countTokens({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           contents: [
               { text: "Tell me about this image" },
               { fileData: { fileUri: uploadedFile.uri, mimeType: uploadedFile.mimeType } }
@@ -456,7 +456,7 @@ Gemini API 的所有輸入都會經過 Tokenizer 處理，包括圖片、影片�
       // Count tokens for image + text
       CountTokensResponse countResponse =
           client.models.countTokens(
-              "gemini-4-hydrogen",
+              "gemini-helium",
               Arrays.asList(
                   Content.fromParts(
                       Part.fromText("Tell me about this image"),
@@ -468,7 +468,7 @@ Gemini API 的所有輸入都會經過 Tokenizer 處理，包括圖片、影片�
       // Generate with image
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(
                   InteractionsInput.ofContent(
                       Arrays.asList(
@@ -509,7 +509,7 @@ Gemini API 的所有輸入都會經過 Tokenizer 處理，包括圖片、影片�
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model:  interactions.Model("gemini-4-hydrogen"),
+                  Model:  interactions.Model("gemini-helium"),
                   Input:  interactions.NewInteractionsInput("Explain the history of the internet in 3 paragraphs."),
                   Stream: genai.Ptr(true),
               }),
@@ -556,7 +556,7 @@ Gemini API 的所有輸入都會經過 Tokenizer 處理，包括圖片、影片�
 
       // Count tokens for image + text
       var countResponse = await client.Models.CountTokensAsync(
-          "gemini-4-hydrogen",
+          "gemini-helium",
           new List<Types.Content>
           {
               new Types.Content
@@ -574,7 +574,7 @@ Gemini API 的所有輸入都會經過 Tokenizer 處理，包括圖片、影片�
       // Generate with image
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateText(new TextContent { Text = "Tell me about this image" }),
@@ -603,7 +603,7 @@ Gemini API 的所有輸入都會經過 Tokenizer 處理，包括圖片、影片�
           image_bytes = f.read()
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=[
               {"type": "text", "text": "Describe this image"},
               {
@@ -640,7 +640,7 @@ Gemini API 的所有輸入都會經過 Tokenizer 處理，包括圖片、影片�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(
                   InteractionsInput.ofContent(
                       Arrays.asList(
@@ -669,7 +669,7 @@ Gemini API 的所有輸入都會經過 Tokenizer 處理，包括圖片、影片�
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateText(new TextContent { Text = "Describe this image" }),
@@ -692,11 +692,14 @@ Gemini API 的所有輸入都會經過 Tokenizer 處理，包括圖片、影片�
 
 | **處理模式** | **取樣的影格** | **每秒 token 數** | **60 秒影片的 token 數** |
 | --- | --- | --- | --- |
-| **靜態**（預設） | 1 FPS（所有影格） | ~100（預設低解析度）/ ~300（高解析度） | ~6,000（預設）/ ~18,000（高解析度） |
+| **自動** | 依長度自動決定（短影片採靜態，長影片採代理式） | 與解析後的模式相同 | 與解析後的模式相同 |
+| **靜態** | 1 FPS（所有影格） | ~100（預設低解析度）/ ~300（高解析度） | ~6,000（預設）/ ~18,000（高解析度） |
 | **代理式** | 動態（依需求） | 不固定（最多可減少 88%） | 通常為 1,500 到 3,000 |
 
 如需瞭解如何設定處理模式，請參閱
 [代理式影片理解](/docs/video-understanding/#agentic-video-understanding)。
+
+Token 計算使用 GenerateContent 的 `client.models.count_tokens` 端點（它接受 `Part` 上的 `media_processing="AUTO"` 或 `"AGENTIC"`；並沒有獨立的 `client.interactions.count_tokens` 方法）。當你對採用 `AUTO` 處理的影片輸入呼叫 `count_tokens` 時，短影片會回傳完整的靜態 token 數，而被導向代理處理的長影片則回傳 `0` 個影片 token（與明確的 `AGENTIC` 模式相同，該模式下影格與逐字稿會在生成期間依需求載入）。當模型預設為 `AUTO` 且省略 `media_processing` 時，`count_tokens` 會套用與 GenerateContent 相同的[支援的 Google GenAI SDK 版本允許清單](/docs/video-understanding/?generate-content=true#set-processing-mode)；較舊的 SDK 版本與直接呼叫 REST 的使用者，除非明確設定 `media_processing="AUTO"`，否則會收到靜態 token 數。
 
 
 !!! note " "
@@ -729,14 +732,14 @@ Gemini API 的所有輸入都會經過 Tokenizer 處理，包括圖片、影片�
 
       # A 60-second video is approximately 100 * 60 = 6,000 tokens
       total_tokens = client.models.count_tokens(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           contents=["Summarize this video", video_file]
       )
       print(f"Total tokens: {total_tokens}")
 
       # Generate with video
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=[
               {"type": "text", "text": "Summarize this video"},
               {"type": "video", "uri": video_file.uri, "mime_type": video_file.mime_type}
@@ -782,7 +785,7 @@ Gemini API 的所有輸入都會經過 Tokenizer 處理，包括圖片、影片�
       // A 60-second video is approximately 100 * 60 = 6,000 tokens
       CountTokensResponse countResponse =
           client.models.countTokens(
-              "gemini-4-hydrogen",
+              "gemini-helium",
               Arrays.asList(
                   Content.fromParts(
                       Part.fromText("Summarize this video"),
@@ -794,7 +797,7 @@ Gemini API 的所有輸入都會經過 Tokenizer 處理，包括圖片、影片�
       // Generate with video
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(
                   InteractionsInput.ofContent(
                       Arrays.asList(
@@ -834,7 +837,7 @@ Gemini API 的所有輸入都會經過 Tokenizer 處理，包括圖片、影片�
 
       // A 60-second video is approximately 100 * 60 = 6,000 tokens
       var countResponse = await client.Models.CountTokensAsync(
-          "gemini-4-hydrogen",
+          "gemini-helium",
           new List<Types.Content>
           {
               new Types.Content
@@ -852,7 +855,7 @@ Gemini API 的所有輸入都會經過 Tokenizer 處理，包括圖片、影片�
       // Generate with video
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateText(new TextContent { Text = "Summarize this video" }),
@@ -879,14 +882,14 @@ Gemini API 的所有輸入都會經過 Tokenizer 處理，包括圖片、影片�
 
       # A 60-second audio clip is approximately 32 * 60 = 1,920 tokens
       total_tokens = client.models.count_tokens(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           contents=["Transcribe this audio", audio_file]
       )
       print(f"Total tokens: {total_tokens}")
 
       # Generate with audio
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=[
               {"type": "text", "text": "Transcribe this audio"},
               {"type": "audio", "uri": audio_file.uri, "mime_type": audio_file.mime_type}
@@ -924,7 +927,7 @@ Gemini API 的所有輸入都會經過 Tokenizer 處理，包括圖片、影片�
       // A 60-second audio clip is approximately 32 * 60 = 1,920 tokens
       CountTokensResponse countResponse =
           client.models.countTokens(
-              "gemini-4-hydrogen",
+              "gemini-helium",
               Arrays.asList(
                   Content.fromParts(
                       Part.fromText("Transcribe this audio"),
@@ -936,7 +939,7 @@ Gemini API 的所有輸入都會經過 Tokenizer 處理，包括圖片、影片�
       // Generate with audio
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(
                   InteractionsInput.ofContent(
                       Arrays.asList(
@@ -968,7 +971,7 @@ Gemini API 的所有輸入都會經過 Tokenizer 處理，包括圖片、影片�
 
       // A 60-second audio clip is approximately 32 * 60 = 1,920 tokens
       var countResponse = await client.Models.CountTokensAsync(
-          "gemini-4-hydrogen",
+          "gemini-helium",
           new List<Types.Content>
           {
               new Types.Content
@@ -986,7 +989,7 @@ Gemini API 的所有輸入都會經過 Tokenizer 處理，包括圖片、影片�
       // Generate with audio
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateText(new TextContent { Text = "Transcribe this audio" }),
@@ -1012,7 +1015,7 @@ Gemini API 的所有輸入都會經過 Tokenizer 處理，包括圖片、影片�
       ```python
       # This will only work for SDK newer than 2.0.0
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="Hello!",
           system_instruction="You are a helpful assistant who speaks like a pirate."
       )
@@ -1035,7 +1038,7 @@ Gemini API 的所有輸入都會經過 Tokenizer 處理，包括圖片、影片�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of("Hello!"))
               .systemInstruction("You are a helpful assistant who speaks like a pirate.")
               .build();
@@ -1060,7 +1063,7 @@ Gemini API 的所有輸入都會經過 Tokenizer 處理，包括圖片、影片�
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("Hello!"),
           SystemInstruction = "You are a helpful assistant who speaks like a pirate.",
       });
@@ -1095,7 +1098,7 @@ Gemini API 的所有輸入都會經過 Tokenizer 處理，包括圖片、影片�
       ]
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="What's the weather in Tokyo?",
           tools=tools
       )
@@ -1141,7 +1144,7 @@ Gemini API 的所有輸入都會經過 Tokenizer 處理，包括圖片、影片�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of("What's the weather in Tokyo?"))
               .tools(Arrays.asList(weatherTool))
               .build();
@@ -1180,7 +1183,7 @@ Gemini API 的所有輸入都會經過 Tokenizer 處理，包括圖片、影片�
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("What's the weather in Tokyo?"),
           Tools = new List<Tool> { weatherTool },
       });
@@ -1196,7 +1199,7 @@ Gemini API 的所有輸入都會經過 Tokenizer 處理，包括圖片、影片�
 
 每個 Gemini 模型都有可處理的 token 數量上限。
 
-* **Gemini 4 模型（`gemini-4-carbon`、`gemini-4-neon` 與 `gemini-4-hydrogen`）**：輸入、思考與輸出 tokens 共用單一 100 萬 tokens 的上下文視窗（`1,048,576` 個 token）。同步回應（`background=False`，無論串流或非串流）預設的輸出 token 上限為 `65,536` 個，你也可以使用 [long decode](/docs/long-decode/) 生成最多 `1,048,576` 個 token。若輸入 tokens 加上 `max_output_tokens` 超過 1,048,576 tokens，API 會自動將輸出上限設為上下文視窗的剩餘空間（`1,048,576` 減去輸入 token 數）。
+* **Gemini 4 模型（`gemini-helium`、`gemini-4-carbon`、`gemini-4-neon` 與 `gemini-4-hydrogen`）**：輸入、思考與輸出 tokens 共用單一 100 萬 tokens 的上下文視窗（`1,048,576` 個 token）。同步回應（`background=False`，無論串流或非串流）預設的輸出 token 上限為 `65,536` 個，你也可以使用 [long decode](/docs/long-decode/) 生成最多 `1,048,576` 個 token。若輸入 tokens 加上 `max_output_tokens` 超過 1,048,576 tokens，API 會自動將輸出上限設為上下文視窗的剩餘空間（`1,048,576` 減去輸入 token 數）。
 * **Gemini 3 與 2.5 模型**：輸入（`1,048,576` 個 token）與輸出（`65,536` 個 token）各自有獨立的預算。
 
 ### 以程式方式取得上下文視窗大小 {#get-context-window}
@@ -1206,7 +1209,7 @@ Gemini API 的所有輸入都會經過 Tokenizer 處理，包括圖片、影片�
 
       ```python
       # This will only work for SDK newer than 2.0.0
-      model_info = client.models.get(model="gemini-4-hydrogen")
+      model_info = client.models.get(model="gemini-helium")
       print(f"Input token limit: {model_info.input_token_limit}")
       print(f"Output token limit: {model_info.output_token_limit}")
       ```
@@ -1215,7 +1218,7 @@ Gemini API 的所有輸入都會經過 Tokenizer 處理，包括圖片、影片�
 
       ```javascript
       // This will only work for SDK newer than 2.0.0
-      const modelInfo = await client.models.get({ model: "gemini-4-hydrogen" });
+      const modelInfo = await client.models.get({ model: "gemini-helium" });
       console.log(`Input token limit: ${modelInfo.inputTokenLimit}`);
       console.log(`Output token limit: ${modelInfo.outputTokenLimit}`);
       ```
@@ -1228,7 +1231,7 @@ Gemini API 的所有輸入都會經過 Tokenizer 處理，包括圖片、影片�
 
       Client client = new Client();
 
-      Model modelInfo = client.models.get("gemini-4-hydrogen", null);
+      Model modelInfo = client.models.get("gemini-helium", null);
       System.out.println("Input token limit: " + modelInfo.inputTokenLimit().orElse(0));
       System.out.println("Output token limit: " + modelInfo.outputTokenLimit().orElse(0));
       ```
@@ -1269,7 +1272,7 @@ Gemini API 的所有輸入都會經過 Tokenizer 處理，包括圖片、影片�
               genai.NewPartFromText(prompt),
               genai.NewPartFromBytes(imageBytes, "image/jpeg"),
           }
-          totalTokens, err := client.Models.CountTokens(ctx, "gemini-4-hydrogen", []*genai.Content{
+          totalTokens, err := client.Models.CountTokens(ctx, "gemini-helium", []*genai.Content{
               genai.NewContentFromParts(parts, genai.RoleUser),
           }, nil)
           if err != nil {
@@ -1280,7 +1283,7 @@ Gemini API 的所有輸入都會經過 Tokenizer 處理，包括圖片、影片�
           // Create the multimodal interaction and inspect the usage metadata
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput([]interactions.Content{
                       interactions.NewContent(interactions.TextContent{
                           Text: prompt,
@@ -1313,7 +1316,7 @@ Gemini API 的所有輸入都會經過 Tokenizer 處理，包括圖片、影片�
 
       var client = new Client();
 
-      var modelInfo = await client.Models.GetAsync("gemini-4-hydrogen");
+      var modelInfo = await client.Models.GetAsync("gemini-helium");
       Console.WriteLine($"Input token limit: {modelInfo.InputTokenLimit}");
       Console.WriteLine($"Output token limit: {modelInfo.OutputTokenLimit}");
       ```

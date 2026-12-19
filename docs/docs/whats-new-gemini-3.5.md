@@ -1082,7 +1082,7 @@ Gemini 3.x 模型是推理模型，這會改變您撰寫提示詞的方式。
 ## 限制 {#limitations}
 
 *   Gemini 3.x 不支援圖片分割。若有分割
-    工作負載，請使用 [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen/) 或
+    工作負載，請使用 [Gemini Hydrogen](/docs/models/gemini-4-hydrogen/) 或
     [Gemini Robotics ER 2](/docs/robotics-overview/)。
 
 ## 常見問題 {#faq}
@@ -1112,9 +1112,9 @@ Gemini 3.x 模型是推理模型，這會改變您撰寫提示詞的方式。
 ## 其他模型 {#other-models}
 
 *   [Latest Gemini models](/docs/latest-model/)
-*   [Gemini 4 Neon](/docs/whats-new-gemini-4-neon/)
-*   [Gemini 4 Hydrogen](/docs/whats-new-gemini-4-hydrogen/)
-*   [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon/)
+*   [Gemini Neon](/docs/whats-new-gemini-4-neon/)
+*   [Gemini Hydrogen](/docs/whats-new-gemini-4-hydrogen/)
+*   [Gemini Carbon](/docs/whats-new-gemini-4-carbon/)
 *   [Gemini 3.8 Flash](/docs/whats-new-gemini-3.8/)
 *   [Gemini 3.6 Flash and 3.5 Flash-Lite](/docs/whats-new-gemini-3.6/)
 *   [See all models](/docs/models/)

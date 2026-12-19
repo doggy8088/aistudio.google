@@ -27,12 +27,12 @@
       client = genai.Client(http_options={"api_version": "v1beta"})
 
       first = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="Hi, I have a question about my account privacy settings.",
       )
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           previous_interaction_id=first.id,
           input=[
               {
@@ -64,12 +64,12 @@
       const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
 
       const first = await client.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         input: "Hi, I have a question about my account privacy settings.",
       });
 
       const interaction = await client.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         previous_interaction_id: first.id,
         input: [
           {
@@ -100,7 +100,7 @@
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H 'Content-Type: application/json' \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": "Hi, I have a question about my account privacy settings."
         }' | jq -r '.id')
 
@@ -108,7 +108,7 @@
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H 'Content-Type: application/json' \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "previous_interaction_id": "'"$FIRST_ID"'",
           "input": [
             {
@@ -186,7 +186,7 @@ API 會將每個 `system_input` 以獨立步驟的形式加入對話紀錄，不
           ]
 
           first = client.interactions.create(
-              model="gemini-4-hydrogen",
+              model="gemini-helium",
               store=False,
               input=history,
           )
@@ -216,7 +216,7 @@ API 會將每個 `system_input` 以獨立步驟的形式加入對話紀錄，不
           ])
 
           second = client.interactions.create(
-              model="gemini-4-hydrogen",
+              model="gemini-helium",
               store=False,
               input=history,
           )
@@ -241,7 +241,7 @@ API 會將每個 `system_input` 以獨立步驟的形式加入對話紀錄，不
           ];
 
           const first = await client.interactions.create({
-            model: "gemini-4-hydrogen",
+            model: "gemini-helium",
             store: false,
             input: history,
           });
@@ -266,7 +266,7 @@ API 會將每個 `system_input` 以獨立步驟的形式加入對話紀錄，不
           );
 
           const second = await client.interactions.create({
-            model: "gemini-4-hydrogen",
+            model: "gemini-helium",
             store: false,
             input: history,
           });
@@ -283,7 +283,7 @@ API 會將每個 `system_input` 以獨立步驟的形式加入對話紀錄，不
             -H "x-goog-api-key: $GEMINI_API_KEY" \
             -H 'Content-Type: application/json' \
             -d '{
-              "model": "gemini-4-hydrogen",
+              "model": "gemini-helium",
               "store": false,
               "input": '"$TURN1_INPUT"'
             }' | jq -c '.steps')
@@ -308,7 +308,7 @@ API 會將每個 `system_input` 以獨立步驟的形式加入對話紀錄，不
             -H "x-goog-api-key: $GEMINI_API_KEY" \
             -H 'Content-Type: application/json' \
             -d '{
-              "model": "gemini-4-hydrogen",
+              "model": "gemini-helium",
               "store": false,
               "input": '"$HISTORY"'
             }' | jq -r '.steps[] | select(.type == "model_output") | .content[] | select(.type == "text") | .text'
@@ -357,7 +357,7 @@ API 會將每個 `system_input` 以獨立步驟的形式加入對話紀錄，不
           ]
 
           turn1 = client.interactions.create(
-              model="gemini-4-hydrogen",
+              model="gemini-helium",
               store=False,
               tools=tools,
               input=history,
@@ -373,7 +373,7 @@ API 會將每個 `system_input` 以獨立步驟的形式加入對話紀錄，不
           })
 
           turn1_done = client.interactions.create(
-              model="gemini-4-hydrogen",
+              model="gemini-helium",
               store=False,
               tools=tools,
               input=history,
@@ -411,7 +411,7 @@ API 會將每個 `system_input` 以獨立步驟的形式加入對話紀錄，不
           ])
 
           turn2 = client.interactions.create(
-              model="gemini-4-hydrogen",
+              model="gemini-helium",
               store=False,
               tools=tools,
               input=history,
@@ -427,7 +427,7 @@ API 會將每個 `system_input` 以獨立步驟的形式加入對話紀錄，不
           })
 
           turn2_done = client.interactions.create(
-              model="gemini-4-hydrogen",
+              model="gemini-helium",
               store=False,
               tools=tools,
               input=history,
@@ -474,7 +474,7 @@ API 會將每個 `system_input` 以獨立步驟的形式加入對話紀錄，不
           ];
 
           const turn1 = await client.interactions.create({
-            model: "gemini-4-hydrogen",
+            model: "gemini-helium",
             store: false,
             tools,
             input: history,
@@ -490,7 +490,7 @@ API 會將每個 `system_input` 以獨立步驟的形式加入對話紀錄，不
           });
 
           const turn1Done = await client.interactions.create({
-            model: "gemini-4-hydrogen",
+            model: "gemini-helium",
             store: false,
             tools,
             input: history,
@@ -528,7 +528,7 @@ API 會將每個 `system_input` 以獨立步驟的形式加入對話紀錄，不
           );
 
           const turn2 = await client.interactions.create({
-            model: "gemini-4-hydrogen",
+            model: "gemini-helium",
             store: false,
             tools,
             input: history,
@@ -544,7 +544,7 @@ API 會將每個 `system_input` 以獨立步驟的形式加入對話紀錄，不
           });
 
           const turn2Done = await client.interactions.create({
-            model: "gemini-4-hydrogen",
+            model: "gemini-helium",
             store: false,
             tools,
             input: history,
@@ -584,7 +584,7 @@ API 會將每個 `system_input` 以獨立步驟的形式加入對話紀錄，不
           T1_STEPS=$(curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
             -H "x-goog-api-key: $GEMINI_API_KEY" \
             -H 'Content-Type: application/json' \
-            -d "$(jq -nc --argjson tools "$TOOLS" --argjson input "$HISTORY" '{model: "gemini-4-hydrogen", store: false, tools: $tools, input: $input}')" \
+            -d "$(jq -nc --argjson tools "$TOOLS" --argjson input "$HISTORY" '{model: "gemini-helium", store: false, tools: $tools, input: $input}')" \
             | jq -c '.steps')
 
           CALL_ID=$(echo "$T1_STEPS" | jq -r '.[] | select(.type == "function_call") | .id')
@@ -601,7 +601,7 @@ API 會將每個 `system_input` 以獨立步驟的形式加入對話紀錄，不
           T1_DONE=$(curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
             -H "x-goog-api-key: $GEMINI_API_KEY" \
             -H 'Content-Type: application/json' \
-            -d "$(jq -nc --argjson tools "$TOOLS" --argjson input "$HISTORY" '{model: "gemini-4-hydrogen", store: false, tools: $tools, input: $input}')" \
+            -d "$(jq -nc --argjson tools "$TOOLS" --argjson input "$HISTORY" '{model: "gemini-helium", store: false, tools: $tools, input: $input}')" \
             | jq -c '.steps')
 
           # Turn 2: Swap tools after the completed loop, keeping the original tools list.
@@ -631,7 +631,7 @@ API 會將每個 `system_input` 以獨立步驟的形式加入對話紀錄，不
           T2_STEPS=$(curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
             -H "x-goog-api-key: $GEMINI_API_KEY" \
             -H 'Content-Type: application/json' \
-            -d "$(jq -nc --argjson tools "$TOOLS" --argjson input "$HISTORY" '{model: "gemini-4-hydrogen", store: false, tools: $tools, input: $input}')" \
+            -d "$(jq -nc --argjson tools "$TOOLS" --argjson input "$HISTORY" '{model: "gemini-helium", store: false, tools: $tools, input: $input}')" \
             | jq -c '.steps')
 
           ESC_ID=$(echo "$T2_STEPS" | jq -r '.[] | select(.type == "function_call") | .id')
@@ -648,7 +648,7 @@ API 會將每個 `system_input` 以獨立步驟的形式加入對話紀錄，不
           curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
             -H "x-goog-api-key: $GEMINI_API_KEY" \
             -H 'Content-Type: application/json' \
-            -d "$(jq -nc --argjson tools "$TOOLS" --argjson input "$HISTORY" '{model: "gemini-4-hydrogen", store: false, tools: $tools, input: $input}')" \
+            -d "$(jq -nc --argjson tools "$TOOLS" --argjson input "$HISTORY" '{model: "gemini-helium", store: false, tools: $tools, input: $input}')" \
             | jq -r '.steps[] | select(.type == "model_output") | .content[] | select(.type == "text") | .text'
           ```
 
@@ -693,13 +693,13 @@ API 會將每個 `system_input` 以獨立步驟的形式加入對話紀錄，不
       ]
 
       first = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="Hi, I have a question about my order.",
           tools=tools,
       )
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           previous_interaction_id=first.id,
           tools=tools,
           input=[
@@ -766,13 +766,13 @@ API 會將每個 `system_input` 以獨立步驟的形式加入對話紀錄，不
       ];
 
       const first = await client.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         input: "Hi, I have a question about my order.",
         tools: tools,
       });
 
       const interaction = await client.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         previous_interaction_id: first.id,
         tools: tools,
         input: [
@@ -838,7 +838,7 @@ API 會將每個 `system_input` 以獨立步驟的形式加入對話紀錄，不
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H 'Content-Type: application/json' \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": "Hi, I have a question about my order.",
           "tools": '"$TOOLS"'
         }' | jq -r '.id')
@@ -847,7 +847,7 @@ API 會將每個 `system_input` 以獨立步驟的形式加入對話紀錄，不
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H 'Content-Type: application/json' \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "previous_interaction_id": "'"$FIRST_ID"'",
           "tools": '"$TOOLS"',
           "input": [
@@ -905,13 +905,13 @@ API 會將每個 `system_input` 以獨立步驟的形式加入對話紀錄，不
       ]
 
       first = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="Hi, I have a question about order 12345.",
           tools=tools,
       )
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           previous_interaction_id=first.id,
           tools=tools,
           input=[
@@ -973,13 +973,13 @@ API 會將每個 `system_input` 以獨立步驟的形式加入對話紀錄，不
       ];
 
       const first = await client.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         input: "Hi, I have a question about order 12345.",
         tools: tools,
       });
 
       const interaction = await client.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         previous_interaction_id: first.id,
         tools: tools,
         input: [
@@ -1042,7 +1042,7 @@ API 會將每個 `system_input` 以獨立步驟的形式加入對話紀錄，不
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H 'Content-Type: application/json' \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": "Hi, I have a question about order 12345.",
           "tools": '"$TOOLS"'
         }' | jq -r '.id')
@@ -1051,7 +1051,7 @@ API 會將每個 `system_input` 以獨立步驟的形式加入對話紀錄，不
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H 'Content-Type: application/json' \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "previous_interaction_id": "'"$FIRST_ID"'",
           "tools": '"$TOOLS"',
           "input": [
@@ -1099,12 +1099,12 @@ API 會將每個 `system_input` 以獨立步驟的形式加入對話紀錄，不
       client = genai.Client(http_options={"api_version": "v1beta"})
 
       first = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="Hi, I have a question about order 12345.",
       )
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           previous_interaction_id=first.id,
           input=[
               {
@@ -1142,12 +1142,12 @@ API 會將每個 `system_input` 以獨立步驟的形式加入對話紀錄，不
       const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
 
       const first = await client.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         input: "Hi, I have a question about order 12345.",
       });
 
       const interaction = await client.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         previous_interaction_id: first.id,
         input: [
           {
@@ -1186,7 +1186,7 @@ API 會將每個 `system_input` 以獨立步驟的形式加入對話紀錄，不
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H 'Content-Type: application/json' \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": "Hi, I have a question about order 12345."
         }' | jq -r '.id')
 
@@ -1194,7 +1194,7 @@ API 會將每個 `system_input` 以獨立步驟的形式加入對話紀錄，不
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H 'Content-Type: application/json' \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "previous_interaction_id": "'"$FIRST_ID"'",
           "input": [
             {
@@ -1307,6 +1307,7 @@ API 會將每個 `system_input` 以獨立步驟的形式加入對話紀錄，不
 
 *   [`gemini-4-carbon`](/docs/models/gemini-4-carbon/)
 *   [`gemini-4-neon`](/docs/models/gemini-4-neon/)
+*   [`gemini-helium`](/docs/models/gemini-helium/)
 *   [`gemini-4-hydrogen`](/docs/models/gemini-4-hydrogen/)
 
 ## 最佳做法 {#best-practices}

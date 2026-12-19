@@ -17,7 +17,7 @@ Gemini 只能執行 Python 程式碼。您仍然可以要求 Gemini 以其他語
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="What is the sum of the first 50 prime numbers? "
                 "Generate and run code for the calculation, and make sure you get all 50.",
           tools=[{"type": "code_execution"}]
@@ -42,7 +42,7 @@ Gemini 只能執行 Python 程式碼。您仍然可以要求 Gemini 以其他語
       const client = new GoogleGenAI({});
 
       const interaction = await client.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: "What is the sum of the first 50 prime numbers? " +
                  "Generate and run code for the calculation, and make sure you get all 50.",
           tools: [{ type: "code_execution" }]
@@ -85,7 +85,7 @@ Gemini 只能執行 Python 程式碼。您仍然可以要求 Gemini 以其他語
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model("gemini-4-hydrogen")
+              .model("gemini-helium")
               .input(
                   InteractionsInput.of(
                       "What is the sum of the first 50 prime numbers? "
@@ -138,7 +138,7 @@ Gemini 只能執行 Python 程式碼。您仍然可以要求 Gemini 以其他語
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput(
                       "What is the sum of the first 50 prime numbers? " +
                           "Generate and run code for the calculation, and make sure you get all 50.",
@@ -182,7 +182,7 @@ Gemini 只能執行 Python 程式碼。您仍然可以要求 Gemini 以其他語
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr(
               "What is the sum of the first 50 prime numbers? "
               + "Generate and run code for the calculation, and make sure you get all 50."),
@@ -224,7 +224,7 @@ Gemini 只能執行 Python 程式碼。您仍然可以要求 Gemini 以其他語
       -H 'Content-Type: application/json' \
       -H "Api-Revision: 2026-05-20" \
       -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": "What is the sum of the first 50 prime numbers? Generate and run code for the calculation, and make sure you get all 50.",
           "tools": [{"type": "code_execution"}]
       }'
@@ -326,7 +326,7 @@ Gemini 模型可以撰寫並執行 Python 程式碼，主動操作與檢視圖�
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=[
               {"type": "image", "data": base64.b64encode(image_bytes).decode('utf-8'), "mime_type": "image/jpeg"},
               {"type": "text", "text": "Zoom into the expression pedals and tell me how many pedals are there?"}
@@ -361,7 +361,7 @@ Gemini 模型可以撰寫並執行 Python 程式碼，主動操作與檢視圖�
         const base64ImageData = Buffer.from(imageArrayBuffer).toString('base64');
 
         const interaction = await client.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: [
             {
               type: "image",
@@ -427,7 +427,7 @@ Gemini 模型可以撰寫並執行 Python 程式碼，主動操作與檢視圖�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model("gemini-4-hydrogen")
+              .model("gemini-helium")
               .input(
                   InteractionsInput.ofContent(
                       Arrays.asList(
@@ -509,7 +509,7 @@ Gemini 模型可以撰寫並執行 Python 程式碼，主動操作與檢視圖�
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput([]interactions.Content{
                       interactions.NewContent(interactions.ImageContent{
                           Data:     genai.Ptr(base64Image),
@@ -567,7 +567,7 @@ Gemini 模型可以撰寫並執行 Python 程式碼，主動操作與檢視圖�
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateImage(new ImageContent
@@ -620,7 +620,7 @@ Gemini 模型可以撰寫並執行 Python 程式碼，主動操作與檢視圖�
 
       ```shell
       IMG_URL="https://goo.gle/instrument-img"
-      MODEL="gemini-4-hydrogen"
+      MODEL="gemini-helium"
 
       MIME_TYPE=$(curl -sIL "$IMG_URL" | grep -i '^content-type:' | awk -F ': ' '{print $2}' | sed 's/\r$//' | head -n 1)
       if [[ -z "$MIME_TYPE" || ! "$MIME_TYPE" == image/* ]]; then
@@ -641,7 +641,7 @@ Gemini 模型可以撰寫並執行 Python 程式碼，主動操作與檢視圖�
         --rawfile b64 image_b64.txt \
         --arg mime "$MIME_TYPE" \
         '{
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: [
             {type: "image", data: $b64, mime_type: $mime},
             {type: "text", text: "Zoom into the expression pedals and tell me how many pedals are there?"}
@@ -670,14 +670,14 @@ Gemini 模型可以撰寫並執行 Python 程式碼，主動操作與檢視圖�
       client = genai.Client()
 
       interaction1 = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="I have a math question for you.",
           tools=[{"type": "code_execution"}]
       )
       print(interaction1.output_text)
 
       interaction2 = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           previous_interaction_id=interaction1.id,
           input="What is the sum of the first 50 prime numbers? "
                 "Generate and run code for the calculation, and make sure you get all 50.",
@@ -703,14 +703,14 @@ Gemini 模型可以撰寫並執行 Python 程式碼，主動操作與檢視圖�
       const client = new GoogleGenAI({});
 
       const interaction1 = await client.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: "I have a math question for you.",
           tools: [{ type: "code_execution" }]
       });
       console.log(interaction1.output_text);
 
       const interaction2 = await client.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           previous_interaction_id: interaction1.id,
           input: "What is the sum of the first 50 prime numbers? " +
                  "Generate and run code for the calculation, and make sure you get all 50.",
@@ -754,7 +754,7 @@ Gemini 模型可以撰寫並執行 Python 程式碼，主動操作與檢視圖�
 
       CreateModelInteraction params1 =
           CreateModelInteraction.builder()
-              .model("gemini-4-hydrogen")
+              .model("gemini-helium")
               .input(InteractionsInput.of("I have a math question for you."))
               .tools(Arrays.asList(CodeExecution.builder().build()))
               .build();
@@ -765,7 +765,7 @@ Gemini 模型可以撰寫並執行 Python 程式碼，主動操作與檢視圖�
 
       CreateModelInteraction params2 =
           CreateModelInteraction.builder()
-              .model("gemini-4-hydrogen")
+              .model("gemini-helium")
               .previousInteractionId(interaction1.id().get())
               .input(
                   InteractionsInput.of(
@@ -819,7 +819,7 @@ Gemini 模型可以撰寫並執行 Python 程式碼，主動操作與檢視圖�
 
           res1, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput("I have a math question for you."),
                   Tools: []interactions.Tool{
                       interactions.NewTool(interactions.CodeExecution{}),
@@ -835,7 +835,7 @@ Gemini 模型可以撰寫並執行 Python 程式碼，主動操作與檢視圖�
 
           res2, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model:                 interactions.Model("gemini-4-hydrogen"),
+                  Model:                 interactions.Model("gemini-helium"),
                   PreviousInteractionID: res1.Interaction.ID,
                   Input: interactions.NewInteractionsInput(
                       "What is the sum of the first 50 prime numbers? " +
@@ -880,7 +880,7 @@ Gemini 模型可以撰寫並執行 Python 程式碼，主動操作與檢視圖�
 
       var response1 = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("I have a math question for you."),
           Tools = new List<Tool>
           {
@@ -891,7 +891,7 @@ Gemini 模型可以撰寫並執行 Python 程式碼，主動操作與檢視圖�
 
       var response2 = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           PreviousInteractionId = response1.Interaction?.Id,
           Input = InteractionsInput.CreateStr(
               "What is the sum of the first 50 prime numbers? "
@@ -935,7 +935,7 @@ Gemini 模型可以撰寫並執行 Python 程式碼，主動操作與檢視圖�
       -H 'Content-Type: application/json' \
       -H "Api-Revision: 2026-05-20" \
       -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": "I have a math question for you.",
           "tools": [{"type": "code_execution"}]
       }')
@@ -948,7 +948,7 @@ Gemini 模型可以撰寫並執行 Python 程式碼，主動操作與檢視圖�
       -H 'Content-Type: application/json' \
       -H "Api-Revision: 2026-05-20" \
       -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "previous_interaction_id": "'"$INTERACTION_ID"'",
           "input": "What is the sum of the first 50 prime numbers? Generate and run code for the calculation, and make sure you get all 50.",
           "tools": [{"type": "code_execution"}]

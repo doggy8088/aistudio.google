@@ -58,7 +58,7 @@
       ]
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="Convert 100 USD to EUR.",
           tools=tools,
       )
@@ -108,7 +108,7 @@
       ];
 
       const interaction = await ai.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         input: "Convert 100 USD to EUR.",
         tools: tools,
       });
@@ -125,7 +125,7 @@
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H 'Content-Type: application/json' \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": "Convert 100 USD to EUR.",
           "tools": [
             {"type": "tool_search"},
@@ -272,7 +272,7 @@ Gemini API 支援伺服器端擷取（預設值）與用戶端擷取。請根據
 
       # Turn 1: the model calls your search tool.
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="Look up the billing history for user 123.",
           tools=tools,
       )
@@ -295,7 +295,7 @@ Gemini API 支援伺服器端擷取（預設值）與用戶端擷取。請根據
 
               # Turn 2: return the matching schemas.
               followup = client.interactions.create(
-                  model="gemini-4-hydrogen",
+                  model="gemini-helium",
                   previous_interaction_id=interaction.id,
                   tools=tools,
                   input=[
@@ -346,7 +346,7 @@ Gemini API 支援伺服器端擷取（預設值）與用戶端擷取。請根據
 
       // Turn 1: the model calls your search tool.
       const interaction = await ai.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         input: "Look up the billing history for user 123.",
         tools: tools,
       });
@@ -369,7 +369,7 @@ Gemini API 支援伺服器端擷取（預設值）與用戶端擷取。請根據
 
           // Turn 2: return the matching schemas.
           const followup = await ai.interactions.create({
-            model: "gemini-4-hydrogen",
+            model: "gemini-helium",
             previous_interaction_id: interaction.id,
             tools: tools,
             input: [
@@ -400,7 +400,7 @@ Gemini API 支援伺服器端擷取（預設值）與用戶端擷取。請根據
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H 'Content-Type: application/json' \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": "Look up the billing history for user 123.",
           "tools": [
             {
@@ -425,7 +425,7 @@ Gemini API 支援伺服器端擷取（預設值）與用戶端擷取。請根據
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H 'Content-Type: application/json' \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "previous_interaction_id": "INTERACTION_ID",
           "tools": [
             {
@@ -522,7 +522,7 @@ API 不會將工具宣告保留到下一個輪次。請在每次請求都傳送�
       fc_step = next(s for s in interaction.steps if s.type == "function_call")
 
       followup = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           previous_interaction_id=interaction.id,
           tools=tools,
           input=[
@@ -544,7 +544,7 @@ API 不會將工具宣告保留到下一個輪次。請在每次請求都傳送�
       const fcStep = interaction.steps.find((s) => s.type === "function_call");
 
       const followup = await ai.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         previous_interaction_id: interaction.id,
         tools: tools,
         input: [
@@ -606,7 +606,7 @@ API 不會將工具宣告保留到下一個輪次。請在每次請求都傳送�
       ]
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           store=False,
           input=history,
           tools=tools,
@@ -624,7 +624,7 @@ API 不會將工具宣告保留到下一個輪次。請在每次請求都傳送�
       })
 
       final_interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           store=False,
           input=history,
           tools=tools,
@@ -667,7 +667,7 @@ API 不會將工具宣告保留到下一個輪次。請在每次請求都傳送�
       ];
 
       const interaction = await ai.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         store: false,
         input: history,
         tools: tools,
@@ -684,7 +684,7 @@ API 不會將工具宣告保留到下一個輪次。請在每次請求都傳送�
       });
 
       const finalInteraction = await ai.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         store: false,
         input: history,
         tools: tools,
@@ -710,6 +710,7 @@ API 不會將工具宣告保留到下一個輪次。請在每次請求都傳送�
 
 *   [`gemini-4-carbon`](/docs/models/gemini-4-carbon/)
 *   [`gemini-4-neon`](/docs/models/gemini-4-neon/)
+*   [`gemini-helium`](/docs/models/gemini-helium/)
 *   [`gemini-4-hydrogen`](/docs/models/gemini-4-hydrogen/)
 *   [`gemini-3.8-flash`](/docs/models/gemini-3.8-flash/)
 *   [`gemini-3.6-flash`](/docs/models/gemini-3.6-flash/)

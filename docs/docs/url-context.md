@@ -28,7 +28,7 @@ URL 上下文工具適用於下列工作：
       url2 = "https://www.allrecipes.com/recipe/21151/simple-whole-roast-chicken/"
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=f"Compare the ingredients and cooking times from the recipes at {url1} and {url2}",
           tools=[{"type": "url_context"}]
       )
@@ -56,7 +56,7 @@ URL 上下文工具適用於下列工作：
 
       async function main() {
         const interaction = await client.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: "Compare the ingredients and cooking times from the recipes at https://www.foodnetwork.com/recipes/ina-garten/perfect-roast-chicken-recipe-1940592 and https://www.allrecipes.com/recipe/21151/simple-whole-roast-chicken/",
           tools: [{ type: "url_context" }]
         });
@@ -111,7 +111,7 @@ URL 上下文工具適用於下列工作：
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: genai.Ptr(interactions.NewInteractionsInput(
                       fmt.Sprintf("Compare the ingredients and cooking times from the recipes at %s and %s", url1, url2),
                   )),
@@ -161,7 +161,7 @@ URL 上下文工具適用於下列工作：
       -H "Content-Type: application/json" \
       -H "Api-Revision: 2026-05-20" \
       -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": "Compare the ingredients and cooking times from the recipes at https://www.foodnetwork.com/recipes/ina-garten/perfect-roast-chicken-recipe-1940592 and https://www.allrecipes.com/recipe/21151/simple-whole-roast-chicken/",
           "tools": [{"type": "url_context"}]
       }'
@@ -190,7 +190,7 @@ URL 上下文工具採用兩步驟的擷取流程，兼顧速度、成本與新�
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="Give me three day events schedule based on {{'YOUR_URL'}}. Also let me know what needs to taken care of considering weather and commute.",
           tools=[
               {"type": "url_context"},
@@ -215,7 +215,7 @@ URL 上下文工具採用兩步驟的擷取流程，兼顧速度、成本與新�
 
       async function main() {
         const interaction = await client.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: "Give me three day events schedule based on {{'YOUR_URL'}}. Also let me know what needs to taken care of considering weather and commute.",
           tools: [
             { type: "url_context" },
@@ -259,7 +259,7 @@ URL 上下文工具採用兩步驟的擷取流程，兼顧速度、成本與新�
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: genai.Ptr(interactions.NewInteractionsInput("Give me three day events schedule based on YOUR_URL. Also let me know what needs to taken care of considering weather and commute.")),
                   Tools: []interactions.Tool{
                       interactions.NewTool(interactions.URLContext{}),
@@ -292,7 +292,7 @@ URL 上下文工具採用兩步驟的擷取流程，兼顧速度、成本與新�
         -H "Content-Type: application/json" \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-            "model": "gemini-4-hydrogen",
+            "model": "gemini-helium",
             "input": "Give me three day events schedule based on {{'YOUR_URL'}}. Also let me know what needs to taken care of considering weather and commute.",
             "tools": [
                 {"type": "url_context"},
@@ -333,9 +333,10 @@ URL 上下文工具採用兩步驟的擷取流程，兼顧速度、成本與新�
 
 | Model | URL Context |
 | --- | :---: |
-| [Gemini 4 Carbon](/docs/models/gemini-4-carbon/) | ✔️ |
-| [Gemini 4 Neon](/docs/models/gemini-4-neon/) | ✔️ |
-| [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen/) | ✔️ |
+| [Gemini Carbon](/docs/models/gemini-4-carbon/) | ✔️ |
+| [Gemini Neon](/docs/models/gemini-4-neon/) | ✔️ |
+| [Gemini Helium](/docs/models/gemini-helium/) | ✔️ |
+| [Gemini Hydrogen](/docs/models/gemini-4-hydrogen/) | ✔️ |
 | [Gemini 3.8 Flash](/docs/models/gemini-3.8-flash/) | ✔️ |
 | [Gemini 3.6 Flash](/docs/models/gemini-3.6-flash/) | ✔️ |
 | [Gemini 3.5 Flash-Lite](/docs/models/gemini-3.5-flash-lite/) | ✔️ |

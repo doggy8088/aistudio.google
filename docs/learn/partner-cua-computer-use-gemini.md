@@ -54,16 +54,16 @@ trycua/cua 開源儲存庫
 
   
 
-**在 Antigravity 中連接**
+**[在 Antigravity 中連接](/learn/partner-cua-computer-use-gemini/#connect-cua-driver-in-antigravity)**
 
-將 Cua Driver 新增為本機 MCP 伺服器，讓 Antigravity 代理無須撰寫任何應用程式程式碼即可操作桌面應用程式。前往 Antigravity 設定 →
+將 Cua Driver 新增為本機 MCP 伺服器，讓 Antigravity 代理無須撰寫任何應用程式程式碼即可操作桌面應用程式。前往 Antigravity 設定
 
 
   
 
-**建立自訂 SDK 迴圈**
+**[建立自訂 SDK 迴圈](/learn/partner-cua-computer-use-gemini/#build-a-custom-loop-with-the-interactions-api)**
 
-使用 google-genai SDK 與 Cua Driver 的型別化工具，搭配 Interactions API，以約 100 行程式碼完成。前往自訂 SDK 迴圈 →
+使用 google-genai SDK 與 Cua Driver 的型別化工具，搭配 Interactions API，以約 100 行程式碼完成。前往自訂 SDK 迴圈
 
 
 ## 您將建立的內容 {#what-you-ll-build}
@@ -79,7 +79,9 @@ trycua/cua 開源儲存庫
 
 在 [Google AI Studio](/apikey) 中建立 API 金鑰，並在您打算使用的終端機工作階段中設定 `GEMINI_API_KEY`。本教學使用 macOS 14 或更新版本（Windows 與 Linux 指令請參閱下方的後續步驟）。
 
-  提示詞：`export GEMINI_API_KEY="YOUR_API_KEY"`
+  ```bash
+  export GEMINI_API_KEY="YOUR_API_KEY"
+  ```
 
 
   
@@ -99,7 +101,9 @@ trycua/cua 開源儲存庫
 
 要求 Cua Driver 檢查與操作背景應用程式所需的權限。當 macOS 提示您時，選擇 **Open System Settings**，並在 **Accessibility** 與 **Screen & System Audio Recording** 下開啟 **CuaDriver**。在 macOS 26 上，當系統詢問是否直接存取您的螢幕時，也請選擇 **Allow**。
 
-  提示詞：`cua-driver permissions grant`
+  ```bash
+  cua-driver permissions grant
+  ```
 
 
   
@@ -108,7 +112,9 @@ trycua/cua 開源儲存庫
 
 確認 Accessibility 與 Screen Recording 都回報為已授予。
 
-  提示詞：`cua-driver permissions status`
+  ```bash
+  cua-driver permissions status
+  ```
 
 
 ## 在 Antigravity 中連接 Cua Driver {#connect-cua-driver-in-antigravity}
@@ -161,12 +167,15 @@ trycua/cua 開源儲存庫
 
 以 `--model gemini-4-carbon-low` 啟動 `agy`，將它限制為只能使用 `cua-driver` 工具，並註明您正在使用這台電腦。若要非互動式執行，請傳入 `-p`（列印模式會拒絕不在您允許清單上的工具，並在 `stderr` 上說明原因）。
 
-  ```bash
+  ```prompt
   Use only the cua-driver tools. In Contacts, open Daniel Reyes and add this note
   to his card: "Met at the Design Systems Meetup booth." Save the card. Work in
   the background; I'm using the computer.
+  ```
 
-  # Or run non-interactively in print mode:
+或以列印模式非互動式執行：
+
+  ```bash
   agy --model gemini-4-carbon-low -p "Use only the cua-driver tools. List the windows that are open right now."
   ```
 
@@ -477,11 +486,13 @@ trycua/cua 開源儲存庫
 
 執行代理，並指示它在背景工作，讓您繼續在「文字編輯」中打字。
 
-  提示詞：`python gemini_cua_agent.py "The PDF signups.pdf is open in Preview. Add each \
-person in its table to Contacts as a new contact with their first name, last \
-name, company and email. Contacts is already open. Work in the background: I'm \
-typing in TextEdit, so don't bring any window to the front. When all three \
-contacts are saved, tell me what you added."`
+  ```bash
+  python gemini_cua_agent.py "The PDF signups.pdf is open in Preview. Add each
+  person in its table to Contacts as a new contact with their first name, last
+  name, company and email. Contacts is already open. Work in the background: I'm
+  typing in TextEdit, so don't bring any window to the front. When all three
+  contacts are saved, tell me what you added."
+  ```
 
 
   
@@ -490,16 +501,17 @@ contacts are saved, tell me what you added."`
 
 切換到「文字編輯」繼續打字。代理會從「預覽程式」的螢幕截圖與無障礙樹狀結構讀取表格、從「通訊錄」的檔案選單建立每張名片、以元素 token 填寫欄位、在新的快照中驗證每張已儲存的名片，並在完成時印出摘要：
 
-  提示詞：`[1] list_windows {"session": "contacts_task"} -> ok (0.1s)
-    [2] get_window_state {"window_id": 861, "session": "contacts_task", "pid": 39179} -> ok (0.4s)
-    [3] invoke_menu {"pid": 39181, "session": "contacts_task", "window_id": 860, "path": ["File", "New Card"]} -> ok (0.5s)
-    [5] set_value {"session": "contacts_task", "value": "Okafor", "pid": 39181, "element_token": "s00000003:7"} -> ok (1.1s)
+  ```text
+  [1] list_windows {"session": "contacts_task"} -> ok (0.1s)
+  [2] get_window_state {"window_id": 861, "session": "contacts_task", "pid": 39179} -> ok (0.4s)
+  [3] invoke_menu {"pid": 39181, "session": "contacts_task", "window_id": 860, "path": ["File", "New Card"]} -> ok (0.5s)
+  [5] set_value {"session": "contacts_task", "value": "Okafor", "pid": 39181, "element_token": "s00000003:7"} -> ok (1.1s)
 
   I have added and saved all three people from signups.pdf into Contacts in the background:
-
   1. Maya Okafor, Northwind Labs (maya.okafor@example.com)
   2. Daniel Reyes, Bluefin Studio (daniel.reyes@example.com)
-  3. Priya Shah, Lumen Health (priya.shah@example.com)`
+  3. Priya Shah, Lumen Health (priya.shah@example.com)
+  ```
 
 
 [Gemini 與 Cua Driver 背景桌面自動化示範](https://storage.googleapis.com/generativeai-downloads/learn/gemini_cua_driver_demo.mp4)

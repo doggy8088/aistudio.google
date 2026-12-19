@@ -177,7 +177,7 @@ Gemini API CLI 的使用情境：
 ??? note "**我可以為輕量與繁重任務選擇特定模型嗎？**"
 
 
-      可以。CLI 會為最新的穩定多模態模型設定合理的預設值（例如圖片使用 Nano Banana 2.1、影片使用 Veo），但指令也提供明確的 --model 旗標，讓你或你的代理能指定 Gemini 3.5 Flash-Lite 處理快速低成本任務，或指定 Gemini 4 Carbon 處理複雜推理。
+      可以。CLI 會為最新的穩定多模態模型設定合理的預設值（例如圖片使用 Nano Banana 2.1、影片使用 Veo），但指令也提供明確的 --model 旗標，讓你或你的代理能指定 Gemini 3.5 Flash-Lite 處理快速低成本任務，或指定 Gemini Carbon 處理複雜推理。
 
 
 **用 Gemini 強化你的程式設計代理**

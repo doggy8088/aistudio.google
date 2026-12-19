@@ -50,7 +50,7 @@ Gemini API 提供多種最佳化機制，協助你依工作負載的需求，在
 
 [上下文快取](/docs/caching/)可降低輸入 token 成本，適用於要求重複使用共用提示詞前綴的情境，例如工具、系統指令、文件或對話記錄。
 
-* **Implicit caching**：Gemini 2.5 與更新的模型預設啟用，無需設定呼叫，也無儲存費用。Gemini 4（`gemini-4-carbon`、`gemini-4-neon` 與 `gemini-4-hydrogen`）上至少 4,096 個 token 的相符前綴可享 95% 的輸入折扣。Gemini 3（最低 4,096 個 token）與 Gemini 2.5（最低 2,048 個 token）可享 90% 折扣。請參閱[Gemini 4 的提示詞前綴工程](/docs/caching/#prompt-prefix-engineering)，瞭解前綴排序規則。
+* **Implicit caching**：Gemini 2.5 與更新的模型預設啟用，無需設定呼叫，也無儲存費用。Gemini 4（`gemini-4-carbon`、`gemini-4-neon`、`gemini-helium` 與 `gemini-4-hydrogen`）上至少 4,096 個 token 的相符前綴可享 95% 的輸入折扣。Gemini 3（最低 4,096 個 token）與 Gemini 2.5（最低 2,048 個 token）可享 90% 折扣。請參閱[Gemini 4 的提示詞前綴工程](/docs/caching/#prompt-prefix-engineering)，瞭解前綴排序規則。
 
 * **Explicit caching**：適用於 Gemini 3 與 Gemini 2.5 模型的 `generateContent`，當你需要手動建立具有自訂存活時間（TTL）的快取物件時使用。Gemini 4 模型與 Interactions API 不支援顯式快取。
 
@@ -61,8 +61,8 @@ Gemini API 提供多種最佳化機制，協助你依工作負載的需求，在
 
 ## 透過代理處理降低影片輸入成本 {#agentic-video-processing}
 
-對於長篇影片內容（超過 5–10 分鐘）或目標明確的查詢，代理處理可將輸入 tokens 成本降低多達 88%，同時提升回應品質。依預設，所有模型（包括 Gemini 4）都使用[靜態處理](/docs/video-understanding/#agentic-video-understanding)，以 1 FPS 擷取影格。透過代理式影片理解，模型會先檢查影片逐字稿，僅在需要的位置以較高的影格率與解析度動態載入視覺片段。對於短片段（5 分鐘以下）或廣泛的全片摘要，請保留預設的靜態處理模式，以獲得更快的首 token 時間（TTFT）與更低的 token 額外負擔。代理模式在時間軸導覽期間會產生內部推理（`total_thought_tokens`）與工具往返（`total_tool_use_tokens`）。
+對於長篇影片內容或目標明確的查詢，代理處理可將輸入 token 成本降低多達 88%，同時提升回應品質。[Gemini Helium](/docs/models/gemini-helium/) 預設使用[自動處理](/docs/video-understanding/#agentic-video-understanding)（短片段以靜態方式處理，長影片則以代理方式處理），較早的模型則預設使用靜態處理（以 1 FPS 擷取影格）。透過代理式影片理解，模型會先檢查影片逐字稿，僅在需要的位置以較高的影格率與解析度動態載入視覺片段。對於短片段或廣泛的全片摘要，靜態處理可避免時間軸導覽的內部推理（`total_thought_tokens`）與工具往返（`total_tool_use_tokens`），帶來更快的首 token 時間（TTFT）與更低的 token 額外負擔。
 
-若要搭配 Gemini 4 Carbon、Gemini 4 Neon、Gemini 4 Hydrogen、3.8 Flash、3.6 Flash 或 3.5 Flash Lite 使用代理處理，請在影片輸入上設定 `processing: "agentic"`（Interactions API）或 `media_processing: "AGENTIC"`（GenerateContent API）。若模型不支援代理處理，將會回傳錯誤。
+若要搭配 Gemini Carbon、Gemini Neon、Gemini Helium、Gemini Hydrogen、3.8 Flash、3.6 Flash 或 3.5 Flash Lite 使用自動或代理處理，請在影片輸入上設定 `processing: "auto"` 或 `"agentic"`（Interactions API），或 `media_processing: "AUTO"` 或 `"AGENTIC"`（GenerateContent API）。若模型不支援代理處理，將會回傳錯誤。
 
 如需更多資訊，請參閱[代理式影片理解](/docs/video-understanding/#agentic-video-understanding)。

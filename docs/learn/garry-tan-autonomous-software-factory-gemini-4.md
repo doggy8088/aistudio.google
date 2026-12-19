@@ -1,25 +1,25 @@
 # Garry Tan 如何以 Gemini 4 運作一座自主軟體工廠
 
-試用 Gemini 4 Neon — 在 Playground 測試 Gemini 4 Neon，或以 Gemini API 建置。 — [開啟 Playground](/prompts/new_chat?model=gemini-4-neon)
+試用 Gemini Neon — 在 Playground 測試 Gemini Neon，或以 Gemini API 建置。 — [開啟 Playground](/prompts/new_chat?model=gemini-4-neon)
 
 ### 使用的技術 {#built-with}
 
-* [Gemini 4 Neon](/docs/models/gemini-4-neon/) (xhigh)
-* [Gemini 4 Carbon](/docs/models/gemini-4-carbon/) (high)
+* [Gemini Neon](/docs/models/gemini-4-neon/) (xhigh)
+* [Gemini Carbon](/docs/models/gemini-4-carbon/) (high)
 * [Gemini API](/docs/)
 * [Google AI Studio](/prompts/new_chat)
 
 相關指南
 
-[Gemini 4 Neon 新功能](/docs/whats-new-gemini-4-neon/) — 思考層級、功能與開始使用
+[Gemini Neon 新功能](/docs/whats-new-gemini-4-neon/) — 思考層級、功能與開始使用
 
-[Gemini 4 Carbon 開發者指南](/learn/gemini-4-carbon-developer-guide/) — 深度推理、Long Decode 與稽核
+[Gemini Carbon 開發者指南](/learn/gemini-4-carbon-developer-guide/) — 深度推理、Long Decode 與稽核
 
 [YC x Google DeepMind Startups Day](/learn/yc-gdm-startups-day-building-agi-era/) — 與創辦人一起為 AGI 時代建置
 
 ![Y Combinator 總裁暨執行長 Garry Tan 在 YC x Google DeepMind Startups Day 的舞台上發言。](https://www.gstatic.com/cloud-cms/091adf29b03b7980fca467b7bfcd9151.jpg)
 
-## Garry Tan 使用 Gemini 4 Neon 與 Gemini 4 Carbon 運作一座自主軟體工廠，每週在 12 個程式碼庫交付數百個拉取請求，AI 模型彼此撰寫、審查與稽核程式碼。 {#overview}
+## AI 模型彼此撰寫、審查與稽核程式碼 {#overview}
 
 Y Combinator 總裁暨執行長 Garry Tan 也打造了 [gstack](https://github.com/garrytan/gstack) 與 [gbrain](https://github.com/garrytan/gbrain)，一套開源工程生態系。在這套生態系裡，**13 個 AI 代理**（稱為協調者）跨六種程式語言協調程式設計工作，在每輪讀取約 234,000 個 token 上下文的工作階段中，每週交付 **800 到 1,000 個已合併的拉取請求**。
 
@@ -27,36 +27,36 @@ Y Combinator 總裁暨執行長 Garry Tan 也打造了 [gstack](https://github.c
 
 ## 成效 {#impact}
 
-Gemini 4 Neon 上線頭 3 天 — 252 個已合併的拉取請求
+Gemini Neon 上線頭 3 天 — 252 個已合併的拉取請求
 
 從開啟拉取請求到合併的中位數時間 — 1.28 小時
 
 切換到 Neon 後的 424 個 commit — 0 次 revert
 
-Gemini 4 Neon 與 Carbon 在長期記憶測試中與人類評分者的一致率 — 92% 以上
+Gemini Neon 與 Carbon 在長期記憶測試中與人類評分者的一致率 — 92% 以上
 
 ![Garry Tan 在 X 發文：Gemini Neon 是 A+++，並引用 Suhail 的話：對 Neon 印象深刻，現在是我的預設選擇。](https://www.gstatic.com/cloud-cms/fd783825da3ed24a7db496528dd2b4f4.png)
 
-## 將一座 12 個儲存庫的工廠遷移到 Gemini 4 Neon {#moving-a-12-repo-factory-to-gemini-4-neon}
+## 將一座 12 個儲存庫的工廠遷移到 Gemini Neon {#moving-a-12-repo-factory-to-gemini-4-neon}
 
-直到 12 月，Garry 的工程代理幾乎全跑在單一供應商的模型上，沒有任何一個使用 Gemini。12 月 1 日，他透過 Gemini API 試用 Gemini 4 後，把每個協調者與自己的預設程式設計模型都切換到最高推理設定的 Gemini 4 Neon（`xhigh`），並引進 Gemini 4 Carbon 負責稽核與評估。
+直到 12 月，Garry 的工程代理幾乎全跑在單一供應商的模型上，沒有任何一個使用 Gemini。12 月 1 日，他透過 Gemini API 試用 Gemini 4 後，把每個協調者與自己的預設程式設計模型都切換到最高推理設定的 Gemini Neon（`xhigh`），並引進 Gemini Carbon 負責稽核與評估。
 
 短短三天內，Neon 已處理**超過 90%**的工程執行緒，以及 **94.5%** 實際交付程式碼的執行緒，處理了**近 150 億個 token**。這份工作橫跨 **11 個儲存庫**，從 [garrytan/gstack](https://github.com/garrytan/gstack) 與 [garrytan/gbrain](https://github.com/garrytan/gbrain)，到多人連線網頁遊戲與個人助理應用程式。
 
-## 在分層架構中搭配 Gemini 4 Neon 與 Carbon {#pairing-gemini-4-neon-and-carbon-in-a-tiered-architecture}
+## 在分層架構中搭配 Gemini Neon 與 Carbon {#pairing-gemini-4-neon-and-carbon-in-a-tiered-architecture}
 
 Garry 沒有要單一模型包辦一切，而是把路由機制建進 [garrytan/gstack](https://github.com/garrytan/gstack)，依風險為每項任務配對模型。
 
-* **以 Gemini 4 Neon 建置**：Neon 處理大部分日常工程工作，包括冗長的跨檔案任務。每項變更都由不同家族的模型審查，沒有模型為自己的工作評分。
-* **以 Gemini 4 Carbon 稽核**：在身分驗證、計費、儲存遷移或大規模重構等高風險變更之前，gstack 會執行盲測的唯讀稽核，將 Carbon 與另外兩個家族的模型配對。
+* **以 Gemini Neon 建置**：Neon 處理大部分日常工程工作，包括冗長的跨檔案任務。每項變更都由不同家族的模型審查，沒有模型為自己的工作評分。
+* **以 Gemini Carbon 稽核**：在身分驗證、計費、儲存遷移或大規模重構等高風險變更之前，gstack 會執行盲測的唯讀稽核，將 Carbon 與另外兩個家族的模型配對。
 
 > **資訊：盲測艦隊稽核發現**
 > 
 > 這樣的搭配很快就有了回報。在一次全艦隊盲測稽核中，Neon 與 Carbon 各自獨立抓到了同一個關鍵 bug：一個卡在無限迴圈的速率限制看門狗。Carbon 還找出了另外兩個其他模型漏掉的問題：評估小組票數加權失衡，以及關閉閒置虛擬機器的程序有 bug。
 
-> ### 「**Gemini 4 Neon 是 A+++。**這是模型的新時代。
-> 
-> ### 我們把**全部 13 個工程協調者**都遷移到 Neon，**72 小時內**，它就跑著 **12 個儲存庫中超過 90% 的活躍工程工作**，並**交付數百個 PR**。當模型既能以這種速度建置，又能以人類水準的精確度驗證複雜工作，**自主軟體工廠就不再只是展示，而是現代團隊交付產品的方式。**」
+> 「**Gemini Neon 是 A+++。**這是模型的新時代。  
+>   
+> 我們把**全部 13 個工程協調者**都遷移到 Neon，**72 小時內**，它就跑著 **12 個儲存庫中超過 90% 的活躍工程工作**，並**交付數百個 PR**。當模型既能以這種速度建置，又能以人類水準的精確度驗證複雜工作，**自主軟體工廠就不再只是展示，而是現代團隊交付產品的方式。**」
 > 
 > — **Garry Tan**
 
@@ -72,4 +72,4 @@ Garry 沒有要單一模型包辦一切，而是把路由機制建進 [garrytan/
 
 Garry 已將路由機制開源在 [garrytan/gstack](https://github.com/garrytan/gstack)，評估套件則開源在 [garrytan/gbrain-evals](https://github.com/garrytan/gbrain-evals) 與 [garrytan/gstack-evals](https://github.com/garrytan/gstack-evals)，任何工程團隊都能查驗他的成果，或採用相同設定。
 
-在 Google AI Studio 以 Gemini 4 建置 — 在 Playground 或透過 Gemini API，以 Gemini 4 Neon 與 Gemini 4 Carbon 從提示詞一路做到正式上線。 — [開啟 Google AI Studio](/prompts/new_chat?model=gemini-4-neon)
+在 Google AI Studio 以 Gemini 4 建置 — 在 Playground 或透過 Gemini API，以 Gemini Neon 與 Gemini Carbon 從提示詞一路做到正式上線。 — [開啟 Google AI Studio](/prompts/new_chat?model=gemini-4-neon)

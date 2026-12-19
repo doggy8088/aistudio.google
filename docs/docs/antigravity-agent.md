@@ -2,7 +2,7 @@
 
 Antigravity 代理是 Gemini API 上的通用型受管代理。只要一次 API 呼叫，就能取得一個會推理、執行程式碼、管理檔案並瀏覽網路的代理，且全程在您專屬、由 Google 代管的安全 Linux 沙箱中運作。
 
-它以 Gemini 4 Hydrogen 為基礎，採用與 Antigravity IDE 相同的執行框架。您可以透過 `agent_config` 設定底層的 Gemini 模型。可透過 [Interactions API](/docs/interactions-overview/) 與 [Google AI Studio](https://aistudio.google.com) 使用。
+它以 Gemini Hydrogen 為基礎，採用與 Antigravity IDE 相同的執行框架。您可以透過 `agent_config` 設定底層的 Gemini 模型。可透過 [Interactions API](/docs/interactions-overview/) 與 [Google AI Studio](https://aistudio.google.com) 使用。
 
 
 === "Python"
@@ -1262,9 +1262,9 @@ Antigravity 代理支援多模態輸入。目前僅支援 `text` 與 `image` 輸
 
 ## 模型選擇 {#model-selection}
 
-對於 `antigravity-preview-09-2026`，預設模型為 **Gemini 4 Hydrogen**（`gemini-4-hydrogen`）。若省略 `agent_config`，代理會預設使用 `gemini-4-hydrogen`。
+對於 `antigravity-preview-09-2026`，預設模型為 **Gemini Hydrogen**（`gemini-4-hydrogen`）。若省略 `agent_config`，代理會預設使用 `gemini-4-hydrogen`。
 
-您可以透過 `agent_config` 設定底層的 Gemini 模型，針對速度、成本或推理能力進行最佳化（比較 Hydrogen、Neon 與 Carbon 三者的取捨，請參閱[選擇模型](/docs/choosing-a-model/)）。例如，將 `model` 設為 **Gemini 4 Carbon**（`gemini-4-carbon`），處理複雜的軟體工程與推理任務：
+您可以透過 `agent_config` 設定底層的 Gemini 模型，針對速度、成本或推理能力進行最佳化（比較 Hydrogen、Neon 與 Carbon 三者的取捨，請參閱[選擇模型](/docs/choosing-a-model/)）。例如，將 `model` 設為 **Gemini Carbon**（`gemini-4-carbon`），處理複雜的軟體工程與推理任務：
 
 
 === "Python"
@@ -1423,9 +1423,9 @@ Antigravity 代理支援多模態輸入。目前僅支援 `text` 與 `image` 輸
 
 | 模型 | `agent_config.model` 中的值 | 說明 |
 | :--- | :--- | :--- |
-| **Gemini 4 Hydrogen**（預設） | `gemini-4-hydrogen` | 預設的 Gemini 4 模型，兼具尖端智慧、速度與效率，適合日常程式設計與代理工作流程。 |
-| **Gemini 4 Carbon** | `gemini-4-carbon` | 能力最強的前沿推理模型，適合複雜的軟體工程、深度問題求解與長時程代理任務。 |
-| **Gemini 4 Neon** | `gemini-4-neon` | 前沿等級的智慧，端到端任務完成速度快，涵蓋複雜的軟體工程、知識工作與科學工作流程。 |
+| **Gemini Hydrogen**（預設） | `gemini-4-hydrogen` | 預設的 Gemini 4 模型，兼具尖端智慧、速度與效率，適合日常程式設計與代理工作流程。 |
+| **Gemini Carbon** | `gemini-4-carbon` | 能力最強的前沿推理模型，適合複雜的軟體工程、深度問題求解與長時程代理任務。 |
+| **Gemini Neon** | `gemini-4-neon` | 前沿等級的智慧，端到端任務完成速度快，涵蓋複雜的軟體工程、知識工作與科學工作流程。 |
 | **Gemini 3.8 Flash** | `gemini-3.8-flash` | 均衡的 Gemini 3.8 Flash 模型，適合推理、程式設計與工具使用。 |
 | **Gemini 3.6 Flash** | `gemini-3.6-flash` | 均衡的 Flash 模型，適合一般代理工作流程。 |
 | **Gemini 3.5 Flash-Lite** | `gemini-3.5-flash-lite` | 輕量模型，針對低延遲與成本敏感的任務最佳化。 |

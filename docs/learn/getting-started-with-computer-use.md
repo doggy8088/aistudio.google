@@ -123,9 +123,9 @@ Gemini 4 模型（以及支援的 Gemini 3.x 模型）為電腦操作代理內�
 
 | 模型 | 模型 ID | 適用情境 |
 | --- | --- | --- |
-| Gemini 4 Hydrogen | `gemini-4-hydrogen` | 建議的預設選項：日常電腦操作與互動式代理 UI 工作流程速度快、成本低 |
-| Gemini 4 Neon | `gemini-4-neon` | 複雜互動工作流程的深度推理，完成速度更快、輸出 token 更少，優於 Carbon |
-| Gemini 4 Carbon | `gemini-4-carbon` | 長時間非同步執行、深度驗證，以及最艱難的多步驟 UI 任務 |
+| Gemini Hydrogen | `gemini-4-hydrogen` | 建議的預設選項：日常電腦操作與互動式代理 UI 工作流程速度快、成本低 |
+| Gemini Neon | `gemini-4-neon` | 複雜互動工作流程的深度推理，完成速度更快、輸出 token 更少，優於 Carbon |
+| Gemini Carbon | `gemini-4-carbon` | 長時間非同步執行、深度驗證，以及最艱難的多步驟 UI 任務 |
 | Gemini 3.5 Flash-Lite | `gemini-3.5-flash-lite` | 速度最快、成本最低的選項，適合大量或低延遲的瀏覽器與手機任務 |
 
 

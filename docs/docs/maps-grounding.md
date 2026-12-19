@@ -21,7 +21,7 @@
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="What are the best Italian restaurants within a 15-minute walk from here?",
           tools=[{
               "type": "google_maps",
@@ -53,7 +53,7 @@
 
       async function main() {
         const interaction = await ai.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: "What are the best Italian restaurants within a 15-minute walk from here?",
           tools: [{
             type: "google_maps",
@@ -107,7 +107,7 @@
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(
                   InteractionsInput.of(
                       "What are the best Italian restaurants within a 15-minute walk from here?"))
@@ -173,7 +173,7 @@
           resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(
                   interactions.CreateModelInteraction{
-                      Model: interactions.Model("gemini-4-hydrogen"),
+                      Model: interactions.Model("gemini-helium"),
                       Input: interactions.NewInteractionsInput("What are the best Italian restaurants within a 15-minute walk from here?"),
                       Tools: []interactions.Tool{
                           interactions.NewTool(interactions.GoogleMaps{
@@ -228,7 +228,7 @@
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr(
               "What are the best Italian restaurants within a 15-minute walk from here?"),
           Tools = new List<Tool>
@@ -278,7 +278,7 @@
         -H 'Content-Type: application/json' \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": "What are the best Italian restaurants within a 15-minute walk from here?",
           "tools": [{
             "type": "google_maps",
@@ -341,7 +341,7 @@
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="Is there a cafe near the corner of 1st and Main that has outdoor seating?",
           tools=[{
               "type": "google_maps",
@@ -372,7 +372,7 @@
 
       async function main() {
         const interaction = await ai.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: "Is there a cafe near the corner of 1st and Main that has outdoor seating?",
           tools: [{
             type: "google_maps",
@@ -425,7 +425,7 @@
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(
                   InteractionsInput.of(
                       "Is there a cafe near the corner of 1st and Main that has outdoor seating?"))
@@ -490,7 +490,7 @@
           resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(
                   interactions.CreateModelInteraction{
-                      Model: interactions.Model("gemini-4-hydrogen"),
+                      Model: interactions.Model("gemini-helium"),
                       Input: interactions.NewInteractionsInput("Is there a cafe near the corner of 1st and Main that has outdoor seating?"),
                       Tools: []interactions.Tool{
                           interactions.NewTool(interactions.GoogleMaps{
@@ -544,7 +544,7 @@
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr(
               "Is there a cafe near the corner of 1st and Main that has outdoor seating?"),
           Tools = new List<Tool>
@@ -599,7 +599,7 @@
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="Which family-friendly restaurants near here have the best playground reviews?",
           tools=[{
               "type": "google_maps",
@@ -630,7 +630,7 @@
 
       async function main() {
         const interaction = await ai.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: "Which family-friendly restaurants near here have the best playground reviews?",
           tools: [{
             type: "google_maps",
@@ -683,7 +683,7 @@
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(
                   InteractionsInput.of(
                       "Which family-friendly restaurants near here have the best playground reviews?"))
@@ -747,7 +747,7 @@
           resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(
                   interactions.CreateModelInteraction{
-                      Model: interactions.Model("gemini-4-hydrogen"),
+                      Model: interactions.Model("gemini-helium"),
                       Input: interactions.NewInteractionsInput("Which family-friendly restaurants near here have the best playground reviews?"),
                       Tools: []interactions.Tool{
                           interactions.NewTool(interactions.GoogleMaps{
@@ -801,7 +801,7 @@
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr(
               "Which family-friendly restaurants near here have the best playground reviews?"),
           Tools = new List<Tool>
@@ -858,7 +858,7 @@
       prompt = "Plan a day in San Francisco for me. I want to see the Golden Gate Bridge, visit a museum, and have a nice dinner."
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=prompt,
           tools=[{
               "type": "google_maps",
@@ -879,7 +879,7 @@
 
       async function main() {
         const interaction = await ai.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: "Plan a day in San Francisco for me. I want to see the Golden Gate Bridge, visit a museum, and have a nice dinner.",
           tools: [{
             type: "google_maps",
@@ -911,7 +911,7 @@
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of(prompt))
               .tools(
                   Arrays.asList(GoogleMaps.builder().latitude(37.78193).longitude(-122.40476).build()))
@@ -951,7 +951,7 @@
           resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(
                   interactions.CreateModelInteraction{
-                      Model: interactions.Model("gemini-4-hydrogen"),
+                      Model: interactions.Model("gemini-helium"),
                       Input: interactions.NewInteractionsInput(prompt),
                       Tools: []interactions.Tool{
                           interactions.NewTool(interactions.GoogleMaps{
@@ -983,7 +983,7 @@
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr(prompt),
           Tools = new List<Tool>
           {
@@ -1009,7 +1009,7 @@
         -H 'Content-Type: application/json' \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": "Plan a day in San Francisco for me. I want to see the Golden Gate Bridge, visit a museum, and have a nice dinner.",
           "tools": [{
             "type": "google_maps",
@@ -1099,9 +1099,10 @@
 
 | 模型 | 使用 Google Maps 接地 |
 | --- | :---: |
-| [Gemini 4 Carbon](/docs/models/gemini-4-carbon/) | ✔️ |
-| [Gemini 4 Neon](/docs/models/gemini-4-neon/) | ✔️ |
-| [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen/) | ✔️ |
+| [Gemini Carbon](/docs/models/gemini-4-carbon/) | ✔️ |
+| [Gemini Neon](/docs/models/gemini-4-neon/) | ✔️ |
+| [Gemini Helium](/docs/models/gemini-helium/) | ✔️ |
+| [Gemini Hydrogen](/docs/models/gemini-4-hydrogen/) | ✔️ |
 | [Gemini 3.8 Flash](/docs/models/gemini-3.8-flash/) | ✔️ |
 | [Gemini 3.6 Flash](/docs/models/gemini-3.6-flash/) | ✔️ |
 | [Gemini 3.5 Flash-Lite](/docs/models/gemini-3.5-flash-lite/) | ✔️ |

@@ -169,11 +169,11 @@
 
   
 
-**Gemini 4 Carbon**
+**Gemini Carbon**
 
-我們能力最強的推理模型，具備共用的 1M 上下文視窗，長篇解碼長度最高可達 1Mtokens。
+我們最強的推理模型，適用於複雜的軟體工程、多模態知識工作、科學與網路安全防禦。
 
-*   *模型代碼* **gemini-4-carbon**
+*   *模型代碼* `gemini-4-carbon`
   *   *上下文* **1Mtokens**
   *   *輸出上限* **64K / 1Mtokens**
   *   *模態* **文字、圖片、音訊、影片、文件（PDF、Office、OpenDocument）**
@@ -186,11 +186,11 @@
 
   
 
-**Gemini 4 Neon**
+**Gemini Neon**
 
-帶來前沿級智慧，端到端任務完成速度快，適用於複雜的軟體工程、知識工作與科學工作流程，具備共用的 1M 上下文視窗，長篇解碼長度最高可達 1Mtokens。
+帶來前沿級智慧，能快速完成複雜軟體工程、知識工作與科學工作流程的任務。
 
-*   *模型代碼* **gemini-4-neon**
+*   *模型代碼* `gemini-4-neon`
   *   *上下文* **1Mtokens**
   *   *輸出上限* **64K / 1Mtokens**
   *   *模態* **文字、圖片、音訊、影片、文件（PDF、Office、OpenDocument）**
@@ -203,11 +203,11 @@
 
   
 
-**Gemini 4 Hydrogen**
+**Gemini Helium**
 
-讓所有人都能享有尖端智慧，兼具速度與效率，適合日常程式設計與代理工作流程，同樣具備共用的 1M 上下文視窗，長篇解碼長度最高可達 1Mtokens。
+以速度與效率提供同級最佳智慧，適用於高流量工作負載、平行子代理與複雜的日常任務。
 
-*   *模型代碼* **gemini-4-hydrogen**
+*   *模型代碼* `gemini-helium`
   *   *上下文* **1Mtokens**
   *   *輸出上限* **64K / 1Mtokens**
   *   *模態* **文字、圖片、音訊、影片、文件（PDF、Office、OpenDocument）**
@@ -215,7 +215,7 @@
   
 
   
-  [在 AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-4-hydrogen) [/docs/models/gemini-4-hydrogen](/docs/models/gemini-4-hydrogen/)
+  [在 AI Studio 中試用](https://aistudio.google.com/prompts/new_chat?model=gemini-helium) [/docs/models/gemini-helium](/docs/models/gemini-helium/)
 
 
   
@@ -224,7 +224,7 @@
 
 專為快速決策設計的多模態模型，能以零輸出 tokens 完成經校準的是／否、選擇與評分量表決策。
 
-*   *模型代碼* **gemini-decision-2**
+*   *模型代碼* `gemini-decision-2`
   *   *上下文* **256Ktokens**
   *   *輸出上限* **0tokens（1,000 個問題）**
   *   *模態* **文字、圖片、音訊、影片、PDF**
@@ -241,7 +241,7 @@
 
 高效率的圖片生成與編輯模型，具備原生 alpha 透明度、圖層分解與物件分割功能。
 
-*   *模型代碼* **gemini-nano-banana-3**
+*   *模型代碼* `gemini-nano-banana-3`
   *   *上下文* **128Ktokens**
   *   *輸出上限* **64Ktokens**
   *   *模態* **文字、圖片、影片 → 圖片、文字**
@@ -589,7 +589,7 @@
           client = genai.Client()
 
           interaction = client.interactions.create(
-              model="gemini-4-hydrogen",
+              model="gemini-helium",
               input="Find the flaw in this distributed lock protocol and fix it.",
               generation_config={
                   "thinking_level": "high",
@@ -612,7 +612,7 @@
           const ai = new GoogleGenAI({});
 
           const interaction = await ai.interactions.create({
-            model: "gemini-4-hydrogen",
+            model: "gemini-helium",
             input: "Find the flaw in this distributed lock protocol and fix it.",
             generation_config: {
               thinking_level: "high",
@@ -654,7 +654,7 @@
           client = genai.Client()
 
           interaction = client.interactions.create(
-              model="gemini-4-hydrogen",
+              model="gemini-helium",
               input="Who won the latest F1 Grand Prix and what were the lap times?",
               tools=[{"type": "google_search"}, {"type": "code_execution"}],
           )
@@ -670,7 +670,7 @@
           const ai = new GoogleGenAI({});
 
           const interaction = await ai.interactions.create({
-            model: "gemini-4-hydrogen",
+            model: "gemini-helium",
             input: "Who won the latest F1 Grand Prix and what were the lap times?",
             tools: [{ type: "google_search" }, { type: "code_execution" }],
           });
@@ -708,7 +708,7 @@
           client = genai.Client()
 
           interaction = client.interactions.create(
-              model="gemini-4-hydrogen",
+              model="gemini-helium",
               input="The new dashboard is fast, but exporting CSVs fails on mobile.",
               response_format={
                   "type": "text",
@@ -735,7 +735,7 @@
           const ai = new GoogleGenAI({});
 
           const interaction = await ai.interactions.create({
-            model: "gemini-4-hydrogen",
+            model: "gemini-helium",
             input: "The new dashboard is fast, but exporting CSVs fails on mobile.",
             response_format: {
               type: "text",
@@ -773,7 +773,7 @@
           uploaded_file = client.files.upload(file="full_codebase_archive.txt")
 
           interaction = client.interactions.create(
-              model="gemini-4-hydrogen",
+              model="gemini-helium",
               input=[
                   {
                       "type": "document",
@@ -803,7 +803,7 @@
           });
 
           const interaction = await ai.interactions.create({
-            model: "gemini-4-hydrogen",
+            model: "gemini-helium",
             input: [
               {
                 type: "document",
@@ -860,7 +860,7 @@
           client = genai.Client()
 
           interaction = client.interactions.create(
-              model="gemini-4-hydrogen",
+              model="gemini-helium",
               input="Schedule a meeting with Bob and Alice tomorrow at 10:00 AM about Q3 planning.",
               tools=[schedule_meeting],
           )
@@ -894,7 +894,7 @@
           };
 
           const interaction = await ai.interactions.create({
-            model: "gemini-4-hydrogen",
+            model: "gemini-helium",
             input: "Schedule a meeting with Bob and Alice tomorrow at 10:00 AM about Q3 planning.",
             tools: [scheduleMeeting],
           });
@@ -934,7 +934,7 @@
               pdf_base64 = base64.b64encode(f.read()).decode("utf-8")
 
           interaction = client.interactions.create(
-              model="gemini-4-hydrogen",
+              model="gemini-helium",
               input=[
                   {
                       "type": "document",
@@ -964,7 +964,7 @@
           });
 
           const interaction = await ai.interactions.create({
-            model: "gemini-4-hydrogen",
+            model: "gemini-helium",
             input: [
               {
                 type: "document",

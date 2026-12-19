@@ -23,7 +23,7 @@
 
       prompt = "Summarize this document"
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=[
               {"type": "text", "text": prompt},
               {"type": "document", "data": base64.b64encode(filepath.read_bytes()).decode('utf-8'), "mime_type": "application/pdf"}
@@ -45,7 +45,7 @@
           const filePath = 'my_local_file.pdf';
 
           const interaction = await client.interactions.create({
-              model: "gemini-4-hydrogen",
+              model: "gemini-helium",
               input: [
                   { type: "text", text: prompt },
                   {
@@ -98,7 +98,7 @@
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.ofContent(contents))
               .build();
 
@@ -141,7 +141,7 @@
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput([]interactions.Content{
                       interactions.NewContent(interactions.TextContent{
                           Text: prompt,
@@ -177,7 +177,7 @@
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateText(new TextContent { Text = prompt }),
@@ -204,7 +204,7 @@
         -H 'Content-Type: application/json' \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": [
             {"type": "text", "text": "Summarize this document"},
             {
@@ -221,7 +221,7 @@
       ```bash
       # The CLI caps inline -i inputs at ~14 MB combined raw data per request (20 MB body with base64).
       # For larger files, upload first with gemini-api files upload <path> --wait.
-      gemini-api analyze -m gemini-4-hydrogen -i my_local_file.pdf "Summarize this document"
+      gemini-api analyze -m gemini-helium -i my_local_file.pdf "Summarize this document"
       ```
 
 
@@ -266,7 +266,7 @@
       prompt = "Summarize this document"
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=[
               {"type": "document", "data": base64.b64encode(doc_data).decode('utf-8'), "mime_type": "application/pdf"},
               {"type": "text", "text": prompt}
@@ -289,7 +289,7 @@
             .then((response) => response.arrayBuffer());
 
           const interaction = await client.interactions.create({
-              model: "gemini-4-hydrogen",
+              model: "gemini-helium",
               input: [
                   { type: "text", text: prompt },
                   {
@@ -347,7 +347,7 @@
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.ofContent(contents))
               .build();
 
@@ -397,7 +397,7 @@
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput([]interactions.Content{
                       interactions.NewContent(interactions.DocumentContent{
                           Data:     genai.Ptr(base64Pdf),
@@ -435,7 +435,7 @@
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateDocument(new DocumentContent
@@ -474,7 +474,7 @@
         # Create JSON payload file
         cat <payload.json
       {
-        "model": "gemini-4-hydrogen",
+        "model": "gemini-helium",
         "input": [
           {"type": "document", "data": "${ENCODED_PDF}", "mime_type": "application/pdf"},
           {"type": "text", "text": "${PROMPT}"}
@@ -501,7 +501,7 @@
       # The CLI caps inline -i inputs at ~14 MB combined raw data per request (20 MB body with base64).
       # For larger files, upload first with gemini-api files upload <path> --wait.
       curl -fsSL -o base64_pdf.pdf "https://discovery.ucl.ac.uk/id/eprint/10089234/1/343019_3_art_0_py4t4l_convrt.pdf"
-      gemini-api analyze -m gemini-4-hydrogen -i base64_pdf.pdf "Summarize this document"
+      gemini-api analyze -m gemini-helium -i base64_pdf.pdf "Summarize this document"
       ```
 
 
@@ -526,7 +526,7 @@ File API 適用於較大的檔案（最大 2GB），或打算在多個請求中�
       prompt = "Summarize this document"
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=[
               {"type": "text", "text": prompt},
               {"type": "document", "uri": doc_file.uri, "mime_type": doc_file.mime_type}
@@ -552,7 +552,7 @@ File API 適用於較大的檔案（最大 2GB），或打算在多個請求中�
         });
 
         const interaction = await client.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: [
               { type: "text", text: prompt },
               { type: "document", uri: myfile.uri, mime_type: myfile.mimeType }
@@ -602,7 +602,7 @@ File API 適用於較大的檔案（最大 2GB），或打算在多個請求中�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.ofContent(contents))
               .build();
 
@@ -644,7 +644,7 @@ File API 適用於較大的檔案（最大 2GB），或打算在多個請求中�
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput([]interactions.Content{
                       interactions.NewContent(interactions.TextContent{
                           Text: prompt,
@@ -682,7 +682,7 @@ File API 適用於較大的檔案（最大 2GB），或打算在多個請求中�
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateText(new TextContent { Text = prompt }),
@@ -737,7 +737,7 @@ File API 適用於較大的檔案（最大 2GB），或打算在多個請求中�
           -H 'Content-Type: application/json' \
           -H "Api-Revision: 2026-05-20" \
           -d '{
-            "model": "gemini-4-hydrogen",
+            "model": "gemini-helium",
             "input": [
               {"type": "text", "text": "Summarize this document"},
               {"type": "document", "uri": '$file_uri', "mime_type": "'${MIME_TYPE}'"}
@@ -749,7 +749,7 @@ File API 適用於較大的檔案（最大 2GB），或打算在多個請求中�
 
       ```bash
       FILE=$(gemini-api files upload path/to/your/sample.pdf --wait)
-      gemini-api analyze -m gemini-4-hydrogen -i "$FILE" "Summarize this document"
+      gemini-api analyze -m gemini-helium -i "$FILE" "Summarize this document"
       ```
 
 
@@ -985,7 +985,7 @@ appropriate scopes.
       for f in registered_gcs_files.files:
         print(f.name)
         interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=[
             {"type": "text", "text": prompt},
             {"type": "document", "uri": f.uri, "mime_type": f.mime_type}
@@ -1011,7 +1011,7 @@ appropriate scopes.
           for (const file of registeredGcsFiles.files || []) {
               console.log(file.name);
               const interaction = await ai.interactions.create({
-                  model: "gemini-4-hydrogen",
+                  model: "gemini-helium",
                   input: [
                       { type: "text", text: prompt },
                       { type: "document", uri: file.uri, mime_type: file.mimeType }
@@ -1075,7 +1075,7 @@ appropriate scopes.
 
         CreateModelInteraction params =
             CreateModelInteraction.builder()
-                .model(Model.of("gemini-4-hydrogen"))
+                .model(Model.of("gemini-helium"))
                 .input(InteractionsInput.ofContent(Arrays.asList(textContent, docContent)))
                 .build();
 
@@ -1132,7 +1132,7 @@ appropriate scopes.
           Console.WriteLine(file.Name);
           var response = await client.Interactions.CreateAsync(new CreateModelInteraction
           {
-              Model = "gemini-4-hydrogen",
+              Model = "gemini-helium",
               Input = InteractionsInput.CreateArrayOfContent(new List<Content>
               {
                   Content.CreateText(new TextContent { Text = prompt }),
@@ -1196,7 +1196,7 @@ Gemini API 會在處理過程中安全地擷取內容。
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=[
               {"type": "document", "uri": uri, "mime_type": "application/pdf"},
               {"type": "text", "text": prompt}
@@ -1237,7 +1237,7 @@ Gemini API 會在處理過程中安全地擷取內容。
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.ofContent(contents))
               .build();
 
@@ -1288,7 +1288,7 @@ Gemini API 會在處理過程中安全地擷取內容。
               fmt.Println(f.Name)
               res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
                   Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                      Model: interactions.Model("gemini-4-hydrogen"),
+                      Model: interactions.Model("gemini-helium"),
                       Input: interactions.NewInteractionsInput([]interactions.Content{
                           interactions.NewContent(interactions.TextContent{
                               Text: prompt,
@@ -1321,7 +1321,7 @@ Gemini API 會在處理過程中安全地擷取內容。
 
       async function main() {
         const interaction = await client.interactions.create({
-          model: 'gemini-4-hydrogen',
+          model: 'gemini-helium',
           input: [
             { type: "document", uri: uri, mime_type: "application/pdf" },
             { type: "text", text: "summarize this file" }
@@ -1347,7 +1347,7 @@ Gemini API 會在處理過程中安全地擷取內容。
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateDocument(new DocumentContent
@@ -1371,7 +1371,7 @@ Gemini API 會在處理過程中安全地擷取內容。
             -H 'Content-Type: application/json' \
             -H "Api-Revision: 2026-05-20" \
             -d '{
-                "model": "gemini-4-hydrogen",
+                "model": "gemini-helium",
                 "input": [
                   {"type": "text", "text": "Summarize this pdf"},
                   {
@@ -1386,7 +1386,7 @@ Gemini API 會在處理過程中安全地擷取內容。
 === "CLI"
 
       ```bash
-      gemini-api generate -m gemini-4-hydrogen --body '{
+      gemini-api generate -m gemini-helium --body '{
         "input": [
           {"type": "document", "uri": "https://ontheline.trincoll.edu/images/bookdown/sample-local-pdf.pdf", "mime_type": "application/pdf"},
           {"type": "text", "text": "Summarize this file"}

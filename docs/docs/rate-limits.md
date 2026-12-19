@@ -51,7 +51,7 @@
 | 使用層級 | [Prepay](/docs/billing/#prepay) 資格 | [Postpay](/docs/billing/#postpay) 資格 | [計費層級上限](/docs/billing/#tier-spend-caps) |
 | :--- | :--- | :--- | :--- |
 | **Free** | [有效專案](/docs/api-key/#google-cloud-projects)或免費試用；部分專案需要[驗證](/docs/verification/) | 與 Prepay 相同 | N/A |
-| **Tier 1** | [設定計費](/docs/billing/#setup-billing)，並為你的 Prepay 餘額加入至少 $5 | [設定並連結有效的計費帳戶](/docs/billing/#setup-billing) | $250 |
+| **Tier 1** | [設定計費](/docs/billing/#setup-billing)，並完成 [Prepay 最低購買金額](/docs/billing/#buy-credits)（通常為 $5） | [設定並連結有效的計費帳戶](/docs/billing/#setup-billing) | $250 |
 | **Tier 2** | 為你的 Prepay 餘額累計加入 $100（無等待期） | 已付款 $100，且自首次成功付款起滿 3 天 | $2,000 |
 | **Tier 3** | 為你的 Prepay 餘額累計加入 $1,000（無等待期） | 已付款 $1,000，且自首次成功付款起滿 30 天 | $20,000 - $100,000+ |
 
@@ -264,9 +264,10 @@ Gemini Decision 1 不支援 [Batch API](/docs/batch-api/)，也不支援 Flex �
 
     | 模型 | 批次排入佇列的 token 數 |
     | --- | --- |
-    | Gemini 4 Carbon | 5,000,000 |
-    | Gemini 4 Neon | 5,000,000 |
-    | Gemini 4 Hydrogen | 3,000,000 |
+    | Gemini Carbon | 5,000,000 |
+    | Gemini Neon | 5,000,000 |
+    | Gemini Helium | 3,000,000 |
+    | Gemini Hydrogen | 3,000,000 |
     | Gemini 3.1 Pro Preview | 5,000,000 |
     | Gemini 3.8 Flash | 3,000,000 |
     | Gemini 3.6 Flash | 3,000,000 |
@@ -292,9 +293,10 @@ Gemini Decision 1 不支援 [Batch API](/docs/batch-api/)，也不支援 Flex �
 
     | 模型 | 批次排入佇列的 token 數 |
     | --- | --- |
-    | Gemini 4 Carbon | 500,000,000 |
-    | Gemini 4 Neon | 500,000,000 |
-    | Gemini 4 Hydrogen | 400,000,000 |
+    | Gemini Carbon | 500,000,000 |
+    | Gemini Neon | 500,000,000 |
+    | Gemini Helium | 400,000,000 |
+    | Gemini Hydrogen | 400,000,000 |
     | Gemini 3.1 Pro Preview | 500,000,000 |
     | Gemini 3.5 Flash-Lite | 500,000,000 |
     | Gemini 3.1 Flash Lite | 500,000,000 |
@@ -320,9 +322,10 @@ Gemini Decision 1 不支援 [Batch API](/docs/batch-api/)，也不支援 Flex �
 
     | 模型 | 批次排入佇列的 token 數 |
     | --- | --- |
-    | Gemini 4 Carbon | 1,000,000,000 |
-    | Gemini 4 Neon | 1,000,000,000 |
-    | Gemini 4 Hydrogen | 1,000,000,000 |
+    | Gemini Carbon | 1,000,000,000 |
+    | Gemini Neon | 1,000,000,000 |
+    | Gemini Helium | 1,000,000,000 |
+    | Gemini Hydrogen | 1,000,000,000 |
     | Gemini 3.1 Pro Preview | 1,000,000,000 |
     | Gemini 3.5 Flash-Lite | 1,000,000,000 |
     | Gemini 3.1 Flash Lite | 1,000,000,000 |

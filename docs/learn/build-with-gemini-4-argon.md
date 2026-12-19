@@ -1,7 +1,7 @@
 # 使用 Gemini 4 Argon 建置
 
 
-**試用 Gemini 4 Carbon**
+**試用 Gemini Carbon**
 
 在 Playground 測試提示詞，或在 Build 中建立應用程式。
 
@@ -33,7 +33,7 @@ thinking_level、Long Decode 與 SDK
 
 !!! note " "
 
-    Gemini 4 Argon（`gemini-4-argon`）已淘汰，且不再於 Google AI Studio 中提供。來自既有專案的 API 要求會自動路由至 Gemini 4 Carbon（`gemini-4-carbon`）。新專案無法呼叫 `gemini-4-argon`。詳情請參閱 [Gemini 淘汰資訊](/docs/deprecations/#gemini-4-models)頁面與 [Gemini 4 Carbon 開發者指南](/learn/gemini-4-carbon-developer-guide/)。
+    Gemini 4 Argon（`gemini-4-argon`）已淘汰，且不再於 Google AI Studio 中提供。來自既有專案的 API 要求會自動路由至 Gemini Carbon（`gemini-4-carbon`）。新專案無法呼叫 `gemini-4-argon`。詳情請參閱 [Gemini 淘汰資訊](/docs/deprecations/#gemini-4-models)頁面與 [Gemini Carbon 開發者指南](/learn/gemini-4-carbon-developer-guide/)。
 
 
 **Gemini 4 Argon** 是我們最新的前沿模型，旨在把你最大膽的想法從頭到尾完整實現。無論你是用 vibe coding 打造第一個網頁應用程式、把書桌的照片變成可遊玩的 3D 遊戲，或是把一資料夾雜亂的檔案整理成互動式儀表板，Argon 都能把白話描述、草圖與上傳的檔案，變成可以遊玩、使用與分享的真實專案。
@@ -111,7 +111,7 @@ Argon 能在漫長的多步驟專案中保持上下文，深入遵循你的創�
 
 ## 在 Playground 試用起始提示詞 {#try-a-starter-prompt-in-the-playground}
 
-想從零測試一個想法嗎？點選下方任一提示詞，即可在 [Google AI Studio Playground](/prompts/new_chat?model=gemini-4-carbon) 開啟與 Gemini 4 Carbon 的預填對話：
+想從零測試一個想法嗎？點選下方任一提示詞，即可在 [Google AI Studio Playground](/prompts/new_chat?model=gemini-4-carbon) 開啟與 Gemini Carbon 的預填對話：
 
 * [**建立 3D 軌道重力沙箱**](/prompts/new_chat?model=gemini-4-carbon&prompt=Build%20an%20interactive%203D%20orbital%20gravity%20simulator%20in%20a%20single%20HTML%20file%20using%20Three.js.%20Let%20me%20click%20and%20drag%20to%20launch%20new%20planets%20with%20different%20masses%20and%20velocities%2C%20visualize%20their%20orbital%20trails%2C%20and%20adjust%20gravity%20and%20time%20speed%20with%20sliders.)：在 3D 空間中發射行星，即時觀看它們的軌道軌跡與重力牽引如何互動。
 
@@ -167,7 +167,7 @@ Argon 能在漫長的多步驟專案中保持上下文，深入遵循你的創�
 
 零設定
 
-試一個提示詞、上傳照片或檔案，看 Gemini 4 Carbon 如何一步步思考你的想法。
+試一個提示詞、上傳照片或檔案，看 Gemini Carbon 如何一步步思考你的想法。
 
 
   
@@ -224,7 +224,7 @@ Gemini API 文件與規格
 ??? note "**可以在哪裡試用 Gemini 4 Argon？**"
 
 
-      Gemini 4 Argon 已淘汰，且不再於 Google AI Studio 中提供。來自既有專案的 API 要求會自動路由至 Gemini 4 Carbon。新專案無法呼叫 `gemini-4-argon`。你可以在 [Google AI Studio](/prompts/new_chat?model=gemini-4-carbon)（透過 Gemini API 付費層級或 Google AI Ultra 方案）試用其替代模型 Gemini 4 Carbon，Google AI Ultra 訂閱者也可以使用 [Google Antigravity](https://antigravity.google/)。
+      Gemini 4 Argon 已淘汰，且不再於 Google AI Studio 中提供。來自既有專案的 API 要求會自動路由至 Gemini Carbon。新專案無法呼叫 `gemini-4-argon`。你可以在 [Google AI Studio](/prompts/new_chat?model=gemini-4-carbon)（透過 Gemini API 付費層級或 Google AI Ultra 方案）試用其替代模型 Gemini Carbon，Google AI Ultra 訂閱者也可以使用 [Google Antigravity](https://antigravity.google/)。
 
 
   
@@ -232,10 +232,10 @@ Gemini API 文件與規格
 ??? note "**API 文件與定價在哪裡？**"
 
 
-      如果你正在使用 Gemini API 建置，請閱讀 [Gemini 4 Carbon 開發者指南](/learn/gemini-4-carbon-developer-guide/)，或造訪 [Gemini API 模型參考文件](/docs/latest-model/)，取得完整的 API 參數、token 上限與目前的 [Gemini 4 Carbon 定價](/docs/pricing/#gemini-4-carbon)詳情。
+      如果你正在使用 Gemini API 建置，請閱讀 [Gemini Carbon 開發者指南](/learn/gemini-4-carbon-developer-guide/)，或造訪 [Gemini API 模型參考文件](/docs/latest-model/)，取得完整的 API 參數、token 上限與目前的 [Gemini Carbon 定價](/docs/pricing/#gemini-4-carbon)詳情。
 
 
-**開始使用 Gemini 4 Carbon 建置**
+**開始使用 Gemini Carbon 建置**
 
 在 Playground 試一個提示詞，或在 AI Studio Build 中遊玩並混搭 14 個互動式起始應用程式。
 

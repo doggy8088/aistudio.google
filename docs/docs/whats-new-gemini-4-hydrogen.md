@@ -1,18 +1,18 @@
-# Gemini 4 Hydrogen 的新功能
+# Gemini Hydrogen 的新功能
 
-Gemini 4 Hydrogen（`gemini-4-hydrogen`）將尖端智慧帶給所有人，同時兼顧速度與效率，適用於日常程式設計與代理工作流程。
+Gemini Hydrogen（`gemini-4-hydrogen`）將尖端智慧帶給所有人，同時兼顧速度與效率，適用於日常程式設計與代理工作流程。
 
 
 !!! info " "
 
-      使用你的程式設計代理遷移至 Gemini 4 Hydrogen：
+      使用你的程式設計代理遷移至 Gemini Hydrogen：
 
       ```prompt
       Migrate this project to gemini-4-hydrogen using https://aistudio.google.com/docs/models/gemini-4-hydrogen.md and https://raw.githubusercontent.com/google-gemini/gemini-skills/main/skills/gemini-api-dev/SKILL.md. Ask me to confirm which files or directories to edit first.
       ```
 
 
-Gemini 4 Hydrogen 在 Google AI Studio 與 Gemini API 的免費層級與付費層級皆可使用（同時支援 GenerateContent 與 Interactions API）。與其他 Gemini 4 模型（[Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon/) 與 [Gemini 4 Neon](/docs/whats-new-gemini-4-neon/)）相同，它具備統一的 100 萬 tokens 上下文視窗，並支援最長 100 萬 tokens 的長解碼。此外，它還新增了第四個思考層級 [`xhigh`](/docs/thinking/#understanding-thinking-levels)，與 `low`、`medium` 以及預設的 `high` 並列。
+Gemini Hydrogen 在 Google AI Studio 與 Gemini API 的免費層級與付費層級皆可使用（同時支援 GenerateContent 與 Interactions API）。與其他 Gemini 4 模型（[Gemini Carbon](/docs/whats-new-gemini-4-carbon/) 與 [Gemini Neon](/docs/whats-new-gemini-4-neon/)）相同，它具備統一的 100 萬 tokens 上下文視窗，並支援最長 100 萬 tokens 的長解碼。此外，它還新增了第四個思考層級 [`xhigh`](/docs/thinking/#understanding-thinking-levels)，與 `low`、`medium` 以及預設的 `high` 並列。
 
 
   
@@ -36,15 +36,15 @@ Gemini 4 Hydrogen 在 Google AI Studio 與 Gemini API 的免費層級與付費�
 查看 token 上限、支援的功能與完整規格。
 
 
-本指南說明 Gemini 4 Hydrogen 的新功能、API 變更、程式碼範例與遷移指引。
+本指南說明 Gemini Hydrogen 的新功能、API 變更、程式碼範例與遷移指引。
 
 ## 新模型 {#new-model}
 
 | 模型 | 模型 ID | 思考層級 | 定價 |
 | :--- | :--- | :--- | :--- |
-| Gemini 4 Hydrogen | `gemini-4-hydrogen` | `low`、`medium`、`high`（預設）、`xhigh` | 請參閱下方的[定價](/docs/whats-new-gemini-4-hydrogen/#pricing)。 |
+| Gemini Hydrogen | `gemini-4-hydrogen` | `low`、`medium`、`high`（預設）、`xhigh` | 請參閱下方的[定價](/docs/whats-new-gemini-4-hydrogen/#pricing)。 |
 
-完整規格請參閱 [Gemini 4 Hydrogen 模型頁面](/docs/models/gemini-4-hydrogen/) 與[最新 Gemini 模型](/docs/latest-model/)。
+完整規格請參閱 [Gemini Hydrogen 模型頁面](/docs/models/gemini-4-hydrogen/) 與[最新 Gemini 模型](/docs/latest-model/)。
 
 ## 快速入門 {#quickstart}
 
@@ -95,24 +95,24 @@ Gemini 4 Hydrogen 在 Google AI Studio 與 Gemini API 的免費層級與付費�
       ```
 
 
-## Gemini 4 Hydrogen 的新功能 {#whats-new-gemini-4-hydrogen}
+## Gemini Hydrogen 的新功能 {#whats-new-gemini-4-hydrogen}
 
 * **快速的代理執行**：能撰寫更簡潔的程式碼；與 [Gemini 3.8 Flash](/docs/whats-new-gemini-3.8/) 相比，透過標示缺少的脈絡而非自行猜測，將捏造說法的情形減少 5 倍以上；能平行批次處理讀取與搜尋工具呼叫，並在工具呼叫失敗時做出更好的調整。
 * **四種可設定的思考層級**：支援 `low`、`medium`、`high`（預設）與全新的 `xhigh` 層級，讓您能更精細地控管延遲與成本，並在任務需要時進行更深入的推理。詳情請參閱[思考層級](/docs/whats-new-gemini-4-hydrogen/#understanding-thinking-levels)一節。
 * **專為多模型協調而設計**：可獨立用於程式設計與代理工作，也可搭配 Carbon 與 Neon，以較低的延遲驅動平行的 worker 與 verifier 代理，且不會推高 token 成本。
 * **更強的多模態推理**：能以更高的準確度讀取並綜合表格、圖表、密集的 PDF、圖片、音訊與影片，並使用[代理式影片理解](/docs/video-understanding/#agentic-video-understanding)檢視特定影格與視覺細節。
 * **統一的 100 萬上下文視窗與長解碼**：輸入、思考與輸出 tokens 共用同一個 1,048,576tokens 的視窗。透過背景執行或用戶端接續，回覆長度可超過 64K，最長可達 100 萬 tokens。請參閱[長解碼](/docs/long-decode/)。
-* **Managed Agents 的預設模型**：[Antigravity 代理](/docs/antigravity-agent/) 現在預設使用 Gemini 4 Hydrogen（`gemini-4-hydrogen`）。
+* **Managed Agents 的預設模型**：[Antigravity 代理](/docs/antigravity-agent/) 現在預設使用 Gemini Hydrogen（`gemini-4-hydrogen`）。
 
 ## 在 Hydrogen、Carbon、Neon 與其他模型之間做選擇 {#choosing-between-models}
 
-Gemini 4 Hydrogen 是我們預設的通用模型，適用於日常程式設計、互動式 Web 應用程式、使用工具的代理、多模態文件工作流程與平行子代理執行，也是建議從 [Gemini 3.8 Flash](/docs/whats-new-gemini-3.8/) 以及更早的 Gemini 3 與 2.5 模型升級的選擇。困難的架構、除錯、科學與安全驗證請使用 [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon/)；複雜的軟體工程、知識工作與科學工作流程，若需要前沿級智慧並快速完成端到端任務，請使用 [Gemini 4 Neon](/docs/whats-new-gemini-4-neon/)。大量分類、路由與次秒級延遲目標則請繼續使用 [Gemini 3.5 Flash-Lite](/docs/whats-new-gemini-3.6/)。
+Gemini Hydrogen 是我們預設的通用模型，適用於日常程式設計、互動式 Web 應用程式、使用工具的代理、多模態文件工作流程與平行子代理執行，也是建議從 [Gemini 3.8 Flash](/docs/whats-new-gemini-3.8/) 以及更早的 Gemini 3 與 2.5 模型升級的選擇。困難的架構、除錯、科學與安全驗證請使用 [Gemini Carbon](/docs/whats-new-gemini-4-carbon/)；複雜的軟體工程、知識工作與科學工作流程，若需要前沿級智慧並快速完成端到端任務，請使用 [Gemini Neon](/docs/whats-new-gemini-4-neon/)。大量分類、路由與次秒級延遲目標則請繼續使用 [Gemini 3.5 Flash-Lite](/docs/whats-new-gemini-3.6/)。
 
 您也可以在同一個工作流程中搭配使用 Carbon 與 Hydrogen：讓 Carbon 規劃系統介面或解決棘手的阻礙，再將程式碼編輯、平行子代理任務與測試執行委派給 Hydrogen。如需並排比較、針對特定情境的模型建議與多模型程式碼範例，請參閱[選擇模型](/docs/choosing-a-model/)。
 
 ## 了解思考層級 {#understanding-thinking-levels}
 
-[思考層級](/docs/thinking/) 是您在 Gemini 4 Hydrogen 中控管品質、延遲與 token 用量的主要手段。模型預設為 `high`，並新增了 `xhigh`。
+[思考層級](/docs/thinking/) 是您在 Gemini Hydrogen 中控管品質、延遲與 token 用量的主要手段。模型預設為 `high`，並新增了 `xhigh`。
 
 | 思考層級 | token 用量 | 適用時機 |
 | :--- | :--- | :--- |
@@ -179,7 +179,7 @@ Gemini 4 Hydrogen 是我們預設的通用模型，適用於日常程式設計�
 
 ## 更大的輸出與長解碼 {#long-decode}
 
-Gemini 4 Hydrogen 支援最長 65,536 tokens 的同步輸出，以及最長可達 100 萬統一上下文視窗的長解碼：
+Gemini Hydrogen 支援最長 65,536 tokens 的同步輸出，以及最長可達 100 萬統一上下文視窗的長解碼：
 
 * **使用 `thinking_level` 控管推理深度**：`thinking_level` 欄位決定模型在回答前進行多少推理。`max_output_tokens` 欄位則限制思考與輸出 tokens 的總量，因此請為最終答案預留足夠的空間。
 * **透過背景執行或接續產生超過 64Ktokens的內容**：同步回覆在串流與非串流要求下，每一跳最多支援 65,536 tokens。若要產生更長的輸出，請將 `max_output_tokens` 設為高於 65,536（上限為 1,048,576 減去您的輸入 token 數），並將 `background` 設為 `true`，讓我們的伺服器以每跳 64Ktokens的方式接續產生；或者在最新版 Google GenAI SDK 中使用用戶端接續。
@@ -300,7 +300,7 @@ Gemini 4 Hydrogen 支援最長 65,536 tokens 的同步輸出，以及最長可�
 
 ## 更新後的 Antigravity 代理 {#managed-agents}
 
-由於效能與推理能力有所提升，Gemini Managed Agents 中的 [Antigravity 代理](/docs/antigravity-agent/) 現在預設以 Gemini 4 Hydrogen（`gemini-4-hydrogen`）建構。
+由於效能與推理能力有所提升，Gemini Managed Agents 中的 [Antigravity 代理](/docs/antigravity-agent/) 現在預設以 Gemini Hydrogen（`gemini-4-hydrogen`）建構。
 
 
 === "Python"
@@ -368,18 +368,18 @@ Gemini 4 Hydrogen 支援最長 65,536 tokens 的同步輸出，以及最長可�
       如果您使用支援技能的程式設計代理（例如 Antigravity），請安裝 [gemini-api-dev 技能](/docs/coding-agents/#gemini-api-dev) 以自動完成這次升級：
 
       ```none
-      /gemini-api-dev migrate my app to Gemini 4 Hydrogen
+      /gemini-api-dev migrate my app to Gemini Hydrogen
       ```
 
 
 ### 從 Gemini 3.8 Flash 與更早版本遷移 {#migrate-from-gemini-3-8-flash}
 
-Gemini 4 Hydrogen 採用與 Carbon 和 Argon 相同的 Gemini 4 API 設計。從 `gemini-3.8-flash` 或更早的 Gemini 3 模型升級時，請檢閱下列變更：
+Gemini Hydrogen 採用與 Carbon 和 Argon 相同的 Gemini 4 API 設計。從 `gemini-3.8-flash` 或更早的 Gemini 3 模型升級時，請檢閱下列變更：
 
 * **更新模型 ID**：將模型字串從 `gemini-3.8-flash` 改為 `gemini-4-hydrogen`。
 * **留意統一的 100 萬上下文視窗**：Gemini 3.8 Flash 將 100 萬輸入與 64K 輸出的預算分開計算；Hydrogen 則讓輸入、思考與輸出 tokens 共用同一個 1,048,576tokens 的視窗，同時在串流與非串流呼叫中都保留單次要求 65,536 的預設值與上限。請移除寫死的低 `max_output_tokens` 上限，或將其提高到 65,536。
 * **設定 `thinking_level`**：Hydrogen 的預設值為 `high` 而非 `medium`，新增了 `xhigh`，並會以錯誤拒絕 `minimal`。請在您的評測套件上測試 `medium` 與 `high`，以在速度與成本之間取得平衡。
-* **停用明確上下文快取**：Gemini 4 Hydrogen 不支援明確快取（`cachedContents` 與 `caches.create`）。請從要求中移除 `cached_content` 欄位。[隱含快取](/docs/caching/) 會預設在至少 4,096 tokens 的提示詞上執行，並在快取命中時為快取的輸入 tokens 提供 95% 的折扣。
+* **停用明確上下文快取**：Gemini Hydrogen 不支援明確快取（`cachedContents` 與 `caches.create`）。請從要求中移除 `cached_content` 欄位。[隱含快取](/docs/caching/) 會預設在至少 4,096 tokens 的提示詞上執行，並在快取命中時為快取的輸入 tokens 提供 95% 的折扣。
 * **移除取樣參數**：請從要求中移除 `temperature`、`top_p` 與 `top_k`。若傳送範圍內的自訂值，伺服器會加以忽略；超出範圍的值則會傳回 `400` 驗證錯誤。
 * **宣告原生工具或結構化輸出結構描述**：請勿透過系統指令提示模型在未宣告任何工具的情況下，發出自訂的原始文字 JSON 工具呼叫，這可能會傳回 `MALFORMED_FUNCTION_CALL`。請一律使用[函式呼叫](/docs/function-calling/) 以原生方式宣告工具，或使用[結構化輸出](/docs/structured-output/) 限制 JSON 回覆。
 * **保留對話狀態與思考簽章**：在多輪與工具呼叫工作階段中，請在 Interactions API 中使用 `previous_interaction_id`。在由用戶端管理的 `generateContent` 歷史記錄中，請在每一輪都原封不動地傳回先前的模型輪次與思考簽章。請勿將同一個思考簽章複製到平行的 `functionCall` 部分。
@@ -393,7 +393,7 @@ Gemini 4 Hydrogen 採用與 Carbon 和 Argon 相同的 Gemini 4 API 設計。從
 * **更新模型 ID**：在獨立要求或子代理輪次中，將 `model` 設為 `gemini-4-hydrogen`。
 * **檢查預設思考層級**：Hydrogen 與 Neon 預設為 `high` 並支援 `xhigh`，而 Carbon 與 Argon 預設為 `medium`，上限為 `high`。設定 `thinking_level`，即可取得 `medium` 或 `xhigh` 的行為。
 * **64K 非串流跳躍**：Hydrogen 與 Neon 在 REST 與 SDK 呼叫中，每一跳非串流最多支援 65,536 tokens；相較之下，Carbon 與 Argon 在每一跳非串流 REST 中最多支援 32,768 tokens。
-* **跨輪次切換模型**：在同一個多輪工作階段中，將規劃輪次導向 `gemini-4-carbon`、執行輪次導向 `gemini-4-hydrogen`，並使用 `previous_interaction_id` 連接各輪次（請參閱[在多步驟工作流程中搭配模型使用](/docs/choosing-a-model/#pair-models)，或透過保留[無狀態模式下的思考步驟](/docs/thinking/#stateless-mode) 來達成；請參閱[多輪模型相容性](/docs/interactions-overview/#limitations)）。
+* **跨輪次切換模型**：在同一個多輪工作階段中，將規劃輪次導向 `gemini-4-carbon`、執行輪次導向 `gemini-4-hydrogen`，並使用 `previous_interaction_id` 連接各輪次（請參閱[在多步驟工作流程中搭配模型使用](/docs/choosing-a-model/#pair-models)，或透過保留[無狀態模式下的思考步驟](/docs/thinking/#stateless-mode) 來達成）。
 
 ## 定價 {#pricing}
 
@@ -458,8 +458,9 @@ Gemini 4 Hydrogen 採用與 Carbon 和 Argon 相同的 Gemini 4 API 設計。從
 
 * [選擇模型](/docs/choosing-a-model/)
 * [最新 Gemini 模型](/docs/latest-model/)
-* [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon/)
-* [Gemini 4 Neon](/docs/whats-new-gemini-4-neon/)
+* [Gemini Helium](/docs/whats-new-gemini-helium/)
+* [Gemini Carbon](/docs/whats-new-gemini-4-carbon/)
+* [Gemini Neon](/docs/whats-new-gemini-4-neon/)
 * [Gemini 3.8 Flash](/docs/whats-new-gemini-3.8/)
 * [Gemini 3.6 Flash 與 3.5 Flash-Lite](/docs/whats-new-gemini-3.6/)
 * [查看所有模型](/docs/models/)

@@ -66,7 +66,7 @@ JSON Schema。這能確保結果可預測且具備型別安全，也讓從非結
       """
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=prompt,
           response_format={
               "type": "text",
@@ -134,7 +134,7 @@ JSON Schema。這能確保結果可預測且具備型別安全，也讓從非結
       `;
 
       const interaction = await client.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         input: prompt,
         response_format: {
           type: 'text',
@@ -234,7 +234,7 @@ JSON Schema。這能確保結果可預測且具備型別安全，也讓從非結
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of(prompt))
               .responseFormat(format)
               .build();
@@ -327,7 +327,7 @@ JSON Schema。這能確保結果可預測且具備型別安全，也讓從非結
           resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(
                   interactions.CreateModelInteraction{
-                      Model:          interactions.Model("gemini-4-hydrogen"),
+                      Model:          interactions.Model("gemini-helium"),
                       Input:          interactions.NewInteractionsInput(prompt),
                       ResponseFormat: &format,
                   },
@@ -411,7 +411,7 @@ JSON Schema。這能確保結果可預測且具備型別安全，也讓從非結
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr(prompt),
           ResponseFormat = CreateModelInteractionResponseFormat.CreateResponseFormat(
               ResponseFormat.CreateTextResponseFormat(new TextResponseFormat
@@ -433,7 +433,7 @@ JSON Schema。這能確保結果可預測且具備型別安全，也讓從非結
           -H 'Content-Type: application/json' \
           -H "Api-Revision: 2026-05-20" \
           -d '{
-            "model": "gemini-4-hydrogen",
+            "model": "gemini-helium",
             "input": "Please extract the recipe from the following text.\nThe user wants to make delicious chocolate chip cookies.\nThey need 2 and 1/4 cups of all-purpose flour, 1 teaspoon of baking soda,\n1 teaspoon of salt, 1 cup of unsalted butter (softened), 3/4 cup of granulated sugar,\n3/4 cup of packed brown sugar, 1 teaspoon of vanilla extract, and 2 large eggs.\nFor the best part, they will need 2 cups of semisweet chocolate chips.\nFirst, preheat the oven to 375°F (190°C). Then, in a small bowl, whisk together the flour,\nbaking soda, and salt. In a large bowl, cream together the butter, granulated sugar, and brown sugar\nuntil light and fluffy. Beat in the vanilla and eggs, one at a time. Gradually beat in the dry\ningredients until just combined. Finally, stir in the chocolate chips. Drop by rounded tablespoons\nonto ungreased baking sheets and bake for 9 to 11 minutes.",
             "response_format": {
               "type": "text",
@@ -533,7 +533,7 @@ JSON Schema。這能確保結果可預測且具備型別安全，也讓從非結
       """
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=prompt,
           response_format={
               "type": "text",
@@ -593,7 +593,7 @@ JSON Schema。這能確保結果可預測且具備型別安全，也讓從非結
       `;
 
       const interaction = await client.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         input: prompt,
         response_format: {
           type: 'text',
@@ -685,7 +685,7 @@ JSON Schema。這能確保結果可預測且具備型別安全，也讓從非結
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of(prompt))
               .responseFormat(format)
               .build();
@@ -774,7 +774,7 @@ JSON Schema。這能確保結果可預測且具備型別安全，也讓從非結
           resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(
                   interactions.CreateModelInteraction{
-                      Model:          interactions.Model("gemini-4-hydrogen"),
+                      Model:          interactions.Model("gemini-helium"),
                       Input:          interactions.NewInteractionsInput(prompt),
                       ResponseFormat: &format,
                   },
@@ -857,7 +857,7 @@ JSON Schema。這能確保結果可預測且具備型別安全，也讓從非結
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr(prompt),
           ResponseFormat = CreateModelInteractionResponseFormat.CreateResponseFormat(
               ResponseFormat.CreateTextResponseFormat(new TextResponseFormat
@@ -879,7 +879,7 @@ JSON Schema。這能確保結果可預測且具備型別安全，也讓從非結
           -H 'Content-Type: application/json' \
           -H "Api-Revision: 2026-05-20" \
           -d '{
-            "model": "gemini-4-hydrogen",
+            "model": "gemini-helium",
             "input": "Please moderate the following content and provide a decision.\nContent: '\''Congratulations! You have won a free cruise to the Bahamas. Click here to claim your prize: www.definitely-not-a-scam.com'\''",
             "response_format": {
               "type": "text",
@@ -961,7 +961,7 @@ JSON Schema。這能確保結果可預測且具備型別安全，也讓從非結
       """
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=prompt,
           response_format={
               "type": "text",
@@ -1006,7 +1006,7 @@ JSON Schema。這能確保結果可預測且具備型別安全，也讓從非結
       `;
 
       const interaction = await client.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         input: prompt,
         response_format: {
           type: 'text',
@@ -1074,7 +1074,7 @@ JSON Schema。這能確保結果可預測且具備型別安全，也讓從非結
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of(prompt))
               .responseFormat(format)
               .build();
@@ -1140,7 +1140,7 @@ JSON Schema。這能確保結果可預測且具備型別安全，也讓從非結
           resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(
                   interactions.CreateModelInteraction{
-                      Model:          interactions.Model("gemini-4-hydrogen"),
+                      Model:          interactions.Model("gemini-helium"),
                       Input:          interactions.NewInteractionsInput(prompt),
                       ResponseFormat: &format,
                   },
@@ -1186,7 +1186,7 @@ JSON Schema。這能確保結果可預測且具備型別安全，也讓從非結
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr(prompt),
           ResponseFormat = CreateModelInteractionResponseFormat.CreateResponseFormat(
               ResponseFormat.CreateTextResponseFormat(new TextResponseFormat
@@ -1208,7 +1208,7 @@ JSON Schema。這能確保結果可預測且具備型別安全，也讓從非結
           -H 'Content-Type: application/json' \
           -H "Api-Revision: 2026-05-20" \
           -d '{
-            "model": "gemini-4-hydrogen",
+            "model": "gemini-helium",
             "input": "Generate an organization chart for a small team.\nThe manager is Alice, who manages Bob and Charlie. Bob manages David.",
             "response_format": {
               "type": "text",
@@ -1283,7 +1283,7 @@ JSON Schema。這能確保結果可預測且具備型別安全，也讓從非結
       prompt = "The new UI is incredibly intuitive. Add a very long summary to test streaming!"
 
       stream = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=prompt,
           response_format={
               "type": "text",
@@ -1317,7 +1317,7 @@ JSON Schema。這能確保結果可預測且具備型別安全，也讓從非結
       const client = new GoogleGenAI({});
 
       const stream = await client.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         input: "The new UI is incredibly intuitive. Add a very long summary!",
         response_format: {
           type: 'text',
@@ -1387,7 +1387,7 @@ JSON Schema。這能確保結果可預測且具備型別安全，也讓從非結
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of(prompt))
               .responseFormat(format)
               .stream(true)
@@ -1457,7 +1457,7 @@ JSON Schema。這能確保結果可預測且具備型別安全，也讓從非結
           resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(
                   interactions.CreateModelInteraction{
-                      Model:          interactions.Model("gemini-4-hydrogen"),
+                      Model:          interactions.Model("gemini-helium"),
                       Input:          interactions.NewInteractionsInput(prompt),
                       ResponseFormat: &format,
                       Stream:         genai.Ptr(true),
@@ -1505,7 +1505,7 @@ JSON Schema。這能確保結果可預測且具備型別安全，也讓從非結
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr(
               "The new UI is incredibly intuitive. Add a very long summary to test streaming!"),
           ResponseFormat = CreateModelInteractionResponseFormat.CreateResponseFormat(
@@ -1538,7 +1538,7 @@ JSON Schema。這能確保結果可預測且具備型別安全，也讓從非結
 !!! note " "
 
       預覽：這項功能僅適用於 Gemini 4 與 Gemini 3 系列模型，
-      例如 `gemini-4-carbon`、`gemini-4-neon`、`gemini-4-hydrogen` 與 `gemini-3.8-flash`。
+      例如 `gemini-4-carbon`、`gemini-4-neon`、`gemini-helium`、`gemini-4-hydrogen` 與 `gemini-3.8-flash`。
 
 
 Gemini 4 與 Gemini 3 讓你能將結構化輸出與內建工具結合使用，包括

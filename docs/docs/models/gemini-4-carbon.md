@@ -1,13 +1,13 @@
-# Gemini 4 Carbon
+# Gemini Carbon
 
-Gemini 4 Carbon（`gemini-4-carbon`）是我們能力最強的推理模型，專為複雜的軟體工程、數學與科學問題求解、高事實正確性、自主多步驟代理，以及最高 100 萬 tokens 的 long decode 而打造。
+Gemini Carbon（`gemini-4-carbon`）是我們能力最強的推理模型，專為複雜的軟體工程、數學與科學問題求解、高事實正確性、自主多步驟代理，以及最高 100 萬 tokens 的 long decode 而打造。
 
 [Try in Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-4-carbon)
 
 
 !!! info " "
 
-      使用您的程式設計代理遷移至 Gemini 4 Carbon：
+      使用您的程式設計代理遷移至 Gemini Carbon：
 
       ```prompt
       Migrate this project to gemini-4-carbon using https://aistudio.google.com/docs/models/gemini-4-carbon.md and https://raw.githubusercontent.com/google-gemini/gemini-skills/main/skills/gemini-api-dev/SKILL.md. Ask me to confirm which files or directories to edit first.
@@ -16,7 +16,7 @@ Gemini 4 Carbon（`gemini-4-carbon`）是我們能力最強的推理模型，專
 
 ## 文件 {#documentation}
 
-如需功能、API 變更與遷移指南的完整說明，請參閱 [What's new in Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon/) 頁面；如需比較 Carbon 與 Neon、Hydrogen 及 Flash-Lite，請參閱[選擇模型](/docs/choosing-a-model/)。
+如需功能、API 變更與遷移指南的完整說明，請參閱 [What's new in Gemini Carbon](/docs/whats-new-gemini-4-carbon/) 頁面；如需比較 Carbon 與 Neon、Hydrogen 及 Flash-Lite，請參閱[選擇模型](/docs/choosing-a-model/)。
 
 ## gemini-4-carbon {#gemini-4-carbon}
 
@@ -39,7 +39,7 @@ Gemini 4 Carbon（`gemini-4-carbon`）是我們能力最強的推理模型，專
 
 !!! note " "
 
-      Gemini 4 Carbon 不提供免費級。模型處理的每一個 token 都會計算並收費，包括思考 token，以及使用接地時的內部工具系統指令與函式宣告。
+      Gemini Carbon 不提供免費級。模型處理的每一個 token 都會計算並收費，包括思考 token，以及使用接地時的內部工具系統指令與函式宣告。
 
 
 === "標準"

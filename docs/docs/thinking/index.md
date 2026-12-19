@@ -34,7 +34,7 @@
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="Explain the concept of Occam's Razor and provide a simple, everyday example."
       )
       print(interaction.output_text)
@@ -48,7 +48,7 @@
       const client = new GoogleGenAI({});
 
       const interaction = await client.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: "Explain the concept of Occam's Razor and provide a simple, everyday example."
       });
       console.log(interaction.output_text);
@@ -68,7 +68,7 @@
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(
                   InteractionsInput.of(
                       "Explain the concept of Occam's Razor and provide a simple, everyday example."))
@@ -104,7 +104,7 @@
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput("Explain the concept of Occam's Razor and provide a simple, everyday example."),
               }),
           })
@@ -128,7 +128,7 @@
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr(
               "Explain the concept of Occam's Razor and provide a simple, everyday example."),
       });
@@ -145,7 +145,7 @@
         -H "Api-Revision: 2026-05-20" \
         -H 'Content-Type: application/json' \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": "Explain the concept of Occam'\''s Razor and provide a simple example."
         }'
       ```
@@ -164,7 +164,7 @@
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="What is the sum of the first 50 prime numbers?",
           generation_config={
               "thinking_summaries": "auto"
@@ -195,7 +195,7 @@
       const client = new GoogleGenAI({});
 
       const interaction = await client.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: "What is the sum of the first 50 prime numbers?",
           generation_config: {
               thinking_summaries: "auto"
@@ -244,7 +244,7 @@
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of("What is the sum of the first 50 prime numbers?"))
               .generationConfig(
                   GenerationConfig.builder().thinkingSummaries(ThinkingSummaries.AUTO).build())
@@ -298,7 +298,7 @@
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput("What is the sum of the first 50 prime numbers?"),
                   GenerationConfig: &interactions.GenerationConfig{
                       ThinkingSummaries: interactions.ThinkingSummariesAuto.ToPointer(),
@@ -335,7 +335,7 @@
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("What is the sum of the first 50 prime numbers?"),
           GenerationConfig = new GenerationConfig
           {
@@ -381,7 +381,7 @@
         -H "Api-Revision: 2026-05-20" \
         -H 'Content-Type: application/json' \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": "What is the sum of the first 50 prime numbers?",
           "generation_config": {
             "thinking_summaries": "auto"
@@ -428,7 +428,7 @@
       answer = ""
 
       stream = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=prompt,
           generation_config={
               "thinking_summaries": "auto"
@@ -468,7 +468,7 @@
       let answer = "";
 
       const stream = await client.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: prompt,
           generation_config: {
               thinking_summaries: "auto"
@@ -529,7 +529,7 @@
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of(prompt))
               .generationConfig(
                   GenerationConfig.builder().thinkingSummaries(ThinkingSummaries.AUTO).build())
@@ -599,7 +599,7 @@
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput(prompt),
                   GenerationConfig: &interactions.GenerationConfig{
                       ThinkingSummaries: interactions.ThinkingSummariesAuto.ToPointer(),
@@ -654,7 +654,7 @@
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr(prompt),
           GenerationConfig = new GenerationConfig
           {
@@ -702,7 +702,7 @@
         -H 'Content-Type: application/json' \
         --no-buffer \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": "Alice, Bob, and Carol each live in a different house on the same street: red, green, and blue. Alice does not live in the red house. Bob does not live in the green house. Carol does not live in the red or green house. Which house does each person live in?",
           "generation_config": {
             "thinking_summaries": "auto"
@@ -716,7 +716,7 @@
 
 ```none
 event: interaction.created
-data: {"interaction":{"id":"v1_xxx","status":"in_progress","object":"interaction","model":"gemini-4-hydrogen"},"event_type":"interaction.created"}
+data: {"interaction":{"id":"v1_xxx","status":"in_progress","object":"interaction","model":"gemini-helium"},"event_type":"interaction.created"}
 
 event: step.start
 data: {"index":0,"step":{"signature":"","summary":[{"text":"**Evaluating the clues**\n\nI'm considering...","type":"text"}],"type":"thought"},"event_type":"step.start"}
@@ -751,6 +751,7 @@ Gemini 模型預設會進行動態思考，依請求的複雜程度自動調整�
 | --- | --- | --- |
 | gemini-4-carbon | On (medium) | low, medium, high |
 | gemini-4-neon | On (high) | low, medium, high, xhigh |
+| gemini-helium | On (high) | minimal, low, medium, high, xhigh |
 | gemini-4-hydrogen | On (high) | low, medium, high, xhigh |
 | gemini-3.8-flash | On (medium) | low, medium, high |
 | gemini-3.6-flash | On (medium) | minimal, low, medium, high |
@@ -767,17 +768,17 @@ Gemini 模型預設會進行動態思考，依請求的複雜程度自動調整�
 
 ### 了解思考等級 {#understanding-thinking-levels}
 
-`thinking_level` 是你在 [Gemini 4 Neon](/docs/whats-new-gemini-4-neon/) 與 [Gemini 4 Hydrogen](/docs/whats-new-gemini-4-hydrogen/) 中控制品質、延遲與 token 用量的主要方式。這兩個模型預設皆為 `high`，且皆支援 `xhigh`：
+`thinking_level` 是你在 [Gemini Neon](/docs/whats-new-gemini-4-neon/)、[Gemini Helium](/docs/whats-new-gemini-helium/) 與 [Gemini Hydrogen](/docs/whats-new-gemini-4-hydrogen/) 中控制品質、延遲與 token 用量的主要方式。這三個模型預設皆為 `high`，且皆支援 `xhigh`，Gemini Helium 另外還支援 `minimal`：
 
 | 思考等級 | token 用量 | 適用時機 |
 | :--- | :--- | :--- |
-| `low` | token 最少、延遲最低 | 對成本與延遲敏感的工作負載，例如快速聊天與高輸送量處理。在代理任務上仍具備不錯的能力。 |
+| `minimal` | 接近關閉思考、延遲最低 | 在 `gemini-helium`、`gemini-3.6-flash`、`gemini-3.5-flash-lite`（預設）、`gemini-3.1-flash-lite`、`gemini-nano-banana-3`、`gemini-nano-banana-2.1`、`gemini-3-flash-preview` 與 `gemini-robotics-er-2-preview` 上，大多數查詢都接近關閉設定。其他 Gemini 4 模型與 `gemini-3.8-flash` 不支援。 |
+| `low` | token 少、延遲低 | 對成本與延遲敏感的工作負載，例如快速聊天與高輸送量處理。在代理任務上仍具備不錯的能力。 |
 | `medium` | token 用量較低、回應較快 | 互動式程式設計、即時 UI 原型製作、反應靈敏的聊天，以及對延遲敏感的工具呼叫。（`gemini-4-carbon`、`gemini-3.8-flash`、`gemini-3.6-flash`、`gemini-nano-banana-3` 與 `gemini-nano-banana-2.1` 的預設值。） |
-| `high`（`gemini-4-neon` 與 `gemini-4-hydrogen` 的預設值） | 在智慧與速度之間取得平衡 | 在 `gemini-4-neon` 與 `gemini-4-hydrogen` 上是大多數任務的建議預設值，包括複雜程式設計、代理執行、工具呼叫與多模態知識工作。在 `gemini-4-carbon` 與 Gemini 3 模型上為最大推理深度。 |
-| `xhigh` | token 最多、推理最深入 | 保留給 `high` 仍不足以應付的困難多步驟程式設計與代理問題，且你願意以較高的延遲與 token 用量交換（僅 `gemini-4-neon` 與 `gemini-4-hydrogen` 支援）。 |
-| `minimal` | 接近關閉思考、延遲最低 | 在 `gemini-3.6-flash`、`gemini-3.5-flash-lite`（預設）、`gemini-3.1-flash-lite`、`gemini-nano-banana-3`、`gemini-nano-banana-2.1`、`gemini-3-flash-preview` 與 `gemini-robotics-er-2-preview` 上，大多數查詢都接近關閉設定。Gemini 4 模型與 `gemini-3.8-flash` 不支援。 |
+| `high`（`gemini-4-neon`、`gemini-helium` 與 `gemini-4-hydrogen` 的預設值） | 在智慧與速度之間取得平衡 | 在 `gemini-4-neon`、`gemini-helium` 與 `gemini-4-hydrogen` 上是大多數任務的建議預設值，包括複雜程式設計、代理執行、工具呼叫與多模態知識工作。在 `gemini-4-carbon` 與 Gemini 3 模型上為最大推理深度。 |
+| `xhigh` | token 最多、推理最深入 | 保留給 `high` 仍不足以應付的困難多步驟程式設計與代理問題，且你願意以較高的延遲與 token 用量交換（`gemini-4-neon`、`gemini-helium` 與 `gemini-4-hydrogen` 支援）。 |
 
-大多數複雜任務可先從 `high` 開始，`xhigh` 則保留給 `high` 仍不足以應付的困難多步驟問題。使用 `xhigh` 會增加延遲與 token 用量，在文字或 JSON 擷取等較簡單的提示詞上，可能導致過度思考或耗盡 `max_output_tokens`。請在四個等級下都以較高的 `max_output_tokens` 執行評估，確保上限不會截斷答案，再挑選能達到品質標準的最低 `thinking_level`。
+大多數複雜任務可先從 `high` 開始，`xhigh` 則保留給 `high` 仍不足以應付的困難多步驟問題。使用 `xhigh` 會增加延遲與 token 用量，在文字或 JSON 擷取等較簡單的提示詞上，可能導致過度思考或耗盡 `max_output_tokens`。請在所有支援的等級下（`gemini-helium` 的全部五個等級，或 `gemini-4-neon` 與 `gemini-4-hydrogen` 的全部四個等級）以較高的 `max_output_tokens` 執行評估，確保上限不會截斷答案，再挑選能達到品質標準的最低 `thinking_level`。
 
 
 === "Python"
@@ -788,7 +789,7 @@ Gemini 模型預設會進行動態思考，依請求的複雜程度自動調整�
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="Audit this payment retry queue for race conditions and rewrite the lock acquisition logic.",
           generation_config={
               "thinking_level": "xhigh"
@@ -806,7 +807,7 @@ Gemini 模型預設會進行動態思考，依請求的複雜程度自動調整�
       const client = new GoogleGenAI({});
 
       const interaction = await client.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         input: "Audit this payment retry queue for race conditions and rewrite the lock acquisition logic.",
         generation_config: {
           thinking_level: "xhigh",
@@ -826,7 +827,7 @@ Gemini 模型預設會進行動態思考，依請求的複雜程度自動調整�
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr(
               "Audit this payment retry queue for race conditions and rewrite the lock acquisition logic."),
           GenerationConfig = new GenerationConfig
@@ -847,7 +848,7 @@ Gemini 模型預設會進行動態思考，依請求的複雜程度自動調整�
         -H 'Content-Type: application/json' \
         -X POST \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": "Audit this payment retry queue for race conditions and rewrite the lock acquisition logic.",
           "generation_config": {
             "thinking_level": "xhigh"
@@ -867,7 +868,7 @@ Gemini 模型預設會進行動態思考，依請求的複雜程度自動調整�
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="Provide a list of 3 famous physicists and their key contributions",
           generation_config={
               "thinking_level": "low"
@@ -884,7 +885,7 @@ Gemini 模型預設會進行動態思考，依請求的複雜程度自動調整�
       const client = new GoogleGenAI({});
 
       const interaction = await client.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: "Provide a list of 3 famous physicists and their key contributions",
           generation_config: {
               thinking_level: "low"
@@ -909,7 +910,7 @@ Gemini 模型預設會進行動態思考，依請求的複雜程度自動調整�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(
                   InteractionsInput.of(
                       "Provide a list of 3 famous physicists and their key contributions"))
@@ -946,7 +947,7 @@ Gemini 模型預設會進行動態思考，依請求的複雜程度自動調整�
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput("Provide a list of 3 famous physicists and their key contributions"),
                   GenerationConfig: &interactions.GenerationConfig{
                       ThinkingLevel: interactions.ThinkingLevelLow.ToPointer(),
@@ -973,7 +974,7 @@ Gemini 模型預設會進行動態思考，依請求的複雜程度自動調整�
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr(
               "Provide a list of 3 famous physicists and their key contributions"),
           GenerationConfig = new GenerationConfig
@@ -994,7 +995,7 @@ Gemini 模型預設會進行動態思考，依請求的複雜程度自動調整�
         -H "Api-Revision: 2026-05-20" \
         -H 'Content-Type: application/json' \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": "Provide a list of 3 famous physicists and their key contributions",
           "generation_config": {
             "thinking_level": "low"
@@ -1018,10 +1019,10 @@ Gemini 模型預設會進行動態思考，依請求的複雜程度自動調整�
       [Nano Banana 圖片生成模型](/docs/image-generation/)不支援 `max_output_tokens`，請勿在圖片生成請求中加入此參數。此參數不會限制圖片 token 數或計費輸出，設定它可能導致請求不完整或失敗。在支援的模型上，請調整 `thinking_level` 與 `image_size` 來控制延遲與輸出 token 數。
 
 
-使用 Gemini 4 模型（`gemini-4-carbon`、`gemini-4-neon` 與 `gemini-4-hydrogen`）時，請留意下列上下文與輸出上限：
+使用 Gemini 4 模型（`gemini-helium`、`gemini-4-carbon`、`gemini-4-neon` 與 `gemini-4-hydrogen`）時，請留意下列上下文與輸出上限：
 
 * **共用 1M 上下文視窗：** 輸入、思考與輸出 tokens 共用單一 100 萬 tokens 的上下文視窗（`1,048,576` 個 token）。如果輸入 tokens 加上 `max_output_tokens` 超過 1,048,576 tokens，API 會自動將輸出上限設為上下文視窗的剩餘空間（`1,048,576` 減去輸入 token 數）。
-* **預設同步輸出上限（64K）：** 當 `background=False` 時，預設的 `max_output_tokens` 上限為 65,536 tokens。單次前景跳轉在串流呼叫，以及 `gemini-4-neon` 與 `gemini-4-hydrogen` 的非串流呼叫中最多可生成 65,536 tokens；在 `gemini-4-carbon` 的非串流呼叫中則最多為 32,768 tokens。
+* **預設同步輸出上限（64K）：** 當 `background=False` 時，預設的 `max_output_tokens` 上限為 65,536 tokens。單次前景跳轉在串流呼叫，以及 `gemini-4-neon`、`gemini-helium` 與 `gemini-4-hydrogen` 的非串流呼叫中最多可生成 65,536 tokens；在 `gemini-4-carbon` 的非串流呼叫中則最多為 32,768 tokens。
 * **長解碼（最多 1M tokens）：** 若要讓 Gemini 4 推理並生成超過 `65,536` 個 token 的內容（最多 `1,048,576` 個 token），請將 `max_output_tokens` 設定為大於 `65,536`，並搭配 `background=True` 或用戶端接續。詳情請參閱[長解碼](/docs/long-decode/)。
 
 ## 思考簽章 {#signatures}
@@ -1082,7 +1083,7 @@ Gemini 模型預設會進行動態思考，依請求的複雜程度自動調整�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of("Explain the concept of Occam's Razor."))
               .build();
 
@@ -1120,7 +1121,7 @@ Gemini 模型預設會進行動態思考，依請求的複雜程度自動調整�
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput("Explain the concept of Occam's Razor."),
               }),
           })
@@ -1149,7 +1150,7 @@ Gemini 模型預設會進行動態思考，依請求的複雜程度自動調整�
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("Explain the concept of Occam's Razor."),
       });
 

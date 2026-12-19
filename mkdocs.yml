@@ -66,6 +66,7 @@ nav:
   - Models:
       - 最新 Gemini 模型:
           - docs/latest-model/index.md
+          - docs/whats-new-gemini-helium.md
           - docs/whats-new-gemini-4-carbon.md
           - docs/whats-new-gemini-4-argon.md
           - docs/whats-new-gemini-4-hydrogen.md
@@ -75,6 +76,7 @@ nav:
           - docs/whats-new-gemini-3.5.md
       - 模型:
           - docs/models/index.md
+          - docs/models/gemini-helium.md
           - docs/models/gemini-4-hydrogen.md
           - docs/models/gemini-4-carbon.md
           - docs/models/gemini-4-argon.md
@@ -456,7 +458,6 @@ nav:
   - learn/gemini-3-5-transcribe-developer-guide.md
   - learn/gemini-3-7-flash-developer-guide.md
   - learn/gemini-3-8-flash-tts-developer-guide.md
-  - learn/gemini-4-argon.md
   - learn/gemini-4-argon-developer-guide.md
   - learn/gemini-4-argon-showcase.md
   - learn/gemini-4-carbon-developer-guide.md

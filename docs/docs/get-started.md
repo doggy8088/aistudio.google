@@ -72,7 +72,7 @@ export GEMINI_API_KEY="YOUR_API_KEY"
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="Explain how AI works in a few words"
       )
       print(interaction.output_text)
@@ -94,7 +94,7 @@ export GEMINI_API_KEY="YOUR_API_KEY"
       const ai = new GoogleGenAI({});
 
       const interaction = await ai.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         input: "Explain how AI works in a few words",
       });
       console.log(interaction.output_text);
@@ -114,7 +114,7 @@ export GEMINI_API_KEY="YOUR_API_KEY"
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of("Explain how AI works in a few words"))
               .build();
 
@@ -148,7 +148,7 @@ export GEMINI_API_KEY="YOUR_API_KEY"
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: genai.Ptr(interactions.NewInteractionsInput("Explain how AI works in a few words.")),
               }),
           })
@@ -180,7 +180,7 @@ export GEMINI_API_KEY="YOUR_API_KEY"
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("Explain how AI works in a few words"),
       });
 
@@ -196,7 +196,7 @@ export GEMINI_API_KEY="YOUR_API_KEY"
         -H 'Content-Type: application/json' \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": "Explain how AI works in a few words"
         }'
       ```
@@ -229,7 +229,7 @@ export GEMINI_API_KEY="YOUR_API_KEY"
           }
         ],
         "object": "interaction",
-        "model": "gemini-4-hydrogen",
+        "model": "gemini-helium",
       }
       ```
 
@@ -268,7 +268,7 @@ SDK 除了提供完整回應，也提供 `interaction.output_text` 與
       client = genai.Client()
 
       stream = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="Explain how AI works",
           stream=True
       )
@@ -284,7 +284,7 @@ SDK 除了提供完整回應，也提供 `interaction.output_text` 與
       const ai = new GoogleGenAI({});
 
       const stream = await ai.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         input: "Explain how AI works",
         stream: true,
       });
@@ -310,7 +310,7 @@ SDK 除了提供完整回應，也提供 `interaction.output_text` 與
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of("Explain how AI works"))
               .stream(true)
               .build();
@@ -349,7 +349,7 @@ SDK 除了提供完整回應，也提供 `interaction.output_text` 與
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model:  interactions.Model("gemini-4-hydrogen"),
+                  Model:  interactions.Model("gemini-helium"),
                   Input:  genai.Ptr(interactions.NewInteractionsInput("Explain how AI works")),
                   Stream: genai.Ptr(true),
               }),
@@ -384,7 +384,7 @@ SDK 除了提供完整回應，也提供 `interaction.output_text` 與
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("Explain how AI works"),
           Stream = true,
       });
@@ -412,7 +412,7 @@ SDK 除了提供完整回應，也提供 `interaction.output_text` 與
         -H "Api-Revision: 2026-05-20" \
         --no-buffer \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": "Explain how AI works",
           "stream": true
         }'
@@ -425,7 +425,7 @@ SDK 除了提供完整回應，也提供 `interaction.output_text` 與
 
       ```json
       event: interaction.created
-      data: {"interaction":{"id":"v1_Chd...","status":"in_progress","model":"gemini-4-hydrogen"},"event_type":"interaction.created"}
+      data: {"interaction":{"id":"v1_Chd...","status":"in_progress","model":"gemini-helium"},"event_type":"interaction.created"}
 
       event: step.start
       data: {"index":0,"step":{"type":"thought"},"event_type":"step.start"}
@@ -487,13 +487,13 @@ Interactions API 支援兩種多輪對話方式：
 
           # Server-side state (recommended)
           interaction1 = client.interactions.create(
-              model="gemini-4-hydrogen",
+              model="gemini-helium",
               input="I have 2 dogs in my house.",
           )
           print("Response 1:", interaction1.output_text)
 
           interaction2 = client.interactions.create(
-              model="gemini-4-hydrogen",
+              model="gemini-helium",
               input="How many paws are in my house?",
               previous_interaction_id=interaction1.id,
           )
@@ -509,13 +509,13 @@ Interactions API 支援兩種多輪對話方式：
 
           // Server-side state (recommended)
           const interaction1 = await ai.interactions.create({
-            model: "gemini-4-hydrogen",
+            model: "gemini-helium",
             input: "I have 2 dogs in my house.",
           });
           console.log("Response 1:", interaction1.output_text);
 
           const interaction2 = await ai.interactions.create({
-            model: "gemini-4-hydrogen",
+            model: "gemini-helium",
             input: "How many paws are in my house?",
             previous_interaction_id: interaction1.id,
           });
@@ -537,7 +537,7 @@ Interactions API 支援兩種多輪對話方式：
           // Server-side state (recommended)
           CreateModelInteraction params1 =
               CreateModelInteraction.builder()
-                  .model(Model.of("gemini-4-hydrogen"))
+                  .model(Model.of("gemini-helium"))
                   .input(InteractionsInput.of("I have 2 dogs in my house."))
                   .build();
 
@@ -547,7 +547,7 @@ Interactions API 支援兩種多輪對話方式：
 
           CreateModelInteraction params2 =
               CreateModelInteraction.builder()
-                  .model(Model.of("gemini-4-hydrogen"))
+                  .model(Model.of("gemini-helium"))
                   .input(InteractionsInput.of("How many paws are in my house?"))
                   .previousInteractionId(interaction1.id().orElse(""))
                   .build();
@@ -582,7 +582,7 @@ Interactions API 支援兩種多輪對話方式：
               // 1. First turn
               res1, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
                   Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                      Model: interactions.Model("gemini-4-hydrogen"),
+                      Model: interactions.Model("gemini-helium"),
                       Input: genai.Ptr(interactions.NewInteractionsInput("I have 2 dogs in my house.")),
                   }),
               })
@@ -596,7 +596,7 @@ Interactions API 支援兩種多輪對話方式：
               // 2. Second turn (passing PreviousInteractionID)
               res2, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
                   Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                      Model:                 interactions.Model("gemini-4-hydrogen"),
+                      Model:                 interactions.Model("gemini-helium"),
                       Input:                 genai.Ptr(interactions.NewInteractionsInput("How many paws are in my house?")),
                       PreviousInteractionID: res1.Interaction.ID,
                   }),
@@ -621,14 +621,14 @@ Interactions API 支援兩種多輪對話方式：
           // Server-side state (recommended)
           var interaction1 = (await client.Interactions.CreateAsync(new CreateModelInteraction
           {
-              Model = "gemini-4-hydrogen",
+              Model = "gemini-helium",
               Input = InteractionsInput.CreateStr("I have 2 dogs in my house."),
           })).Interaction!;
           Console.WriteLine($"Response 1: {interaction1.OutputText}");
 
           var interaction2 = (await client.Interactions.CreateAsync(new CreateModelInteraction
           {
-              Model = "gemini-4-hydrogen",
+              Model = "gemini-helium",
               Input = InteractionsInput.CreateStr("How many paws are in my house?"),
               PreviousInteractionId = interaction1.Id,
           })).Interaction!;
@@ -644,7 +644,7 @@ Interactions API 支援兩種多輪對話方式：
             -H 'Content-Type: application/json' \
             -H "Api-Revision: 2026-05-20" \
             -d '{
-              "model": "gemini-4-hydrogen",
+              "model": "gemini-helium",
               "input": "I have 2 dogs in my house."
             }')
 
@@ -656,7 +656,7 @@ Interactions API 支援兩種多輪對話方式：
             -H 'Content-Type: application/json' \
             -H "Api-Revision: 2026-05-20" \
             -d '{
-              "model": "gemini-4-hydrogen",
+              "model": "gemini-helium",
               "input": "How many paws are in my house?",
               "previous_interaction_id": "'$INTERACTION_ID'"
             }'
@@ -691,7 +691,7 @@ Interactions API 支援兩種多輪對話方式：
           ]
 
           interaction1 = client.interactions.create(
-              model="gemini-4-hydrogen",
+              model="gemini-helium",
               store=False,
               input=history
           )
@@ -706,7 +706,7 @@ Interactions API 支援兩種多輪對話方式：
           })
 
           interaction2 = client.interactions.create(
-              model="gemini-4-hydrogen",
+              model="gemini-helium",
               store=False,
               input=history
           )
@@ -728,7 +728,7 @@ Interactions API 支援兩種多輪對話方式：
           ];
 
           const interaction1 = await ai.interactions.create({
-            model: "gemini-4-hydrogen",
+            model: "gemini-helium",
             store: false,
             input: history
           });
@@ -742,7 +742,7 @@ Interactions API 支援兩種多輪對話方式：
           });
 
           const interaction2 = await ai.interactions.create({
-            model: "gemini-4-hydrogen",
+            model: "gemini-helium",
             store: false,
             input: history
           });
@@ -775,7 +775,7 @@ Interactions API 支援兩種多輪對話方式：
 
           CreateModelInteraction params1 =
               CreateModelInteraction.builder()
-                  .model(Model.of("gemini-4-hydrogen"))
+                  .model(Model.of("gemini-helium"))
                   .store(false)
                   .input(InteractionsInput.ofStep(history))
                   .build();
@@ -793,7 +793,7 @@ Interactions API 支援兩種多輪對話方式：
 
           CreateModelInteraction params2 =
               CreateModelInteraction.builder()
-                  .model(Model.of("gemini-4-hydrogen"))
+                  .model(Model.of("gemini-helium"))
                   .store(false)
                   .input(InteractionsInput.ofStep(history))
                   .build();
@@ -837,7 +837,7 @@ Interactions API 支援兩種多輪對話方式：
 
               res1, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
                   Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                      Model: interactions.Model("gemini-4-hydrogen"),
+                      Model: interactions.Model("gemini-helium"),
                       Store: genai.Ptr(false),
                       Input: genai.Ptr(interactions.NewInteractionsInput(history)),
                   }),
@@ -860,7 +860,7 @@ Interactions API 支援兩種多輪對話方式：
 
               res2, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
                   Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                      Model: interactions.Model("gemini-4-hydrogen"),
+                      Model: interactions.Model("gemini-helium"),
                       Store: genai.Ptr(false),
                       Input: genai.Ptr(interactions.NewInteractionsInput(history)),
                   }),
@@ -895,7 +895,7 @@ Interactions API 支援兩種多輪對話方式：
 
           var interaction1 = (await client.Interactions.CreateAsync(new CreateModelInteraction
           {
-              Model = "gemini-4-hydrogen",
+              Model = "gemini-helium",
               Store = false,
               Input = InteractionsInput.CreateArrayOfStep(history),
           })).Interaction!;
@@ -916,7 +916,7 @@ Interactions API 支援兩種多輪對話方式：
 
           var interaction2 = (await client.Interactions.CreateAsync(new CreateModelInteraction
           {
-              Model = "gemini-4-hydrogen",
+              Model = "gemini-helium",
               Store = false,
               Input = InteractionsInput.CreateArrayOfStep(history),
           })).Interaction!;
@@ -933,7 +933,7 @@ Interactions API 支援兩種多輪對話方式：
             -H 'Content-Type: application/json' \
             -H "Api-Revision: 2026-05-20" \
             -d '{
-              "model": "gemini-4-hydrogen",
+              "model": "gemini-helium",
               "store": false,
               "input": [
                 {
@@ -957,7 +957,7 @@ Interactions API 支援兩種多輪對話方式：
             -H 'Content-Type: application/json' \
             -H "Api-Revision: 2026-05-20" \
             -d "{
-              \"model\": \"gemini-4-hydrogen\",
+              \"model\": \"gemini-helium\",
               \"store\": false,
               \"input\": $HISTORY
             }"
@@ -986,7 +986,7 @@ Interactions API 支援兩種多輪對話方式：
               }
             ],
             "object": "interaction",
-            "model": "gemini-4-hydrogen"
+            "model": "gemini-helium"
           }
           ```
 
@@ -1017,7 +1017,7 @@ Gemini 模型原生理解圖片、音訊、影片與文件。在單一請求中�
       image_b64 = base64.b64encode(image_bytes).decode("utf-8")
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=[
               {"type": "text", "text": "Compare this local image and this remote audio file."},
               {
@@ -1048,7 +1048,7 @@ Gemini 模型原生理解圖片、音訊、影片與文件。在單一請求中�
       const imageB64 = imageBytes.toString("base64");
 
       const interaction = await ai.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         input: [
           { type: "text", text: "Compare this local image and this remote audio file." },
           {
@@ -1093,7 +1093,7 @@ Gemini 模型原生理解圖片、音訊、影片與文件。在單一請求中�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(
                   InteractionsInput.ofContent(
                       Arrays.asList(
@@ -1147,7 +1147,7 @@ Gemini 模型原生理解圖片、音訊、影片與文件。在單一請求中�
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: genai.Ptr(interactions.NewInteractionsInput([]interactions.Content{
                       interactions.NewContent(interactions.TextContent{
                           Text: "Compare this local image and this remote audio file.",
@@ -1187,7 +1187,7 @@ Gemini 模型原生理解圖片、音訊、影片與文件。在單一請求中�
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateText(new TextContent { Text = "Compare this local image and this remote audio file." }),
@@ -1219,7 +1219,7 @@ Gemini 模型原生理解圖片、音訊、影片與文件。在單一請求中�
         -H 'Content-Type: application/json' \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": [
             {
               "type": "text",
@@ -1260,7 +1260,7 @@ Gemini 模型原生理解圖片、音訊、影片與文件。在單一請求中�
           }
         ],
         "object": "interaction",
-        "model": "gemini-4-hydrogen",
+        "model": "gemini-helium",
       }
       ```
 
@@ -1530,7 +1530,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="Give me a recipe for banana bread",
           response_format={
               "type": "text",
@@ -1571,7 +1571,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
       const recipeSchema = z.fromJSONSchema(recipeJsonSchema);
 
       const interaction = await ai.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         input: "Give me a recipe for banana bread",
         response_format: {
           type: "text",
@@ -1639,7 +1639,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of("Give me a recipe for banana bread"))
               .responseFormat(format)
               .build();
@@ -1693,7 +1693,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: genai.Ptr(interactions.NewInteractionsInput("Give me a recipe for banana bread")),
                   ResponseFormat: genai.Ptr(interactions.NewCreateModelInteractionResponseFormat(
                       interactions.NewResponseFormat(interactions.TextResponseFormat{
@@ -1748,7 +1748,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("Give me a recipe for banana bread"),
           ResponseFormat = CreateModelInteractionResponseFormat.CreateResponseFormat(
               ResponseFormat.CreateTextResponseFormat(new TextResponseFormat
@@ -1771,7 +1771,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
         -H 'Content-Type: application/json' \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": "Give me a recipe for banana bread",
           "response_format": {
             "type": "text",
@@ -1814,7 +1814,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
           }
         ],
         "object": "interaction",
-        "model": "gemini-4-hydrogen",
+        "model": "gemini-helium",
       }
       ```
 
@@ -1856,7 +1856,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="Who won the euro 2024?",
           tools=[{"type": "google_search"}]
       )
@@ -1882,7 +1882,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
       const ai = new GoogleGenAI({});
 
       const interaction = await ai.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         input: "Who won the euro 2024?",
         tools: [{ type: "google_search" }]
       });
@@ -1929,7 +1929,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of("Who won the euro 2024?"))
               .tools(Arrays.asList(new GoogleSearch()))
               .build();
@@ -1980,7 +1980,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: genai.Ptr(interactions.NewInteractionsInput("Who won the euro 2024?")),
                   Tools: []interactions.Tool{
                       interactions.NewTool(interactions.GoogleSearch{}),
@@ -2029,7 +2029,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
 
       var interaction = (await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("Who won the euro 2024?"),
           Tools = new List<Tool> { Tool.CreateGoogleSearch(new GoogleSearch()) },
       })).Interaction!;
@@ -2068,7 +2068,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
         -H 'Content-Type: application/json' \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": "Who won the euro 2024?",
           "tools": [{"type": "google_search"}]
         }'
@@ -2120,7 +2120,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
           }
         ],
         "object": "interaction",
-        "model": "gemini-4-hydrogen",
+        "model": "gemini-helium",
       }
       ```
 
@@ -2217,7 +2217,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
 
           while True:
               interaction = client.interactions.create(
-                  model="gemini-4-hydrogen",
+                  model="gemini-helium",
                   input=user_input,
                   tools=[weather_tool],
                   previous_interaction_id=previous_id,
@@ -2279,7 +2279,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
 
           while (true) {
             interaction = await ai.interactions.create({
-              model: "gemini-4-hydrogen",
+              model: "gemini-helium",
               input,
               tools: [weatherTool],
               previous_interaction_id: previousId,
@@ -2358,7 +2358,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
           while (true) {
             CreateModelInteraction.Builder paramsBuilder =
                 CreateModelInteraction.builder()
-                    .model(Model.of("gemini-4-hydrogen"))
+                    .model(Model.of("gemini-helium"))
                     .input(userInput)
                     .tools(Arrays.asList(weatherTool));
             if (previousId != null) {
@@ -2437,7 +2437,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
               // 1. Send prompt with tool declaration
               res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
                   Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                      Model: interactions.Model("gemini-4-hydrogen"),
+                      Model: interactions.Model("gemini-helium"),
                       Input: genai.Ptr(interactions.NewInteractionsInput("What is the temperature in London?")),
                       Tools: []interactions.Tool{weatherTool},
                   }),
@@ -2454,7 +2454,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
                       // 3. Execute your local function and send the result back
                       finalRes, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
                           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                              Model:                 interactions.Model("gemini-4-hydrogen"),
+                              Model:                 interactions.Model("gemini-helium"),
                               PreviousInteractionID: res.Interaction.ID,
                               Tools:                 []interactions.Tool{weatherTool},
                               Input: genai.Ptr(interactions.NewInteractionsInput([]interactions.Step{
@@ -2518,7 +2518,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
           {
               interaction = (await client.Interactions.CreateAsync(new CreateModelInteraction
               {
-                  Model = "gemini-4-hydrogen",
+                  Model = "gemini-helium",
                   Input = userInput,
                   Tools = new List<Tool> { weatherTool },
                   PreviousInteractionId = previousId,
@@ -2562,7 +2562,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
             -H 'Content-Type: application/json' \
             -H "Api-Revision: 2026-05-20" \
             -d '{
-              "model": "gemini-4-hydrogen",
+              "model": "gemini-helium",
               "input": "What is the temperature in London?",
               "tools": [{
                 "type": "function",
@@ -2589,7 +2589,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
             -H 'Content-Type: application/json' \
             -H "Api-Revision: 2026-05-20" \
             -d '{
-              "model": "gemini-4-hydrogen",
+              "model": "gemini-helium",
               "previous_interaction_id": "'$INTERACTION_ID'",
               "input": [{
                 "type": "function_result",
@@ -2663,7 +2663,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
 
           while True:
               interaction = client.interactions.create(
-                  model="gemini-4-hydrogen",
+                  model="gemini-helium",
                   store=False,
                   input=history,
                   tools=[weather_tool],
@@ -2730,7 +2730,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
 
           while (true) {
             interaction = await ai.interactions.create({
-              model: "gemini-4-hydrogen",
+              model: "gemini-helium",
               store: false,
               input: history,
               tools: [weatherTool],
@@ -2814,7 +2814,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
           while (true) {
             CreateModelInteraction params =
                 CreateModelInteraction.builder()
-                    .model(Model.of("gemini-4-hydrogen"))
+                    .model(Model.of("gemini-helium"))
                     .store(false)
                     .input(InteractionsInput.ofStep(history))
                     .tools(Arrays.asList(weatherTool))
@@ -2901,7 +2901,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
 
               res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
                   Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                      Model: interactions.Model("gemini-4-hydrogen"),
+                      Model: interactions.Model("gemini-helium"),
                       Store: genai.Ptr(false),
                       Input: genai.Ptr(interactions.NewInteractionsInput(history)),
                       Tools: []interactions.Tool{weatherTool},
@@ -2927,7 +2927,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
 
                       finalRes, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
                           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                              Model: interactions.Model("gemini-4-hydrogen"),
+                              Model: interactions.Model("gemini-helium"),
                               Store: genai.Ptr(false),
                               Input: genai.Ptr(interactions.NewInteractionsInput(history)),
                               Tools: []interactions.Tool{weatherTool},
@@ -2988,7 +2988,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
           {
               interaction = (await client.Interactions.CreateAsync(new CreateModelInteraction
               {
-                  Model = "gemini-4-hydrogen",
+                  Model = "gemini-helium",
                   Store = false,
                   Input = InteractionsInput.CreateArrayOfStep(history),
                   Tools = new List<Tool> { weatherTool },
@@ -3031,7 +3031,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
             -H 'Content-Type: application/json' \
             -H "Api-Revision: 2026-05-20" \
             -d '{
-              "model": "gemini-4-hydrogen",
+              "model": "gemini-helium",
               "store": false,
               "input": [
                 {
@@ -3077,7 +3077,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
             -H 'Content-Type: application/json' \
             -H "Api-Revision: 2026-05-20" \
             -d "{
-              \"model\": \"gemini-4-hydrogen\",
+              \"model\": \"gemini-helium\",
               \"store\": false,
               \"input\": $HISTORY,
               \"tools\": [{
@@ -3115,7 +3115,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
               }
             ],
             "object": "interaction",
-            "model": "gemini-4-hydrogen"
+            "model": "gemini-helium"
           }
           ```
 
@@ -3145,7 +3145,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
               }
             ],
             "object": "interaction",
-            "model": "gemini-4-hydrogen",
+            "model": "gemini-helium",
           }
           ```
 
@@ -3344,7 +3344,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="Write a detailed analysis of the impact of artificial intelligence on modern healthcare.",
           background=True,
       )
@@ -3372,7 +3372,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
       const ai = new GoogleGenAI({});
 
       const interaction = await ai.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         input: "Write a detailed analysis of the impact of artificial intelligence on modern healthcare.",
         background: true,
       });
@@ -3410,7 +3410,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(
                   InteractionsInput.of(
                       "Write a detailed analysis of the impact of artificial intelligence on modern healthcare."))
@@ -3465,7 +3465,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model:      interactions.Model("gemini-4-hydrogen"),
+                  Model:      interactions.Model("gemini-helium"),
                   Input:      genai.Ptr(interactions.NewInteractionsInput("Write a detailed analysis of the impact of artificial intelligence on modern healthcare.")),
                   Background: genai.Ptr(true),
               }),
@@ -3512,7 +3512,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
 
       var interaction = (await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr(
               "Write a detailed analysis of the impact of artificial intelligence on modern healthcare."),
           Background = true,
@@ -3550,7 +3550,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
         -H 'Content-Type: application/json' \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": "Write a detailed analysis of the impact of artificial intelligence on modern healthcare.",
           "background": true
         }')
@@ -3585,7 +3585,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
         "id": "v1_abc123",
         "status": "in_progress",
         "object": "interaction",
-        "model": "gemini-4-hydrogen"
+        "model": "gemini-helium"
       }
       ```
 
@@ -3607,7 +3607,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
           }
         ],
         "object": "interaction",
-        "model": "gemini-4-hydrogen",
+        "model": "gemini-helium",
       }
       ```
 
@@ -3615,7 +3615,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
 
       ```bash
       INTERACTION_ID=$(gemini-api agent run "Write a detailed analysis of the impact of artificial intelligence on modern healthcare." \
-        -m gemini-4-hydrogen --background --stream=false --jq '.id')
+        -m gemini-helium --background --stream=false --jq '.id')
       echo "Started background task: $INTERACTION_ID"
       # Re-run until the status is "completed"
       gemini-api agent status "$INTERACTION_ID"

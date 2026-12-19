@@ -9,7 +9,7 @@ Gemini API 的計費級別取決於你的付款紀錄。
 | 使用級別 | [Prepay](/docs/billing/#prepay) 資格條件 | [Postpay](/docs/billing/#postpay) 資格條件 | [計費級別上限](/docs/billing/#spend-caps) |
 | :--- | :--- | :--- | :--- |
 | **Free** | [有效專案](/docs/api-key/#google-cloud-projects)或免費試用；部分專案需要[驗證](/docs/verification/) | 與 Prepay 相同 | 不適用 |
-| **Tier 1** | [設定計費](/docs/billing/#setup-billing)，並為你的 Prepay 餘額加入至少 $5 | [設定並連結有效的計費帳戶](/docs/billing/#setup-billing) | $250 |
+| **Tier 1** | [設定計費](/docs/billing/#setup-billing)，並完成[最低 Prepay 購買](/docs/billing/#buy-credits)（通常為 $5） | [設定並連結有效的計費帳戶](/docs/billing/#setup-billing) | $250 |
 | **Tier 2** | 為你的 Prepay 餘額累計加入 $100（無等待期） | 已付款 $100，且自首次成功付款起滿 3 天 | $2,000 |
 | **Tier 3** | 為你的 Prepay 餘額累計加入 $1,000（無等待期） | 已付款 $1,000，且自首次成功付款起滿 30 天 | $20,000 - $100,000+ |
 
@@ -25,7 +25,7 @@ Gemini API 的計費級別取決於你的付款紀錄。
 
 ## 設定計費以使用付費級別 {#setup-billing}
 
-你可以在 [Google AI Studio](https://aistudio.google.com/projects) 中建立專案並設定計費，或匯入既有專案，以升級至付費級別。從 Free Tier 升級至付費級別，指的是連結計費帳戶並[預付](/docs/billing/#prepay)，為帳號加入至少 $5（或其他幣別的等值金額）的點數。
+你可以在 [Google AI Studio](https://aistudio.google.com/projects) 中建立專案並設定計費，或匯入既有專案，以升級至付費級別。從 Free Tier 升級至付費級別，指的是連結計費帳戶並[預付](/docs/billing/#prepay)，為帳號加入點數。[最低預付金額](/docs/billing/#buy-credits)通常為 $5（或你的當地幣別等值金額），但初始最低金額可能更高。
 
 !!! note " "
 
@@ -53,7 +53,7 @@ Gemini API 的計費級別取決於你的付款紀錄。
 
 5. 接下來，你會遇到以下其中一種情況：
 
-   * 系統要求你預付至少 $5 以完成計費設定（表示你的帳號會自動指派至 [Prepay](/docs/billing/#prepay) 計費方案），
+   * 系統要求你完成初始 [Prepay 購買](/docs/billing/#buy-credits)（通常至少 $5）以完成計費設定（表示你的帳號會自動指派至 [Prepay](/docs/billing/#prepay) 計費方案），
 
    * 系統讓你在 [Prepay](/docs/billing/#prepay) 與 [Postpay](/docs/billing/#postpay) 兩種計費方案之間選擇。
 
@@ -129,7 +129,9 @@ Gemini API 與 AI Studio 的計費方案分為兩類，決定你何時為用量�
 
 你可以在 Gemini API 用量產生前，手動購買點數並存入 Prepay 帳戶的點數餘額。
 
-如要購買點數，請前往 [AI Studio Billing](https://aistudio.google.com/billing) 頁面並選擇 **Buy credits**。最低購買金額為 $5。你可預付的點數金額上限為 $5,000。
+如要購買點數，請前往 [AI Studio Billing](https://aistudio.google.com/billing) 頁面並選擇 **Buy credits**。標準最低購買金額通常為 $5（或你的當地幣別等值金額）。計費畫面會顯示適用於你的地區、付款方式與帳號的確切最低金額。你可預付的點數金額上限為 $5,000。
+
+對於某些帳號，Google Payments 會基於安全原因自動要求較高的初始預付金額。此金額無法降低或免除。全額款項會存入你的 Prepay 點數餘額。該筆付款結清後，之後的手動購買將適用標準最低金額。
 
 
 !!! note " "
@@ -176,7 +178,7 @@ Google AI Studio 正在將開發者帳號的 Gemini API 用量計費，從 Postp
 
 2. 為你的計費帳戶選擇 **Switch to Prepay**。
 
-3. [購買點數](/docs/billing/#buy-credits)（至少 $5），以存入起始餘額。
+3. [購買點數](/docs/billing/#buy-credits)，以存入起始餘額。最低金額通常為 $5，但初始最低金額可能更高。
 
 
 切換後，為避免服務中斷，請設定[自動儲值](/docs/billing/#auto-reload)，在點數餘額偏低時自動補充。
@@ -393,7 +395,7 @@ Prepaid 計費可讓 AI Studio 中的 Gemini API 使用者預先購買點數。�
 
 ### 如何購買 Prepay 點數，是否有最低或最高金額？ {#purchase-prepay}
 
-你可以在 AI Studio Billing 頁面上[購買點數](/docs/billing/#buy-credits)。在購買過程中，介面會提供你的地區與級別所需的最低預購金額，以及你的帳戶一次可持有的最高金額。
+你可以在 AI Studio Billing 頁面上[購買點數](/docs/billing/#buy-credits)。標準最低金額通常為 $5（或你的當地幣別等值金額），但初始最低金額可能更高。在購買過程中，介面會顯示你的地區、付款方式與帳號安全檢查所需的確切最低金額，以及你的帳戶一次可持有的最高金額。
 
 ### 我可以將 Prepay 帳戶設定為依需要自動購買更多點數嗎？ {#configure-auto-purchase}
 

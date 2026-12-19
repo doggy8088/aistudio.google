@@ -6,7 +6,7 @@ Gemini API 上的受管代理可讓你以自己的指令、技能與資料擴充
 
 建構自訂代理最快的方式，是在建立新互動時直接以內嵌方式傳入設定，無須任何註冊步驟。你可以透過以下幾種主要方式擴充代理：
 
-* **[模型選取](/docs/antigravity-agent/#model-selection)**：透過 `agent_config` 選擇底層的 Gemini 模型（預設為 **Gemini 4 Hydrogen**）。
+* **[模型選取](/docs/antigravity-agent/#model-selection)**：透過 `agent_config` 選擇底層的 Gemini 模型（預設為 **Gemini Hydrogen**）。
 * **系統指令**：透過 `system_instruction` 傳入內嵌文字，以塑造代理的行為。
 * **工具**：覆寫預設工具（Code Execution、Search、URL Context）、註冊遠端 MCP 伺服器，或定義自訂函式（Function Calling）。
 * **檔案與技能**：將 `AGENTS.md` 與 `SKILL.md` 等檔案掛載到環境中。

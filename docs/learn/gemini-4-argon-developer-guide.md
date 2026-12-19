@@ -1,7 +1,7 @@
 # Gemini 4 Argon：開發者指南
 
 
-**試用 Gemini 4 Carbon**
+**試用 Gemini Carbon**
 
 在 Playground 中測試提示詞，或在 Build 中建立應用程式。
 
@@ -40,7 +40,7 @@ Three.js、Blender MCP 與視覺評論家
 
 !!! note " "
 
-    Gemini 4 Argon（`gemini-4-argon`）已淘汰，在 Google AI Studio 中已無法使用。現有專案的 API 請求會自動路由至 Gemini 4 Carbon（`gemini-4-carbon`）。新專案無法呼叫 `gemini-4-argon`。詳情請參閱 [Gemini 淘汰項目](/docs/deprecations/#gemini-4-models)頁面與 [Gemini 4 Carbon 開發者指南](/learn/gemini-4-carbon-developer-guide/)。
+    Gemini 4 Argon（`gemini-4-argon`）已淘汰，在 Google AI Studio 中已無法使用。現有專案的 API 請求會自動路由至 Gemini Carbon（`gemini-4-carbon`）。新專案無法呼叫 `gemini-4-argon`。詳情請參閱 [Gemini 淘汰項目](/docs/deprecations/#gemini-4-models)頁面與 [Gemini Carbon 開發者指南](/learn/gemini-4-carbon-developer-guide/)。
 
 
 今天，我們開始在全球向開發者與企業[推出 **Gemini 4 Argon**](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/)。你可以透過 Google AI Studio 中 Gemini API 的付費層級開始建構；Google AI Ultra 訂閱者則可在 AI Studio 以及我們以代理為核心的開發平台 [Google Antigravity](https://antigravity.google/) 中使用。
@@ -131,7 +131,7 @@ Gemini 4 Argon 使用 `thinking_level`（`"low"` | `"medium"` | `"high"`）來�
 
       **在 Google AI Studio 中測試這個提示詞**：Gemini 4 Argon 已淘汰，在 AI Studio 中無法使用。在 Playground 中開啟預先載入 `gemini-4-carbon` 的 Web Audio 鼓機與合成器提示詞。
 
-      [在 AI Studio 中以 Gemini 4 Carbon 試用上述範例](/prompts/new_chat?model=gemini-4-carbon&prompt=Build%20a%20single-file%20HTML%20drum%20machine%20and%20synth%20using%20the%20Web%20Audio%20API%20with%20a%2016-step%20sequencer%2C%20tempo%20slider%2C%20and%20a%20live%20waveform%20visualizer.)
+      [在 AI Studio 中以 Gemini Carbon 試用上述範例](/prompts/new_chat?model=gemini-4-carbon&prompt=Build%20a%20single-file%20HTML%20drum%20machine%20and%20synth%20using%20the%20Web%20Audio%20API%20with%20a%2016-step%20sequencer%2C%20tempo%20slider%2C%20and%20a%20live%20waveform%20visualizer.)
 
 
 ### 統一的 100 萬輸入輸出 token 上限與長解碼 {#unified-1m-input-output-token-limit-and-long-decodes}
@@ -331,11 +331,11 @@ Argon 撰寫了自己的 100% Python 光線追蹤引擎，附自訂影片工具�
 
 ## 開始使用 {#getting-started}
 
-Gemini 4 Argon（`gemini-4-argon`）已淘汰，在 Google AI Studio 中已無法使用，新專案也無法使用。請改用 **Gemini 4 Carbon**（`gemini-4-carbon`）在 Google 的各個開發者平台上建構：
+Gemini 4 Argon（`gemini-4-argon`）已淘汰，在 Google AI Studio 中已無法使用，新專案也無法使用。請改用 **Gemini Carbon**（`gemini-4-carbon`）在 Google 的各個開發者平台上建構：
 
 * **Google AI Studio**：在 [Playground](/prompts/new_chat?model=gemini-4-carbon) 中以 `gemini-4-carbon` 測試提示詞，或在 [Google AI Studio Build](/apps) 中打造全端應用程式，開放給 [Google AI Ultra](https://one.google.com/about/google-ai-plans/) 訂閱者，以及使用 Gemini API 付費層級的開發者。
 * **Gemini API**：在 [Interactions API](/docs/) 中使用 `gemini-4-carbon`，支援各 `google-genai` SDK 與[受管理代理](/docs/antigravity-agent/)。
-* **Google Antigravity**：[Google AI Ultra](https://one.google.com/about/google-ai-plans/) 訂閱者可在 [Google Antigravity](https://antigravity.google/) 中選取 **Gemini 4 Carbon**（`gemini-4-carbon`）作為使用中的模型，進行複雜規劃、`/goal` 執行與多代理協調。
-* **開發者文件**：閱讀 [Gemini 4 Carbon 開發者指南](/learn/gemini-4-carbon-developer-guide/)、[最新 Gemini 模型](/docs/latest-model/) 與[長解碼文件](/docs/long-decode/)，以及我們的配套指南[以 Gemini 4 Argon 打造 3D 遊戲與程序化世界](/learn/building-3d-games-and-worlds-with-gemini-4-argon/)。
+* **Google Antigravity**：[Google AI Ultra](https://one.google.com/about/google-ai-plans/) 訂閱者可在 [Google Antigravity](https://antigravity.google/) 中選取 **Gemini Carbon**（`gemini-4-carbon`）作為使用中的模型，進行複雜規劃、`/goal` 執行與多代理協調。
+* **開發者文件**：閱讀 [Gemini Carbon 開發者指南](/learn/gemini-4-carbon-developer-guide/)、[最新 Gemini 模型](/docs/latest-model/) 與[長解碼文件](/docs/long-decode/)，以及我們的配套指南[以 Gemini 4 Argon 打造 3D 遊戲與程序化世界](/learn/building-3d-games-and-worlds-with-gemini-4-argon/)。
 * **使用你慣用的開發工具**：你也能在 [Vercel](https://ai-sdk.dev/providers/ai-sdk-providers/google)、[LiteLLM](https://docs.litellm.ai/blog/gemini-4-argon)、[OpenRouter](https://openrouter.ai/docs/cookbook/evaluate-and-optimize/model-migrations/gemini-4)、[Pydantic](https://ai.pydantic.dev/)、[OpenCode](https://opencode.ai/docs/providers/#google-vertex-ai)、[LiveKit](https://docs.livekit.io/agents/models/llm/gemini/)、[BrowserBase](https://gemini.browserbase.com)、[Eigent](https://www.eigent.ai/use-cases/turn-video-tutorials-into-production-rl-environment-engineering-skills-gemini-4)、[Cua](https://cua.ai/) 等熱門工具與框架中使用 Gemini 4 模型建構。
 * **Gemini API 技能**：在你的程式設計代理中安裝 `gemini-api-dev` [技能](/docs/coding-agents/#gemini-api-dev)，請它把你的程式碼庫從 `gemini-4-argon` 遷移到 `gemini-4-carbon`。

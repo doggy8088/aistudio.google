@@ -17,15 +17,16 @@
 
       `gemini-4-argon` 已淘汰，已無法在 Google AI Studio 中選用。自 2026 年 12 月
       15 日起，既有專案傳送至 `gemini-4-argon` 的 API 要求會自動轉向
-      [`gemini-4-carbon`](/docs/models/gemini-4-carbon/)，並依 [Gemini 4 Carbon
+      [`gemini-4-carbon`](/docs/models/gemini-4-carbon/)，並依 [Gemini Carbon
       費率](/docs/pricing/#gemini-4-carbon) 計費。新專案無法呼叫 `gemini-4-argon`。請將模型字串更新為 `gemini-4-carbon`，或使用
       [`gemini-4-neon`](/docs/models/gemini-4-neon/) 以獲得更快的回應。請詳閱
-      [Gemini 4 Carbon 遷移指南](/docs/whats-new-gemini-4-carbon/#migrate-from-gemini-4-argon) 或
-      [Gemini 4 Neon 遷移指南](/docs/whats-new-gemini-4-neon/#migrate-from-gemini-4)。
+      [Gemini Carbon 遷移指南](/docs/whats-new-gemini-4-carbon/#migrate-from-gemini-4-argon) 或
+      [Gemini Neon 遷移指南](/docs/whats-new-gemini-4-neon/#migrate-from-gemini-4)。
 
 
 | 模型 | 發布日期 | 關閉日期 | 建議替代模型 |
 | --- | --- | --- | --- |
+| `gemini-helium` | 2026 年 12 月 18 日 | 尚未公布關閉日期 |  |
 | `gemini-4-live` | 2026 年 12 月 2 日 | 尚未公布關閉日期 |  |
 | `gemini-4-live-translate` | 2026 年 12 月 2 日 | 尚未公布關閉日期 |  |
 | `gemini-4-neon` | 2026 年 11 月 18 日 | 尚未公布關閉日期 |  |
@@ -82,7 +83,7 @@
 
 !!! note " "
 
-      `gemini-2.5-pro` 已淘汰，已無法在 Google AI Studio 中選用。傳送至 `gemini-2.5-pro` 的 API 要求會自動轉向替代模型 [`gemini-3.8-flash`](/docs/models/gemini-3.8-flash/)，並依 [Gemini 3.8 Flash 費率](/docs/pricing/#gemini-3.8-flash) 計費。請將模型字串更新為 `gemini-3.8-flash`，並詳閱 [Gemini 3.8 Flash 遷移指南](/docs/whats-new-gemini-3.8/#migrate-to-gemini-3-8-flash) 中不相容的 API 變更。
+      `gemini-2.5-pro` 已淘汰，已無法在 Google AI Studio 中選用。傳送至 `gemini-2.5-pro` 的 API 要求會自動轉向替代模型 [`gemini-3.8-flash`](/docs/models/gemini-3.8-flash/)，並依 [Gemini 3.8 Flash 費率](/docs/pricing/#gemini-3.8-flash) 計費。使用 Google 搜尋接地與使用 Google Maps 接地也將從依提示詞計費改為依查詢計費，而一個提示詞可以執行多次查詢。請參閱[計算計費的搜尋查詢次數](/docs/google-search/#counting-billed-search-queries)。請將模型字串更新為 `gemini-3.8-flash`，並詳閱 [Gemini 3.8 Flash 遷移指南](/docs/whats-new-gemini-3.8/#migrate-to-gemini-3-8-flash) 中不相容的 API 變更。
 
 
 ### 已淘汰模型 {#gemini-2.5-pro-deprecated-models}
@@ -102,7 +103,7 @@
 
 !!! note " "
 
-      `gemini-2.5-flash` 已淘汰，已無法在 Google AI Studio 中選用。傳送至 `gemini-2.5-flash` 的 API 要求會自動轉向替代模型 [`gemini-3.5-flash-lite`](/docs/models/gemini-3.5-flash-lite/)，並依 [Gemini 3.5 Flash-Lite 費率](/docs/pricing/#gemini-3.5-flash-lite) 計費。請將模型字串更新為 `gemini-3.5-flash-lite`，並詳閱 [Gemini 3.5 Flash-Lite 遷移指南](/docs/whats-new-gemini-3.6/#migrate-to-gemini-3-5-flash-lite) 中不相容的 API 變更。存取 `gemini-2.5-flash-lite` 須先前曾使用 Gemini 2.5 模型。`gemini-2.5-flash-lite` 並未淘汰，在另行通知之前仍可透過 API 使用。
+      `gemini-2.5-flash` 已淘汰，已無法在 Google AI Studio 中選用。傳送至 `gemini-2.5-flash` 的 API 要求會自動轉向替代模型 [`gemini-3.5-flash-lite`](/docs/models/gemini-3.5-flash-lite/)，並依 [Gemini 3.5 Flash-Lite 費率](/docs/pricing/#gemini-3.5-flash-lite) 計費。使用 Google 搜尋接地與使用 Google Maps 接地也將從依提示詞計費改為依查詢計費，而一個提示詞可以執行多次查詢。請參閱[計算計費的搜尋查詢次數](/docs/google-search/#counting-billed-search-queries)。請將模型字串更新為 `gemini-3.5-flash-lite`，並詳閱 [Gemini 3.5 Flash-Lite 遷移指南](/docs/whats-new-gemini-3.6/#migrate-to-gemini-3-5-flash-lite) 中不相容的 API 變更。存取 `gemini-2.5-flash-lite` 須先前曾使用 Gemini 2.5 模型。`gemini-2.5-flash-lite` 並未淘汰，在另行通知之前仍可透過 API 使用。
 
 
 | 模型 | 發布日期 | 關閉日期 | 建議替代模型 |

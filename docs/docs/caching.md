@@ -140,9 +140,10 @@ AI 工作流程經常在每次要求中傳送相同的工具結構描述、指�
 
 | 模型 | 最低輸入 token 數 | 快取折扣 | 儲存費用 |
 | :--- | :--- | :--- | :--- |
-| Gemini 4 Neon (`gemini-4-neon`) | 4,096 | 95%（所有層級） | 無 |
-| Gemini 4 Carbon (`gemini-4-carbon`) | 4,096 | 95%（所有層級） | 無 |
-| Gemini 4 Hydrogen (`gemini-4-hydrogen`) | 4,096 | 95%（所有層級） | 無 |
+| Gemini Neon (`gemini-4-neon`) | 4,096 | 95%（所有層級） | 無 |
+| Gemini Carbon (`gemini-4-carbon`) | 4,096 | 95%（所有層級） | 無 |
+| Gemini Helium (`gemini-helium`) | 4,096 | 95%（所有層級） | 無 |
+| Gemini Hydrogen (`gemini-4-hydrogen`) | 4,096 | 95%（所有層級） | 無 |
 | Gemini Live 1 (`gemini-live-1`) | 自動（工作階段前綴） | 95%（Standard；僅隱式） | 無 |
 | Gemini Live Duplex 1 (`gemini-live-duplex-1`) | 自動（思考 token） | 95%（Standard；僅隱式） | 無 |
 | Gemini 3.8 Flash (`gemini-3.8-flash`) | 4,096 | 90%（所有層級） | 無 |

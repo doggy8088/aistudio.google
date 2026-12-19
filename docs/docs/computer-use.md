@@ -26,7 +26,7 @@
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="Search for 'Gemini API' on Google.",
           tools=[{"type": "computer_use", "environment": "browser"}]
       )
@@ -42,7 +42,7 @@
       const ai = new GoogleGenAI();
 
       const interaction = await ai.interactions.create({
-        model: 'gemini-4-hydrogen',
+        model: 'gemini-helium',
         input: "Search for 'Gemini API' on Google.",
         tools: [{ type: "computer_use", environment: "browser" }]
       });
@@ -66,7 +66,7 @@
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model("gemini-4-hydrogen")
+              .model("gemini-helium")
               .input(InteractionsInput.of("Search for 'Gemini API' on Google."))
               .tools(
                   Arrays.asList(
@@ -103,7 +103,7 @@
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput("Search for 'Gemini API' on Google."),
                   Tools: []interactions.Tool{
                       interactions.NewTool(interactions.ComputerUse{
@@ -131,7 +131,7 @@
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("Search for 'Gemini API' on Google."),
           Tools = new List<Tool>
           {
@@ -236,7 +236,7 @@ page.goto("https://www.google.com")
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model='gemini-4-hydrogen',
+          model='gemini-helium',
           input="Find a flight from SF to Hawaii on Jun 30th, coming back on Jul 6th",
           tools=[
               {
@@ -260,7 +260,7 @@ page.goto("https://www.google.com")
       const ai = new GoogleGenAI();
 
       const interaction = await ai.interactions.create({
-        model: 'gemini-4-hydrogen',
+        model: 'gemini-helium',
         input: "Find a flight from SF to Hawaii on Jun 30th, coming back on Jul 6th",
         tools: [
           {
@@ -290,7 +290,7 @@ page.goto("https://www.google.com")
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model("gemini-4-hydrogen")
+              .model("gemini-helium")
               .input(
                   InteractionsInput.of(
                       "Find a flight from SF to Hawaii on Jun 30th, coming back on Jul 6th"))
@@ -332,7 +332,7 @@ page.goto("https://www.google.com")
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput("Find a flight from SF to Hawaii on Jun 30th, coming back on Jul 6th"),
                   Tools: []interactions.Tool{
                       interactions.NewTool(interactions.ComputerUse{
@@ -361,7 +361,7 @@ page.goto("https://www.google.com")
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr(
               "Find a flight from SF to Hawaii on Jun 30th, coming back on Jul 6th"),
           Tools = new List<Tool>
@@ -388,7 +388,7 @@ page.goto("https://www.google.com")
         -H "x-goog-api-key: $GEMINI_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": "Find me a flight from SF to Hawaii on Jun 30th, coming back on Jul 6th. Start by navigating directly to flights.google.com",
           "tools": [
             {
@@ -1027,7 +1027,7 @@ page.goto("https://www.google.com")
 
           # First interaction
           interaction = client.interactions.create(
-              model='gemini-4-hydrogen',
+              model='gemini-helium',
               input=[
                   {"type": "text", "text": USER_PROMPT},
                   {"type": "image", "data": base64.b64encode(initial_screenshot).decode("utf-8"), "mime_type": "image/png"}
@@ -1064,7 +1064,7 @@ page.goto("https://www.google.com")
 
               # Continue conversation with function responses
               interaction = client.interactions.create(
-                  model='gemini-4-hydrogen',
+                  model='gemini-helium',
                   previous_interaction_id=interaction.id,
                   input=function_responses,
                   tools=[{
@@ -1118,7 +1118,7 @@ page.goto("https://www.google.com")
 
           // First interaction
           let interaction = await ai.interactions.create({
-              model: 'gemini-4-hydrogen',
+              model: 'gemini-helium',
               input: [
                   { type: 'text', text: USER_PROMPT },
                   { type: 'image', data: initialScreenshotBase64, mime_type: 'image/png' }
@@ -1159,7 +1159,7 @@ page.goto("https://www.google.com")
 
               // Continue conversation with function responses
               interaction = await ai.interactions.create({
-                  model: 'gemini-4-hydrogen',
+                  model: 'gemini-helium',
                   previous_interaction_id: interaction.id,
                   input: functionResponses,
                   tools: [{
@@ -1219,7 +1219,7 @@ page.goto("https://www.google.com")
 
       CreateModelInteraction initialParams =
           CreateModelInteraction.builder()
-              .model("gemini-4-hydrogen")
+              .model("gemini-helium")
               .input(
                   InteractionsInput.ofContent(
                       Arrays.asList(
@@ -1264,7 +1264,7 @@ page.goto("https://www.google.com")
 
         CreateModelInteraction nextParams =
             CreateModelInteraction.builder()
-                .model("gemini-4-hydrogen")
+                .model("gemini-helium")
                 .previousInteractionId(interaction.id().get())
                 .input(InteractionsInput.ofStep(functionResponses))
                 .tools(Arrays.asList(computerUseTool))
@@ -1318,7 +1318,7 @@ page.goto("https://www.google.com")
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput([]interactions.Content{
                       interactions.NewContent(interactions.TextContent{Text: userPrompt}),
                       interactions.NewContent(interactions.ImageContent{
@@ -1367,7 +1367,7 @@ page.goto("https://www.google.com")
 
               nextRes, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
                   Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                      Model:                 interactions.Model("gemini-4-hydrogen"),
+                      Model:                 interactions.Model("gemini-helium"),
                       PreviousInteractionID: interaction.ID,
                       Input:                 interactions.NewInteractionsInput(functionResponses),
                       Tools:                 []interactions.Tool{computerUseTool},
@@ -1407,7 +1407,7 @@ page.goto("https://www.google.com")
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateText(new TextContent { Text = userPrompt }),
@@ -1439,7 +1439,7 @@ page.goto("https://www.google.com")
 
           var nextResponse = await client.Interactions.CreateAsync(new CreateModelInteraction
           {
-              Model = "gemini-4-hydrogen",
+              Model = "gemini-helium",
               PreviousInteractionId = interaction.Id,
               Input = InteractionsInput.CreateArrayOfStep(functionResponses),
               Tools = new List<Tool> { computerUseTool },
@@ -1553,7 +1553,7 @@ Gemini 4 與 Gemini 3.x 模型支援在 `computer_use` 設定中指定的三種�
       }
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="Click the submit button. If you need a second factor authentication code, ask me.",
           tools=[
               {
@@ -1576,7 +1576,7 @@ Gemini 4 與 Gemini 3.x 模型支援在 `computer_use` 設定中指定的三種�
       const ai = new GoogleGenAI();
 
       const interaction = await ai.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: "Click the submit button. If you need a second factor authentication code, ask me.",
           tools: [
               {
@@ -1643,7 +1643,7 @@ Gemini 4 與 Gemini 3.x 模型支援在 `computer_use` 設定中指定的三種�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model("gemini-4-hydrogen")
+              .model("gemini-helium")
               .input(
                   InteractionsInput.of(
                       "Click the submit button. If you need a second factor authentication code, ask me."))
@@ -1698,7 +1698,7 @@ Gemini 4 與 Gemini 3.x 模型支援在 `computer_use` 設定中指定的三種�
 
           _, err = client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput("Click the submit button. If you need a second factor authentication code, ask me."),
                   Tools: []interactions.Tool{
                       interactions.NewTool(interactions.ComputerUse{
@@ -1745,7 +1745,7 @@ Gemini 4 與 Gemini 3.x 模型支援在 `computer_use` 設定中指定的三種�
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr(
               "Click the submit button. If you need a second factor authentication code, ask me."),
           Tools = new List<Tool>
@@ -1800,7 +1800,7 @@ Gemini 4 與 Gemini 3.x 模型內建安全服務類別，可協助判斷是否�
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="Clean up the local folder by archiving old logs.",
           tools=[
               {
@@ -1822,7 +1822,7 @@ Gemini 4 與 Gemini 3.x 模型內建安全服務類別，可協助判斷是否�
       const ai = new GoogleGenAI();
 
       const interaction = await ai.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: "Clean up the local folder by archiving old logs.",
           tools: [
               {
@@ -1853,7 +1853,7 @@ Gemini 4 與 Gemini 3.x 模型內建安全服務類別，可協助判斷是否�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model("gemini-4-hydrogen")
+              .model("gemini-helium")
               .input(InteractionsInput.of("Clean up the local folder by archiving old logs."))
               .tools(
                   Arrays.asList(
@@ -1891,7 +1891,7 @@ Gemini 4 與 Gemini 3.x 模型內建安全服務類別，可協助判斷是否�
 
           _, err = client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput("Clean up the local folder by archiving old logs."),
                   Tools: []interactions.Tool{
                       interactions.NewTool(interactions.ComputerUse{
@@ -1919,7 +1919,7 @@ Gemini 4 與 Gemini 3.x 模型內建安全服務類別，可協助判斷是否�
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("Clean up the local folder by archiving old logs."),
           Tools = new List<Tool>
           {
@@ -1954,7 +1954,7 @@ Gemini 3.5 Flash-Lite 以上版本的電腦操作支援進階安全機制，可�
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="Search for flight deals and summarize top results.",
           tools=[
               {
@@ -1974,7 +1974,7 @@ Gemini 3.5 Flash-Lite 以上版本的電腦操作支援進階安全機制，可�
       const ai = new GoogleGenAI();
 
       const interaction = await ai.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: "Search for flight deals and summarize top results.",
           tools: [
               {
@@ -2002,7 +2002,7 @@ Gemini 3.5 Flash-Lite 以上版本的電腦操作支援進階安全機制，可�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model("gemini-4-hydrogen")
+              .model("gemini-helium")
               .input(InteractionsInput.of("Search for flight deals and summarize top results."))
               .tools(
                   Arrays.asList(
@@ -2039,7 +2039,7 @@ Gemini 3.5 Flash-Lite 以上版本的電腦操作支援進階安全機制，可�
 
           _, err = client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput("Search for flight deals and summarize top results."),
                   Tools: []interactions.Tool{
                       interactions.NewTool(interactions.ComputerUse{
@@ -2065,7 +2065,7 @@ Gemini 3.5 Flash-Lite 以上版本的電腦操作支援進階安全機制，可�
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("Search for flight deals and summarize top results."),
           Tools = new List<Tool>
           {
@@ -2085,7 +2085,7 @@ Gemini 3.5 Flash-Lite 以上版本的電腦操作支援進階安全機制，可�
       curl "https://generativelanguage.googleapis.com/v1/interactions?key=${GEMINI_API_KEY}" \
       -H 'Content-Type: application/json' \
       -d '{
-        "model": "gemini-4-hydrogen",
+        "model": "gemini-helium",
         "input": "Search for flight deals and summarize top results.",
         "tools": [
           {
@@ -2274,7 +2274,7 @@ Gemini 3.5 Flash-Lite 以上版本的電腦操作支援進階安全機制，可�
                   """
 
                   interaction = client.interactions.create(
-                      model="gemini-4-hydrogen",
+                      model="gemini-helium",
                       system_instruction=system_instruction,
                       input="Prepare a draft but do not send.",
                       tools=[{
@@ -2380,7 +2380,7 @@ Gemini 3.5 Flash-Lite 以上版本的電腦操作支援進階安全機制，可�
                   `;
 
                   const interaction = await ai.interactions.create({
-                      model: "gemini-4-hydrogen",
+                      model: "gemini-helium",
                       system_instruction: systemInstruction,
                       input: "Prepare a draft but do not send.",
                       tools: [{
@@ -2415,7 +2415,7 @@ Gemini 3.5 Flash-Lite 以上版本的電腦操作支援進階安全機制，可�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model("gemini-4-hydrogen")
+              .model("gemini-helium")
               .systemInstruction(systemInstruction)
               .input(InteractionsInput.of("Prepare a draft but do not send."))
               .tools(
@@ -2458,7 +2458,7 @@ Gemini 3.5 Flash-Lite 以上版本的電腦操作支援進階安全機制，可�
 
           _, err = client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model:             interactions.Model("gemini-4-hydrogen"),
+                  Model:             interactions.Model("gemini-helium"),
                   SystemInstruction: genai.Ptr(systemInstruction),
                   Input:             interactions.NewInteractionsInput("Prepare a draft but do not send."),
                   Tools: []interactions.Tool{
@@ -2497,7 +2497,7 @@ Gemini 3.5 Flash-Lite 以上版本的電腦操作支援進階安全機制，可�
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           SystemInstruction = systemInstruction,
           Input = InteractionsInput.CreateStr("Prepare a draft but do not send."),
           Tools = new List<Tool>
@@ -2523,9 +2523,10 @@ Gemini 3.5 Flash-Lite 以上版本的電腦操作支援進階安全機制，可�
 
 你可以搭配以下模型使用電腦操作：
 
-* [**Gemini 4 Carbon**](/docs/models/gemini-4-carbon/)（`gemini-4-carbon`）：我們能力最強的推理模型，支援電腦操作，適用於複雜推理與代理式 UI 工作流程。
-* [**Gemini 4 Neon**](/docs/models/gemini-4-neon/)（`gemini-4-neon`）：具備前沿等級的智慧，端到端任務完成速度快，支援電腦操作，涵蓋複雜的軟體工程、知識工作與科學工作流程。
-* [**Gemini 4 Hydrogen**](/docs/models/gemini-4-hydrogen/)（`gemini-4-hydrogen`）：兼具尖端智慧、速度與效率，適用於日常程式設計、電腦操作與代理式 UI 工作流程。
+* [**Gemini Carbon**](/docs/models/gemini-4-carbon/)（`gemini-4-carbon`）：我們能力最強的推理模型，支援電腦操作，適用於複雜推理與代理式 UI 工作流程。
+* [**Gemini Neon**](/docs/models/gemini-4-neon/)（`gemini-4-neon`）：具備前沿等級的智慧，端到端任務完成速度快，支援電腦操作，涵蓋複雜的軟體工程、知識工作與科學工作流程。
+* [**Gemini Helium**](/docs/models/gemini-helium/)（`gemini-helium`）：同級最佳的智慧，兼具速度與效率，適合高量電腦操作、平行子代理與複雜的日常任務。
+* [**Gemini Hydrogen**](/docs/models/gemini-4-hydrogen/)（`gemini-4-hydrogen`）：兼具尖端智慧、速度與效率，適用於日常程式設計、電腦操作與代理式 UI 工作流程。
 * [**Gemini 3.8 Flash**](/docs/models/gemini-3.8-flash/)（`gemini-3.8-flash`）：上一代 Flash 模型，支援電腦操作，具備 UI 互動與可靠的工具呼叫能力。
 * [**Gemini 3.5 Flash-Lite**](/docs/models/gemini-3.5-flash-lite/)（`gemini-3.5-flash-lite`）：低延遲、高成本效益的模型，支援電腦操作。
 * [**Gemini 3 Flash Preview**](/docs/models/gemini-3-flash-preview/)（`gemini-3-flash-preview`）：支援電腦操作的預覽模型。

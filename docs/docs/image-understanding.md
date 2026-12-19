@@ -27,7 +27,7 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
       uploaded_file = client.files.upload(file="path/to/organ.jpg")
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=[
               {"type": "text", "text": "Caption this image."},
               {
@@ -53,7 +53,7 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
       });
 
       const interaction = await client.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: [
               {type: "text", text: "Caption this image."},
               {
@@ -102,7 +102,7 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.ofContent(contents))
               .build();
 
@@ -142,7 +142,7 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput([]interactions.Content{
                       interactions.NewContent(interactions.TextContent{
                           Text: "Caption this image.",
@@ -178,7 +178,7 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateText(new TextContent { Text = "Caption this image." }),
@@ -202,7 +202,7 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
         -H 'Content-Type: application/json' \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": [
             {"type": "text", "text": "Caption this image."},
             {
@@ -239,7 +239,7 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=[
               {"type": "text", "text": "Caption this image."},
               {
@@ -264,7 +264,7 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
       });
 
       const interaction = await client.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: [
               {type: "text", text: "Caption this image."},
               {
@@ -312,7 +312,7 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.ofContent(contents))
               .build();
 
@@ -353,7 +353,7 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput([]interactions.Content{
                       interactions.NewContent(interactions.TextContent{
                           Text: "Caption this image.",
@@ -387,7 +387,7 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateText(new TextContent { Text = "Caption this image." }),
@@ -419,7 +419,7 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
         -H 'Content-Type: application/json' \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": [
             {"type": "text", "text": "Caption this image."},
             {
@@ -458,7 +458,7 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
       my_file = client.files.upload(file="path/to/sample.jpg")
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=[
               {"type": "text", "text": "Caption this image."},
               {
@@ -484,7 +484,7 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
       });
 
       const interaction = await client.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: [
               {type: "text", text: "Caption this image."},
               {
@@ -533,7 +533,7 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.ofContent(contents))
               .build();
 
@@ -573,7 +573,7 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput([]interactions.Content{
                       interactions.NewContent(interactions.TextContent{
                           Text: "Caption this image.",
@@ -609,7 +609,7 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateText(new TextContent { Text = "Caption this image." }),
@@ -634,7 +634,7 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
         -H 'Content-Type: application/json' \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": [
             {"type": "text", "text": "Caption this image."},
             {
@@ -660,7 +660,7 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=[
               {"type": "text", "text": "What is different between these two images?"},
               {
@@ -686,7 +686,7 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
       const client = new GoogleGenAI({});
 
       const interaction = await client.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: [
               {type: "text", text: "What is different between these two images?"},
               {
@@ -739,7 +739,7 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.ofContent(contents))
               .build();
 
@@ -772,7 +772,7 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput([]interactions.Content{
                       interactions.NewContent(interactions.TextContent{
                           Text: "What is different between these two images?",
@@ -807,7 +807,7 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateText(new TextContent { Text = "What is different between these two images?" }),
@@ -836,7 +836,7 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
         -H 'Content-Type: application/json' \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": [
             {"type": "text", "text": "What is different between these two images?"},
             {
@@ -886,7 +886,7 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
           boxes: List[BoundingBox]
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=[
               {"type": "text", "text": prompt},
               {
@@ -924,7 +924,7 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
       });
 
       const interaction = await client.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         input: [
           { type: "text", text: prompt },
           {
@@ -1013,7 +1013,7 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.ofContent(Arrays.asList(textContent, imageContent)))
               .responseFormat(format)
               .build();
@@ -1088,7 +1088,7 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput([]interactions.Content{
                       interactions.NewContent(interactions.TextContent{
                           Text: prompt,
@@ -1166,7 +1166,7 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateText(new TextContent { Text = prompt }),
@@ -1197,7 +1197,7 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
         -H 'Content-Type: application/json' \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": [
             {"type": "text", "text": "Detect the all of the prominent items in the image. The box_2d should be [ymin, xmin, ymax, xmax] normalized to 0-1000."},
             {
@@ -1261,7 +1261,7 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
 
 !!! note " "
 
-      Gemini 4 Hydrogen 的 `thinking_level` 預設為 `"high"`。若要降低大量分割作業的延遲，也可以測試 `"low"`，或在[支援 minimal 思考的模型](/docs/thinking/#thinking-levels)上使用 `"minimal"`，例如 `gemini-3.5-flash-lite`。
+      Gemini Hydrogen 的 `thinking_level` 預設為 `"high"`。若要降低大量分割作業的延遲，也可以測試 `"low"`，或在[支援 minimal 思考的模型](/docs/thinking/#thinking-levels)上使用 `"minimal"`，例如 `gemini-3.5-flash-lite`。
 
 
 === "Python"
@@ -1290,7 +1290,7 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
           boxes: List[BoundingBox]
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=[
               {"type": "text", "text": prompt},
               {
@@ -1336,7 +1336,7 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
       });
 
       const interaction = await client.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         input: [
           { type: "text", text: prompt },
           {
@@ -1434,7 +1434,7 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.ofContent(Arrays.asList(textContent, imageContent)))
               .responseFormat(format)
               .generationConfig(GenerationConfig.builder().thinkingLevel(ThinkingLevel.HIGH).build())
@@ -1513,7 +1513,7 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput([]interactions.Content{
                       interactions.NewContent(interactions.TextContent{
                           Text: prompt,
@@ -1599,7 +1599,7 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateText(new TextContent { Text = prompt }),
@@ -1634,7 +1634,7 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
         -H 'Content-Type: application/json' \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": [
             {"type": "text", "text": "Give the segmentation masks for the wooden and glass items.\nOutput a JSON list of segmentation masks where each entry contains the 2D\nbounding box in the key \"box_2d\", the segmentation mask in key \"mask\", and\nthe text label in the key \"label\". Use descriptive labels."},
             {

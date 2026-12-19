@@ -19,7 +19,7 @@ Gemini 4 與 Gemini 3 模型可讓你為請求中的個別媒體物件設定媒�
       myfile = client.files.upload(file="path/to/image.jpg")
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=[
               {"type": "text", "text": "Describe this image:"},
               {
@@ -47,7 +47,7 @@ Gemini 4 與 Gemini 3 模型可讓你為請求中的個別媒體物件設定媒�
         });
 
         const interaction = await ai.interactions.create({
-          model: "gemini-4-hydrogen",
+          model: "gemini-helium",
           input: [
             { type: "text", text: "Describe this image:" },
             {
@@ -95,7 +95,7 @@ Gemini 4 與 Gemini 3 模型可讓你為請求中的個別媒體物件設定媒�
 
       CreateModelInteraction params =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.ofContent(contents))
               .build();
 
@@ -134,7 +134,7 @@ Gemini 4 與 Gemini 3 模型可讓你為請求中的個別媒體物件設定媒�
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput([]interactions.Content{
                       interactions.NewContent(interactions.TextContent{
                           Text: "Describe the details in this high-resolution image.",
@@ -168,7 +168,7 @@ Gemini 4 與 Gemini 3 模型可讓你為請求中的個別媒體物件設定媒�
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateText(new TextContent { Text = "Describe this image:" }),
@@ -194,7 +194,7 @@ Gemini 4 與 Gemini 3 模型可讓你為請求中的個別媒體物件設定媒�
         -H 'Content-Type: application/json' \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           "input": [
             {"type": "text", "text": "Describe this image:"},
             {

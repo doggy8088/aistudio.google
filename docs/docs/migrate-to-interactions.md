@@ -56,7 +56,7 @@ Interactions API 提供更結構化且更強大的方式，讓你使用 Gemini
       client = genai.Client()
 
       response = client.models.generate_content(
-          model="gemini-4-hydrogen", contents="Tell me a joke."
+          model="gemini-helium", contents="Tell me a joke."
       )
       print(response.text)
       ```
@@ -69,7 +69,7 @@ Interactions API 提供更結構化且更強大的方式，讓你使用 Gemini
       const ai = new GoogleGenAI({});
 
       const response = await ai.models.generateContent({
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
         contents: "Tell me a joke.",
       });
       console.log(response.text);
@@ -141,7 +141,7 @@ Interactions API 提供更結構化且更強大的方式，讓你使用 Gemini
 
       ```json
       # Request
-      curl -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent" \
+      curl -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-helium:generateContent" \
       -H "Content-Type: application/json" \
       -H "x-goog-api-key: $GEMINI_API_KEY" \
       -d '{
@@ -198,7 +198,7 @@ Interactions API 會傳回已儲存的互動資源，其中包含 `steps`
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen", input="Tell me a joke."
+          model="gemini-helium", input="Tell me a joke."
       )
 
       print(interaction.output_text)
@@ -212,7 +212,7 @@ Interactions API 會傳回已儲存的互動資源，其中包含 `steps`
       const client = new GoogleGenAI({});
 
       let interaction = await client.interactions.create({
-          model: 'gemini-4-hydrogen',
+          model: 'gemini-helium',
           input: 'Tell me a joke.'
       });
 
@@ -233,7 +233,7 @@ Interactions API 會傳回已儲存的互動資源，其中包含 `steps`
 
       CreateModelInteraction request =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of("Tell me a joke."))
               .build();
 
@@ -267,7 +267,7 @@ Interactions API 會傳回已儲存的互動資源，其中包含 `steps`
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput("Tell me a joke."),
               }),
           })
@@ -290,7 +290,7 @@ Interactions API 會傳回已儲存的互動資源，其中包含 `steps`
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("Tell me a joke."),
       });
 
@@ -306,7 +306,7 @@ Interactions API 會傳回已儲存的互動資源，其中包含 `steps`
       -H "Content-Type: application/json" \
       -H "x-goog-api-key: $GEMINI_API_KEY" \
       -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           {{ '**' }}"input": "Tell me a joke."{{ '**' }}
       }'
 
@@ -360,7 +360,7 @@ Interactions API 預設會儲存互動，藉此在伺服器端管理
 
       client = genai.Client()
 
-      chat = client.chats.create(model="gemini-4-hydrogen")
+      chat = client.chats.create(model="gemini-helium")
       response1 = chat.send_message("Hi, my name is Phil.")
       print(response1.text)
 
@@ -377,7 +377,7 @@ Interactions API 預設會儲存互動，藉此在伺服器端管理
       client = genai.Client()
 
       response = client.models.generate_content(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           contents=[
               types.Content(
                   role="user", parts=[types.Part.from_text("Hi, my name is Phil.")]
@@ -403,7 +403,7 @@ Interactions API 預設會儲存互動，藉此在伺服器端管理
 
       const client = new GoogleGenAI({});
 
-      const chat = client.chats.create({ model: 'gemini-4-hydrogen' });
+      const chat = client.chats.create({ model: 'gemini-helium' });
       let response = await chat.sendMessage({ message: 'Hi, my name is Phil.' });
       console.log(response.text);
 
@@ -419,7 +419,7 @@ Interactions API 預設會儲存互動，藉此在伺服器端管理
       const client = new GoogleGenAI({});
 
       const response = await client.models.generateContent({
-          model: 'gemini-4-hydrogen',
+          model: 'gemini-helium',
           contents: [
               { role: 'user', parts: [{ text: 'Hi, my name is Phil.' }] },
               { role: 'model', parts: [{ text: 'Hi Phil, how can I help you?' }] },
@@ -549,7 +549,7 @@ Interactions API 預設會儲存互動，藉此在伺服器端管理
 
       ```json
       # Request (the second turn requires sending the entire history)
-      curl -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent" \
+      curl -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-helium:generateContent" \
       -H "Content-Type: application/json" \
       -H "x-goog-api-key: $GEMINI_API_KEY" \
       -d '{
@@ -594,12 +594,12 @@ Interactions API 在伺服器上管理狀態。你只要參照
       client = genai.Client()
 
       interaction1 = client.interactions.create(
-          model="gemini-4-hydrogen", input="Hi, my name is Phil."
+          model="gemini-helium", input="Hi, my name is Phil."
       )
       print("Response 1:", interaction1.output_text)
 
       interaction2 = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           previous_interaction_id=interaction1.id,
           input="What is my name?",
       )
@@ -614,13 +614,13 @@ Interactions API 在伺服器上管理狀態。你只要參照
       const client = new GoogleGenAI({});
 
       let interaction = await client.interactions.create({
-          model: 'gemini-4-hydrogen',
+          model: 'gemini-helium',
           input: 'Hi, my name is Phil.'
       });
       console.log("Response 1:", interaction.output_text);
 
       interaction = await client.interactions.create({
-          model: 'gemini-4-hydrogen',
+          model: 'gemini-helium',
           previous_interaction_id: interaction.id,
           input: 'What is my name?'
       });
@@ -641,7 +641,7 @@ Interactions API 在伺服器上管理狀態。你只要參照
 
       CreateModelInteraction req1 =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of("Hi, my name is Phil."))
               .build();
 
@@ -651,7 +651,7 @@ Interactions API 在伺服器上管理狀態。你只要參照
 
       CreateModelInteraction req2 =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .previousInteractionId(interaction1.id().orElse(""))
               .input(InteractionsInput.of("What is my name?"))
               .build();
@@ -685,7 +685,7 @@ Interactions API 在伺服器上管理狀態。你只要參照
 
           res1, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput("Hi, my name is Phil."),
               }),
           })
@@ -698,7 +698,7 @@ Interactions API 在伺服器上管理狀態。你只要參照
 
           res2, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model:                 interactions.Model("gemini-4-hydrogen"),
+                  Model:                 interactions.Model("gemini-helium"),
                   PreviousInteractionID: res1.Interaction.ID,
                   Input:                 interactions.NewInteractionsInput("What is my name?"),
               }),
@@ -722,14 +722,14 @@ Interactions API 在伺服器上管理狀態。你只要參照
 
       var response1 = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("Hi, my name is Phil."),
       });
       Console.WriteLine($"Response 1: {response1.Interaction?.OutputText}");
 
       var response2 = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           PreviousInteractionId = response1.Interaction!.Id,
           Input = InteractionsInput.CreateStr("What is my name?"),
       });
@@ -745,7 +745,7 @@ Interactions API 在伺服器上管理狀態。你只要參照
       -H "Content-Type: application/json" \
       -H "x-goog-api-key: $GEMINI_API_KEY" \
       -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           {{ '**' }}"input": "Hi, my name is Phil."{{ '**' }}
       }'
 
@@ -754,7 +754,7 @@ Interactions API 在伺服器上管理狀態。你只要參照
       -H "Content-Type: application/json" \
       -H "x-goog-api-key: $GEMINI_API_KEY" \
       -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           {{ '**' }}"previous_interaction_id": "int_123",
           "input": "What is my name?"{{ '**' }}
       }'
@@ -810,7 +810,7 @@ Interactions API 在伺服器上管理狀態。你只要參照
           image_bytes = f.read()
 
       response = client.models.generate_content(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           contents=[
               types.Part.from_bytes(data=image_bytes, mime_type="image/jpeg"),
               "Describe this image.",
@@ -919,7 +919,7 @@ Interactions API 在伺服器上管理狀態。你只要參照
 
       ```json
       # Request
-      curl -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent" \
+      curl -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-helium:generateContent" \
       -H "Content-Type: application/json" \
       -H "x-goog-api-key: $GEMINI_API_KEY" \
       -d '{
@@ -973,7 +973,7 @@ Interactions API 在伺服器上管理狀態。你只要參照
           image_bytes = f.read()
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input=[
               {
                   "type": "image",
@@ -997,7 +997,7 @@ Interactions API 在伺服器上管理狀態。你只要參照
       const imageBytes = fs.readFileSync('sample.jpg').toString('base64');
 
       const interaction = await client.interactions.create({
-          model: 'gemini-4-hydrogen',
+          model: 'gemini-helium',
           input: [
               {
                   type: 'image',
@@ -1037,7 +1037,7 @@ Interactions API 在伺服器上管理狀態。你只要參照
 
       CreateModelInteraction request =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(
                   InteractionsInput.ofContent(
                       Arrays.asList(
@@ -1085,7 +1085,7 @@ Interactions API 在伺服器上管理狀態。你只要參照
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput([]interactions.Content{
                       interactions.NewContent(interactions.ImageContent{
                           MimeType: interactions.ImageContentMimeType("image/jpeg").ToPointer(),
@@ -1119,7 +1119,7 @@ Interactions API 在伺服器上管理狀態。你只要參照
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateArrayOfContent(new List<Content>
           {
               Content.CreateImage(new ImageContent
@@ -1146,7 +1146,7 @@ Interactions API 在伺服器上管理狀態。你只要參照
       -H "Content-Type: application/json" \
       -H "x-goog-api-key: $GEMINI_API_KEY" \
       -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           {{ '**' }}"input": [
               {
                   "type": "image",
@@ -1448,7 +1448,7 @@ Interactions API 在伺服器上管理狀態。你只要參照
           ingredients: list[str]
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="Give me a recipe for chocolate chip cookies.",
           response_format={
               "type": "text",
@@ -1468,7 +1468,7 @@ Interactions API 在伺服器上管理狀態。你只要參照
       const client = new GoogleGenAI({});
 
       const interaction = await client.interactions.create({
-          model: 'gemini-4-hydrogen',
+          model: 'gemini-helium',
           input: 'Give me a recipe for chocolate chip cookies.',
           response_format: {
               type: 'text',
@@ -1519,7 +1519,7 @@ Interactions API 在伺服器上管理狀態。你只要參照
 
       CreateModelInteraction request =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of("Give me a recipe for chocolate chip cookies."))
               .responseFormat(
                   CreateModelInteractionResponseFormat.of(
@@ -1571,7 +1571,7 @@ Interactions API 在伺服器上管理狀態。你只要參照
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput("Give me a recipe for chocolate chip cookies."),
                   ResponseFormat: genai.Ptr(interactions.NewCreateModelInteractionResponseFormat(
                       interactions.NewResponseFormat(interactions.TextResponseFormat{
@@ -1615,7 +1615,7 @@ Interactions API 在伺服器上管理狀態。你只要參照
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("Give me a recipe for chocolate chip cookies."),
           ResponseFormat = CreateModelInteractionResponseFormat.CreateResponseFormat(
               ResponseFormat.CreateTextResponseFormat(new TextResponseFormat
@@ -1638,7 +1638,7 @@ Interactions API 在伺服器上管理狀態。你只要參照
       -H "Content-Type: application/json" \
       -H "x-goog-api-key: $GEMINI_API_KEY" \
       -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           {{ '**' }}"input": "Give me a recipe for chocolate chip cookies.",
           "response_format": {
               "type": "text",
@@ -1769,7 +1769,7 @@ Gemini 支援內建的伺服器端工具，例如 Google 搜尋接地。
       client = genai.Client()
 
       response = client.models.generate_content(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           contents="Who won Euro 2024?",
           config=types.GenerateContentConfig(
               tools=[{"google_search": {}}]
@@ -1792,7 +1792,7 @@ Gemini 支援內建的伺服器端工具，例如 Google 搜尋接地。
       const client = new GoogleGenAI({});
 
       const response = await client.models.generateContent({
-          model: 'gemini-4-hydrogen',
+          model: 'gemini-helium',
           contents: 'Who won Euro 2024?',
           config: {
               tools: [{ googleSearch: {} }]
@@ -1944,7 +1944,7 @@ Gemini 支援內建的伺服器端工具，例如 Google 搜尋接地。
 
       ```json
       # Request
-      curl -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent" \
+      curl -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-helium:generateContent" \
       -H "Content-Type: application/json" \
       -H "x-goog-api-key: $GEMINI_API_KEY" \
       -d '{
@@ -2019,7 +2019,7 @@ API 會將呼叫與結果記錄為獨立的執行 `steps`
       client = genai.Client()
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="Who won Euro 2024?",
           tools=[{"type": "google_search"}],
       )
@@ -2042,7 +2042,7 @@ API 會將呼叫與結果記錄為獨立的執行 `steps`
       const client = new GoogleGenAI({});
 
       const interaction = await client.interactions.create({
-          model: 'gemini-4-hydrogen',
+          model: 'gemini-helium',
           input: 'Who won Euro 2024?',
           tools: [{ type: 'google_search' }]
       });
@@ -2094,7 +2094,7 @@ API 會將呼叫與結果記錄為獨立的執行 `steps`
 
       CreateModelInteraction request =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of("Who won Euro 2024?"))
               .tools(Arrays.asList(GoogleSearch.builder().build()))
               .build();
@@ -2151,7 +2151,7 @@ API 會將呼叫與結果記錄為獨立的執行 `steps`
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput("Who won Euro 2024?"),
                   Tools: []interactions.Tool{
                       interactions.NewTool(interactions.GoogleSearch{}),
@@ -2195,7 +2195,7 @@ API 會將呼叫與結果記錄為獨立的執行 `steps`
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("Who won Euro 2024?"),
           Tools = new List<Tool>
           {
@@ -2244,7 +2244,7 @@ API 會將呼叫與結果記錄為獨立的執行 `steps`
       -H "Content-Type: application/json" \
       -H "x-goog-api-key: $GEMINI_API_KEY" \
       -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           {{ '**' }}"input": "Who won Euro 2024?",
           "tools": [{{ '{' }}"type": "google_search"{{ '}' }}]{{ '**' }}
       }'
@@ -2315,7 +2315,7 @@ API 會將呼叫與結果記錄為獨立的執行 `steps`
       client = genai.Client()
 
       response = client.models.generate_content(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           contents="What's the weather in Boston?",
           config=types.GenerateContentConfig(tools=[weather_tool]),
       )
@@ -2326,7 +2326,7 @@ API 會將呼叫與結果記錄為獨立的執行 `steps`
       result = "52°F and rain"
 
       response = client.models.generate_content(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           contents=[
               types.Content(
                   role="user",
@@ -2358,7 +2358,7 @@ API 會將呼叫與結果記錄為獨立的執行 `steps`
       const client = new GoogleGenAI({});
 
       let response = await client.models.generateContent({
-          model: 'gemini-4-hydrogen',
+          model: 'gemini-helium',
           contents: "What's the weather in Boston?",
           config: { tools: [weatherTool] }
       });
@@ -2373,7 +2373,7 @@ API 會將呼叫與結果記錄為獨立的執行 `steps`
 
       if (candidateContent && functionCall) {
           response = await client.models.generateContent({
-              model: 'gemini-4-hydrogen',
+              model: 'gemini-helium',
               contents: [
                   { role: 'user', parts: [{ text: "What's the weather in Boston?" }] },
                   candidateContent,
@@ -2603,7 +2603,7 @@ API 會將呼叫與結果記錄為獨立的執行 `steps`
 
       ```json
       # Request
-      curl -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent" \
+      curl -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-helium:generateContent" \
       -H "Content-Type: application/json" \
       -H "x-goog-api-key: $GEMINI_API_KEY" \
       -d '{
@@ -2675,7 +2675,7 @@ API 會將呼叫與結果記錄為獨立的執行 `steps`
       }
 
       interaction = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="What's the weather in Boston?",
           tools=[weather_tool],
       )
@@ -2687,7 +2687,7 @@ API 會將呼叫與結果記錄為獨立的執行 `steps`
               result = "52°F and rain"
 
               interaction = client.interactions.create(
-                  model="gemini-4-hydrogen",
+                  model="gemini-helium",
                   previous_interaction_id=interaction.id,
                   input=[
                       {
@@ -2709,7 +2709,7 @@ API 會將呼叫與結果記錄為獨立的執行 `steps`
       const client = new GoogleGenAI({});
 
       const interaction = await client.interactions.create({
-          model: 'gemini-4-hydrogen',
+          model: 'gemini-helium',
           input: "What's the weather in Boston?",
           tools: [
               {
@@ -2734,7 +2734,7 @@ API 會將呼叫與結果記錄為獨立的執行 `steps`
               const result = "52°F and rain";
 
               const nextInteraction = await client.interactions.create({
-                  model: 'gemini-4-hydrogen',
+                  model: 'gemini-helium',
                   previous_interaction_id: interaction.id,
                   input: [
                       {
@@ -2790,7 +2790,7 @@ API 會將呼叫與結果記錄為獨立的執行 `steps`
 
       CreateModelInteraction request =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of("What's the weather in Boston?"))
               .tools(Arrays.asList(weatherTool))
               .build();
@@ -2820,7 +2820,7 @@ API 會將呼叫與結果記錄為獨立的執行 `steps`
 
           CreateModelInteraction nextRequest =
               CreateModelInteraction.builder()
-                  .model(Model.of("gemini-4-hydrogen"))
+                  .model(Model.of("gemini-helium"))
                   .previousInteractionId(interaction.id().orElse(""))
                   .input(InteractionsInput.ofStep(Arrays.asList(funcResult)))
                   .build();
@@ -2868,7 +2868,7 @@ API 會將呼叫與結果記錄為獨立的執行 `steps`
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
+                  Model: interactions.Model("gemini-helium"),
                   Input: interactions.NewInteractionsInput("What's the weather in Boston?"),
                   Tools: []interactions.Tool{weatherTool},
               }),
@@ -2892,7 +2892,7 @@ API 會將呼叫與結果記錄為獨立的執行 `steps`
 
                   nextRes, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
                       Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                          Model:                 interactions.Model("gemini-4-hydrogen"),
+                          Model:                 interactions.Model("gemini-helium"),
                           PreviousInteractionID: res.Interaction.ID,
                           Input:                 interactions.NewInteractionsInput([]interactions.Step{funcResult}),
                       }),
@@ -2934,7 +2934,7 @@ API 會將呼叫與結果記錄為獨立的執行 `steps`
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("What's the weather in Boston?"),
           Tools = new List<Tool> { weatherTool },
       });
@@ -2961,7 +2961,7 @@ API 會將呼叫與結果記錄為獨立的執行 `steps`
 
               var nextResponse = await client.Interactions.CreateAsync(new CreateModelInteraction
               {
-                  Model = "gemini-4-hydrogen",
+                  Model = "gemini-helium",
                   PreviousInteractionId = response.Interaction!.Id,
                   Input = InteractionsInput.CreateArrayOfStep(new List<Step> { funcResult }),
               });
@@ -2980,7 +2980,7 @@ API 會將呼叫與結果記錄為獨立的執行 `steps`
       -H "Content-Type: application/json" \
       -H "x-goog-api-key: $GEMINI_API_KEY" \
       -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           {{ '**' }}"input": "What's the weather in Boston?",
           "tools": [{
               "type": "function",
@@ -3023,7 +3023,7 @@ API 會將呼叫與結果記錄為獨立的執行 `steps`
       -H "Content-Type: application/json" \
       -H "x-goog-api-key: $GEMINI_API_KEY" \
       -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           {{ '**' }}"previous_interaction_id": "int_001",
           "input": {
               "type": "function_result",
@@ -3079,7 +3079,7 @@ API 會將呼叫與結果記錄為獨立的執行 `steps`
 
       ```python
       response = client.models.generate_content_stream(
-          model="gemini-4-hydrogen", contents="Tell me a story"
+          model="gemini-helium", contents="Tell me a story"
       )
       for chunk in response:
           print(chunk.text, end="")
@@ -3089,7 +3089,7 @@ API 會將呼叫與結果記錄為獨立的執行 `steps`
 
       ```javascript
       const responseStream = await client.models.generateContentStream({
-          model: 'gemini-4-hydrogen',
+          model: 'gemini-helium',
           contents: 'Tell me a story',
       });
       for await (const chunk of responseStream) {
@@ -3168,7 +3168,7 @@ API 會將呼叫與結果記錄為獨立的執行 `steps`
 
       ```json
       # Request
-      curl -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:streamGenerateContent" \
+      curl -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-helium:streamGenerateContent" \
       -H "Content-Type: application/json" \
       -H "x-goog-api-key: $GEMINI_API_KEY" \
       -d '{
@@ -3209,7 +3209,7 @@ API 會將呼叫與結果記錄為獨立的執行 `steps`
       client = genai.Client()
 
       stream = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="Tell me a story",
           stream=True,
       )
@@ -3230,7 +3230,7 @@ API 會將呼叫與結果記錄為獨立的執行 `steps`
       const client = new GoogleGenAI({});
 
       const stream = await client.interactions.create({
-          model: 'gemini-4-hydrogen',
+          model: 'gemini-helium',
           input: 'Tell me a story',
           stream: true,
       });
@@ -3265,7 +3265,7 @@ API 會將呼叫與結果記錄為獨立的執行 `steps`
 
       CreateModelInteraction request =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of("Tell me a story"))
               .stream(true)
               .build();
@@ -3313,7 +3313,7 @@ API 會將呼叫與結果記錄為獨立的執行 `steps`
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model:  interactions.Model("gemini-4-hydrogen"),
+                  Model:  interactions.Model("gemini-helium"),
                   Input:  interactions.NewInteractionsInput("Tell me a story"),
                   Stream: genai.Ptr(true),
               }),
@@ -3350,7 +3350,7 @@ API 會將呼叫與結果記錄為獨立的執行 `steps`
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("Tell me a story"),
           Stream = true,
       });
@@ -3418,7 +3418,7 @@ API 會將呼叫與結果記錄為獨立的執行 `steps`
       client = genai.Client()
 
       stream = client.models.generate_content_stream(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           contents="What's the weather in Boston?",
           config=types.GenerateContentConfig(tools=[weather_tool]),
       )
@@ -3439,7 +3439,7 @@ API 會將呼叫與結果記錄為獨立的執行 `steps`
       const client = new GoogleGenAI({});
 
       const stream = await client.models.generateContentStream({
-          model: 'gemini-4-hydrogen',
+          model: 'gemini-helium',
           contents: "What's the weather in Boston?",
           config: { tools: [weatherTool] }
       });
@@ -3609,7 +3609,7 @@ API 會將呼叫與結果記錄為獨立的執行 `steps`
 === "REST"
 
       ```json
-      curl -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:streamGenerateContent" \
+      curl -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-helium:streamGenerateContent" \
       -H "Content-Type: application/json" \
       -H "x-goog-api-key: $GEMINI_API_KEY" \
       -d '{
@@ -3636,7 +3636,7 @@ Interactions API 會以 `arguments_delta` 事件的形式，逐字元
       client = genai.Client()
 
       stream = client.interactions.create(
-          model="gemini-4-hydrogen",
+          model="gemini-helium",
           input="What's the weather in Boston?",
           tools=[get_weather_tool],
           stream=True,
@@ -3663,7 +3663,7 @@ Interactions API 會以 `arguments_delta` 事件的形式，逐字元
       const client = new GoogleGenAI({});
 
       const stream = await client.interactions.create({
-          model: 'gemini-4-hydrogen',
+          model: 'gemini-helium',
           input: "What's the weather in Boston?",
           tools: [getWeatherTool],
           stream: true,
@@ -3728,7 +3728,7 @@ Interactions API 會以 `arguments_delta` 事件的形式，逐字元
 
       CreateModelInteraction request =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-4-hydrogen"))
+              .model(Model.of("gemini-helium"))
               .input(InteractionsInput.of("What's the weather in Boston?"))
               .tools(Arrays.asList(getWeatherTool))
               .stream(true)
@@ -3799,7 +3799,7 @@ Interactions API 會以 `arguments_delta` 事件的形式，逐字元
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model:  interactions.Model("gemini-4-hydrogen"),
+                  Model:  interactions.Model("gemini-helium"),
                   Input:  interactions.NewInteractionsInput("What's the weather in Boston?"),
                   Tools:  []interactions.Tool{getWeatherTool},
                   Stream: genai.Ptr(true),
@@ -3858,7 +3858,7 @@ Interactions API 會以 `arguments_delta` 事件的形式，逐字元
 
       var response = await client.Interactions.CreateAsync(new CreateModelInteraction
       {
-          Model = "gemini-4-hydrogen",
+          Model = "gemini-helium",
           Input = InteractionsInput.CreateStr("What's the weather in Boston?"),
           Tools = new List<Tool> { getWeatherTool },
           Stream = true,
@@ -3899,7 +3899,7 @@ Interactions API 會以 `arguments_delta` 事件的形式，逐字元
       -H "Content-Type: application/json" \
       -H "x-goog-api-key: $GEMINI_API_KEY" \
       -d '{
-          "model": "gemini-4-hydrogen",
+          "model": "gemini-helium",
           {{ '**' }}"input": "What'\''s the weather in Boston?",
           "tools": [{"type": "function", "name": "get_weather", "parameters": {"type": "object", "properties": {"location": {"type": "string"}}}}],
           "stream": true{{ '**' }}
