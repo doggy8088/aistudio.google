@@ -38,7 +38,7 @@
 
   
 
-**[在 AI Studio 中使用 Google AI 方案點數](/learn/use-google-ai-plan-credits-in-ai-studio/)**
+**[在 AI Studio 領取你的 Google AI 方案點數](/learn/claim-google-ai-plan-credits-in-ai-studio/)**
 
 將每月 Cloud 點數套用至 API 金鑰
 
@@ -116,7 +116,7 @@ Earendil
 
 用量會從一筆獨立的共用每月額度中扣抵，在固定的 30 天試辦期間（至 2027 年 1 月 9 日止）Google 不另收費用，且不影響你在 Gemini 應用程式、Google AI Studio 或 [Google Antigravity](https://antigravity.google/) 中既有的用量上限。所有可用的 Gemini 模型與所有已連結的符合資格應用程式，依每月週期共用這一筆額度池。短暫的每分鐘要求爆發上限會在短暫暫停後自動恢復，而達到每月額度時，所有已連結應用程式中所有可用的 Gemini 模型都會暫停，直到額度重設為止。
 
-對於高強度的日常程式設計，[Google Antigravity](https://antigravity.google/) 仍是你的 Google AI Ultra 方案的主要歸宿，提供我們最高的每週用量上限與最深入的 Gemini 4 整合。由於較大的推理模型消耗共用額度池的速度較快，切換任務時請開啟新的工作階段，並以 Gemini Helium、Gemini Hydrogen 或 Gemini 3.5 Flash-Lite 處理例行工作，以延長額度的使用時間。若想在達到每月額度後或試辦結束後繼續使用第三方應用程式，可隨時連結 [Gemini API 金鑰](/apikey)，並領取[個人 Google AI Ultra 訂閱所含的每月 API 點數](/learn/use-google-ai-plan-credits-in-ai-studio/)。在此期間訂閱，不會影響試辦結束後你的 Google AI Ultra 方案對 Google 應用程式的存取權。
+對於高強度的日常程式設計，[Google Antigravity](https://antigravity.google/) 仍是你的 Google AI Ultra 方案的主要歸宿，提供我們最高的每週用量上限與最深入的 Gemini 4 整合。由於較大的推理模型消耗共用額度池的速度較快，切換任務時請開啟新的工作階段，並以 Gemini Helium、Gemini Hydrogen 或 Gemini 3.5 Flash-Lite 處理例行工作，以延長額度的使用時間。若想在達到每月額度後或試辦結束後繼續使用第三方應用程式，可隨時連結 [Gemini API 金鑰](/apikey)，並領取[個人 Google AI Ultra 訂閱所含的每月 API 點數](/learn/claim-google-ai-plan-credits-in-ai-studio/)。在此期間訂閱，不會影響試辦結束後你的 Google AI Ultra 方案對 Google 應用程式的存取權。
 
 連結後，符合資格的應用程式僅取得推論專用權限，可透過你的 Google AI Ultra 方案執行 Gemini 模型要求，絕不會分享你的 Gmail、Google Drive、Google Chat、Gemini 應用程式對話、Cloud Billing 或 Gemini API 金鑰。工作階段會綁定你的裝置、每 7 天續期一次，並可隨時在應用程式設定或你的 [Google 帳戶](https://myaccount.google.com/connections)中中斷連結。
 
@@ -201,7 +201,7 @@ Hermes Agent 多設定檔物業營運與計費工作流程，由 Hermes Agent �
 ??? note "**如果我達到每月額度會發生什麼事？**"
 
 
-      由於全部五個可用的 Gemini 模型在符合資格的應用程式中共用一筆每月額度，切換 Gemini 模型不會重設上限。你可以等每月額度刷新，或隨時在設定中連結 [Gemini API 金鑰](/apikey) 以繼續使用（Google AI Ultra 訂閱者也可以領取[個人訂閱所含的每月 Gemini API 點數](/learn/use-google-ai-plan-credits-in-ai-studio/)）。你在 [Google Antigravity](https://antigravity.google/) 中完整的每週用量上限不受影響。
+      由於全部五個可用的 Gemini 模型在符合資格的應用程式中共用一筆每月額度，切換 Gemini 模型不會重設上限。你可以等每月額度刷新，或隨時在設定中連結 [Gemini API 金鑰](/apikey) 以繼續使用（Google AI Ultra 訂閱者也可以領取[個人訂閱所含的每月 Gemini API 點數](/learn/claim-google-ai-plan-credits-in-ai-studio/)）。你在 [Google Antigravity](https://antigravity.google/) 中完整的每週用量上限不受影響。
 
 
   

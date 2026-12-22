@@ -40,7 +40,7 @@ Gemini Live Duplex 1（`gemini-live-duplex-1`）是透過 [Live Interactions API
 | --- | --- | --- |
 | 工作階段時間：音訊 | 免費 | 每分鐘 $0.09，按秒計費* |
 | 工作階段時間：音訊 + 影片（1 FPS） | 免費 | 每分鐘 $0.105，按秒計費（音訊 $0.09 + 影片 $0.015）* |
-| 工作階段時間：待命 | 不提供 | 每分鐘 $0.02（即將推出；請參閱[待命計費](/docs/models/gemini-live-duplex-1/#standby-billing)） |
+| 工作階段時間：待命 | 不提供 | 每分鐘 $0.02（請參閱[待命計費](/docs/models/gemini-live-duplex-1/#standby-billing)） |
 | 思考輸入（文字） | 免費 | 每 100 萬 tokens $1.50 |
 | 思考輸出（含思考內容與函式呼叫） | 免費 | 每 100 萬 tokens $7.50 |
 | 上下文快取（思考輸入） | 免費 | 每 100 萬 tokens $0.075（僅隱含快取，95% 折扣） |
@@ -70,8 +70,8 @@ Gemini Live Duplex 1（`gemini-live-duplex-1`）是透過 [Live Interactions API
 
 **追蹤您的用量**：伺服器會在 `interaction.status_update`（約每 15 秒一次）以及最終的 `interaction.completed` 或 `interaction.cancelled` 事件上，回報累計的 `total_audio_seconds`、`total_audio_video_seconds` 與思考 token 數量。
 
-### 待命計費（即將推出） {#standby-billing}
+### 待命計費 {#standby-billing}
 
-較低的待命費率（每分鐘 $0.02）即將推出。您將能夠選擇加入閒置逾時設定：對話安靜達到該時長後，工作階段會進入待命狀態，並在使用者說話或您的應用程式傳送輸入時自動喚醒。待命功能將先在 WebRTC 上推出，其後是 WebSocket。
+待命會以較低的費率（每分鐘 $0.02）為閒置的工作階段計費。若要選擇啟用，請設定 `generation_config.audio_config.standby_config.idle_timeout_seconds`（5 至 60 秒）。對話安靜達該時長後，工作階段會進入待命並發出 `media.standby`。當使用者開口或您的應用程式傳送輸入時，它會自動喚醒並發出 `media.active`。待命已可供 WebRTC 工作階段使用，WebSocket 支援將隨後推出。
 
-在待命功能可用之前，即使沒有人說話，開啟的工作階段仍會以完整的工作階段費率計費。若要控制成本，請在對話結束或使用者離開時呼叫 `interaction.complete`（`session.complete()`）（閒置或已分離的 `gemini-live-duplex-1` 工作階段，也會在 60 秒的 `session_idle_timeout` 後自動終止）。
+若未啟用待命，即使沒有人說話，開啟的工作階段仍按完整工作階段費率計費。若要控制成本，請在對話結束或使用者離開時呼叫 `interaction.complete`（`session.complete()`）（閒置或已分離的 `gemini-live-duplex-1` 工作階段也會在 60 秒的 `session_idle_timeout` 後自動終止）。

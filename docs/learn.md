@@ -11,19 +11,19 @@
   
 
   
-![深空螺旋星系與半透明霧面玻璃數字 4](https://www.gstatic.com/cloud-cms/5da389ccba10db44539a52660ac20e95.jpg)  
+![極簡 3D 工作室佈置，含一本攤開的霧面指南書、凹槽玻璃拱門、粉彩幾何色塊與一顆水晶四角星](https://www.gstatic.com/cloud-cms/db5641c90495a289e022f33bdaf47317.webp)  
 
 
-## Gemini 4 {#gemini-4}
+## 最新模型與 API {#latest-models-and-apis}
 
-以 Gemini 4 系列建置的發表展示、開發人員指南與互動世界。
+以最新 Gemini 模型建置的發表展示、開發人員指南與互動世界。
 
 
 **[探索以 Gemini Carbon 建置的應用程式](/learn/gemini-4-carbon-showcase/)**
 
 遊玩並混搭 8 個在 AI Studio 中建置的互動式 3D 世界、遊戲與 Managed Agent 應用程式。
 
-![在 Google AI Studio 中以 Gemini Carbon 建置的 Alpine Peak 3D 世界](https://www.gstatic.com/cloud-cms/d14cfeb70b9a03b76a0624f36ed6c707.png)
+![在 Google AI Studio 中以 Gemini Carbon 建置的 Alpine Peak 3D 世界加框預覽](https://www.gstatic.com/cloud-cms/e0a06d62b870c594bc064b0aeded612e.webp)
 
 
   
@@ -32,23 +32,23 @@
 
 為正式環境工作流程設定思考層級、長解碼與 Managed Agents。
 
-![未經雕琢的多面鑽石水晶漂浮在藍寶石與冰川藍的深空星雲中](https://www.gstatic.com/cloud-cms/0ed4afb617242ab22b85abb3952cb93a.jpg)
+![半透明舞台上層疊的石板藍 Horizon 弧線](https://www.gstatic.com/cloud-cms/567fb3aa8d95ba3d3a7c0c872b522ff2.webp)
 
 
 **[Gemini Neon 的新功能](/docs/whats-new-gemini-4-neon/)** — 新
 
 前沿智慧，在程式設計、研究與科學領域快速完成端到端執行。
 
-![溫暖金琥珀色彎曲玻璃四角星芒霓虹燈管，置於幽暗宇宙塵埃中](https://www.gstatic.com/cloud-cms/dfe4fef43f832dc71c2c856877e8942d.jpg)
+![半透明舞台上溫暖琥珀橘色的 Horizon 弧線](https://www.gstatic.com/cloud-cms/9d5016e19e1849500d81bb6995721a75.webp)
 
 
   
 
 **[Gemini Helium 的新功能](/docs/whats-new-gemini-helium/)** — 新
 
-同級最佳智慧，兼具速度與效率，適用於高流量工作負載、平行子代理與複雜的日常任務。
+兼具速度與效率，適用於高流量工作負載、平行子代理與日常任務。
 
-![深色背景上發光的梅紫色光環](https://www.gstatic.com/cloud-cms/a8dc9267653a81eb39bcb478d2e8ef5c.jpg)
+![半透明舞台上發光的洋紅玫瑰色 Horizon 新月](https://www.gstatic.com/cloud-cms/1e1766f8b5e48c13b07fa038383c5c17.webp)
 
 
   
@@ -57,7 +57,21 @@
 
 依推理深度、速度與定價比較 Gemini Helium、Neon 與 Carbon。
 
-![Gemini Helium、Neon 與 Carbon 比較圖表](https://www.gstatic.com/cloud-cms/c70a194a142a4dbf43e823953872079b.png)
+![三格 Horizon 條帶，比較洋紅玫瑰、琥珀橘與石板藍三種模型弧線](https://www.gstatic.com/cloud-cms/4480c38d9d7ecca408f96dba5cfc4444.webp)
+
+
+**[Nano Banana 3：開發者指南](/learn/nano-banana-3-developer-guide/)**
+
+產生 RGBA 透明度、像素對齊圖層、SVG、8K 圖片與視覺感知。
+
+![溫暖金色凹槽玻璃 Horizon 舞台](https://www.gstatic.com/cloud-cms/c7810636e2bd0061f63d145f5fd7adfb.webp)
+
+
+**[開始使用 Gemini Decisions API](/learn/getting-started-with-gemini-decisions-api/)**
+
+對多模態輸入進行快速、校準良好的是否、選擇與評分量表評分，輸出 token 為零。
+
+![靛藍與藍綠 Horizon 曲線分開並在中央菱形相會](https://www.gstatic.com/cloud-cms/a6906ba548ffacbec4308e22bb4eeb3e.webp)
 
 
 ## 在 AI Studio 中建置應用程式 {#build-apps-in-ai-studio}
@@ -69,7 +83,7 @@
 
 在 Build mode 中，把提示詞、UI 草圖或起始應用程式變成響應式網站、遊戲或互動式工具。
 
-![在 Google AI Studio 中建置的 Space Lift 房間改造網頁應用程式](https://www.gstatic.com/cloud-cms/1b878b77c4c8489685a6a69f2be91d0f.png)
+![在 Google AI Studio 中建置的 Aura Quiet Living 編輯風格網頁應用程式加框預覽](https://www.gstatic.com/cloud-cms/795f4f765fbf79c66ec470e547674518.webp)
 
 
   
@@ -78,7 +92,7 @@
 
 上傳線框圖、餐巾紙草圖或螢幕截圖，產生能運作的 UI，完全無需樣板程式碼。
 
-![由單張 UI 草圖生成的 My Closet 網頁應用程式](https://www.gstatic.com/cloud-cms/2cadf3b3e4ed9e70878863b7e1a86910.png)
+![由單張 UI 草圖生成的 My Closet 網頁應用程式加框預覽](https://www.gstatic.com/cloud-cms/9563381c039cef5648eb46efbd784509.webp)
 
 
   
@@ -96,7 +110,7 @@
 
 在 Build mode 中描述你的 Android 應用程式、連接 Firebase，並測試或發布到 Google Play。
 
-![在 Google AI Studio Build mode 中產生的 Wayword Android 常用語手冊應用程式](https://www.gstatic.com/cloud-cms/d6a2d619b2467d2c1b72d53466361ea6.webp)
+![在 Google AI Studio 中建置的 Wayword Android 常用語手冊應用程式手機加框預覽](https://www.gstatic.com/cloud-cms/3c1f1d9d8e06b4327aca98026e9ba542.webp)
 
 
   
@@ -105,7 +119,7 @@
 
 把編輯風格部落格範本變成你自己的空間，具文章檢視、相片圖庫與自訂字體。
 
-![編輯風格個人部落格起始範本預覽](https://www.gstatic.com/cloud-cms/3927dc42cd63d06936e9c0a805f00bf1.webp)
+![編輯風格個人部落格起始範本加框預覽](https://www.gstatic.com/cloud-cms/b7026875953a8b3e8abb08add9914b0c.webp)
 
 
   
@@ -126,7 +140,7 @@
 
 在 Speech Playground 中試用富有表現力的聲音，或混搭 Gemini Voice Library 起始應用程式。
 
-![Google AI Studio 中的 Gemini Voice Library 起始範本](https://www.gstatic.com/cloud-cms/5514afae2fe3029575fac8c248aeb422.png)
+![Zephyr 語音預覽卡，紫到琥珀的音訊波形疊在 Horizon 波浪緞帶上](https://www.gstatic.com/cloud-cms/3242bb62b86febc1458126c4a81ceea4.webp)
 
 
   
@@ -153,7 +167,7 @@
 
 為開發人員打造的快速終端機 playground，以及為程式設計代理打造的可靠執行軌道。
 
-![Google Gen AI SDK 與 Gemini API CLI 總覽圖](https://www.gstatic.com/cloud-cms/5e625f9351d93a3634174d7ceac3a43c.webp)
+![精巧終端機視窗，顯示 gemini-api explore、models 與 image 指令，疊在青色 Horizon 弧線上](https://www.gstatic.com/cloud-cms/0f5049e64f36de43d44b0b2c6992f050.webp)
 
 
   
@@ -162,7 +176,7 @@
 
 建置能檢視畫面並執行多步驟 UI 動作的瀏覽器與 Android 代理。
 
-![Gemini 電腦操作代理迴圈圖](https://www.gstatic.com/cloud-cms/11f06431115108612ca61d317f97e7fc.webp)
+![精巧瀏覽器視窗，醒目標示 Submit 按鈕與點擊動作，疊在紫藍 Horizon 曲線上](https://www.gstatic.com/cloud-cms/7bf496fa756b89db96ea4bef8947d035.webp)
 
 
   
@@ -171,7 +185,7 @@
 
 在 Build mode 中使用一鍵 API 金鑰，結合 Gemini 與擬真 3D Maps 接地。
 
-![在 AI Studio 中以 Google Maps 建置的互動式 3D 球場導覽](https://www.gstatic.com/cloud-cms/58256fed9a2448b9e68fede07d10a5b8.webp)
+![在 Google AI Studio 中以 Google Maps 建置的互動式 3D 球場導覽加框預覽](https://www.gstatic.com/cloud-cms/5033fbb259bd7f02590f8b425fad5ed7.webp)
 
 
 **準備好在 Google AI Studio 中使用 Gemini 建置了嗎？**

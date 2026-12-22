@@ -12,7 +12,7 @@ Gemini API CLI（`gemini-api`）是一款無狀態、零相依性的命令列用
       ```
 
 
-所有功能都以標準 shell 指令的形式，透過 [Interactions API](/docs/interactions-overview/) 執行。您可以從代理的子行程、您的終端機或 CI 管線執行相同的指令：
+指令以標準 shell 指令的形式，透過 [Interactions API](/docs/interactions-overview/) 執行，而 `decide` 則呼叫 [Decisions API](/docs/decisions-api/)。您可以從代理的子行程、您的終端機或 CI 管線執行相同的指令：
 
 ```bash
 # 1. Install on macOS or Linux
@@ -50,7 +50,7 @@ gemini-api agent run "Compare WebRTC SFU architectures and cite sources" \
 
 !!! note " "
 
-      `gemini-api` 是無狀態的 API 用戶端，並非像 `@google/gemini-cli` 那樣的互動式程式設計代理。請從具備 shell 存取權限的本機程式設計代理、終端機指令碼與 CI 管線執行 `gemini-api`。
+      `gemini-api` 是無狀態的 API 用戶端，並非互動式程式設計代理。它與 `@google/gemini-cli` 不同，後者已淘汰。
 
 
 ## 運作方式 {#how-it-works}
@@ -201,14 +201,15 @@ findings into the page.
 
 | 群組 | 指令 | 預設模型 | 功能 |
 | :--- | :--- | :--- | :--- |
-| Create | `generate` | `gemini-4-hydrogen` | 生成文字並串流至 `stdout`（`--stream=false` 會回傳一個完整結果）。 |
-| Create | `image` | `gemini-nano-banana-2.1` | 生成或編輯圖片（`-i`），寫入圖片檔案（預設格式取決於模型；傳入 `--output-mime-type image/jpeg` 可強制使用 JPEG），並印出其路徑。 |
+| Create | `generate` | `gemini-4-neon` | 生成文字並串流至 `stdout`（`--stream=false` 會回傳一個完整結果）。 |
+| Create | `image` | `gemini-nano-banana-3` | 生成或編輯圖片（`-i`），寫入圖片檔案（預設格式取決於模型；傳入 `--output-mime-type image/jpeg` 可強制使用 JPEG），並印出其路徑。 |
 | Create | `tts` | `gemini-3.8-flash-tts` | 合成 24 kHz 單聲道 WAV 語音（一或兩位講者），可選用 `--style` 與 `--voice-prompt`，並印出輸出路徑。 |
-| Create | `music` | `lyria-3.5` | 生成音樂曲目或循環片段，寫入音訊檔案並印出其路徑。 |
+| Create | `music` | `lyria-4` | 生成音樂曲目，寫入音訊檔案（預設為 48 kHz 立體聲 MP3，或使用 `--body` 取得 WAV），並印出其路徑。 |
 | Create | `video` | `gemini-omni-1.2-flash` | 生成或編輯 MP4 影片並等待完成（`--async` 會立即回傳 ID）。 |
-| Understand | `analyze` | `gemini-4-hydrogen` | 回答關於 PDF、圖片、音訊、影片、CSV 與文字檔案、Office 文件，或公開 YouTube 網址的問題。 |
-| Understand | `transcribe` | `gemini-3.5-transcribe`（音訊）／`gemini-4-hydrogen`（影片） | 寫入附講者標籤與時間戳記的轉錄稿（`md`、`text`、`json` 或 `srt`）並印出輸出路徑。 |
-| Manage | `agent` | `gemini-4-hydrogen`（模型執行） | 執行模型或託管代理（`run`、`status`、`cancel`、`delete-interaction`），並管理自訂代理定義（`create`、`list`、`get`、`delete`）。 |
+| Understand | `analyze` | `gemini-4-neon` | 回答關於 PDF、圖片、音訊、影片、CSV 與文字檔案、Office 文件，或公開 YouTube 網址的問題。 |
+| Understand | `decide` | `gemini-decision-2` | 評估關於文字或媒體的是／否、單選與評分問題，並回傳校準後的機率。 |
+| Understand | `transcribe` | `gemini-transcribe-1`（音訊）／`gemini-4-neon`（影片） | 寫入附講者標籤與時間戳記的轉錄稿（`md`、`text`、`json` 或 `srt`）並印出輸出路徑。 |
+| Manage | `agent` | `gemini-4-neon`（模型執行） | 執行模型或託管代理（`run`、`status`、`cancel`、`delete-interaction`），並管理自訂代理定義（`create`、`list`、`get`、`delete`）。 |
 | Manage | `voices` | — | 設計、複製、列出、檢視與刪除自訂語音（`create`、`list`、`get`、`delete`）。 |
 | Manage | `files` | — | 管理 Files API 中的檔案（`upload`、`list`、`get`、`delete`、`generated-files-list`，以及使用 OAuth 2.0 `--access-token` 為 Cloud Storage 檔案註冊的 `register`）。 |
 | Manage | `models` | — | 不帶子指令的 `models` 會印出離線精選模型目錄；`models list`（可選用 `--all`）與 `models get <id>` 會查詢即時 API。 |
@@ -222,12 +223,14 @@ findings into the page.
 
 每個指令都預設使用適合其任務的模型。傳入 `--model`（`-m`）可選擇其他模型。執行 `gemini-api models` 可查看離線目錄，或執行 `gemini-api models list` 查看您的金鑰可用的即時模型。
 
+數個預設模型（包括 `gemini-4-neon`、`gemini-nano-banana-3` 與 `lyria-4`）需要付費 API 金鑰。在 Free tier 上，文字與分析指令請傳入 `-m gemini-4-hydrogen`。
+
 ### 圖片生成與編輯 {#image}
 
-建置 Web 或行動 UI 的代理可以使用 [Nano Banana](/docs/image-generation/)（預設：`gemini-nano-banana-2.1`）生成預留位置圖片、圖示與主視覺圖片。儲存為 `.jpg` 時請傳入 `--output-mime-type image/jpeg`；將生成出的路徑以 `-i` 傳回（或傳入 `--previous-interaction-id`）即可編輯該圖片：
+建置 Web 或行動 UI 的代理可以使用 [Nano Banana](/docs/image-generation/)（預設：`gemini-nano-banana-3`）生成預留位置圖片、圖示與主視覺圖片。儲存為 `.jpg` 時請傳入 `--output-mime-type image/jpeg`；將生成出的路徑以 `-i` 傳回（或傳入 `--previous-interaction-id`）即可編輯該圖片：
 
 ```bash
-# Generate a 16:9 JPEG image at 2K resolution (512, 1K, 2K, or 4K) and capture its path
+# Generate a 16:9 JPEG image at 2K resolution (1K, 2K, 4K, 8K, or WxH) and capture its path
 HERO_PATH=$(gemini-api image "Friendly robot mascot in a sunlit workshop, space on left for headline" \
   --aspect-ratio 16:9 \
   --image-size 2K \
@@ -280,7 +283,7 @@ gemini-api voices list --language-code '["en-US"]'
 
 ### 音樂與影片 {#music-video}
 
-使用 [Lyria](/docs/music-generation/)（預設：`lyria-3.5`）創作原創曲目，並使用 [Gemini Omni](/docs/video/)（預設：`gemini-omni-1.2-flash`）生成 MP4 影片：
+使用 [Lyria](/docs/music-generation/)（預設：`lyria-4`）創作原創曲目，並使用 [Gemini Omni](/docs/video/)（預設：`gemini-omni-1.2-flash`）生成 MP4 影片：
 
 ```bash
 gemini-api music "Warm ambient synth and acoustic guitar background loop, 95 BPM" \
@@ -292,11 +295,13 @@ gemini-api video "A drone shot of a mountain landscape at sunrise." \
   --out ./public/video/mountain-sunrise.mp4
 ```
 
+`lyria-4` 接受文字與純器樂音訊參考（以 `--body` 傳入），不接受圖片。若要以 `--body` 進行圖片轉音樂，請傳入 `-m lyria-3.5`；若要 30 秒片段，請傳入 `-m lyria-3-clip-preview`。
+
 `video` 指令預設會等待生成完成，並將 MP4 檔案寫入磁碟。傳入 `--async` 可立即回傳互動 ID，之後再執行 `gemini-api video --resume <id> --out <path>`。傳入 `-i` 可讓現有圖片動起來，或傳入 `--previous-interaction-id` 來延伸或編輯先前的影片。
 
 ### 文字生成 {#generate}
 
-`gemini-api generate` 會使用 `gemini-4-hydrogen`（預設）將文字串流至 `stdout`：
+`gemini-api generate` 會使用 `gemini-4-neon`（預設）將文字串流至 `stdout`：
 
 ```bash
 gemini-api generate "Write a one-paragraph welcome message for new users of a note-taking app."
@@ -306,13 +311,15 @@ gemini-api generate "Write a one-paragraph welcome message for new users of a no
 
 ### 文件分析與轉錄 {#analyze}
 
-`analyze`（`gemini-4-hydrogen`）可回答關於 PDF、圖片、音訊、影片、CSV 與文字檔案、Office 與 OpenDocument 檔案，以及公開 YouTube 網址的問題。`transcribe`（音訊使用 `gemini-3.5-transcribe`；影片會自動改用 `gemini-4-hydrogen`）會將格式化的轉錄稿（`md`、`text`、`json` 或 `srt`）寫入磁碟：
+`analyze`（`gemini-4-neon`）可回答關於 PDF、圖片、音訊、影片、CSV 與文字檔案、Office 與 OpenDocument 檔案，以及公開 YouTube 網址的問題。`transcribe`（音訊使用 `gemini-transcribe-1`；影片會自動改用 `gemini-4-neon`）會將格式化的轉錄稿（`md`、`text`、`json` 或 `srt`）寫入磁碟：
 
 ```bash
 gemini-api analyze -i ./docs/product-brief.pdf "List the open questions and who owns each one." > open-questions.md
 
 gemini-api transcribe -i ./fixtures/customer-call.mp4 --format srt --out ./fixtures/customer-call.srt
 ```
+
+`gemini-transcribe-1` 支援最長 8 小時的音訊轉錄與詞彙層級時間戳記，啟用講者分離時最長 15 分鐘（請參閱[音訊轉錄](/docs/transcribe/#speaker-diarization)）。講者標籤預設開啟，因此音訊超過 15 分鐘時請傳入 `--no-speakers`，或傳入 `-m gemini-3.5-transcribe`，以講者標籤轉錄最長 30 分鐘。`transcribe` 指令以同步方式執行，會等待完整轉錄稿完成後才回傳。
 
 `-i`（`--input`）接受本機路徑、上傳後的 `files/<id>` URI，或公開 YouTube 網址。其他 `https://` 網址會遭到拒絕，且 `transcribe` 只接受本機檔案與 `files/<id>`（不接受 YouTube 網址）。多次將 `-i` 傳入 `analyze` 可比較檔案，例如修改前後的螢幕截圖。傳入試算表或其他 Office 文件（`.xlsx`、`.xls`、`.ods`、`.docx`、`.pptx`）時，若您的作業系統缺少對應的 MIME 類型項目，請明確加入 `--mime-type`。
 
@@ -326,6 +333,33 @@ FILE_URI=$(gemini-api files upload ./recordings/all-hands.mp4 --wait)
 gemini-api analyze -i "$FILE_URI" "List action items with owners and timestamps."
 gemini-api transcribe -i "$FILE_URI" --format json --out ./recordings/all-hands.json
 ```
+
+### 結構化決策 {#decide}
+
+`gemini-api decide` 使用 [Decisions API](/docs/decisions-api/)（預設：`gemini-decision-2`）評估是／否（`noul`）、單選（`choice`）與評分量尺評分（`score`）問題，並回傳校準後的機率。傳入加引號的問題可進行單次是／否檢查；傳入 `--body` 則可用於 `choice`、`score` 與批次問題（使用 `--schema` 查看欄位）：
+
+```bash
+# Single yes/no check over piped text
+echo "The blue mug arrived cracked on Wednesday." | \
+  gemini-api decide --stdin "Did the item arrive damaged?"
+
+# Route a ticket with a choice question
+gemini-api decide -i ./ticket.txt --body '{
+  "questions": {
+    "queue": {
+      "type": "choice",
+      "instructions": "Which support queue should handle this message?",
+      "criteria": {
+        "billing": "Payment, invoice, or refund questions.",
+        "replacements": "Damaged, missing, or wrong items.",
+        "general": "Product questions and account updates."
+      }
+    }
+  }
+}'
+```
+
+`decide` 使用 `-i` 接受本機檔案、`files/<id>` URI，以及指向圖片、音訊、影片或 PDF 的 `https://` 連結。若您依賴針對 Gemini Decision 1 校準的門檻值，請傳入 `-m gemini-decision-1`（請參閱[模型校準與遷移](/docs/decisions-api/#calibration-migration)）。
 
 ### 執行與管理代理 {#managed-agents}
 
@@ -346,7 +380,9 @@ gemini-api agent status "$RESEARCH_ID" -o json
 
 ## 自訂請求主體 {#custom-bodies}
 
-對於沒有專用旗標的選項，請在 `generate`、`image`、`music`、`video`、`agent run`，以及資源建立或更新指令上，使用 `--body` 傳入原始的 [Interactions API](/docs/interactions-overview/) JSON 酬載（行內、以 `@file.json` 形式，或以 `@-` 從 stdin 傳入）。使用 `--body` 可設定 `response_format` 結構定義、函式呼叫工具、`generation_config`，或 `"store": false`。任務指令（`tts`、`analyze`、`transcribe`）不接受 `--body` 或 `--schema`，因此若需要完整控制請求，請使用 `gemini-api generate` 或 `gemini-api agent run`（檔案上傳指令 `files upload` 與 `environments files upload` 也是使用專用旗標，而非 `--body`）。請執行 `gemini-api <command> --schema`，並重新導向到檔案或以管線傳入 `jq`，檢查有效欄位：
+在 `generate`、`image`、`music`、`video`、`agent run`，以及資源建立或更新指令上，使用 `--body` 傳入原始的 [Interactions API](/docs/interactions-overview/) JSON 酬載（行內、`@file.json`，或以 `@-` 從 stdin 傳入）。`decide` 也接受 `--body` 與 `--schema`，使用 [Decisions API](/docs/decisions-api/) 請求格式。使用 `--body` 可設定 `response_format` 結構定義、函式呼叫工具、`generation_config`，或 `"store": false`。
+
+任務指令（`tts`、`analyze`、`transcribe`）與檔案上傳指令（`files upload`、`environments files upload`）不接受 `--body` 或 `--schema`。若需要完整控制請求，請使用 `gemini-api generate` 或 `gemini-api agent run`。請執行 `gemini-api <command> --schema`，並重新導向到檔案或以管線傳入 `jq`，檢查有效欄位：
 
 ```bash
 # Inspect the JSON Schema for the request body
@@ -392,9 +428,9 @@ cat logs.txt | gemini-api generate "Extract every error message from these logs.
 
 ## 限制 {#limitations}
 
-- **API 版本預設值**：與最新的 Google GenAI SDKs（預設為 `v1`）不同，`gemini-api` 預設使用 **`v1beta`**，讓預覽版端點（例如 TTS、轉錄與託管代理）無需額外設定即可運作。請使用 `--api-version` 或 `GEMINI_API_VERSION` 覆寫（請參閱 [API 版本](/api-reference/api-versions/)）。
+- **API 版本預設值**：與最新的 Google GenAI SDKs（預設為 `v1`）不同，`gemini-api` 預設使用 **`v1beta`**，讓 `v1beta` 端點與模型（例如 TTS、音樂、轉錄、決策與託管代理）無需額外設定即可運作。請使用 `--api-version` 或 `GEMINI_API_VERSION` 覆寫（請參閱 [API 版本](/api-reference/api-versions/)）。
 - **串流與 `--jq`**：在 `generate` 與 `agent run` 上傳入 `--stream=false` 搭配 `-o json`，可回傳單一 JSON 回應物件，而非 NDJSON SSE 事件。將 `--jq` 與 `-o` 或 `GEMINI_OUTPUT_FORMAT` 併用時，也請加入 `--stream=false`，讓篩選器針對完整回應執行。
-- **行內檔案大小與網址輸入**：行內 `-i` 輸入共用上限約為每次請求原始二進位資料 **累計** 14 MB（包含 base64 編碼的酬載為 20 MB）。`-i` 接受本機路徑、`files/<id>` 與公開 YouTube 網址（不接受任意 `https://` 網址；`transcribe` 不接受 YouTube 網址）。較大的檔案請使用 `gemini-api files upload` 上傳（每個檔案上限 2 GB，PDF 上限 50 MB；48 小時後刪除）。
+- **行內檔案大小與網址輸入**：行內 `-i` 輸入共用上限約為每次請求原始二進位資料 **累計** 14 MB（包含 base64 編碼的酬載為 20 MB）。在大多數指令上，`-i` 接受本機路徑、`files/<id>` 與公開 YouTube 網址（不接受任意 `https://` 網址；`transcribe` 不接受 YouTube 網址）。`decide` 接受本機路徑、`files/<id>`，以及指向圖片、音訊、影片與 PDF 的 `https://` 連結（不接受 YouTube 網址）。較大的檔案請使用 `gemini-api files upload` 上傳（每個檔案上限 2 GB，PDF 上限 50 MB；48 小時後刪除）。
 - **旗標語法說明**：`-o` 一律代表 `--output-format`（`--out` 沒有短旗標）。陣列型旗標（例如 `files register --uris`、`webhooks create --subscribed-events` 與 `voices list` 篩選條件）接受單一 JSON 陣列字串（`'["a","b"]'`），而非重複傳入旗標。
 - **不支援雙向串流**：`gemini-api` 支援標準 HTTP 請求、SSE 串流與非同步輪詢，不支援雙向 WebSocket 或 WebRTC。即時語音、影片或互動世界請使用搭配 [Google GenAI SDKs](/docs/libraries/) 的 [Live API](/docs/live-api/) 或 [Genie 4](/docs/genie/)。
 

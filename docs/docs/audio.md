@@ -1349,7 +1349,7 @@ Gemini 可以分析並理解音訊輸入，再產生文字回應，支援以下�
       ```bash
       FILE=$(gemini-api files upload path/to/sample.mp3 --wait)
       gemini-api analyze "Generate a transcript of the speech." -i "$FILE"
-      # Or use gemini-api transcribe -i "$FILE" (gemini-3.5-transcribe) for built-in diarized Markdown, JSON, or SRT captions.
+      # Or use gemini-api transcribe -i "$FILE" (gemini-transcribe-1) for built-in diarized Markdown, JSON, or SRT captions.
       ```
 
 

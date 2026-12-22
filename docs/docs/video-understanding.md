@@ -8,7 +8,7 @@ Gemini 模型可以處理影片，讓許多過去需要專門領域模型才能�
 
 | 輸入方式 | 大小上限 | 建議應用案例 |
 | :--- | :--- | :--- |
-| [File API](/docs/video-understanding/#upload-video) | 20GB（付費）/ 2GB（免費） | 大型檔案（100MB 以上）、長影片（10 分鐘以上）、可重複使用的檔案。 |
+| [File API](/docs/video-understanding/#upload-video) | 每個檔案 2GB（每個專案 20GB） | 大型檔案（100MB 以上）、長影片（10 分鐘以上）、可重複使用的檔案。 |
 | [Cloud Storage Registration](/docs/file-input-methods/#registration) | 2GB（每個檔案，無儲存空間上限） | 大型檔案（100MB 以上）、長影片（10 分鐘以上）、可長期保存且可重複使用的檔案。 |
 | [Inline Data](/docs/video-understanding/#inline-video) | < 100MB | 小型檔案（<100MB）、時間短（<1 分鐘）、一次性輸入。 |
 | [YouTube URLs](/docs/video-understanding/#youtube) | 不適用 | 公開的 YouTube 影片。 |
@@ -803,7 +803,7 @@ Gemini 模型支援三種影片處理模式：**auto**、**static** 與 **agenti
 | Java | `1.69.0` |
 | .NET | `2.6.0` |
 
-較舊的 SDK 版本、未列出的語言、未經驗證的第三方 SDK 與直接使用 REST 的呼叫者，預設會退回 `"static"`，以保護不會重播 `processing_call` 與 `processing_result` 步驟的多輪用戶端。將 `background` 設為 `true` 的要求，在省略 `processing` 時也會退回 `"static"`。明確傳入 `"processing": "auto"`，即可不論用戶端、SDK 版本或 `background` 設定都使用自動路由。
+較舊的 SDK 版本、未列出的語言、未經驗證的第三方 SDK 與直接使用 REST 的呼叫者，預設會退回 `"static"`，以保護不會重播 `processing_call` 與 `processing_result` 步驟的多輪用戶端。明確傳入 `"processing": "auto"`，即可不論用戶端或 SDK 版本都使用自動路由。
 
 影片以代理式模式執行時，模型會多次檢視以瀏覽時間軸。為避免長影片在網路連線中斷時遺失進度，下列範例明確設定 `"processing": "auto"`，並將 `background` 設為 `true`，讓工作在伺服器上以非同步方式執行。你也可以省略 `background` 參數同步執行要求，這種方式很適合較短的影片。
 

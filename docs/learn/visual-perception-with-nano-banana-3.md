@@ -258,6 +258,88 @@ normals = np.stack([-v[..., 0], v[..., 1], v[..., 2]], axis=-1)  # (H, W, 3)
 | [**SA-Co/Gold**](https://arxiv.org/abs/2511.16719) | cgF1 ↑ | **57.6%** | 47.5% (Gemini 3.1 Flash-Lite + [Vision Banana](https://arxiv.org/abs/2604.20329)) |
 
 
+**詳細結果**
+
+**共用評估設定（全部 6 項基準測試）**
+
+* **模型**：`gemini-nano-banana-3`
+* **生成參數**：`image_size="2K"`、`thinking_level="high"`、預設取樣參數、單次通過（不做集成）、停用外部搜尋與擷取
+
+**1. DIS-VD（bbox 提示詞）**（N = 470，官方 HQ-SAM 協定；緊貼真值的邊界框 `[ymin, xmin, ymax, xmax]` 正規化至 [0, 1000]）：
+
+```prompt
+Given this image, generate an image of the segmentation mask for the object tightly bounded by {"box_2d": [ymin, xmin, ymax, xmax]} (in [ymin, xmin, ymax, xmax] coordinates normalized to 0-1000). All pixels belonging to that object will be filled with a solid white color, and all background pixels—including any background visible through interior holes, gaps, meshes, or openings—will be filled with solid black.
+```
+
+*解碼*：以雙線性插值將 RGB 輸出調整為原始 (W, H) 大小，平均 RGB 通道，並以 > 127 二值化（原始未裁剪遮罩，不做邊界框裁剪）。
+
+**2. RefCOCOg val**（N = 4,896，UMD 驗證分割；`{text}` 為指稱表達式）：
+
+```prompt
+[TASK: REFERRING_SEGMENTATION] Generate an image of the segmentation mask where only the exact object(s) or region described as "{text}" are filled with solid white and the rest of the image is filled with solid black.
+```
+
+*解碼*：以雙線性插值將 RGB 輸出調整為原始 (W, H) 大小，平均 RGB 通道，並以 > 127 二值化。
+
+**3. ReasonSeg val**（N = 200，官方 LISA 協定，排除忽略區域；`{text}` 為基準測試查詢，依資料集的 `is_sentence` 旗標分流）：
+
+*短語（`is_sentence = False`，87 個範例）*：
+
+```prompt
+[TASK: REFERRING_SEGMENTATION] Generate an image of the segmentation mask where only the exact concrete visible object(s) or part(s) described as "{text}" are filled with solid white and the rest of the image is filled with solid black. Look closely at small or subtle details so the exact matching object or part is cleanly highlighted.
+```
+
+*完整問題（`is_sentence = True`，113 個範例）*：
+
+```prompt
+[TASK: REFERRING_SEGMENTATION] Answer the question by generating an image of the segmentation mask where only the exact concrete visible object(s) or part(s) answering "{text}" are filled with solid white and the rest of the image is filled with solid black. Look closely at small or subtle details so the exact answering object or part is cleanly highlighted.
+```
+
+*解碼*：以雙線性插值將 RGB 輸出調整為原始 (W, H) 大小，平均 RGB 通道，並以 > 127 二值化。
+
+**4. Cityscapes val**（N = 500，19 個評估類別，官方 `cityscapesScripts` 協定）：
+
+```prompt
+[TASK: SEMANTIC_SEGMENTATION] Generate a semantic segmentation map where each pixel is assigned one of the following RGB colors (do not use black (0, 0, 0) or any unlisted color):
+road: RGB(128, 64, 128)
+sidewalk: RGB(244, 35, 232)
+building: RGB(70, 70, 70)
+wall: RGB(102, 102, 156)
+fence: RGB(190, 153, 153)
+pole: RGB(153, 153, 153)
+traffic light: RGB(250, 170, 30)
+traffic sign: RGB(220, 220, 0)
+vegetation: RGB(107, 142, 35)
+terrain: RGB(152, 251, 152)
+sky: RGB(70, 130, 180)
+person: RGB(220, 20, 60)
+rider: RGB(255, 0, 0)
+car: RGB(0, 0, 142)
+truck: RGB(0, 0, 70)
+bus: RGB(0, 60, 100)
+train: RGB(0, 80, 100)
+motorcycle: RGB(0, 0, 230)
+bicycle: RGB(119, 11, 32)
+```
+
+*解碼*：以最近鄰插值將 RGB 輸出調整為 2048 × 1024，並依歐氏 RGB 距離，將每個像素指派至 19 色調色盤中最近的類別。
+
+**5. PBench**（N = 6,338，涵蓋 6 個分割，官方 Mask Macro-F1 協定；`{expr}` 為未修改的基準測試表達式）：
+
+```prompt
+Based on this image, generate an image of the corresponding instance segmentation map, where each instance of "{expr}" is segmented in a distinct color, and the rest of the pixels are solid black.
+```
+
+*解碼*：將 RGB 輸出調整為原始 (W, H) 大小（縮小時用 `INTER_AREA`，放大時用 `INTER_LINEAR`），並使用 [Python Cookbook](https://colab.research.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Promptable_visual_perception.ipynb) 的 `decode_instance_masks` 擷取每個實例的二值遮罩。
+
+**6. SA-Co/Gold**（N = 166,766 組圖像—短語配對，涵蓋 7 個分割，官方 SAM 3 `CGF1Evaluator`，含 3 組 oracle 真值集合；`{class_name}` 為概念短語）：
+
+```prompt
+Based on this image, generate an image of the corresponding instance segmentation map, where each instance of "{class_name}" is segmented in a distinct color, and the rest of the pixels are solid black. If there is no instance of "{class_name}" visible in the image, just reply "Nothing to segment."
+```
+
+*解碼*：將回傳的 RGB 圖譜調整為原始 (W, H) 大小（縮小時用 `INTER_AREA`，放大時用 `INTER_LINEAR`），並使用 [Python Cookbook](https://colab.research.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Promptable_visual_perception.ipynb) 的 `decode_instance_masks` 擷取每個實例的二值遮罩。
+
 ### 單目表面法線 {#monocular-surface-normals}
 
 在不使用相機內參、零樣本評估平均角度誤差與 < 11.25° 準確率的條件下，**Nano Banana 3** 在 **MPI Sintel** 的 MAE 與 < 11.25° 兩項指標，以及 **iBims-1** 的 < 11.25° 指標上，創下新的零樣本最佳成績。
@@ -277,10 +359,25 @@ normals = np.stack([-v[..., 0], v[..., 1], v[..., 2]], axis=-1)  # (H, W, 3)
 
 *所有 Nano Banana 3 預測皆為零樣本，且不使用相機內參。*
 
+**詳細結果**
+
+**評估設定**
+
+* **模型**：`gemini-nano-banana-3`
+* **生成參數**：`image_size="2K"`、`thinking_level="high"`、預設取樣參數、單次通過（不做集成）、停用外部搜尋與擷取
+* **基準測試**：iBims-1（100 張圖像）、MPI Sintel（1,064 個影格）與 ScanNet（300 張圖像）
+
+**提示詞（全部 3 項基準測試相同）**：
+
+```prompt
+Generate a camera-space 3D surface normal map aligned 1:1 with every pixel of this image (+x right, +y up, +z toward viewer; R = (1 - nx)/2 * 255, G = (1 + ny)/2 * 255, B = (1 + nz)/2 * 255): camera-facing (+Z) is light blue (128, 128, 255), left-facing (-X) is pinkish red (255, 128, 128), right-facing (+X) is teal (0, 128, 128), upward-facing (+Y) is light green (128, 255, 128), downward-facing (-Y) is purple (128, 0, 128), tilted up+camera is pale cyan (128, 218, 218), tilted left+camera is orchid pink (218, 128, 218), and tilted right+camera is medium blue (37, 128, 218), blending smoothly across curves while stripping away all lighting, shadows, and textures.
+```
+
+**解碼與評估協定**：每個 RGB 像素線性對應至 [-1, 1]³（`v = rgb / 255.0 * 2.0 - 1.0`，其中 `nx = -v_R`、`ny = v_G`、`nz = v_B`），以雙線性插值調整為原始真值 (W, H) 大小，並做 L2 正規化為單位向量（與 [Python Cookbook](https://colab.research.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Promptable_visual_perception.ipynb) 一致）。角度誤差（MAE 與 < 11.25°）依標準的像素平均 DSINE 協定，彙總所有有效的真值像素計算。
 
 ### 單目深度估計 {#monocular-depth-estimation}
 
-在六項公開深度基準測試中，**Nano Banana 3** 掌握了強勁的相對 3D 場景結構，在不使用相機內參的情況下逼近專用深度模型，同時能直接從 RGB 像素產出粗略、未對齊的度量深度。對齊 δ1 是逐張影像做尺度與平移對齊後，落在真值 1.25× 範圍內的像素百分比；度量 δ1 則在不做任何對齊的情況下套用相同門檻。
+在六項公開深度基準測試中，**Nano Banana 3** 掌握了強勁的相對 3D 場景結構，在不使用相機內參的情況下逼近專用深度模型，同時能直接從 RGB 像素產出粗略、未對齊的度量深度。
 
 #### 基準測試 {#monocular-depth-estimation-benchmarks}
 
@@ -299,6 +396,24 @@ normals = np.stack([-v[..., 0], v[..., 1], v[..., 2]], axis=-1)  # (H, W, 3)
 | [**NYUv2**](https://doi.org/10.1007/978-3-642-33715-4_54) | 對齊 δ1 ↑ | 95.2% | **98.7%** ([π³](https://arxiv.org/abs/2507.13347)) |
 |  | 度量 δ1 ↑ | 65.6% | **98.4%** ([UniDepth](https://arxiv.org/abs/2403.18913)) |
 
+
+*對齊 δ1 是逐張影像做尺度與平移對齊後，落在真值 1.25× 範圍內的像素百分比；度量 δ1 則在不做任何對齊的情況下套用相同門檻。*
+
+**詳細結果**
+
+**評估設定**
+
+* **模型**：`gemini-nano-banana-3`
+* **生成參數**：`image_size="2K"`、`thinking_level="high"`、預設取樣參數、單次通過（不做集成）、停用外部搜尋與擷取
+* **基準測試**：DA-2K（1,033 張圖像／2,068 組配對）、Booster（228 個場景）、iBims-1（100 張圖像）、KITTI Eigen 測試集（652 張圖像）、ETH3D（454 張圖像）與 NYUv2 Eigen 測試集（654 張圖像）
+
+**提示詞（全部 6 項基準測試相同）**：
+
+```prompt
+[TASK: MONOCULAR_METRIC_DEPTH] Produce a metric depth visualization for this image using strictly this continuous rainbow color gradient in meters (do not use any other colormap): black at 0m, dark red at 0.38m, red at 0.80m, orange at 1.28m, yellow at 1.83m, yellow-green at 2.47m, green at 3.23m, aquamarine at 4.14m, cyan at 5.28m, sky blue at 6.73m, blue at 8.71m, violet at 11.6m, magenta at 16.5m, pink at 27.4m, pale pink at 50m, and white at infinity. Along receding ground planes, start at the true physical distance of the bottom image border (~1m on close-ups, ~2m in rooms, ~5-7m cyan/sky blue in street scenes) and blend smoothly without original colors, textures, or shadows.
+```
+
+**解碼與評估協定**：使用 [Python Cookbook](https://colab.research.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Promptable_visual_perception.ipynb) 的 `decode_hilbert_depth`，將 RGB 輸出解碼為以公尺為單位的度量深度（DA-2K 的預測在比較點配對前，先以雙線性插值調整為原始圖像解析度）。度量 δ1 直接評估解碼後的度量深度，不做任何對齊；對齊 δ1 則先在逆深度（視差）空間中，對有效像素以最小平方法擬合逐張影像的仿射尺度與平移，再計算 δ1。套用官方基準測試裁剪與深度範圍：NYUv2 Eigen 裁剪（[45:471, 41:601]，(0.1, 10] m）、KITTI Garg 裁剪（(0.1, 80] m）、iBims-1（(0.1, 10] m）、Booster（228 個場景）、ETH3D（454 個雷射深度影格）與 DA-2K（2,068 組相對點配對）。
 
 ## 限制與未來方向 {#limitations-and-future-directions}
 

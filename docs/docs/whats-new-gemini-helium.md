@@ -104,7 +104,7 @@ Gemini Helium 在 Google AI Studio 與 Gemini API 的免費層級與付費層級
 
 ## 自動影片處理 {#auto-video-processing}
 
-在 Gemini Helium 上，使用支援的 Google GenAI SDK 版本發出同步要求時，影片部分若省略 `processing`，預設為 `"auto"`。伺服器會將短片段以靜態方式、長影片以代理方式路由，讓您避免短片段的代理式來回，同時在長錄影上保留最高 88% 的 token 節省。`background` 設為 `true` 的要求若省略 `processing`，會退回 `"static"`，因此背景影片要求（`background=true`）請明確傳入 `"processing": "auto"`。
+在 Gemini Helium 上，使用支援的 Google GenAI SDK 版本時，影片部分若省略 `processing`，預設為 `"auto"`（包括 `background` 設為 `true` 的要求）。伺服器會將短片段以靜態方式、長影片以代理方式路由，讓您避免短片段的代理式來回，同時在長錄影上保留最高 88% 的 token 節省。
 
 若要覆寫預設值，請在個別影片部分將 `"processing"` 設為 `"static"` 或 `"agentic"`：
 
@@ -274,7 +274,7 @@ Gemini Helium 接替 [Gemini Hydrogen](/docs/whats-new-gemini-4-hydrogen/)，適
 如果您目前執行的是 `gemini-4-hydrogen`、`gemini-4-carbon`、`gemini-4-neon` 或 `gemini-4-argon`，切換到 `gemini-helium` 使用相同的核心要求結構描述，但有三項行為更新需要檢查：
 
 * **更新模型 ID**：在獨立要求或子代理輪次中，將 `model` 設為 `gemini-helium`。
-* **檢查自動影片處理預設值**：在支援的 Google GenAI SDK 版本上，影片部分若省略 `processing`，同步要求預設為 `"auto"`（短影片以靜態方式執行，長影片以代理方式執行）。`background` 設為 `true` 的要求若省略 `processing`，會退回 `"static"`，因此背景影片工作請明確傳入 `"processing": "auto"`。如果您的無狀態用戶端使用 `step_list`，請跨輪次保留 `processing_call` 與 `processing_result` 步驟；若需要固定的 1 FPS 取樣，則明確設定 `"processing": "static"`。請參閱[代理式影片理解](/docs/video-understanding/#agentic-video-understanding)。
+* **檢查自動影片處理預設值**：在支援的 Google GenAI SDK 版本上，影片部分若省略 `processing`，預設為 `"auto"`（短影片以靜態方式執行，長影片以代理方式執行，包括 `background` 設為 `true` 時）。如果您的無狀態用戶端使用 `step_list`，請跨輪次保留 `processing_call` 與 `processing_result` 步驟；若需要固定的 1 FPS 取樣，則明確設定 `"processing": "static"`。請參閱[代理式影片理解](/docs/video-understanding/#agentic-video-understanding)。
 * **檢查 PDF 預設擷取**：省略 `processing` 選項時，Helium 預設僅傳送算繪的 288 DPI 頁面圖片（`page_image`），不再在頁面圖片之外擷取內嵌的 PDF 文字——Gemini 仍會從這些算繪的頁面圖片以視覺方式讀取文字。如果您的工作流程需要在頁面圖片之外取得擷取的原始 PDF 文字，請將 `content_layers` 設為 `["page_image", "page_text"]`（單獨傳入 `["page_text"]` 會省略算繪的頁面圖片，且明確要求 `page_text` 會就擷取的文字 token 收費；請參閱[文件處理](/docs/document-processing/#page-options)）。
 * **評估 `minimal` 思考層級**：Helium 新增 `minimal`（近乎關閉思考），與 `low`、`medium`、`high`（預設）及 `xhigh` 並列。在不需要完整推理的低延遲聊天或簡單擷取輪次中使用 `minimal`。
 * **跨輪次切換模型**：在同一個多輪工作階段中，將規劃輪次導向 `gemini-4-neon`（或 `gemini-4-carbon`）、執行輪次導向 `gemini-helium`，並使用 `previous_interaction_id`（請參閱[在多步驟工作流程中搭配模型使用](/docs/choosing-a-model/#pair-models)，或保留[無狀態模式下的思考步驟](/docs/thinking/#stateless-mode)）。
@@ -286,7 +286,7 @@ Gemini Helium 採用與 Gemini 4 模型相同的核心 API 設計。從 `gemini-
 * **更新模型 ID**：將模型字串從 `gemini-3.8-flash` 改為 `gemini-helium`。
 * **留意統一的 100 萬上下文視窗**：Gemini 3.8 Flash 將 100 萬輸入與 64K 輸出的預算分開計算。Helium 讓輸入、思考與輸出 token 共用同一個 1,048,576 token 的視窗，同時在串流與非串流呼叫中都保留單次要求 65,536 的預設值與上限。請移除寫死的低 `max_output_tokens` 上限，或將其提高到 65,536。
 * **設定 `thinking_level`**：Helium 的預設值為 `high` 而非 `medium`，並支援 `minimal`（近乎關閉思考）、`low`、`medium`、`high` 與 `xhigh`。請在您的評測套件上測試各層級，以在速度與成本之間取得平衡。
-* **檢查自動影片處理預設值**：在支援的 Google GenAI SDK 版本上，影片部分若省略 `processing`，同步要求預設為 `"auto"`（短影片以靜態方式執行，長影片以代理方式執行）。`background` 設為 `true` 的要求若省略 `processing`，會退回 `"static"`，因此背景影片工作請明確傳入 `"processing": "auto"`。在無狀態 `step_list` 工作階段中，請跨輪次保留 `processing_call` 與 `processing_result` 步驟；若要固定的 1 FPS 取樣，則明確設定 `"processing": "static"`。請參閱[代理式影片理解](/docs/video-understanding/#agentic-video-understanding)。
+* **檢查自動影片處理預設值**：在支援的 Google GenAI SDK 版本上，影片部分若省略 `processing`，預設為 `"auto"`（短影片以靜態方式執行，長影片以代理方式執行，包括 `background` 設為 `true` 時）。在無狀態 `step_list` 工作階段中，請跨輪次保留 `processing_call` 與 `processing_result` 步驟；若要固定的 1 FPS 取樣，則明確設定 `"processing": "static"`。請參閱[代理式影片理解](/docs/video-understanding/#agentic-video-understanding)。
 * **檢查 PDF 預設擷取**：省略 `processing` 選項時，Helium 預設僅傳送算繪的 288 DPI 頁面圖片（`page_image`）——Gemini 仍會從這些算繪的頁面圖片以視覺方式讀取文字。若要在頁面圖片之外一併包含擷取的 PDF 文字，請將 `content_layers` 設為 `["page_image", "page_text"]`（單獨傳入 `["page_text"]` 會省略算繪的頁面圖片，且明確要求 `page_text` 會就擷取的文字 token 收費；請參閱[文件處理](/docs/document-processing/#page-options)）。
 * **停用明確上下文快取**：Gemini Helium 不支援明確快取（`cachedContents` 與 `caches.create`）。請從要求中移除 `cached_content` 欄位。[隱含快取](/docs/caching/) 會預設在至少 4,096 tokens 的提示詞上執行，並在快取命中時為快取的輸入 token 提供 95% 的折扣。
 * **移除取樣參數**：請從要求中移除 `temperature`、`top_p` 與 `top_k`。伺服器會忽略範圍內的 `temperature` 與 `top_p` 自訂值（超出範圍的值會傳回 `400` 驗證錯誤），而 `top_k` 不受 Interactions API 支援，無論值為何都會傳回 `400` 錯誤。
