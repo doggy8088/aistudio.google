@@ -187,8 +187,6 @@ Google AI Studio 正在將開發者帳號的 Gemini API 用量計費，從 Postp
 
 Gemini API 同時支援計費帳戶級別與專案層級的每月消費上限。這些控制措施旨在保護你的帳號免於非預期的超額費用，並維護生態系以確保服務可用性。
 
-*請注意，消費上限不適用於 [Invoiced (or Offline)](https://docs.cloud.google.com/billing/docs/concepts#billing_account_types) 帳戶。*
-
 ### 專案消費上限 {#project-spend-caps}
 
 實驗性功能：此功能為實驗性質且範圍有限。在約 10 分鐘的延遲期間內，你仍可能產生超額費用。

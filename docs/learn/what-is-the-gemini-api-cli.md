@@ -33,29 +33,36 @@ google-gemini/gemini-api-cli
 
   
 
-**[供代理使用的 Gemini API 技能](https://github.com/google-gemini/gemini-skills/tree/main/skills/gemini-api-dev)**
+**[Gemini API CLI 文件](/docs/cli/)**
 
-gemini-api-dev 技能儲存庫
+安裝、指令與工作流程
+
+
+  
+
+**[供代理使用的 Gemini API 技能](https://github.com/google-gemini/gemini-skills/tree/main/skills/gemini-api-cli)**
+
+GitHub 上的 gemini-api-cli 技能
 
 
   
 
 **[Google GenAI SDK](/docs/libraries/)**
 
-Python、TypeScript、Go 與 Java
+Python、TypeScript、Go、Java 與 C#
 
 
 ## 什麼是 Gemini API CLI？ {#what-is-the-gemini-api-cli}
 
 為什麼還需要另一個 CLI？簡言之：為了讓媒體生成對程式設計代理來說既快速又節省 token。
 
-[Gemini API CLI（`gemini-api`）](/learn/introducing-the-gemini-api-cli/)最近以預覽版形式推出。本文將說明這個新的 CLI 是什麼、它的設計用途，以及更重要的一點——它不是什麼：**它不是另一個程式設計代理**。
+[Gemini API CLI（`gemini-api`）](/docs/cli/)最近以 beta 版形式推出。本文將說明這個新的 CLI 是什麼、它的設計用途，以及更重要的一點——它不是什麼：**它不是另一個程式設計代理**。
 
 雖然名稱中有「CLI」可能會讓人這樣想，但它實際上是 Gemini API 的包裝，讓人類與代理能更有效率地運用 Gemini 執行特定任務。
 
 它的定位是交給你選擇的代理（Antigravity、Codex、Hermes、Claude Code 等）使用的工具，用來生成圖片、影片、音訊等，而不是取代該代理。
 
-* 📹 **想在 Codex 中生成影片？** → 安裝 Gemini API CLI，現在你就有了 Omni 或 Veo。
+* 📹 **想在 Codex 中生成影片？** → 安裝 Gemini API CLI，現在你就有了 Gemini Omni。
 * 🖼️ **想在 Hermes 中建立圖片？** → 安裝 Gemini API CLI，現在你就有了 Nano Banana 🍌。
 
 在一個無相依性的二進位檔中，取得 Gemini API 能做的一切。
@@ -68,7 +75,7 @@ Python、TypeScript、Go 與 Java
 
 **上網搜尋 → 閱讀文件 → 撰寫 Python 指令碼 → 執行程式碼 → 得到一張圖片 🖼️**
 
-上述每一步都會消耗計入配額的 token，也會花費時間。這還是最好的情況——它可能不會搜尋文件，也不知道 Nano Banana 2.1 已經發布，結果用了過時的模型字串，或需要除錯錯誤。（[`gemini-api-dev`](https://github.com/google-gemini/gemini-skills/tree/main/skills/gemini-api-dev) 技能可以用來避免這種情況）。
+上述每一步都會消耗計入配額的 token，也會花費時間。這還是最好的情況——它可能不會搜尋文件，也不知道 Nano Banana 3 已經發布，結果用了過時的模型字串，或需要除錯錯誤。（[`gemini-api-dev`](https://github.com/google-gemini/gemini-skills/tree/main/skills/gemini-api-dev) 技能可以用來避免這種情況）。
 
 新的 CLI 是為代理工作流程而打造的，代理本來就很擅長使用 CLI。只要安裝 Gemini API CLI，並在 `AGENTS.md` 中加上一句簡單的 *「Use the gemini-api CLI for all media generation (images, video, audio)」*，流程就變成：
 
@@ -82,7 +89,7 @@ gemini-api --help || which gemini-api
 gemini-api image --help
 
 # Step 3: Generate image directly to disk
-gemini-api image "a cute dog" --out dog.jpg
+gemini-api image "a cute dog" --output-mime-type image/jpeg --out dog.jpg
 ```
 
 ## 實際測試 {#putting-it-to-the-test}
@@ -93,7 +100,7 @@ gemini-api image "a cute dog" --out dog.jpg
 
 *注意：同樣的測試可以在任何代理中進行。我選擇受管理代理，是因為它們能快速又輕鬆地在各自獨立的環境中啟動 Antigravity harness。*
 
-我使用了兩個版本的基礎代理，預設模型皆為 `gemini-3.8-flash`：
+我使用了兩個版本的基礎代理，當時預設模型皆為 `gemini-3.8-flash`：
 
 * **代理 1（Gemini API CLI）**：在環境中預先安裝 Gemini API CLI，並在 `AGENTS.md` 中加上一行：*「Use the gemini-api CLI for all media generation (images, video, audio)」*。
 * **代理 2（技能＋Python SDK）**：加入 [`gemini-api-dev`](https://github.com/google-gemini/gemini-skills/tree/main/skills/gemini-api-dev) 技能，讓代理在撰寫 Python 指令碼時擁有最新的文件與模型字串。
@@ -125,7 +132,7 @@ gemini-api image "a cute dog" --out dog.jpg
 
 ## 何時使用 SDK、何時使用 CLI？ {#when-to-use-the-sdk-versus-the-cli}
 
-何時使用 [Google GenAI SDK](/docs/libraries/?e=0)、何時使用 [Gemini API CLI](https://github.com/google-gemini/gemini-api-cli)，取決於手邊的任務。如果你正在 Gemini API 之上建構軟體、把 Gemini 整合進你的產品或應用程式，請使用 SDK。如果你只是想讓代理為影片快速生成一段配樂，或為部落格文章建立一張主視覺圖片，請使用 CLI。
+何時使用 [Google GenAI SDK](/docs/libraries/)、何時使用 [Gemini API CLI](/docs/cli/)，取決於手邊的任務。如果你正在 Gemini API 之上建構軟體、把 Gemini 整合進你的產品或應用程式，請使用 SDK。如果你只是想讓代理為影片快速生成一段配樂，或為部落格文章建立一張主視覺圖片，請使用 CLI。
 
 Gemini API CLI 的使用情境：
 
@@ -135,7 +142,7 @@ Gemini API CLI 的使用情境：
 
 希望這能幫助你理解 Gemini API CLI 帶來的價值。它的目的是透過更有效率地運用 Gemini 提供的所有模型與多模態優勢，來強化你的代理工作流程。
 
-我們非常歡迎任何回饋，因為我們目前仍處於預覽階段。試試 [Gemini API CLI](https://github.com/google-gemini/gemini-api-cli)，並告訴我們你的想法。我們期待持續改進它，讓它對使用者更有用。
+我們非常歡迎任何回饋，因為我們目前仍處於 beta 階段。試試 [Gemini API CLI](https://github.com/google-gemini/gemini-api-cli)，並告訴我們你的想法。我們期待持續改進它，讓它對使用者更有用。
 
 ## 常見問題 {#faq}
 
@@ -145,7 +152,7 @@ Gemini API CLI 的使用情境：
 ??? note "**Gemini API CLI 與 Antigravity 等程式設計代理或 harness 有何不同？**"
 
 
-      Gemini API CLI 是一個專注的工具，不是代理 harness 或自主程式設計系統。就像開發者使用 GitHub CLI（gh）從 shell 與 GitHub 互動一樣，代理使用 gemini-api 呼叫 Gemini 的多模態能力（例如 Nano Banana、Veo 或音訊轉錄），而不取代代理自身的推理與規劃迴圈。
+      Gemini API CLI 是一個專注的工具，不是代理 harness 或自主程式設計系統。就像開發者使用 GitHub CLI（gh）從 shell 與 GitHub 互動一樣，代理使用 gemini-api 呼叫 Gemini 的多模態能力（例如 Nano Banana、Gemini Omni 或音訊轉錄），而不取代代理自身的推理與規劃迴圈。
 
 
   
@@ -169,7 +176,7 @@ Gemini API CLI 的使用情境：
 ??? note "**CLI 的驗證與計費如何運作？**"
 
 
-      CLI 使用你標準的 GEMINI_API_KEY 環境變數進行驗證。計費透過標準的 Gemini API 定價處理，包括 Gemini API 入門方案與隨用隨付的 token。它不會扣抵 Google Workspace 或 Google One 消費者訂閱方案，這些方案適用於網頁介面。
+      CLI 使用你標準的 GEMINI_API_KEY 環境變數進行驗證。計費透過標準的 Gemini API 定價處理，包括 Gemini API Free 方案與隨用隨付的 token。它不會扣抵 Google Workspace 或 Google One 消費者訂閱方案，這些方案適用於網頁介面。
 
 
   
@@ -177,7 +184,7 @@ Gemini API CLI 的使用情境：
 ??? note "**我可以為輕量與繁重任務選擇特定模型嗎？**"
 
 
-      可以。CLI 會為最新的穩定多模態模型設定合理的預設值（例如圖片使用 Nano Banana 2.1、影片使用 Veo），但指令也提供明確的 --model 旗標，讓你或你的代理能指定 Gemini 3.5 Flash-Lite 處理快速低成本任務，或指定 Gemini Carbon 處理複雜推理。
+      可以。CLI 會為最新的穩定多模態模型設定合理的預設值（例如圖片使用 Nano Banana 3、影片使用 Gemini Omni 1.2 Flash），但指令也提供明確的 --model 旗標，讓你或你的代理能指定 Gemini 3.5 Flash-Lite 處理快速低成本任務，或指定 Gemini Carbon 處理複雜推理。
 
 
 **用 Gemini 強化你的程式設計代理**

@@ -14,7 +14,7 @@ AI 程式設計代理仰賴的訓練資料有固定的截止日期。因此，�
 | **[Gemini Docs MCP Server](/docs/coding-agents/#mcp-setup)** | 可即時搜尋（`gemini_search_docs`）並完整讀取所有文件頁面（`gemini_get_doc`）。 | 支援 Claude Code、Cursor、OpenAI Codex 與 VS Code。 |
 | **[Gemini API Plugin](/docs/coding-agents/#gemini-api-plugin)** | 整合官方 Gemini 技能與 Docs MCP 伺服器的套裝套件。 | Antigravity。 |
 | **[Machine-Readable Docs](/docs/coding-agents/#machine-readable-docs)** | 乾淨的 Markdown 頁面、`llms.txt` 索引與內容協商標頭。 | `aistudio.google.com/docs` 上的所有文件頁面。 |
-| **[Gemini API CLI](/docs/cli/)** | 無狀態 CLI（`gemini-api`），可在不撰寫 SDK 程式碼的情況下，從殼層產生媒體、分析檔案並執行受管理代理。 | 可安裝於 macOS、Linux 或 Windows，並搭配 `gemini-api-cli` 技能使用（`npx skills add google-gemini/gemini-skills --skill gemini-api-cli`）。 |
+| **[Gemini API CLI](/docs/cli/)** | 無狀態 CLI（`gemini-api`），可在不撰寫 SDK 程式碼的情況下，從殼層產生媒體、分析檔案並執行受管理代理。 | 可安裝於 macOS、Linux 或 Windows，並搭配 `gemini-api-cli` 技能使用（`npx skills add google-gemini/gemini-skills --skill gemini-api-cli`，或離線執行 `gemini-api install-skill`）。 |
 
 ## 安裝 Gemini 代理技能 {#available-skills}
 
@@ -62,13 +62,16 @@ npx skills add google-gemini/gemini-skills --skill gemini-api-dev --global
 
 此技能用於在具備殼層存取權的本機程式設計代理、shell 指令碼與 CI 管線中執行無狀態的 [Gemini API CLI](/docs/cli/)（`gemini-api`），無需在專案中加入 SDK 程式碼。此技能涵蓋：
 
-- 將文字、圖片、語音（TTS）、音樂與影片產生至磁碟上的檔案
-- 分析 PDF、圖片、音訊、影片與 YouTube 網址，並撰寫格式化的轉錄稿
+- 將文字、圖片、語音（TTS）、音樂與影片產生至磁碟上的檔案，並管理自訂語音
+- 分析 PDF、圖片、音訊、影片與 YouTube 網址，執行結構化決策（`decide`），並撰寫格式化的轉錄稿
 - 啟動並輪詢背景 [Gemini 託管代理](/docs/agents/)，例如 Deep Research
 - 離線旗標與 JSON 結構描述查詢（`--usage`、`--schema`、`--dry-run`）以及多步驟工作流程串連
 
 ```bash
 npx skills add google-gemini/gemini-skills --skill gemini-api-cli --global
+
+# Or install the bundled copy offline (no Node or npx required)
+gemini-api install-skill --agent antigravity --global
 ```
 
 #### `gemini-live-api-dev` {#gemini-live-api-dev}

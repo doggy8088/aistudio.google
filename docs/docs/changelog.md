@@ -480,7 +480,8 @@
     用戶端，適用於 AI 程式設計代理、指令碼與 CI 管線。您可在
     [Interactions API](/docs/interactions-overview/) 上使用 `gemini-api` 來生成文字與
     媒體、分析檔案，並執行 [Gemini managed agents](/docs/agents/)。如需開始使用，請參閱
-    [Gemini API CLI 指南](/docs/cli/)。
+    [Gemini API CLI 指南](/docs/cli/)，並參閱 [GitHub
+    Releases](https://github.com/google-gemini/gemini-api-cli/releases) 取得持續更新的 CLI 發行說明。
 
 ## 2026 年 10 月 26 日 {#10-26-2026}
 

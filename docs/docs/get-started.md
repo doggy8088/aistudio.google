@@ -243,8 +243,8 @@ export GEMINI_API_KEY="YOUR_API_KEY"
       gemini-api generate "Explain how AI works in a few words"
       ```
 
-      在 Windows 上安裝，或使用 Go 安裝，並依照 [Gemini API
-        CLI](/docs/cli/) 指南設定驗證。
+      在 Windows 上安裝，或使用 Go 安裝、設定驗證，並在 [Gemini API
+        CLI](/docs/cli/) 指南中查看免費層級的模型選項。
 
 
 SDK 除了提供完整回應，也提供 `interaction.output_text` 與
@@ -1485,6 +1485,7 @@ Gemini 可使用 [Nano Banana](/docs/image-generation/) 圖片模型原生生成
       ```bash
       gemini-api image "Generate an image of a futuristic city skyline at sunset" \
         -m gemini-nano-banana-3 \
+        --output-mime-type image/png \
         --out generated_image.png
       ```
 

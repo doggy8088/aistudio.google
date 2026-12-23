@@ -95,7 +95,7 @@ npx add-mcp "https://gemini-api-docs-mcp.dev"
 npx skills add google-gemini/gemini-skills --skill gemini-api-dev
 ```
 
-* **安裝 Gemini API 外掛程式**：在 Antigravity 中，安裝 [Gemini API 外掛程式](https://github.com/google-gemini/gemini-skills)，一次整合 Docs MCP 伺服器、所有官方技能與 API 金鑰工具（技能也已預先安裝在 AI Studio Build 中，與 [Gemini API CLI](/docs/cli/) 一起提供）：
+* **安裝 Gemini API 外掛程式**：在 Antigravity 中，安裝 [Gemini API 外掛程式](https://github.com/google-gemini/gemini-skills)，一次整合 Docs MCP 伺服器與所有官方技能（SDK 技能也已預先安裝在 AI Studio Build 中；本機殼層與 CI 使用時，請另外安裝 [Gemini API CLI](/docs/cli/)）：
 
 ```bash
 agy plugin install https://github.com/google-gemini/gemini-skills
