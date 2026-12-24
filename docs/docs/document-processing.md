@@ -1789,7 +1789,7 @@ Gemini 只會計算並收取你傳送的切割範圍的 token 費用。模型還
 | --- | --- |
 | `start_page` | 要納入的第一頁（以 1 為起始，包含該頁）。設定 `end_page` 時預設為 1。值為 0 或更小會回傳無效引數錯誤；超過檔案結尾的值會回傳空的切割範圍。 |
 | `end_page` | 要納入的最後一頁（以 1 為起始，包含該頁）。設定 `start_page` 時預設為最後一頁，若高於最後一頁則箝制為最後一頁。必須至少為 `start_page`。 |
-| `content_layers` | 要擷取的圖層清單：`page_image` 為算繪後的頁面圖片，`page_text` 為擷取的文字，或兩者皆選。設定 `processing` 時預設為 `["page_image"]`（在新發佈的模型上，即使省略 `processing`，預設也是如此）。傳入 `["page_image", "page_text"]` 可包含兩個圖層；只傳入 `["page_text"]` 則會省略算繪後的頁面圖片。 |
+| `content_layers` | 要擷取的圖層清單：`page_image` 為算繪後的頁面圖片，`page_text` 為擷取的文字，或兩者皆選。設定 `processing` 時預設為 `["page_image"]`，在 [Gemini Helium](/docs/models/gemini-helium/) 上即使省略 `processing` 也是如此。傳入 `["page_image", "page_text"]` 可包含兩個圖層；只傳入 `["page_text"]` 則會省略算繪後的頁面圖片。各模型的預設 PDF 行為與計費方式，請見 [token 與計費](/docs/document-processing/#tokens-and-billing)。 |
 | `resolution` | 在外層 document 區塊上設為 `low`（每頁約 280 tokens）、`medium`（預設，每頁約 560 tokens）或 `high`（每頁約 1,120 tokens）。 |
 
 
@@ -2409,7 +2409,7 @@ Gemini 只會計算並收取你傳送的切割範圍的 token 費用。模型還
 
 * Gemini 4 與 Gemini 3 模型：頁面圖片的 token 數量取決於 `resolution`。`low` 每頁約 280 tokens、`medium`（預設）約 560 tokens，`high` 約 1,120 tokens。詳情請見[媒體解析度](/docs/media-resolution/)。
 * Gemini 2.5 模型：每頁固定 258 tokens。
-* PDF 內嵌文字與用量回報：省略 `processing` 選項時，其他 Gemini 4、Gemini 3 與 Gemini 2.5 模型會在算繪後的頁面圖片之外，一併擷取內嵌的 PDF 文字，不另收 token 費用。[Gemini Helium](/docs/models/gemini-helium/) 預設只傳送算繪後的頁面圖片（`page_image`）——Gemini 仍會從這些 288 DPI 的算繪頁面圖片中以視覺方式讀取文字。若要在算繪後的頁面圖片之外一併包含擷取的 PDF 文字，請如[切割頁面並選取內容圖層](/docs/document-processing/#page-options)所示，將 `content_layers` 設為 `["page_image", "page_text"]`（只傳入 `["page_text"]` 會省略算繪後的頁面圖片）。明確要求 `page_text` 時，擷取文字的 token 會收費。頁面圖片 token 會在 `usage.input_tokens_by_modality` 中以 `image` 模態呈現。
+* PDF 內嵌文字與用量回報：省略 `processing` 選項時，只有 Gemini 3 與 Gemini 2.5 模型會在算繪後的頁面圖片之外，一併擷取內嵌的 PDF 文字，不另收 token 費用。較早期的 Gemini 4 模型（[Gemini Carbon](/docs/models/gemini-4-carbon/)、[Gemini Neon](/docs/models/gemini-4-neon/) 與 [Gemini Hydrogen](/docs/models/gemini-4-hydrogen/)）預設會同時傳送算繪後的頁面圖片與擷取的內嵌 PDF 文字，並對兩者收費。在 Carbon、Neon 與 Hydrogen 上，請明確將 `content_layers` 設為 `["page_image"]`，以只傳送算繪後的頁面圖片並只對其收費，或改用 [Gemini Helium](/docs/models/gemini-helium/)。Gemini Helium 預設已只傳送算繪後的頁面圖片（`page_image`）——Gemini 仍會從這些 288 DPI 的算繪頁面圖片中以視覺方式讀取文字。若要在算繪後的頁面圖片之外一併包含擷取的 PDF 文字，請如[切割頁面並選取內容圖層](/docs/document-processing/#page-options)所示，將 `content_layers` 設為 `["page_image", "page_text"]`（只傳入 `["page_text"]` 會省略算繪後的頁面圖片）。明確要求 `page_text` 時，擷取文字的 token 會收費。頁面圖片 token 會在 `usage.input_tokens_by_modality` 中以 `image` 模態呈現。
 * 切割計費：設定 `processing` 選項時，Gemini 只會計算並收取傳送給模型的選取頁面、工作表與內容圖層的費用。
 
 ## 最佳做法 {#best-practices}

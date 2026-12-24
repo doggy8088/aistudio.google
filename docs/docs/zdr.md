@@ -18,6 +18,8 @@
 
 - **Interactions API**：Interactions API 會管理對話的進行中狀態，以支援多輪對話。**Interactions API 預設會啟用狀態儲存**。若要確保零資料足跡，您必須在 API 要求中明確將 `store` 參數設為 `false`，以退出預設的狀態保留。
 
+- **Managed Agents**：Managed Agents 不支援零資料保留。API 會拒絕將 `store` 設為 `false` 的要求。預設工具與記錄也會保留資料，因此需要零資料保留的工作負載請避免使用 Managed Agents。
+
 - **Live API**：這個具狀態的 API 會儲存對話狀態，以支援即時重新連線。若要達成零資料保留，**請勿設定 SessionResumptionConfig**。一旦產生工作階段控制代碼，對話狀態（包括文字、音訊與影片）最多會保留 24 小時。
 
 - **File API 儲存空間**：File API 允許使用者上傳大型素材。檔案會以靜態儲存方式保存，直到使用者刪除或檔案到期為止。使用 File API 與 ZDR 記錄無關；使用者必須手動刪除檔案，才能確保零資料足跡。
