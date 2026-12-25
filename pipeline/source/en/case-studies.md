@@ -1,0 +1,45 @@
+# Gemini API developer stories
+
+### Explore showcase
+
+- ![Case study image](https://www.gstatic.com/aistudio/case_studies/recap/recap_thumbnail.jpg)Read casere:capGemini 3.7 Flash
+- ![Case study image](https://www.gstatic.com/aistudio/case_studies/calm_studios/calmstudios_thumbnail.png)Read caseCalm StudiosGemini 3 Pro ImageVeo 3
+- ![Case study image](https://www.gstatic.com/aistudio/case_studies/addglow/addglow_backgrounds.webp)Read caseAddGlowGemini 3 Pro ImageGemini Flash-Lite
+- ![Case study image](https://www.gstatic.com/aistudio/case_studies/wolffun/wolffun-thumbnail.jpg)Read caseWolffun GameGemini 2.5 ProGemini 2.5 Flash Image
+- ![Case study image](https://www.gstatic.com/aistudio/case_studies/holywater/holy-water-thumbnail.jpg)Read caseHolywaterGemini 2.5 ProVeo 3
+- ![Case study image](https://www.gstatic.com/aistudio/case_studies/diia/diiaai_thumbnail.jpg)Read caseDiiaGemini 2.0 Flash
+- ![Case study image](https://www.gstatic.com/aistudio/case_studies/assort/Assort_thumbnail.jpg)Read caseAssort HealthGemini 2.5 Flash
+- ![Case study image](https://www.gstatic.com/aistudio/case_studies/compScience/CompScience_thumbnail.jpg)Read caseCompScienceGemini 2.5 ProGemini 2.5 Flash
+- ![Case study image](https://www.gstatic.com/aistudio/case_studies/forio/forio_thumb.jpg)Read caseForioVeo 2
+- ![Case study image](https://www.gstatic.com/aistudio/case_studies/resemble_ai/resemble_ai_thumb.jpg)Read caseResemble AIGemini 3 Flash
+- ![Case study image](https://www.gstatic.com/aistudio/case_studies/Instality_thumbnail.jpg)Read caseInstaLILYGemini 3 ProGemma
+- ![Case study image](https://www.gstatic.com/aistudio/case_studies/shopify/shopify_featured.jpg)Read caseShopifyGemini 2.5 Flash
+- ![Case study image](https://www.gstatic.com/aistudio/case_studies/ava/Ava_thumbnail.jpg)Read caseAvaGemini 2.5 Flash
+- ![Case study image](https://www.gstatic.com/aistudio/case_studies/toongether/Toongether_thumbnail.jpg)Read caseToongetherGemini 2.5 Flash Image
+- ![Case study image](https://www.gstatic.com/aistudio/case_studies/HubX_thumbnail.jpg)Read caseHubXGemini 2.5 Flash Image
+- ![Case study image](https://www.gstatic.com/aistudio/case_studies/Cartwheel-1_thumbnail.jpg)Read caseCartwheelGemini 2.5 Flash Image
+- ![Case study image](https://www.gstatic.com/aistudio/case_studies/Pascal_AI_thumbnail.jpg)Read casePascal AIGemini 2.5 Pro
+- ![Case study image](https://www.gstatic.com/aistudio/case_studies/Raindrop_thumbnail.jpg)Read caseRaindropGemini 2.5 Flash
+- ![Case study image](https://www.gstatic.com/aistudio/case_studies/Bug0_thumbnail.jpg)Read caseBug0Gemini 2.5 Pro
+- ![Case study image](https://www.gstatic.com/aistudio/case_studies/Firecrawl_thumbnail.jpg)Read caseFirecrawlGemini 2.5 Pro
+- ![Case study image](https://www.gstatic.com/aistudio/case_studies/Passionfroot_thumbnail.jpg)Read casePassionfrootGemini 2.5 Flash
+- ![Case study image](https://www.gstatic.com/aistudio/case_studies/Toonsutra_thumbnail.jpg)Read caseToonsutra 2Lyria 2Gemini 2.5 Pro
+- ![Case study image](https://www.gstatic.com/aistudio/case_studies/Synthresia_thumbnail.jpg)Read caseSynthesiaVeo 2
+- ![Case study image](https://www.gstatic.com/aistudio/case_studies/Volley_thumbnail.jpg)Read caseVolleyVeo 2Gemini 2.5 Pro
+- ![Case study image](https://www.gstatic.com/aistudio/case_studies/fal_thumbnail.jpg)Read casefalVeo 2
+- ![Case study image](https://www.gstatic.com/aistudio/case_studies/Promise_studios_thumbnail.jpg)Read casePromise StudiosGemini 2.5 ProVeo 2
+- ![Case study image](https://www.gstatic.com/aistudio/case_studies/Spline_thumbnail.jpg)Read caseSplineGemini 2.5 Pro
+- ![Case study image](https://www.gstatic.com/aistudio/case_studies/Cartwheel_thumbnail.jpg)Read caseCartwheelGemini 2.5 ProImagen 3
+- ![Case study image](https://www.gstatic.com/aistudio/case_studies/Harvey_thumbnail.jpg)Read caseHarveyGemini 2.5 Pro
+- ![Case study image](https://www.gstatic.com/aistudio/case_studies/Wolf_Games_thumbnail.jpg)Read caseWolf GamesGemini 2.0 Flash
+- ![Case study image](https://www.gstatic.com/aistudio/case_studies/Vela_Partners_thumbnail.jpg)Read caseVela PartnersGemini 2.0 Flash
+- ![Case study image](https://www.gstatic.com/aistudio/case_studies/JoltAI_thumbnail.jpg)Read caseJolt AIGemini 2.0 Flash
+- ![Case study image](https://www.gstatic.com/aistudio/case_studies/Optimal_AI_thumbnail.jpg)Read caseOptimal AIGemini 1.5 ProGemini 1.5 Flash
+- ![Case study image](https://www.gstatic.com/aistudio/case_studies/Langbase_thumbnail.jpg)Read caseLangbaseGemini 1.5 Flash
+- ![Case study image](https://www.gstatic.com/aistudio/case_studies/Calcam_thumbnail.jpg)Read caseCalCamGemini 2.0 Flash
+- ![Case study image](https://www.gstatic.com/aistudio/case_studies/TlDraw_thumbnail.jpg)Read casetldrawGemini 1.5 FlashGemini 2.0 Flash
+- ![Case study image](https://www.gstatic.com/aistudio/case_studies/Rooms_thumbnail.jpg)Read caseRoomsGemini 2.0 Flash
+- ![Case study image](https://www.gstatic.com/aistudio/case_studies/Viggle_thumbnail.jpg)Read caseViggleGemini 2.0 FlashImagen 3
+- ![Case study image](https://www.gstatic.com/aistudio/case_studies/Sublayer_thumbnail.jpg)Read caseSublayerGemini 1.5 ProGemini 1.5 Flash
+- ![Case study image](https://www.gstatic.com/aistudio/case_studies/Sourcegraph_thumbnail.jpg)Read caseSourcegraphGemini 1.5 ProGemini 1.5 Flash
+- ![Case study image](https://www.gstatic.com/aistudio/case_studies/AgentOps_thumbnail.jpg)Read caseAgentOpsGemini 1.5 Flash

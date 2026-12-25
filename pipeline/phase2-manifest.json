@@ -1,0 +1,296 @@
+[
+ {
+  "url": "https://aistudio.google.com/case-studies",
+  "section": "case-studies",
+  "path": "source/en/case-studies.md",
+  "sha256": "c0be0d567ab195e1a18f1d24794e14de49c1bc809235ec8ae3754ee0e61ef62e",
+  "chars": 5409
+ },
+ {
+  "url": "https://aistudio.google.com/case-studies/addglow",
+  "section": "case-studies",
+  "path": "source/en/case-studies/addglow.md",
+  "sha256": "7f48854a1b0c538d786dc7ef1d9f4500ecafb78ec15ccac34b77b49548ae5ab9",
+  "chars": 4713
+ },
+ {
+  "url": "https://aistudio.google.com/case-studies/agentops",
+  "section": "case-studies",
+  "path": "source/en/case-studies/agentops.md",
+  "sha256": "cb64f6b3b8dc0127e0c54a7d38d37890231a01cb91ba86dc3bb6161104801d0f",
+  "chars": 2802
+ },
+ {
+  "url": "https://aistudio.google.com/case-studies/assorthealth",
+  "section": "case-studies",
+  "path": "source/en/case-studies/assorthealth.md",
+  "sha256": "0a5355307ef3558309cc893bde0f9dd629110e8cc8affdf5157890c482abb1eb",
+  "chars": 2465
+ },
+ {
+  "url": "https://aistudio.google.com/case-studies/ava",
+  "section": "case-studies",
+  "path": "source/en/case-studies/ava.md",
+  "sha256": "37104cf046447bf5fb375482149f589c0962c88defeae4374b0d87aac38ee950",
+  "chars": 3302
+ },
+ {
+  "url": "https://aistudio.google.com/case-studies/bug0",
+  "section": "case-studies",
+  "path": "source/en/case-studies/bug0.md",
+  "sha256": "e2c7431fd133fbc28698e7cc5cf597d7a31ec81782c6165b9d769b3abc062013",
+  "chars": 4509
+ },
+ {
+  "url": "https://aistudio.google.com/case-studies/calcam",
+  "section": "case-studies",
+  "path": "source/en/case-studies/calcam.md",
+  "sha256": "36594f748bf0aeaf10d4da58ff1a5de434e22b25179fe2fee7ae9968e4fa456a",
+  "chars": 3059
+ },
+ {
+  "url": "https://aistudio.google.com/case-studies/calm-studios",
+  "section": "case-studies",
+  "path": "source/en/case-studies/calm-studios.md",
+  "sha256": "cca1a3e584272bcaca77fe4886609234da75ab34d09b5e1e7f2fa147d7d5ad3c",
+  "chars": 3738
+ },
+ {
+  "url": "https://aistudio.google.com/case-studies/cartwheel",
+  "section": "case-studies",
+  "path": "source/en/case-studies/cartwheel.md",
+  "sha256": "bf18afd57e5989489c7448273ebfe7623f269e428eec0821a5cbc891bf9e5b26",
+  "chars": 4499
+ },
+ {
+  "url": "https://aistudio.google.com/case-studies/cartwheel-2",
+  "section": "case-studies",
+  "path": "source/en/case-studies/cartwheel-2.md",
+  "sha256": "6fa2cf947cba39b513aebdc4868554a7c36c36abd19045c4f50f5929fe9bd4d6",
+  "chars": 5279
+ },
+ {
+  "url": "https://aistudio.google.com/case-studies/compscience",
+  "section": "case-studies",
+  "path": "source/en/case-studies/compscience.md",
+  "sha256": "1e38806b0c9cf2c1365acedee124a25402c0a6c90191828dc65ac14960866e1a",
+  "chars": 3670
+ },
+ {
+  "url": "https://aistudio.google.com/case-studies/diia",
+  "section": "case-studies",
+  "path": "source/en/case-studies/diia.md",
+  "sha256": "080bb8c65007aa163d3d5029c5e29de9c46e1ece07a49204c1cb7d7a768b1522",
+  "chars": 4352
+ },
+ {
+  "url": "https://aistudio.google.com/case-studies/fal",
+  "section": "case-studies",
+  "path": "source/en/case-studies/fal.md",
+  "sha256": "1fa0a5f9146497dc91f336f1487d1f4430cd6709f40fb72603255c4f4ae48207",
+  "chars": 3963
+ },
+ {
+  "url": "https://aistudio.google.com/case-studies/firecrawl",
+  "section": "case-studies",
+  "path": "source/en/case-studies/firecrawl.md",
+  "sha256": "d6ca68560c8bf5339ca53c90223fb0f05ea48200940ecad40840097b0e9ac8b1",
+  "chars": 4769
+ },
+ {
+  "url": "https://aistudio.google.com/case-studies/forio",
+  "section": "case-studies",
+  "path": "source/en/case-studies/forio.md",
+  "sha256": "9005b35eda73e1be76e68d7a3db68b78827ed42268b00113d58e7146a4ff6328",
+  "chars": 3226
+ },
+ {
+  "url": "https://aistudio.google.com/case-studies/harvey",
+  "section": "case-studies",
+  "path": "source/en/case-studies/harvey.md",
+  "sha256": "7db25aaa3d252522e6bf40de5225da9b5c4e1012410987024723419c19dd4995",
+  "chars": 5086
+ },
+ {
+  "url": "https://aistudio.google.com/case-studies/holywater",
+  "section": "case-studies",
+  "path": "source/en/case-studies/holywater.md",
+  "sha256": "d37eed425efe7dbb8375ba80d51cb144f05a0b9912707cd32a01515a221d53b2",
+  "chars": 4421
+ },
+ {
+  "url": "https://aistudio.google.com/case-studies/hubx",
+  "section": "case-studies",
+  "path": "source/en/case-studies/hubx.md",
+  "sha256": "d14a7f1c5917d016d32024a67f06484b66eac0e10b27e40811fe4540967e28ef",
+  "chars": 3967
+ },
+ {
+  "url": "https://aistudio.google.com/case-studies/instalily",
+  "section": "case-studies",
+  "path": "source/en/case-studies/instalily.md",
+  "sha256": "a99023fec164cfe95066d182e38d6b613b6b333f807763988305dfd9a70b5ece",
+  "chars": 4965
+ },
+ {
+  "url": "https://aistudio.google.com/case-studies/joltai",
+  "section": "case-studies",
+  "path": "source/en/case-studies/joltai.md",
+  "sha256": "82dabc9789d89308a81d02db5a6de8a222ca3ffcaa32330189a4ad48dbf2b700",
+  "chars": 4381
+ },
+ {
+  "url": "https://aistudio.google.com/case-studies/langbase",
+  "section": "case-studies",
+  "path": "source/en/case-studies/langbase.md",
+  "sha256": "f218a817627802951ad117aa9855ed87d9828023452ec581aae0e14d7d8b37f7",
+  "chars": 3387
+ },
+ {
+  "url": "https://aistudio.google.com/case-studies/optimalai",
+  "section": "case-studies",
+  "path": "source/en/case-studies/optimalai.md",
+  "sha256": "cc54f6cff4ffcf52ec34c3819c0297e5c6bafe4fb73a4a170230c72235ad06b7",
+  "chars": 4653
+ },
+ {
+  "url": "https://aistudio.google.com/case-studies/pascalai",
+  "section": "case-studies",
+  "path": "source/en/case-studies/pascalai.md",
+  "sha256": "5b8013fc7163efa529301ce7035925e331c1e208ecf45ab90c44b4da96da04e4",
+  "chars": 3283
+ },
+ {
+  "url": "https://aistudio.google.com/case-studies/passionfroot",
+  "section": "case-studies",
+  "path": "source/en/case-studies/passionfroot.md",
+  "sha256": "1e6c7d21cbf0881428be7779d488e0703174a1c5c37aee6d81c4d52684f1c449",
+  "chars": 4143
+ },
+ {
+  "url": "https://aistudio.google.com/case-studies/promisestudios",
+  "section": "case-studies",
+  "path": "source/en/case-studies/promisestudios.md",
+  "sha256": "bd7857839377df7a18d5b519c872e699660f7372cf3a78ccaef176616b9f023a",
+  "chars": 3496
+ },
+ {
+  "url": "https://aistudio.google.com/case-studies/raindrop",
+  "section": "case-studies",
+  "path": "source/en/case-studies/raindrop.md",
+  "sha256": "b9c59e37dcbe2e500c1848de6cd295c51b96ab4cf10a19bf93702aad50dba970",
+  "chars": 4558
+ },
+ {
+  "url": "https://aistudio.google.com/case-studies/recap",
+  "section": "case-studies",
+  "path": "source/en/case-studies/recap.md",
+  "sha256": "dd9257d3c8b2c65697f4427d09daa89248de37a8e60385ab411d88f4787beb8a",
+  "chars": 7592
+ },
+ {
+  "url": "https://aistudio.google.com/case-studies/resembleai",
+  "section": "case-studies",
+  "path": "source/en/case-studies/resembleai.md",
+  "sha256": "6a78db6d3aefc9fcfee30c6c62460d45be2398761a22e7ad329ee022236f3aac",
+  "chars": 3158
+ },
+ {
+  "url": "https://aistudio.google.com/case-studies/rooms",
+  "section": "case-studies",
+  "path": "source/en/case-studies/rooms.md",
+  "sha256": "90b4f236f7fa73b4fbc4a607c29a8009baa31af02c408361f4256f99db8c3211",
+  "chars": 4926
+ },
+ {
+  "url": "https://aistudio.google.com/case-studies/shopify",
+  "section": "case-studies",
+  "path": "source/en/case-studies/shopify.md",
+  "sha256": "5541e66232afd8da90e4b920647d3914f22be63805028f92fad4ff510551e521",
+  "chars": 3069
+ },
+ {
+  "url": "https://aistudio.google.com/case-studies/sourcegraph",
+  "section": "case-studies",
+  "path": "source/en/case-studies/sourcegraph.md",
+  "sha256": "68cad3b35481facd3c66f739e18d607d2c9400138b43a24889c97b2e1a82d1e5",
+  "chars": 3799
+ },
+ {
+  "url": "https://aistudio.google.com/case-studies/spline",
+  "section": "case-studies",
+  "path": "source/en/case-studies/spline.md",
+  "sha256": "b6e84b8645374f49721026998643dbf2d2e554d840fd1a0c4f937b3d22f04011",
+  "chars": 5273
+ },
+ {
+  "url": "https://aistudio.google.com/case-studies/sublayer",
+  "section": "case-studies",
+  "path": "source/en/case-studies/sublayer.md",
+  "sha256": "98eee92e48c614a9af2bbd2ec18532adaeca2ec86a26c4b30c81a4fa470f0ab2",
+  "chars": 7679
+ },
+ {
+  "url": "https://aistudio.google.com/case-studies/synthesia",
+  "section": "case-studies",
+  "path": "source/en/case-studies/synthesia.md",
+  "sha256": "239c367ad44aabc6d3c8cf7999504e7f4617c759f33a4986a2d051ceeeb42f6c",
+  "chars": 3937
+ },
+ {
+  "url": "https://aistudio.google.com/case-studies/tldraw",
+  "section": "case-studies",
+  "path": "source/en/case-studies/tldraw.md",
+  "sha256": "e2024b5ea30bcafcdb9cbfa63f0c4fe3fc7b5184113c3745e02e791d37f4d0de",
+  "chars": 6151
+ },
+ {
+  "url": "https://aistudio.google.com/case-studies/toongether",
+  "section": "case-studies",
+  "path": "source/en/case-studies/toongether.md",
+  "sha256": "85d723c6d8008726f64a5791a4f3851b46b4cf115e561666955caba27d8c84ea",
+  "chars": 4227
+ },
+ {
+  "url": "https://aistudio.google.com/case-studies/toonsutra-2",
+  "section": "case-studies",
+  "path": "source/en/case-studies/toonsutra-2.md",
+  "sha256": "f96f3e11bf0614aefa31e896e6c122b081e65b62c7d525e6aa5810f912879756",
+  "chars": 5668
+ },
+ {
+  "url": "https://aistudio.google.com/case-studies/vela",
+  "section": "case-studies",
+  "path": "source/en/case-studies/vela.md",
+  "sha256": "fd9b7dde33903a47b04d8cd25a3e1219e7d9bf4068b651f3404aeb60c74640c9",
+  "chars": 4489
+ },
+ {
+  "url": "https://aistudio.google.com/case-studies/viggle",
+  "section": "case-studies",
+  "path": "source/en/case-studies/viggle.md",
+  "sha256": "c379d8ba75d63efc3156dc460a295845573ce843aa4f1c32dd5f7ee21bb108e6",
+  "chars": 4881
+ },
+ {
+  "url": "https://aistudio.google.com/case-studies/volley-2",
+  "section": "case-studies",
+  "path": "source/en/case-studies/volley-2.md",
+  "sha256": "9887bf0e514a6e8df7bf1f7c282ee2b79d62d62ee9c56246d001118daaec2934",
+  "chars": 4796
+ },
+ {
+  "url": "https://aistudio.google.com/case-studies/wolffun-game",
+  "section": "case-studies",
+  "path": "source/en/case-studies/wolffun-game.md",
+  "sha256": "710e6b4986f1e849f43f621f189184350e41f88d6d1adfdd25ad1743d846a83a",
+  "chars": 4023
+ },
+ {
+  "url": "https://aistudio.google.com/case-studies/wolfgames",
+  "section": "case-studies",
+  "path": "source/en/case-studies/wolfgames.md",
+  "sha256": "8440b18e37eb181226f20e6df9ae1939185354bfdcc4fe53724bb968c3a65884",
+  "chars": 5480
+ }
+]

@@ -1,0 +1,1489 @@
+{
+ "docs": [
+  {
+   "title": "Get started",
+   "items": [
+    {
+     "page": "docs/ai-studio"
+    },
+    {
+     "page": "docs/get-started"
+    },
+    {
+     "page": "docs/api-key"
+    },
+    {
+     "page": "docs/pricing"
+    },
+    {
+     "page": "docs/coding-agents"
+    },
+    {
+     "page": "docs/cli"
+    }
+   ]
+  },
+  {
+   "title": "Models",
+   "items": [
+    {
+     "page": "docs/latest-model",
+     "children": [
+      {
+       "page": "docs/whats-new-gemini-helium"
+      },
+      {
+       "page": "docs/whats-new-gemini-4-carbon"
+      },
+      {
+       "page": "docs/whats-new-gemini-4-argon"
+      },
+      {
+       "page": "docs/whats-new-gemini-4-hydrogen"
+      },
+      {
+       "page": "docs/whats-new-gemini-3.8"
+      },
+      {
+       "page": "docs/whats-new-gemini-3.6"
+      },
+      {
+       "page": "docs/whats-new-gemini-3.7"
+      },
+      {
+       "page": "docs/whats-new-gemini-3.5"
+      }
+     ]
+    },
+    {
+     "page": "docs/models",
+     "children": [
+      {
+       "page": "docs/models/gemini-helium"
+      },
+      {
+       "page": "docs/models/gemini-4-hydrogen"
+      },
+      {
+       "page": "docs/models/gemini-4-carbon"
+      },
+      {
+       "page": "docs/models/gemini-4-argon"
+      },
+      {
+       "page": "docs/models/gemini-nano-banana-3"
+      },
+      {
+       "page": "docs/models/gemini-nano-banana-2.1"
+      },
+      {
+       "page": "docs/models/gemini-3.1-flash-image"
+      },
+      {
+       "page": "docs/models/gemini-3.1-pro-preview"
+      },
+      {
+       "page": "docs/models/gemini-3-pro-preview"
+      },
+      {
+       "page": "docs/models/gemini-3-pro-image"
+      },
+      {
+       "page": "docs/models/gemini-3.8-flash"
+      },
+      {
+       "page": "docs/models/gemini-3.8-flash-tts"
+      },
+      {
+       "page": "docs/models/gemini-3.8-flash-lite-tts"
+      },
+      {
+       "page": "docs/models/gemini-3.8-live"
+      },
+      {
+       "page": "docs/models/gemini-3.8-live-extended-thinking"
+      },
+      {
+       "page": "docs/models/gemini-3.7-flash"
+      },
+      {
+       "page": "docs/models/gemini-3.6-flash"
+      },
+      {
+       "page": "docs/models/gemini-3.5-flash"
+      },
+      {
+       "page": "docs/models/gemini-3.5-flash-lite"
+      },
+      {
+       "page": "docs/models/gemini-omni-flash"
+      },
+      {
+       "page": "docs/models/gemini-transcribe-1"
+      },
+      {
+       "page": "docs/models/gemini-transcribe-live-1"
+      },
+      {
+       "page": "docs/models/gemini-3.5-transcribe"
+      },
+      {
+       "page": "docs/models/gemini-3.1-flash-lite-image"
+      },
+      {
+       "page": "docs/models/gemini-3.5-live-translate-preview"
+      },
+      {
+       "page": "docs/models/gemini-3-flash-preview"
+      },
+      {
+       "page": "docs/models/gemini-3.1-flash-tts-preview"
+      },
+      {
+       "page": "docs/models/veo-3.1-lite-generate-preview"
+      },
+      {
+       "page": "docs/models/gemini-3.1-flash-live-preview"
+      },
+      {
+       "page": "docs/models/gemini-3.1-flash-lite"
+      },
+      {
+       "page": "docs/models/gemini-3.1-flash-lite-preview"
+      },
+      {
+       "page": "docs/models/gemini-2.5-flash"
+      },
+      {
+       "page": "docs/models/gemini-2.5-flash-preview-09-2025"
+      },
+      {
+       "page": "docs/models/gemini-2.5-flash-image"
+      },
+      {
+       "page": "docs/models/gemini-2.5-flash-native-audio-preview-12-2025"
+      },
+      {
+       "page": "docs/models/gemini-2.5-flash-preview-tts"
+      },
+      {
+       "page": "docs/models/gemini-2.5-flash-lite"
+      },
+      {
+       "page": "docs/models/gemini-2.5-flash-lite-preview-09-2025"
+      },
+      {
+       "page": "docs/models/gemini-2.5-pro"
+      },
+      {
+       "page": "docs/models/gemini-2.5-pro-preview-tts"
+      },
+      {
+       "page": "docs/models/gemini-2.5-computer-use-preview-10-2025"
+      },
+      {
+       "page": "docs/models/gemini-2.0-flash"
+      },
+      {
+       "page": "docs/models/gemini-2.0-flash-lite"
+      },
+      {
+       "page": "docs/models/imagen"
+      },
+      {
+       "page": "docs/models/veo-3.1-generate-preview"
+      },
+      {
+       "page": "docs/models/veo-2.0-generate-001"
+      },
+      {
+       "page": "docs/models/gemini-embedding-001"
+      },
+      {
+       "page": "docs/models/gemini-embedding-2"
+      },
+      {
+       "page": "docs/models/gemini-embedding-2-preview"
+      },
+      {
+       "page": "docs/models/gemini-live-1"
+      },
+      {
+       "page": "docs/models/gemini-live-duplex-1"
+      },
+      {
+       "page": "docs/models/gemini-decision-1"
+      },
+      {
+       "page": "docs/models/gemini-robotics-er-2-preview"
+      },
+      {
+       "page": "docs/models/gemini-robotics-er-2-streaming-preview"
+      },
+      {
+       "page": "docs/models/gemini-robotics-er-1.5-preview"
+      },
+      {
+       "page": "docs/models/gemini-robotics-er-1.6-preview"
+      },
+      {
+       "page": "docs/models/deep-research-pro-preview-12-2025"
+      },
+      {
+       "page": "docs/models/deep-research-preview-04-2026"
+      },
+      {
+       "page": "docs/models/deep-research-max-preview-04-2026"
+      },
+      {
+       "page": "docs/models/antigravity-preview-05-2026"
+      },
+      {
+       "page": "docs/models/antigravity-preview-09-2026"
+      },
+      {
+       "page": "docs/models/lyria-realtime-exp"
+      },
+      {
+       "page": "docs/models/lyria-3.5"
+      },
+      {
+       "page": "docs/models/lyria-3-clip-preview"
+      },
+      {
+       "page": "docs/models/lyria-3-pro-preview"
+      }
+     ]
+    },
+    {
+     "page": "docs/image-generation"
+    },
+    {
+     "page": "docs/veo"
+    },
+    {
+     "page": "docs/omni"
+    },
+    {
+     "title": "Lyria 3.5",
+     "children": [
+      {
+       "page": "docs/music-generation"
+      },
+      {
+       "page": "docs/realtime-music-generation"
+      },
+      {
+       "page": "docs/lyria-prompt-guide"
+      }
+     ]
+    },
+    {
+     "page": "docs/imagen"
+    },
+    {
+     "title": "文字轉語音",
+     "children": [
+      {
+       "page": "docs/speech-generation"
+      },
+      {
+       "page": "docs/voice-design"
+      },
+      {
+       "page": "docs/voice-replication"
+      },
+      {
+       "page": "docs/voice-remixing"
+      }
+     ]
+    },
+    {
+     "page": "docs/transcribe"
+    },
+    {
+     "page": "docs/live-api",
+     "also": true
+    },
+    {
+     "page": "docs/live-api/live-translate",
+     "also": true
+    },
+    {
+     "page": "docs/embeddings"
+    },
+    {
+     "page": "docs/decisions-api"
+    },
+    {
+     "page": "docs/robotics-overview",
+     "children": [
+      {
+       "page": "docs/robotics-spatial"
+      },
+      {
+       "page": "docs/robotics-agentic"
+      },
+      {
+       "page": "docs/robotics-orchestration"
+      },
+      {
+       "page": "docs/robotics-streaming"
+      },
+      {
+       "page": "docs/robotics-video-progress"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Core capabilities",
+   "items": [
+    {
+     "page": "docs/text-generation"
+    },
+    {
+     "title": "圖片",
+     "children": [
+      {
+       "page": "docs/image-generation",
+       "also": true
+      },
+      {
+       "page": "docs/image-understanding"
+      }
+     ]
+    },
+    {
+     "page": "docs/video",
+     "children": [
+      {
+       "page": "docs/video-understanding"
+      }
+     ]
+    },
+    {
+     "page": "docs/document-processing"
+    },
+    {
+     "title": "語音與音訊",
+     "children": [
+      {
+       "page": "docs/speech-generation",
+       "also": true
+      },
+      {
+       "page": "docs/audio"
+      },
+      {
+       "page": "docs/transcribe",
+       "also": true
+      }
+     ]
+    },
+    {
+     "page": "docs/thinking",
+     "children": [
+      {
+       "page": "docs/thought-signatures"
+      }
+     ]
+    },
+    {
+     "page": "docs/structured-output"
+    },
+    {
+     "page": "docs/function-calling"
+    },
+    {
+     "page": "docs/long-context"
+    },
+    {
+     "page": "docs/long-decode"
+    }
+   ]
+  },
+  {
+   "title": "Agents",
+   "items": [
+    {
+     "page": "docs/agents"
+    },
+    {
+     "page": "docs/managed-agents-quickstart"
+    },
+    {
+     "page": "docs/antigravity-agent"
+    },
+    {
+     "page": "docs/custom-agents"
+    },
+    {
+     "page": "docs/agent-environment"
+    },
+    {
+     "page": "docs/agent-credentials"
+    },
+    {
+     "page": "docs/agent-hooks"
+    },
+    {
+     "page": "docs/deep-research"
+    }
+   ]
+  },
+  {
+   "title": "Tools",
+   "items": [
+    {
+     "page": "docs/tools"
+    },
+    {
+     "page": "docs/google-search"
+    },
+    {
+     "page": "docs/maps-grounding"
+    },
+    {
+     "page": "docs/code-execution"
+    },
+    {
+     "page": "docs/url-context"
+    },
+    {
+     "page": "docs/computer-use"
+    },
+    {
+     "page": "docs/file-search"
+    },
+    {
+     "page": "docs/tool-combination"
+    }
+   ]
+  },
+  {
+   "title": "Live API",
+   "items": [
+    {
+     "page": "docs/live-api"
+    },
+    {
+     "title": "開始使用",
+     "children": [
+      {
+       "page": "docs/live-api/get-started-sdk"
+      },
+      {
+       "page": "docs/live-api/get-started-websocket"
+      }
+     ]
+    },
+    {
+     "page": "docs/live-api/capabilities"
+    },
+    {
+     "page": "docs/live-api/live-interactions"
+    },
+    {
+     "page": "docs/live-api/duplex"
+    },
+    {
+     "page": "docs/live-api/thinking"
+    },
+    {
+     "page": "docs/live-api/live-transcribe"
+    },
+    {
+     "page": "docs/live-api/live-translate"
+    },
+    {
+     "page": "docs/live-api/tools"
+    },
+    {
+     "page": "docs/live-api/session-management"
+    },
+    {
+     "page": "docs/live-api/ephemeral-tokens"
+    },
+    {
+     "page": "docs/live-api/best-practices"
+    }
+   ]
+  },
+  {
+   "title": "Optimization",
+   "items": [
+    {
+     "page": "docs/optimization"
+    },
+    {
+     "page": "docs/batch-api"
+    },
+    {
+     "page": "docs/webhooks"
+    },
+    {
+     "page": "docs/flex-inference"
+    },
+    {
+     "page": "docs/priority-inference"
+    },
+    {
+     "page": "docs/caching"
+    }
+   ]
+  },
+  {
+   "title": "Guides",
+   "items": [
+    {
+     "page": "docs/interactions-overview"
+    },
+    {
+     "page": "docs/streaming"
+    },
+    {
+     "page": "docs/background-execution"
+    },
+    {
+     "title": "檔案輸入",
+     "children": [
+      {
+       "page": "docs/file-input-methods"
+      },
+      {
+       "page": "docs/files"
+      }
+     ]
+    },
+    {
+     "page": "docs/openai"
+    },
+    {
+     "page": "docs/media-resolution"
+    },
+    {
+     "page": "docs/tokens"
+    },
+    {
+     "page": "docs/prompting-strategies"
+    },
+    {
+     "title": "記錄與資料集",
+     "children": [
+      {
+       "page": "docs/logs-datasets"
+      },
+      {
+       "page": "docs/logs-policy"
+      }
+     ]
+    },
+    {
+     "title": "安全",
+     "children": [
+      {
+       "page": "docs/safety-settings"
+      },
+      {
+       "page": "docs/safety-guidance"
+      }
+     ]
+    },
+    {
+     "title": "框架",
+     "children": [
+      {
+       "page": "docs/langgraph-example"
+      },
+      {
+       "page": "docs/crewai-example"
+      },
+      {
+       "page": "docs/llama-index"
+      },
+      {
+       "page": "docs/vercel-ai-sdk-example"
+      },
+      {
+       "page": "docs/temporal-example"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Resources",
+   "items": [
+    {
+     "page": "docs/changelog"
+    },
+    {
+     "page": "docs/deprecations"
+    },
+    {
+     "page": "docs/libraries"
+    },
+    {
+     "title": "遷移",
+     "children": [
+      {
+       "page": "docs/migrate"
+      },
+      {
+       "page": "docs/migrate-to-interactions"
+      },
+      {
+       "page": "docs/interactions-breaking-changes-may-2026"
+      }
+     ]
+    },
+    {
+     "page": "docs/rate-limits"
+    },
+    {
+     "page": "docs/billing"
+    },
+    {
+     "page": "docs/verification"
+    },
+    {
+     "page": "docs/troubleshooting"
+    },
+    {
+     "page": "docs/api-errors"
+    },
+    {
+     "page": "docs/partner-integration"
+    },
+    {
+     "title": "Google AI Studio",
+     "children": [
+      {
+       "page": "docs/ai-studio-quickstart"
+      },
+      {
+       "page": "docs/google-ai-plans"
+      },
+      {
+       "page": "docs/aistudio-build-mode"
+      },
+      {
+       "page": "docs/aistudio-fullstack"
+      },
+      {
+       "page": "docs/aistudio-android"
+      },
+      {
+       "page": "docs/aistudio-deploying"
+      },
+      {
+       "page": "docs/aistudio-custom-domains"
+      },
+      {
+       "page": "docs/aistudio-agents"
+      },
+      {
+       "page": "docs/learnlm"
+      },
+      {
+       "page": "docs/troubleshoot-ai-studio"
+      },
+      {
+       "page": "docs/workspace"
+      }
+     ]
+    },
+    {
+     "title": "Google Cloud Platform",
+     "children": [
+      {
+       "page": "docs/migrate-to-cloud"
+      },
+      {
+       "page": "docs/oauth"
+      }
+     ]
+    },
+    {
+     "page": "docs/gemini-for-research"
+    },
+    {
+     "page": "docs/model-tuning"
+    }
+   ]
+  },
+  {
+   "title": "Policies",
+   "items": [
+    {
+     "page": "docs/terms"
+    },
+    {
+     "page": "docs/terms-archive/index",
+     "children": [
+      {
+       "page": "docs/terms-archive/terms_12_18_25"
+      },
+      {
+       "page": "docs/terms-archive/terms_11_20_25"
+      },
+      {
+       "page": "docs/terms-archive/terms_10_17_25"
+      },
+      {
+       "page": "docs/terms-archive/terms_10_07_25"
+      },
+      {
+       "page": "docs/terms-archive/terms_09_25_25"
+      },
+      {
+       "page": "docs/terms-archive/terms_05_20_25"
+      },
+      {
+       "page": "docs/terms-archive/terms_04_03_25"
+      },
+      {
+       "page": "docs/terms-archive/terms_02_05_25"
+      },
+      {
+       "page": "docs/terms-archive/terms_12_20_24"
+      },
+      {
+       "page": "docs/terms-archive/terms_05_14_24"
+      },
+      {
+       "page": "docs/terms-archive/terms_05_02_24"
+      },
+      {
+       "page": "docs/terms-archive/terms_03_20_24"
+      },
+      {
+       "page": "docs/terms-archive/terms_02_15_24"
+      },
+      {
+       "page": "docs/terms-archive/terms_12_13_23"
+      },
+      {
+       "page": "docs/terms-archive/terms_09_20_23"
+      },
+      {
+       "page": "docs/terms-archive/terms_08_28_23"
+      },
+      {
+       "page": "docs/terms-archive/terms_05_10_23"
+      }
+     ]
+    },
+    {
+     "page": "docs/terms-preview"
+    },
+    {
+     "page": "docs/available-regions"
+    },
+    {
+     "page": "docs/usage-policies"
+    },
+    {
+     "page": "docs/feedback-policies"
+    },
+    {
+     "page": "docs/documentation-policy"
+    },
+    {
+     "page": "docs/zdr"
+    }
+   ]
+  }
+ ],
+ "api": [
+  {
+   "title": null,
+   "items": [
+    {
+     "page": "api-reference/api-versions"
+    }
+   ]
+  },
+  {
+   "title": "Core APIs",
+   "items": [
+    {
+     "page": "api-reference/interactions-api",
+     "children": [
+      {
+       "page": "api-reference/interactions-api/create-interaction"
+      },
+      {
+       "page": "api-reference/interactions-api/cancel-interaction-by-id"
+      },
+      {
+       "page": "api-reference/interactions-api/get-interaction-by-id"
+      },
+      {
+       "page": "api-reference/interactions-api/delete-interaction"
+      }
+     ],
+     "title": "Interactions API"
+    },
+    {
+     "page": "api-reference/generate-content",
+     "children": [
+      {
+       "page": "api-reference/generate-content/generate-content"
+      },
+      {
+       "page": "api-reference/generate-content/stream-generate-content"
+      },
+      {
+       "page": "api-reference/generate-content/create-token"
+      }
+     ],
+     "title": "GenerateContent"
+    }
+   ]
+  },
+  {
+   "title": "Real-time APIs",
+   "items": [
+    {
+     "page": "api-reference/live",
+     "children": [
+      {
+       "page": "api-reference/live/bidi-generate-content"
+      }
+     ],
+     "title": "Live API"
+    },
+    {
+     "page": "api-reference/live-music",
+     "children": [
+      {
+       "page": "api-reference/live-music/bidi-generate-music"
+      }
+     ],
+     "title": "Live Music API"
+    }
+   ]
+  },
+  {
+   "title": "Agent APIs",
+   "items": [
+    {
+     "page": "api-reference/agents",
+     "children": [
+      {
+       "page": "api-reference/agents/create-agent"
+      },
+      {
+       "page": "api-reference/agents/create-agent-template"
+      },
+      {
+       "page": "api-reference/agents/list-agents"
+      },
+      {
+       "page": "api-reference/agents/list-agent-templates"
+      },
+      {
+       "page": "api-reference/agents/get-agent-template"
+      },
+      {
+       "page": "api-reference/agents/get-agent"
+      },
+      {
+       "page": "api-reference/agents/update-agent-template"
+      },
+      {
+       "page": "api-reference/agents/update-agent"
+      },
+      {
+       "page": "api-reference/agents/delete-agent-template"
+      },
+      {
+       "page": "api-reference/agents/delete-agent"
+      }
+     ],
+     "title": "Agents"
+    },
+    {
+     "page": "api-reference/environments",
+     "children": [
+      {
+       "page": "api-reference/environments/create-environment"
+      },
+      {
+       "page": "api-reference/environments/list-environments"
+      },
+      {
+       "page": "api-reference/environments/get-environment-files"
+      },
+      {
+       "page": "api-reference/environments/get-environment"
+      },
+      {
+       "page": "api-reference/environments/start-environment-file-upload"
+      },
+      {
+       "page": "api-reference/environments/delete-environment"
+      }
+     ],
+     "title": "Environments"
+    },
+    {
+     "page": "api-reference/triggers",
+     "children": [
+      {
+       "page": "api-reference/triggers/create-trigger"
+      },
+      {
+       "page": "api-reference/triggers/run-trigger"
+      },
+      {
+       "page": "api-reference/triggers/list-triggers"
+      },
+      {
+       "page": "api-reference/triggers/get-trigger"
+      },
+      {
+       "page": "api-reference/triggers/list-trigger-executions"
+      },
+      {
+       "page": "api-reference/triggers/update-trigger"
+      },
+      {
+       "page": "api-reference/triggers/delete-trigger"
+      }
+     ],
+     "title": "Triggers"
+    },
+    {
+     "page": "api-reference/webhooks",
+     "children": [
+      {
+       "page": "api-reference/webhooks/create-webhook"
+      },
+      {
+       "page": "api-reference/webhooks/ping-webhook"
+      },
+      {
+       "page": "api-reference/webhooks/rotate-signing-secret"
+      },
+      {
+       "page": "api-reference/webhooks/list-webhooks"
+      },
+      {
+       "page": "api-reference/webhooks/get-webhook"
+      },
+      {
+       "page": "api-reference/webhooks/update-webhook"
+      },
+      {
+       "page": "api-reference/webhooks/delete-webhook"
+      }
+     ],
+     "title": "Webhooks"
+    },
+    {
+     "page": "api-reference/credentials",
+     "children": [
+      {
+       "page": "api-reference/credentials/create-credential"
+      },
+      {
+       "page": "api-reference/credentials/list-credentials"
+      },
+      {
+       "page": "api-reference/credentials/get-credential"
+      },
+      {
+       "page": "api-reference/credentials/update-credential"
+      },
+      {
+       "page": "api-reference/credentials/delete-credential"
+      }
+     ],
+     "title": "Credentials"
+    }
+   ]
+  },
+  {
+   "title": "Platform APIs",
+   "items": [
+    {
+     "page": "api-reference/files",
+     "children": [
+      {
+       "page": "api-reference/files/get-file"
+      },
+      {
+       "page": "api-reference/files/list-files"
+      },
+      {
+       "page": "api-reference/files/delete-file"
+      },
+      {
+       "page": "api-reference/files/register-files"
+      },
+      {
+       "page": "api-reference/files/create-file"
+      }
+     ],
+     "title": "Files API"
+    },
+    {
+     "page": "api-reference/file-search/file-search-stores",
+     "children": [
+      {
+       "page": "api-reference/file-search/file-search-stores/create-file-search-store"
+      },
+      {
+       "page": "api-reference/file-search/file-search-stores/delete-file-search-store"
+      },
+      {
+       "page": "api-reference/file-search/file-search-stores/get-file-search-store"
+      },
+      {
+       "page": "api-reference/file-search/file-search-stores/list-file-search-stores"
+      },
+      {
+       "page": "api-reference/file-search/file-search-stores/import-file"
+      },
+      {
+       "page": "api-reference/file-search/file-search-stores/get-file-search-store-operation"
+      },
+      {
+       "page": "api-reference/file-search/file-search-stores/get-file-search-store-upload-operation"
+      },
+      {
+       "page": "api-reference/file-search/file-search-stores/upload-to-file-search-store"
+      }
+     ],
+     "title": "File Search stores"
+    },
+    {
+     "page": "api-reference/file-search/documents",
+     "children": [
+      {
+       "page": "api-reference/file-search/documents/delete-document"
+      },
+      {
+       "page": "api-reference/file-search/documents/get-document"
+      },
+      {
+       "page": "api-reference/file-search/documents/list-documents"
+      }
+     ],
+     "title": "File Search documents"
+    },
+    {
+     "page": "api-reference/caching",
+     "children": [
+      {
+       "page": "api-reference/caching/create-cached-content"
+      },
+      {
+       "page": "api-reference/caching/list-cached-contents"
+      },
+      {
+       "page": "api-reference/caching/get-cached-content"
+      },
+      {
+       "page": "api-reference/caching/update-cached-content"
+      },
+      {
+       "page": "api-reference/caching/delete-cached-content"
+      }
+     ],
+     "title": "Caching"
+    },
+    {
+     "page": "api-reference/embeddings",
+     "children": [
+      {
+       "page": "api-reference/embeddings/embed-content"
+      },
+      {
+       "page": "api-reference/embeddings/batch-embed-contents"
+      },
+      {
+       "page": "api-reference/embeddings/async-batch-embed-content"
+      }
+     ],
+     "title": "Embeddings"
+    },
+    {
+     "page": "api-reference/batch-api",
+     "children": [
+      {
+       "page": "api-reference/batch-api/batch-generate-content"
+      },
+      {
+       "page": "api-reference/batch-api/async-batch-embed-content"
+      },
+      {
+       "page": "api-reference/batch-api/get-batch"
+      },
+      {
+       "page": "api-reference/batch-api/list-batches"
+      },
+      {
+       "page": "api-reference/batch-api/cancel-batch"
+      },
+      {
+       "page": "api-reference/batch-api/delete-batch"
+      },
+      {
+       "page": "api-reference/batch-api/update-generate-content-batch"
+      },
+      {
+       "page": "api-reference/batch-api/update-embed-content-batch"
+      }
+     ],
+     "title": "Batch API"
+    },
+    {
+     "page": "api-reference/tokens",
+     "children": [
+      {
+       "page": "api-reference/tokens/count-tokens"
+      }
+     ],
+     "title": "Tokens"
+    },
+    {
+     "page": "api-reference/voices",
+     "children": [
+      {
+       "page": "api-reference/voices/create-voice"
+      },
+      {
+       "page": "api-reference/voices/list-voices"
+      },
+      {
+       "page": "api-reference/voices/get-voice"
+      },
+      {
+       "page": "api-reference/voices/delete-voice"
+      }
+     ],
+     "title": "Voices"
+    },
+    {
+     "page": "api-reference/models",
+     "children": [
+      {
+       "page": "api-reference/models/get-model"
+      },
+      {
+       "page": "api-reference/models/list-models"
+      }
+     ],
+     "title": "Model API"
+    },
+    {
+     "page": "api-reference/decisions",
+     "children": [
+      {
+       "page": "api-reference/decisions/create-decision"
+      }
+     ],
+     "title": "Gemini Decisions API"
+    },
+    {
+     "page": "api-reference/all-methods"
+    }
+   ]
+  }
+ ],
+ "learn": [
+  {
+   "title": null,
+   "items": [
+    {
+     "page": "learn/agentic-video-understanding-with-gemini"
+    },
+    {
+     "page": "learn/ai-app-builder"
+    },
+    {
+     "page": "learn/ai-ui-design-google-ai-studio"
+    },
+    {
+     "page": "learn/audio-understanding-beyond-transcription"
+    },
+    {
+     "page": "learn/automate-pdf-with-the-gemini-api"
+    },
+    {
+     "page": "learn/build-a-custom-app-with-pdf"
+    },
+    {
+     "page": "learn/build-android-apps"
+    },
+    {
+     "page": "learn/build-app-from-drawing"
+    },
+    {
+     "page": "learn/build-apps-with-gemini-3-8-flash"
+    },
+    {
+     "page": "learn/build-custom-text-to-speech-app"
+    },
+    {
+     "page": "learn/build-website-vibe-code"
+    },
+    {
+     "page": "learn/build-with-gemini-4-argon"
+    },
+    {
+     "page": "learn/build-with-google-maps"
+    },
+    {
+     "page": "learn/building-3d-games-and-worlds-with-gemini-4-argon"
+    },
+    {
+     "page": "learn/claim-google-ai-plan-credits-in-ai-studio"
+    },
+    {
+     "page": "learn/deep-research-developer-guide"
+    },
+    {
+     "page": "learn/developer-guide-gemini-3-5-flash"
+    },
+    {
+     "page": "learn/dynamic-tool-retrieval-gemini-api"
+    },
+    {
+     "page": "learn/garry-tan-autonomous-software-factory-gemini-4"
+    },
+    {
+     "page": "learn/gemini-3-5-transcribe-developer-guide"
+    },
+    {
+     "page": "learn/gemini-3-7-flash-developer-guide"
+    },
+    {
+     "page": "learn/gemini-3-8-flash-tts-developer-guide"
+    },
+    {
+     "page": "learn/gemini-4-argon-developer-guide"
+    },
+    {
+     "page": "learn/gemini-4-argon-showcase"
+    },
+    {
+     "page": "learn/gemini-4-carbon-developer-guide"
+    },
+    {
+     "page": "learn/gemini-4-carbon-showcase"
+    },
+    {
+     "page": "learn/gemini-api-skills"
+    },
+    {
+     "page": "learn/gemini-tts-prompt-guide-with-tags"
+    },
+    {
+     "page": "learn/getting-started-with-computer-use"
+    },
+    {
+     "page": "learn/getting-started-with-gemini-decisions-api"
+    },
+    {
+     "page": "learn/getting-started-with-open-claw-and-gemini"
+    },
+    {
+     "page": "learn/introducing-the-gemini-api-cli"
+    },
+    {
+     "page": "learn/managed-agents-updated-harness-files-credentials"
+    },
+    {
+     "page": "learn/multimodal-rag-file-search"
+    },
+    {
+     "page": "learn/nano-banana-3-developer-guide"
+    },
+    {
+     "page": "learn/partner-cua-computer-use-gemini"
+    },
+    {
+     "page": "learn/partner-litellm-gemini-api"
+    },
+    {
+     "page": "learn/rebuilding-the-gemini-api-docs-for-agents"
+    },
+    {
+     "page": "learn/starter-templates"
+    },
+    {
+     "page": "learn/sync-your-ai-studio-apps-with-github"
+    },
+    {
+     "page": "learn/templates-personal-blog"
+    },
+    {
+     "page": "learn/text-to-speech"
+    },
+    {
+     "page": "learn/unlock-pdf-insights-gemini"
+    },
+    {
+     "page": "learn/use-google-ai-ultra-in-coding-tools"
+    },
+    {
+     "page": "learn/visual-perception-with-nano-banana-3"
+    },
+    {
+     "page": "learn/what-is-the-gemini-api-cli"
+    },
+    {
+     "page": "learn/what-is-vibe-coding"
+    },
+    {
+     "page": "learn/xr-blocks-in-ai-studio"
+    },
+    {
+     "page": "learn/xr-blocks-showcase"
+    },
+    {
+     "page": "learn/yc-gdm-startups-day-building-agi-era"
+    },
+    {
+     "page": "learn/youtube-video-summarizer"
+    }
+   ]
+  }
+ ],
+ "case": [
+  {
+   "title": null,
+   "items": [
+    {
+     "page": "case-studies/addglow"
+    },
+    {
+     "page": "case-studies/agentops"
+    },
+    {
+     "page": "case-studies/assorthealth"
+    },
+    {
+     "page": "case-studies/ava"
+    },
+    {
+     "page": "case-studies/bug0"
+    },
+    {
+     "page": "case-studies/calcam"
+    },
+    {
+     "page": "case-studies/calm-studios"
+    },
+    {
+     "page": "case-studies/cartwheel"
+    },
+    {
+     "page": "case-studies/cartwheel-2"
+    },
+    {
+     "page": "case-studies/compscience"
+    },
+    {
+     "page": "case-studies/diia"
+    },
+    {
+     "page": "case-studies/fal"
+    },
+    {
+     "page": "case-studies/firecrawl"
+    },
+    {
+     "page": "case-studies/forio"
+    },
+    {
+     "page": "case-studies/harvey"
+    },
+    {
+     "page": "case-studies/holywater"
+    },
+    {
+     "page": "case-studies/hubx"
+    },
+    {
+     "page": "case-studies/instalily"
+    },
+    {
+     "page": "case-studies/joltai"
+    },
+    {
+     "page": "case-studies/langbase"
+    },
+    {
+     "page": "case-studies/optimalai"
+    },
+    {
+     "page": "case-studies/pascalai"
+    },
+    {
+     "page": "case-studies/passionfroot"
+    },
+    {
+     "page": "case-studies/promisestudios"
+    },
+    {
+     "page": "case-studies/raindrop"
+    },
+    {
+     "page": "case-studies/recap"
+    },
+    {
+     "page": "case-studies/resembleai"
+    },
+    {
+     "page": "case-studies/rooms"
+    },
+    {
+     "page": "case-studies/shopify"
+    },
+    {
+     "page": "case-studies/sourcegraph"
+    },
+    {
+     "page": "case-studies/spline"
+    },
+    {
+     "page": "case-studies/sublayer"
+    },
+    {
+     "page": "case-studies/synthesia"
+    },
+    {
+     "page": "case-studies/tldraw"
+    },
+    {
+     "page": "case-studies/toongether"
+    },
+    {
+     "page": "case-studies/toonsutra-2"
+    },
+    {
+     "page": "case-studies/vela"
+    },
+    {
+     "page": "case-studies/viggle"
+    },
+    {
+     "page": "case-studies/volley-2"
+    },
+    {
+     "page": "case-studies/wolffun-game"
+    },
+    {
+     "page": "case-studies/wolfgames"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+# Gemini API 開發者故事
+
+### 探索精選案例
+
+- ![案例研究圖片](https://www.gstatic.com/aistudio/case_studies/recap/recap_thumbnail.jpg)閱讀案例re:capGemini 3.7 Flash
+- ![案例研究圖片](https://www.gstatic.com/aistudio/case_studies/calm_studios/calmstudios_thumbnail.png)閱讀案例Calm StudiosGemini 3 Pro ImageVeo 3
+- ![案例研究圖片](https://www.gstatic.com/aistudio/case_studies/addglow/addglow_backgrounds.webp)閱讀案例AddGlowGemini 3 Pro ImageGemini Flash-Lite
+- ![案例研究圖片](https://www.gstatic.com/aistudio/case_studies/wolffun/wolffun-thumbnail.jpg)閱讀案例Wolffun GameGemini 2.5 ProGemini 2.5 Flash Image
+- ![案例研究圖片](https://www.gstatic.com/aistudio/case_studies/holywater/holy-water-thumbnail.jpg)閱讀案例HolywaterGemini 2.5 ProVeo 3
+- ![案例研究圖片](https://www.gstatic.com/aistudio/case_studies/diia/diiaai_thumbnail.jpg)閱讀案例DiiaGemini 2.0 Flash
+- ![案例研究圖片](https://www.gstatic.com/aistudio/case_studies/assort/Assort_thumbnail.jpg)閱讀案例Assort HealthGemini 2.5 Flash
+- ![案例研究圖片](https://www.gstatic.com/aistudio/case_studies/compScience/CompScience_thumbnail.jpg)閱讀案例CompScienceGemini 2.5 ProGemini 2.5 Flash
+- ![案例研究圖片](https://www.gstatic.com/aistudio/case_studies/forio/forio_thumb.jpg)閱讀案例ForioVeo 2
+- ![案例研究圖片](https://www.gstatic.com/aistudio/case_studies/resemble_ai/resemble_ai_thumb.jpg)閱讀案例Resemble AIGemini 3 Flash
+- ![案例研究圖片](https://www.gstatic.com/aistudio/case_studies/Instality_thumbnail.jpg)閱讀案例InstaLILYGemini 3 ProGemma
+- ![案例研究圖片](https://www.gstatic.com/aistudio/case_studies/shopify/shopify_featured.jpg)閱讀案例ShopifyGemini 2.5 Flash
+- ![案例研究圖片](https://www.gstatic.com/aistudio/case_studies/ava/Ava_thumbnail.jpg)閱讀案例AvaGemini 2.5 Flash
+- ![案例研究圖片](https://www.gstatic.com/aistudio/case_studies/toongether/Toongether_thumbnail.jpg)閱讀案例ToongetherGemini 2.5 Flash Image
+- ![案例研究圖片](https://www.gstatic.com/aistudio/case_studies/HubX_thumbnail.jpg)閱讀案例HubXGemini 2.5 Flash Image
+- ![案例研究圖片](https://www.gstatic.com/aistudio/case_studies/Cartwheel-1_thumbnail.jpg)閱讀案例CartwheelGemini 2.5 Flash Image
+- ![案例研究圖片](https://www.gstatic.com/aistudio/case_studies/Pascal_AI_thumbnail.jpg)閱讀案例Pascal AIGemini 2.5 Pro
+- ![案例研究圖片](https://www.gstatic.com/aistudio/case_studies/Raindrop_thumbnail.jpg)閱讀案例RaindropGemini 2.5 Flash
+- ![案例研究圖片](https://www.gstatic.com/aistudio/case_studies/Bug0_thumbnail.jpg)閱讀案例Bug0Gemini 2.5 Pro
+- ![案例研究圖片](https://www.gstatic.com/aistudio/case_studies/Firecrawl_thumbnail.jpg)閱讀案例FirecrawlGemini 2.5 Pro
+- ![案例研究圖片](https://www.gstatic.com/aistudio/case_studies/Passionfroot_thumbnail.jpg)閱讀案例PassionfrootGemini 2.5 Flash
+- ![案例研究圖片](https://www.gstatic.com/aistudio/case_studies/Toonsutra_thumbnail.jpg)閱讀案例Toonsutra 2Lyria 2Gemini 2.5 Pro
+- ![案例研究圖片](https://www.gstatic.com/aistudio/case_studies/Synthresia_thumbnail.jpg)閱讀案例SynthesiaVeo 2
+- ![案例研究圖片](https://www.gstatic.com/aistudio/case_studies/Volley_thumbnail.jpg)閱讀案例VolleyVeo 2Gemini 2.5 Pro
+- ![案例研究圖片](https://www.gstatic.com/aistudio/case_studies/fal_thumbnail.jpg)閱讀案例falVeo 2
+- ![案例研究圖片](https://www.gstatic.com/aistudio/case_studies/Promise_studios_thumbnail.jpg)閱讀案例Promise StudiosGemini 2.5 ProVeo 2
+- ![案例研究圖片](https://www.gstatic.com/aistudio/case_studies/Spline_thumbnail.jpg)閱讀案例SplineGemini 2.5 Pro
+- ![案例研究圖片](https://www.gstatic.com/aistudio/case_studies/Cartwheel_thumbnail.jpg)閱讀案例CartwheelGemini 2.5 ProImagen 3
+- ![案例研究圖片](https://www.gstatic.com/aistudio/case_studies/Harvey_thumbnail.jpg)閱讀案例HarveyGemini 2.5 Pro
+- ![案例研究圖片](https://www.gstatic.com/aistudio/case_studies/Wolf_Games_thumbnail.jpg)閱讀案例Wolf GamesGemini 2.0 Flash
+- ![案例研究圖片](https://www.gstatic.com/aistudio/case_studies/Vela_Partners_thumbnail.jpg)閱讀案例Vela PartnersGemini 2.0 Flash
+- ![案例研究圖片](https://www.gstatic.com/aistudio/case_studies/JoltAI_thumbnail.jpg)閱讀案例Jolt AIGemini 2.0 Flash
+- ![案例研究圖片](https://www.gstatic.com/aistudio/case_studies/Optimal_AI_thumbnail.jpg)閱讀案例Optimal AIGemini 1.5 ProGemini 1.5 Flash
+- ![案例研究圖片](https://www.gstatic.com/aistudio/case_studies/Langbase_thumbnail.jpg)閱讀案例LangbaseGemini 1.5 Flash
+- ![案例研究圖片](https://www.gstatic.com/aistudio/case_studies/Calcam_thumbnail.jpg)閱讀案例CalCamGemini 2.0 Flash
+- ![案例研究圖片](https://www.gstatic.com/aistudio/case_studies/TlDraw_thumbnail.jpg)閱讀案例tldrawGemini 1.5 FlashGemini 2.0 Flash
+- ![案例研究圖片](https://www.gstatic.com/aistudio/case_studies/Rooms_thumbnail.jpg)閱讀案例RoomsGemini 2.0 Flash
+- ![案例研究圖片](https://www.gstatic.com/aistudio/case_studies/Viggle_thumbnail.jpg)閱讀案例ViggleGemini 2.0 FlashImagen 3
+- ![案例研究圖片](https://www.gstatic.com/aistudio/case_studies/Sublayer_thumbnail.jpg)閱讀案例SublayerGemini 1.5 ProGemini 1.5 Flash
+- ![案例研究圖片](https://www.gstatic.com/aistudio/case_studies/Sourcegraph_thumbnail.jpg)閱讀案例SourcegraphGemini 1.5 ProGemini 1.5 Flash
+- ![案例研究圖片](https://www.gstatic.com/aistudio/case_studies/AgentOps_thumbnail.jpg)閱讀案例AgentOpsGemini 1.5 Flash

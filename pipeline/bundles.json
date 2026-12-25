@@ -1,0 +1,1129 @@
+[
+ {
+  "id": "b000",
+  "files": [
+   "api-reference/agents/create-agent.md",
+   "api-reference/agents/delete-agent.md",
+   "api-reference/agents/get-agent.md"
+  ],
+  "words": 4955
+ },
+ {
+  "id": "b001",
+  "files": [
+   "api-reference/agents/list-agents.md",
+   "api-reference/agents.md",
+   "api-reference/all-methods.md",
+   "api-reference/api-versions.md"
+  ],
+  "words": 4777
+ },
+ {
+  "id": "b002",
+  "files": [
+   "api-reference/batch-api/async-batch-embed-content.md"
+  ],
+  "words": 7080,
+  "solo_large": true
+ },
+ {
+  "id": "b003",
+  "files": [
+   "api-reference/batch-api/batch-generate-content.md"
+  ],
+  "words": 24905,
+  "solo_large": true
+ },
+ {
+  "id": "b004",
+  "files": [
+   "api-reference/batch-api/cancel-batch.md",
+   "api-reference/batch-api/delete-batch.md",
+   "api-reference/batch-api/get-batch.md",
+   "api-reference/batch-api/list-batches.md"
+  ],
+  "words": 1089
+ },
+ {
+  "id": "b005",
+  "files": [
+   "api-reference/batch-api/update-embed-content-batch.md"
+  ],
+  "words": 5865,
+  "solo_large": true
+ },
+ {
+  "id": "b006",
+  "files": [
+   "api-reference/batch-api/update-generate-content-batch.md"
+  ],
+  "words": 27060,
+  "solo_large": true
+ },
+ {
+  "id": "b007",
+  "files": [
+   "api-reference/batch-api.md"
+  ],
+  "words": 17469,
+  "solo_large": true
+ },
+ {
+  "id": "b008",
+  "files": [
+   "api-reference/caching/create-cached-content.md"
+  ],
+  "words": 8296,
+  "solo_large": true
+ },
+ {
+  "id": "b009",
+  "files": [
+   "api-reference/caching/delete-cached-content.md",
+   "api-reference/caching/get-cached-content.md"
+  ],
+  "words": 806
+ },
+ {
+  "id": "b010",
+  "files": [
+   "api-reference/caching/list-cached-contents.md"
+  ],
+  "words": 7198,
+  "solo_large": true
+ },
+ {
+  "id": "b011",
+  "files": [
+   "api-reference/caching/update-cached-content.md"
+  ],
+  "words": 7234,
+  "solo_large": true
+ },
+ {
+  "id": "b012",
+  "files": [
+   "api-reference/caching.md"
+  ],
+  "words": 6816,
+  "solo_large": true
+ },
+ {
+  "id": "b013",
+  "files": [
+   "api-reference/credentials/create-credential.md",
+   "api-reference/credentials/delete-credential.md",
+   "api-reference/credentials/get-credential.md",
+   "api-reference/credentials/list-credentials.md",
+   "api-reference/credentials/update-credential.md",
+   "api-reference/credentials.md"
+  ],
+  "words": 1800
+ },
+ {
+  "id": "b014",
+  "files": [
+   "api-reference/decisions/create-decision.md"
+  ],
+  "words": 5341,
+  "solo_large": true
+ },
+ {
+  "id": "b015",
+  "files": [
+   "api-reference/decisions.md"
+  ],
+  "words": 8447,
+  "solo_large": true
+ },
+ {
+  "id": "b016",
+  "files": [
+   "api-reference/embeddings/async-batch-embed-content.md"
+  ],
+  "words": 3981
+ },
+ {
+  "id": "b017",
+  "files": [
+   "api-reference/embeddings/batch-embed-contents.md"
+  ],
+  "words": 3067
+ },
+ {
+  "id": "b018",
+  "files": [
+   "api-reference/embeddings/embed-content.md",
+   "api-reference/embeddings.md"
+  ],
+  "words": 6496
+ },
+ {
+  "id": "b019",
+  "files": [
+   "api-reference/environments/create-environment.md",
+   "api-reference/environments/delete-environment.md",
+   "api-reference/environments/get-environment-files.md",
+   "api-reference/environments/get-environment.md",
+   "api-reference/environments/list-environments.md",
+   "api-reference/environments/start-environment-file-upload.md"
+  ],
+  "words": 4441
+ },
+ {
+  "id": "b020",
+  "files": [
+   "api-reference/environments.md",
+   "api-reference/file-search/documents/delete-document.md",
+   "api-reference/file-search/documents/get-document.md",
+   "api-reference/file-search/documents/list-documents.md",
+   "api-reference/file-search/documents.md",
+   "api-reference/file-search/file-search-stores/create-file-search-store.md",
+   "api-reference/file-search/file-search-stores/delete-file-search-store.md",
+   "api-reference/file-search/file-search-stores/get-file-search-store-operation.md",
+   "api-reference/file-search/file-search-stores/get-file-search-store-upload-operation.md",
+   "api-reference/file-search/file-search-stores/get-file-search-store.md",
+   "api-reference/file-search/file-search-stores/import-file.md"
+  ],
+  "words": 4869
+ },
+ {
+  "id": "b021",
+  "files": [
+   "api-reference/file-search/file-search-stores/list-file-search-stores.md",
+   "api-reference/file-search/file-search-stores/upload-to-file-search-store.md",
+   "api-reference/file-search/file-search-stores.md",
+   "api-reference/files/create-file.md"
+  ],
+  "words": 4799
+ },
+ {
+  "id": "b022",
+  "files": [
+   "api-reference/files/delete-file.md",
+   "api-reference/files/get-file.md",
+   "api-reference/files/list-files.md",
+   "api-reference/files/register-files.md",
+   "api-reference/files.md"
+  ],
+  "words": 3338
+ },
+ {
+  "id": "b023",
+  "files": [
+   "api-reference/generate-content/create-token.md"
+  ],
+  "words": 8310,
+  "solo_large": true
+ },
+ {
+  "id": "b024",
+  "files": [
+   "api-reference/generate-content/generate-content.md"
+  ],
+  "words": 16214,
+  "solo_large": true
+ },
+ {
+  "id": "b025",
+  "files": [
+   "api-reference/generate-content/stream-generate-content.md"
+  ],
+  "words": 12678,
+  "solo_large": true
+ },
+ {
+  "id": "b026",
+  "files": [
+   "api-reference/generate-content.md"
+  ],
+  "words": 11684,
+  "solo_large": true
+ },
+ {
+  "id": "b027",
+  "files": [
+   "api-reference/interactions-api/cancel-interaction-by-id.md"
+  ],
+  "words": 12868,
+  "solo_large": true
+ },
+ {
+  "id": "b028",
+  "files": [
+   "api-reference/interactions-api/create-interaction.md"
+  ],
+  "words": 20455,
+  "solo_large": true
+ },
+ {
+  "id": "b029",
+  "files": [
+   "api-reference/interactions-api/delete-interaction.md"
+  ],
+  "words": 236
+ },
+ {
+  "id": "b030",
+  "files": [
+   "api-reference/interactions-api/get-interaction-by-id.md"
+  ],
+  "words": 12761,
+  "solo_large": true
+ },
+ {
+  "id": "b031",
+  "files": [
+   "api-reference/interactions-api.md"
+  ],
+  "words": 18218,
+  "solo_large": true
+ },
+ {
+  "id": "b032",
+  "files": [
+   "api-reference/live/bidi-generate-content.md",
+   "api-reference/live-music/bidi-generate-music.md",
+   "api-reference/live-music.md",
+   "api-reference/live.md"
+  ],
+  "words": 6075
+ },
+ {
+  "id": "b033",
+  "files": [
+   "api-reference/models/get-model.md",
+   "api-reference/models/list-models.md",
+   "api-reference/models.md"
+  ],
+  "words": 1643
+ },
+ {
+  "id": "b034",
+  "files": [
+   "api-reference/tokens/count-tokens.md"
+  ],
+  "words": 14310,
+  "solo_large": true
+ },
+ {
+  "id": "b035",
+  "files": [
+   "api-reference/tokens.md"
+  ],
+  "words": 76
+ },
+ {
+  "id": "b036",
+  "files": [
+   "api-reference/triggers/create-trigger.md"
+  ],
+  "words": 5697,
+  "solo_large": true
+ },
+ {
+  "id": "b037",
+  "files": [
+   "api-reference/triggers/delete-trigger.md",
+   "api-reference/triggers/get-trigger.md",
+   "api-reference/triggers/list-trigger-executions.md"
+  ],
+  "words": 3392
+ },
+ {
+  "id": "b038",
+  "files": [
+   "api-reference/triggers/list-triggers.md",
+   "api-reference/triggers/run-trigger.md"
+  ],
+  "words": 3315
+ },
+ {
+  "id": "b039",
+  "files": [
+   "api-reference/triggers/update-trigger.md"
+  ],
+  "words": 3122
+ },
+ {
+  "id": "b040",
+  "files": [
+   "api-reference/triggers.md",
+   "api-reference/voices/create-voice.md"
+  ],
+  "words": 5878
+ },
+ {
+  "id": "b041",
+  "files": [
+   "api-reference/voices/delete-voice.md",
+   "api-reference/voices/get-voice.md",
+   "api-reference/voices/list-voices.md",
+   "api-reference/voices.md"
+  ],
+  "words": 4917
+ },
+ {
+  "id": "b042",
+  "files": [
+   "api-reference/webhooks/create-webhook.md",
+   "api-reference/webhooks/delete-webhook.md",
+   "api-reference/webhooks/get-webhook.md",
+   "api-reference/webhooks/list-webhooks.md",
+   "api-reference/webhooks/ping-webhook.md",
+   "api-reference/webhooks/rotate-signing-secret.md",
+   "api-reference/webhooks/update-webhook.md",
+   "api-reference/webhooks.md"
+  ],
+  "words": 2173
+ },
+ {
+  "id": "b043",
+  "files": [
+   "docs/agent-credentials.md"
+  ],
+  "words": 5100,
+  "solo_large": true
+ },
+ {
+  "id": "b044",
+  "files": [
+   "docs/agent-environment.md"
+  ],
+  "words": 11922,
+  "solo_large": true
+ },
+ {
+  "id": "b045",
+  "files": [
+   "docs/agent-hooks.md"
+  ],
+  "words": 5029,
+  "solo_large": true
+ },
+ {
+  "id": "b046",
+  "files": [
+   "docs/agents.md",
+   "docs/aistudio-agents.md",
+   "docs/aistudio-android.md"
+  ],
+  "words": 3528
+ },
+ {
+  "id": "b047",
+  "files": [
+   "docs/aistudio-build-mode.md",
+   "docs/aistudio-custom-domains.md"
+  ],
+  "words": 4847
+ },
+ {
+  "id": "b048",
+  "files": [
+   "docs/aistudio-deploying.md",
+   "docs/aistudio-fullstack.md"
+  ],
+  "words": 2666
+ },
+ {
+  "id": "b049",
+  "files": [
+   "docs/antigravity-agent.md"
+  ],
+  "words": 10902,
+  "solo_large": true
+ },
+ {
+  "id": "b050",
+  "files": [
+   "docs/api-errors.md",
+   "docs/api-key.md"
+  ],
+  "words": 3351
+ },
+ {
+  "id": "b051",
+  "files": [
+   "docs/audio.md",
+   "docs/available-regions.md"
+  ],
+  "words": 4712
+ },
+ {
+  "id": "b052",
+  "files": [
+   "docs/background-execution.md"
+  ],
+  "words": 3128
+ },
+ {
+  "id": "b053",
+  "files": [
+   "docs/batch-api.md"
+  ],
+  "words": 9245,
+  "solo_large": true
+ },
+ {
+  "id": "b054",
+  "files": [
+   "docs/billing.md"
+  ],
+  "words": 6219,
+  "solo_large": true
+ },
+ {
+  "id": "b055",
+  "files": [
+   "docs/caching.md"
+  ],
+  "words": 327
+ },
+ {
+  "id": "b056",
+  "files": [
+   "docs/changelog.md"
+  ],
+  "words": 9990,
+  "solo_large": true
+ },
+ {
+  "id": "b057",
+  "files": [
+   "docs/cli.md",
+   "docs/code-execution.md"
+  ],
+  "words": 6314
+ },
+ {
+  "id": "b058",
+  "files": [
+   "docs/coding-agents.md"
+  ],
+  "words": 1738
+ },
+ {
+  "id": "b059",
+  "files": [
+   "docs/computer-use.md"
+  ],
+  "words": 9205,
+  "solo_large": true
+ },
+ {
+  "id": "b060",
+  "files": [
+   "docs/crewai-example.md"
+  ],
+  "words": 1313
+ },
+ {
+  "id": "b061",
+  "files": [
+   "docs/custom-agents.md"
+  ],
+  "words": 7450,
+  "solo_large": true
+ },
+ {
+  "id": "b062",
+  "files": [
+   "docs/decisions-api.md"
+  ],
+  "words": 5360,
+  "solo_large": true
+ },
+ {
+  "id": "b063",
+  "files": [
+   "docs/deep-research.md"
+  ],
+  "words": 10722,
+  "solo_large": true
+ },
+ {
+  "id": "b064",
+  "files": [
+   "docs/deprecations.md"
+  ],
+  "words": 2372
+ },
+ {
+  "id": "b065",
+  "files": [
+   "docs/document-processing.md"
+  ],
+  "words": 5621,
+  "solo_large": true
+ },
+ {
+  "id": "b066",
+  "files": [
+   "docs/documentation-policy.md"
+  ],
+  "words": 90
+ },
+ {
+  "id": "b067",
+  "files": [
+   "docs/embeddings.md"
+  ],
+  "words": 5903,
+  "solo_large": true
+ },
+ {
+  "id": "b068",
+  "files": [
+   "docs/feedback-policies.md",
+   "docs/file-input-methods.md"
+  ],
+  "words": 5191
+ },
+ {
+  "id": "b069",
+  "files": [
+   "docs/file-search.md"
+  ],
+  "words": 7706,
+  "solo_large": true
+ },
+ {
+  "id": "b070",
+  "files": [
+   "docs/files.md"
+  ],
+  "words": 4736
+ },
+ {
+  "id": "b071",
+  "files": [
+   "docs/flex-inference.md"
+  ],
+  "words": 1879
+ },
+ {
+  "id": "b072",
+  "files": [
+   "docs/function-calling.md"
+  ],
+  "words": 12351,
+  "solo_large": true
+ },
+ {
+  "id": "b073",
+  "files": [
+   "docs/gemini-for-research.md"
+  ],
+  "words": 930
+ },
+ {
+  "id": "b074",
+  "files": [
+   "docs/get-started.md"
+  ],
+  "words": 10000,
+  "solo_large": true
+ },
+ {
+  "id": "b075",
+  "files": [
+   "docs/google-ai-plans.md",
+   "docs/google-search.md"
+  ],
+  "words": 2699
+ },
+ {
+  "id": "b076",
+  "files": [
+   "docs/image-generation.md"
+  ],
+  "words": 25276,
+  "solo_large": true
+ },
+ {
+  "id": "b077",
+  "files": [
+   "docs/image-understanding.md"
+  ],
+  "words": 5206,
+  "solo_large": true
+ },
+ {
+  "id": "b078",
+  "files": [
+   "docs/imagen.md",
+   "docs/interactions-breaking-changes-may-2026.md"
+  ],
+  "words": 3720
+ },
+ {
+  "id": "b079",
+  "files": [
+   "docs/interactions-overview.md",
+   "docs/langgraph-example.md"
+  ],
+  "words": 3708
+ },
+ {
+  "id": "b080",
+  "files": [
+   "docs/latest-model.md",
+   "docs/learnlm.md",
+   "docs/libraries.md",
+   "docs/live-api/best-practices.md"
+  ],
+  "words": 4276
+ },
+ {
+  "id": "b081",
+  "files": [
+   "docs/live-api/capabilities.md"
+  ],
+  "words": 5628,
+  "solo_large": true
+ },
+ {
+  "id": "b082",
+  "files": [
+   "docs/live-api/ephemeral-tokens.md",
+   "docs/live-api/get-started-sdk.md",
+   "docs/live-api/get-started-websocket.md"
+  ],
+  "words": 3908
+ },
+ {
+  "id": "b083",
+  "files": [
+   "docs/live-api/live-transcribe.md",
+   "docs/live-api/live-translate.md"
+  ],
+  "words": 5238
+ },
+ {
+  "id": "b084",
+  "files": [
+   "docs/live-api/session-management.md",
+   "docs/live-api/thinking.md",
+   "docs/live-api/tools.md"
+  ],
+  "words": 4853
+ },
+ {
+  "id": "b085",
+  "files": [
+   "docs/live-api.md",
+   "docs/llama-index.md",
+   "docs/logs-datasets.md",
+   "docs/logs-policy.md"
+  ],
+  "words": 4745
+ },
+ {
+  "id": "b086",
+  "files": [
+   "docs/long-context.md",
+   "docs/long-decode.md"
+  ],
+  "words": 5177
+ },
+ {
+  "id": "b087",
+  "files": [
+   "docs/lyria-prompt-guide.md",
+   "docs/managed-agents-quickstart.md"
+  ],
+  "words": 5024
+ },
+ {
+  "id": "b088",
+  "files": [
+   "docs/maps-grounding.md"
+  ],
+  "words": 3873
+ },
+ {
+  "id": "b089",
+  "files": [
+   "docs/media-resolution.md",
+   "docs/migrate-to-cloud.md"
+  ],
+  "words": 2527
+ },
+ {
+  "id": "b090",
+  "files": [
+   "docs/migrate-to-interactions.md"
+  ],
+  "words": 10053,
+  "solo_large": true
+ },
+ {
+  "id": "b091",
+  "files": [
+   "docs/migrate.md"
+  ],
+  "words": 7502,
+  "solo_large": true
+ },
+ {
+  "id": "b092",
+  "files": [
+   "docs/model-tuning.md",
+   "docs/models/antigravity-preview-05-2026.md",
+   "docs/models/antigravity-preview-09-2026.md",
+   "docs/models/deep-research-max-preview-04-2026.md",
+   "docs/models/deep-research-preview-04-2026.md",
+   "docs/models/deep-research-pro-preview-12-2025.md",
+   "docs/models/gemini-2.0-flash-lite.md",
+   "docs/models/gemini-2.0-flash.md",
+   "docs/models/gemini-2.5-computer-use-preview-10-2025.md",
+   "docs/models/gemini-2.5-flash-image.md",
+   "docs/models/gemini-2.5-flash-lite-preview-09-2025.md",
+   "docs/models/gemini-2.5-flash-lite.md",
+   "docs/models/gemini-2.5-flash-native-audio-preview-12-2025.md",
+   "docs/models/gemini-2.5-flash-preview-09-2025.md",
+   "docs/models/gemini-2.5-flash-preview-tts.md",
+   "docs/models/gemini-2.5-flash.md",
+   "docs/models/gemini-2.5-pro-preview-tts.md",
+   "docs/models/gemini-2.5-pro.md",
+   "docs/models/gemini-3-flash-preview.md",
+   "docs/models/gemini-3-pro-image.md",
+   "docs/models/gemini-3-pro-preview.md"
+  ],
+  "words": 4939
+ },
+ {
+  "id": "b093",
+  "files": [
+   "docs/models/gemini-3.1-flash-image.md",
+   "docs/models/gemini-3.1-flash-lite-image.md",
+   "docs/models/gemini-3.1-flash-lite-preview.md",
+   "docs/models/gemini-3.1-flash-lite.md",
+   "docs/models/gemini-3.1-flash-live-preview.md",
+   "docs/models/gemini-3.1-flash-tts-preview.md",
+   "docs/models/gemini-3.1-pro-preview.md",
+   "docs/models/gemini-3.5-flash-lite.md",
+   "docs/models/gemini-3.5-flash.md",
+   "docs/models/gemini-3.5-live-translate-preview.md"
+  ],
+  "words": 4416
+ },
+ {
+  "id": "b094",
+  "files": [
+   "docs/models/gemini-3.5-transcribe.md",
+   "docs/models/gemini-3.6-flash.md",
+   "docs/models/gemini-3.7-flash.md",
+   "docs/models/gemini-3.8-flash-lite-tts.md",
+   "docs/models/gemini-3.8-flash-tts.md",
+   "docs/models/gemini-3.8-flash.md",
+   "docs/models/gemini-3.8-live-extended-thinking.md"
+  ],
+  "words": 4664
+ },
+ {
+  "id": "b095",
+  "files": [
+   "docs/models/gemini-3.8-live.md",
+   "docs/models/gemini-4-argon.md",
+   "docs/models/gemini-4-carbon.md",
+   "docs/models/gemini-4-hydrogen.md",
+   "docs/models/gemini-decision-1.md",
+   "docs/models/gemini-embedding-001.md",
+   "docs/models/gemini-embedding-2-preview.md",
+   "docs/models/gemini-embedding-2.md",
+   "docs/models/gemini-nano-banana-2.1.md",
+   "docs/models/gemini-omni-flash.md",
+   "docs/models/gemini-robotics-er-1.5-preview.md",
+   "docs/models/gemini-robotics-er-1.6-preview.md",
+   "docs/models/gemini-robotics-er-2-preview.md"
+  ],
+  "words": 4777
+ },
+ {
+  "id": "b096",
+  "files": [
+   "docs/models/gemini-robotics-er-2-streaming-preview.md",
+   "docs/models/imagen.md",
+   "docs/models/lyria-3-clip-preview.md",
+   "docs/models/lyria-3-pro-preview.md",
+   "docs/models/lyria-3.5.md",
+   "docs/models/lyria-realtime-exp.md",
+   "docs/models/veo-2.0-generate-001.md",
+   "docs/models/veo-3.1-generate-preview.md",
+   "docs/models/veo-3.1-lite-generate-preview.md",
+   "docs/models.md"
+  ],
+  "words": 5320
+ },
+ {
+  "id": "b097",
+  "files": [
+   "docs/music-generation.md"
+  ],
+  "words": 5367,
+  "solo_large": true
+ },
+ {
+  "id": "b098",
+  "files": [
+   "docs/oauth.md"
+  ],
+  "words": 1430
+ },
+ {
+  "id": "b099",
+  "files": [
+   "docs/omni.md"
+  ],
+  "words": 12130,
+  "solo_large": true
+ },
+ {
+  "id": "b100",
+  "files": [
+   "docs/openai.md",
+   "docs/optimization.md"
+  ],
+  "words": 4449
+ },
+ {
+  "id": "b101",
+  "files": [
+   "docs/partner-integration.md"
+  ],
+  "words": 1585
+ },
+ {
+  "id": "b102",
+  "files": [
+   "docs/pricing.md"
+  ],
+  "words": 13555,
+  "solo_large": true
+ },
+ {
+  "id": "b103",
+  "files": [
+   "docs/priority-inference.md"
+  ],
+  "words": 940
+ },
+ {
+  "id": "b104",
+  "files": [
+   "docs/prompting-strategies.md"
+  ],
+  "words": 5367,
+  "solo_large": true
+ },
+ {
+  "id": "b105",
+  "files": [
+   "docs/rate-limits.md",
+   "docs/realtime-music-generation.md",
+   "docs/robotics-agentic.md"
+  ],
+  "words": 4643
+ },
+ {
+  "id": "b106",
+  "files": [
+   "docs/robotics-orchestration.md",
+   "docs/robotics-overview.md",
+   "docs/robotics-spatial.md"
+  ],
+  "words": 4908
+ },
+ {
+  "id": "b107",
+  "files": [
+   "docs/robotics-streaming.md",
+   "docs/robotics-video-progress.md",
+   "docs/safety-guidance.md"
+  ],
+  "words": 4549
+ },
+ {
+  "id": "b108",
+  "files": [
+   "docs/safety-settings.md"
+  ],
+  "words": 1287
+ },
+ {
+  "id": "b109",
+  "files": [
+   "docs/speech-generation.md"
+  ],
+  "words": 5385,
+  "solo_large": true
+ },
+ {
+  "id": "b110",
+  "files": [
+   "docs/streaming.md"
+  ],
+  "words": 8019,
+  "solo_large": true
+ },
+ {
+  "id": "b111",
+  "files": [
+   "docs/structured-output.md"
+  ],
+  "words": 6332,
+  "solo_large": true
+ },
+ {
+  "id": "b112",
+  "files": [
+   "docs/temporal-example.md",
+   "docs/terms-preview.md"
+  ],
+  "words": 4922
+ },
+ {
+  "id": "b113",
+  "files": [
+   "docs/terms.md"
+  ],
+  "words": 3434
+ },
+ {
+  "id": "b114",
+  "files": [
+   "docs/text-generation.md"
+  ],
+  "words": 4813
+ },
+ {
+  "id": "b115",
+  "files": [
+   "docs/thinking.md",
+   "docs/thought-signatures.md"
+  ],
+  "words": 4559
+ },
+ {
+  "id": "b116",
+  "files": [
+   "docs/tokens.md"
+  ],
+  "words": 3808
+ },
+ {
+  "id": "b117",
+  "files": [
+   "docs/tool-combination.md",
+   "docs/tools.md",
+   "docs/transcribe.md"
+  ],
+  "words": 6016
+ },
+ {
+  "id": "b118",
+  "files": [
+   "docs/troubleshoot-ai-studio.md",
+   "docs/troubleshooting.md"
+  ],
+  "words": 3375
+ },
+ {
+  "id": "b119",
+  "files": [
+   "docs/url-context.md",
+   "docs/usage-policies.md"
+  ],
+  "words": 2358
+ },
+ {
+  "id": "b120",
+  "files": [
+   "docs/veo.md"
+  ],
+  "words": 11355,
+  "solo_large": true
+ },
+ {
+  "id": "b121",
+  "files": [
+   "docs/vercel-ai-sdk-example.md",
+   "docs/verification.md"
+  ],
+  "words": 2741
+ },
+ {
+  "id": "b122",
+  "files": [
+   "docs/video-understanding.md"
+  ],
+  "words": 5587,
+  "solo_large": true
+ },
+ {
+  "id": "b123",
+  "files": [
+   "docs/video.md",
+   "docs/voice-design.md",
+   "docs/voice-remixing.md"
+  ],
+  "words": 4022
+ },
+ {
+  "id": "b124",
+  "files": [
+   "docs/voice-replication.md"
+  ],
+  "words": 2551
+ },
+ {
+  "id": "b125",
+  "files": [
+   "docs/webhooks.md"
+  ],
+  "words": 5055,
+  "solo_large": true
+ },
+ {
+  "id": "b126",
+  "files": [
+   "docs/whats-new-gemini-3.5.md"
+  ],
+  "words": 4299
+ },
+ {
+  "id": "b127",
+  "files": [
+   "docs/whats-new-gemini-3.6.md",
+   "docs/whats-new-gemini-3.7.md",
+   "docs/whats-new-gemini-3.8.md"
+  ],
+  "words": 4962
+ },
+ {
+  "id": "b128",
+  "files": [
+   "docs/whats-new-gemini-4-argon.md",
+   "docs/whats-new-gemini-4-carbon.md"
+  ],
+  "words": 5396
+ },
+ {
+  "id": "b129",
+  "files": [
+   "docs/whats-new-gemini-4-hydrogen.md",
+   "docs/workspace.md",
+   "docs/zdr.md"
+  ],
+  "words": 4146
+ },
+ {
+  "id": "b130",
+  "files": [
+   "docs.md"
+  ],
+  "words": 3281
+ }
+]
