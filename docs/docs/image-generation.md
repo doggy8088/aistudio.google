@@ -2936,7 +2936,7 @@ Nano Banana 模型提供原生圖像生成與編輯功能。Gemini Nano Banana 3
 
 #### 後處理與延伸閱讀 {#visual-perception-resources}
 
-* **RGB 解碼程式碼**：使用 [Gemini API Cookbook](https://github.com/google-gemini/cookbook) 中的 Python 程式碼，將 RGB 圖解碼為二值遮罩、度量深度值與單位 3D 表面法線向量。
+* **RGB 解碼程式碼**：使用 [Gemini API Cookbook](https://colab.research.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Promptable_visual_perception.ipynb) 中的 Python 程式碼，將 RGB 圖解碼為二值遮罩、度量深度值與單位 3D 表面法線向量。
 * **完整提示詞範本與基準測試**：閱讀 [Promptable visual perception with Nano Banana 3](/learn/visual-perception-with-nano-banana-3/)，取得更多提示詞範本、基準測試結果與可引導的範例。
 
 ### 直接升採樣 {#direct-upsampling}

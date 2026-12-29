@@ -4,6 +4,12 @@ Gemini 模型從根本上即以多模態為設計核心，能處理各式各樣�
 
 除了一般的多模態能力之外，Gemini 模型還透過額外訓練，針對[物件偵測](/docs/image-understanding/#object-detection)與[影像分割](/docs/image-understanding/#segmentation)等特定用途提供**更高的準確度**。
 
+
+
+!!! note " "
+
+    如需圖片分類、多標籤標記、內容審核，或針對每張圖片提出 1 到 1,000 個結構化問題的視覺問答，請使用 [Gemini Decision 2](/docs/models/gemini-decision-2/) 搭配 [Decisions API](/docs/decisions-api/)。該模型只處理每張圖片一次，並回傳經校準的機率，輸出 token 為零。
+
 ## 將圖片傳給 Gemini {#image-input}
 
 你可以用以下幾種方式將圖片作為輸入提供給 Gemini：

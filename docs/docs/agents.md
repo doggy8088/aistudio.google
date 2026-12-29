@@ -31,7 +31,7 @@ Gemini API 上的受管代理提供可設定的代理框架。只要一次 API �
 
 ## 可用的受管代理 {#managed-agents}
 
-* **[Antigravity agent](/docs/antigravity-agent/)**：以 Gemini Hydrogen 建構的通用受管代理。能在 Google 代管的安全 Linux 沙箱中執行程式碼、管理檔案並搜尋網頁。你可以加上自己的指令、技能與資料來延伸它，[建構自訂代理](/docs/custom-agents/)。
+* **[Antigravity agent](/docs/antigravity-agent/)**：以 Gemini Helium 建構的通用受管代理。能在 Google 代管的安全 Linux 沙箱中執行程式碼、管理檔案並搜尋網頁。你可以加上自己的指令、技能與資料來延伸它，[建構具狀態的自訂代理](/docs/custom-agents/)，或定義可重複使用且具版本管理的[代理範本](/docs/custom-agents/#agent-templates)。
 
 * **[Deep Research](/docs/deep-research/)**：自主研究代理，能規劃、執行並彙整多步驟研究任務，適用於市場分析、盡職調查與文獻回顧等情境。
 
@@ -98,7 +98,8 @@ Gemini API 上的受管代理提供可設定的代理框架。只要一次 API �
 | **Environment Lifetime** | 環境在閒置 7 天後會永久刪除。 |
 | **VM Spin-down** | VM 會在短暫閒置後關機以節省資源。下一次要求會還原狀態（需冷啟動）。 |
 | **Pre-installed Software** | 以 Ubuntu 為基礎的環境，搭載 Python 3.12 與 Node.js 22。如需環境基礎映像的詳細資訊，請參閱 [Pre-installed software](/docs/agent-environment/#pre-installed-software)。 |
-| **Max agents** | 最多可擁有 1,000 個受管代理。 |
+| **Max agents** | 每個專案最多可擁有 50,000 個受管代理。 |
+| **Max agent templates** | 每個專案最多可擁有 1,000 個代理範本。 |
 
 ## 代理框架 {#agent-frameworks}
 

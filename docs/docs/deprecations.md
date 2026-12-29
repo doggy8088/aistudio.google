@@ -55,7 +55,7 @@
 | `gemini-3.7-flash` | 2026 年 8 月 13 日 | N/A | `gemini-3.8-flash`（`gemini-3.7-flash` 已無法在 Google AI Studio 中選用；端點並未關閉，API 要求會自動導向 `gemini-3.8-flash`） |
 | `gemini-3.6-flash` | 2026 年 7 月 21 日 | 尚未公布關閉日期 |  |
 | `gemini-3.5-flash-lite` | 2026 年 7 月 21 日 | 尚未公布關閉日期 |  |
-| `gemini-3.5-flash` | 2026 年 5 月 19 日 | N/A | `gemini-3.6-flash`（`gemini-3.5-flash` 已無法在 Google AI Studio 中選用；端點並未關閉，API 要求會自動導向 `gemini-3.6-flash`） |
+| `gemini-3.5-flash` | 2026 年 5 月 19 日 | N/A | `gemini-3.6-flash` `gemini-3.5-flash` 已淘汰，無法在 Google AI Studio 中選用。端點維持運作，API 要求會自動導向 `gemini-3.6-flash`。自動導向帶來三項破壞性 API 變更：* 以 `model` 回合結尾的要求（包括預填的 `model` 回合，或 `model` 回合後接空的 `user` 回合）會失敗並傳回 HTTP `400` 錯誤。* Gemini 3.6 Flash 會默默忽略範圍內的 `temperature` 與 `top_p` 值，以及 GenerateContent API 中的 `top_k`。超出範圍的值與 Interactions API 的 `top_k` 要求會傳回 HTTP `400`。* 在工具呼叫前要求原始結構化文字（例如 XML 或 YAML）的提示詞，可能觸發 `MALFORMED_FUNCTION_CALL` 結束原因（或 Interactions API 中的 `malformed_tool_call` 錯誤）。請參閱 [API 變更與參數更新](/docs/whats-new-gemini-3.6/#api-changes-and-parameter-updates) 與[工具呼叫前文字要求的因應做法](/docs/function-calling/#workarounds-for-pre-tool-text-requirements)。 |
 | `gemini-3.1-flash-lite` | 2026 年 5 月 7 日 | 2027 年 5 月 7 日 | `gemini-3.5-flash-lite` |
 
 
@@ -366,3 +366,12 @@
 | --- | --- | --- | --- |
 | `deep-research-pro-preview-12-2025` | 2025 年 12 月 11 日 | 2026 年 10 月 23 日 | `deep-research-preview-04-2026` |
 | `antigravity-preview-05-2026` | 2026 年 5 月 19 日 | 2026 年 10 月 5 日 | `antigravity-preview-09-2026` |
+
+
+### 已淘汰的功能與欄位 {#managed-agents-deprecated-fields}
+
+
+| 功能或欄位 | 淘汰日期 | 移除日期 | 建議替代方案 |
+| --- | --- | --- | --- |
+| `Agent.base_environment`（`v1beta`） | 2026 年 12 月 22 日 | 2027 年 1 月 15 日 | 單一使用者的有狀態代理改用 `Agent.environment`；多使用者或多租戶部署改用[代理範本](/docs/custom-agents/#agent-templates)。請參閱[從 `base_environment` 遷移](/docs/custom-agents/#migrating-from-base-environment)。 |
+

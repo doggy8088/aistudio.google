@@ -157,7 +157,7 @@ Gemini Carbon、Neon 與 Helium 共用一個 100 萬 tokens 的統一上下文�
       ```
 
 
-在 [Gemini Managed Agents](/docs/agents/) 中，[Antigravity 代理](/docs/antigravity-agent/) 預設使用 `gemini-4-hydrogen` 執行，並允許您覆寫 `model`（在 [`agent_config`](/docs/antigravity-agent/#model-selection) 中設定），以因應需要 `gemini-4-carbon` 或 `gemini-4-neon` 的任務。如果您在用戶端使用 [`generateContent` API](/docs/text-generation/?generate-content=true) 管理對話歷史記錄，請在跨輪次切換模型時，原封不動地傳回先前的模型輪次與[思考簽章](/docs/thought-signatures/?generate-content=true)。
+在 [Gemini Managed Agents](/docs/agents/) 中，[Antigravity 代理](/docs/antigravity-agent/) 預設使用 `gemini-helium` 執行，並允許您覆寫 `model`（在 [`agent_config`](/docs/antigravity-agent/#model-selection) 中設定），以因應需要 `gemini-4-carbon` 或 `gemini-4-neon` 的任務。如果您在用戶端使用 [`generateContent` API](/docs/text-generation/?generate-content=true) 管理對話歷史記錄，請在跨輪次切換模型時，原封不動地傳回先前的模型輪次與[思考簽章](/docs/thought-signatures/?generate-content=true)。
 
 在對話中切換模型時（不論有狀態或無狀態），後續每個模型都必須能接受先前輸出的模態作為輸入。例如，使用 `gemini-nano-banana-3` 生成圖片後，無法以純文字模型或 `lyria-4` 繼續該對話。
 

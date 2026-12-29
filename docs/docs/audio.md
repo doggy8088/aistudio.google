@@ -3,6 +3,12 @@
 Gemini 可以分析音訊輸入，並產生文字回應。
 
 
+!!! note " "
+
+    如需音訊分類、標記、內容審核，或針對每段音訊片段提出 1 到 1,000 個結構化的是／否、選擇或評分準則問題，請使用 [Gemini Decision 2](/docs/models/gemini-decision-2/) 搭配 [Decisions API](/docs/decisions-api/)。該模型只處理每段片段一次，並回傳經校準的機率，輸出 token 為零。
+
+
+
 === "Python"
 
       ```python

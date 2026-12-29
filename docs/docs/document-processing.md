@@ -10,6 +10,12 @@ Gemini 模型會處理 PDF、Microsoft Office 檔案與 OpenDocument 檔案，�
 
 如需瞭解支援的 MIME 類型與預設值，請見 [Office 與 OpenDocument 檔案](/docs/document-processing/#office-documents)。若要檢查特定頁面、工作表或內容圖層，而非整份檔案，請見[自訂文件、簡報與試算表處理](/docs/document-processing/#customize-document-processing)。TXT、Markdown 與 HTML 等純文字格式只會以文字方式讀取，不含版面配置或圖表脈絡。
 
+
+
+!!! note " "
+
+    如需 PDF 分類、分流、多標籤標記，或針對每份 PDF 提出 1 到 1,000 個結構化的是／否、選擇或評分準則問題，請使用 [Gemini Decision 2](/docs/models/gemini-decision-2/) 搭配 [Decisions API](/docs/decisions-api/)。該模型只處理每份 PDF 一次，並回傳經校準的機率，輸出 token 為零。請使用 `low`、`medium` 或 `high` 解析度，因為 `ultra_high` 僅適用於圖片。
+
 ## 在請求中內嵌傳入文件資料 {#inline_data}
 
 對於小型檔案或一次性請求，若不需要重複使用檔案，可直接在請求中內嵌傳入文件資料。對於較大的文件或多輪工作流程，請使用 [Files API](/docs/document-processing/#large-pdfs) 來降低延遲與頻寬用量。

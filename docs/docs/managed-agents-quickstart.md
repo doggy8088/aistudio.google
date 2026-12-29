@@ -679,10 +679,15 @@ API 會追蹤兩個彼此獨立的狀態面向：
 
 ## 儲存受管代理 {#save-managed-agent}
 
-在前面的步驟中，我們使用預設的 Antigravity 代理，並以內嵌方式自訂設定。當你反覆調整好設定（指令、技能、模型選擇與環境）後，就可以將其儲存為可重複使用的受管代理。如此一來，你便能以 ID 呼叫代理，無須每次重複設定。
+在前面的步驟中，我們使用預設的 Antigravity 代理，並以內嵌方式自訂設定。當你反覆調整好設定（指令、技能、模型選擇與環境）後，就可以建立有狀態的受管代理。這會佈建一個與代理綁定的持續性沙箱（`agent.environment_id`），讓你能以 ID 呼叫代理，無須每次重複設定，也不必跨執行追蹤環境 ID。
 
-儲存代理時，請留意其架構與內嵌互動的對稱性：你會指定 `base_agent: "antigravity-preview-09-2026"`，並可傳入 `agent_config`，其中包含你所選的 `model`，做法與在
-`interactions.create` 上相同。你還需要定義 `base_environment`（可從來源建立，或從既有環境分岔）。除了指令（`.agents/AGENTS.md`）與技能（`.agents/skills`）之外，你的 `base_environment` 還可以掛載確定性的 [hooks](/docs/agent-hooks/)（`.agents/hooks.json`），並附加伺服器管理的 [credentials](/docs/agent-credentials/)，讓密鑰絕不會以明文進入沙箱。代理在每次新的互動中，都會使用這個環境與模型設定。
+建立代理時，你會指定 `base_agent: "antigravity-preview-09-2026"`，可選擇傳入 `agent_config`（包含所選 `model`），並定義 `environment`（可從來源建立，或複製既有環境）。除了指令（`.agents/AGENTS.md`）與技能（`.agents/skills`）之外，你的 `environment` 還可以掛載確定性的 [hooks](/docs/agent-hooks/)（`.agents/hooks.json`），並附加伺服器管理的 [credentials](/docs/agent-credentials/)，讓密鑰絕不會以明文進入沙箱。
+
+
+!!! note " "
+
+    以 `environment` 建立的受管代理，會在各次互動之間重複使用同一個持續性沙箱。若要從共用、具版本管理的藍圖，為多位終端使用者建立隔離的代理，請使用[代理範本](/docs/custom-agents/#agent-templates)。
+
 
 **從來源建立**：以內嵌方式定義來源，或使用 GitHub、Cloud Storage 等其他來源。
 
@@ -695,10 +700,10 @@ API 會追蹤兩個彼此獨立的狀態面向：
           base_agent="antigravity-preview-09-2026",
           agent_config={
               "type": "antigravity",
-              "model": "gemini-4-hydrogen",
+              "model": "gemini-helium",
           },
           system_instruction="You are a math analysis agent. Generate sequences, visualize them, and export results as PDF reports.",
-          base_environment={
+          environment={
               "type": "remote",
               "sources": [
                   {
@@ -715,7 +720,7 @@ API 會追蹤兩個彼此獨立的狀態面向：
           },
       )
 
-      print(f"Saved agent: {agent.id}")
+      print(f"Created agent: {agent.id} (environment: {agent.environment_id})")
       ```
 
 === "JavaScript"
@@ -726,10 +731,10 @@ API 會追蹤兩個彼此獨立的狀態面向：
           base_agent: "antigravity-preview-09-2026",
           agent_config: {
               type: "antigravity",
-              model: "gemini-4-hydrogen",
+              model: "gemini-helium",
           },
           system_instruction: "You are a math analysis agent. Generate sequences, visualize them, and export results as PDF reports.",
-          base_environment: {
+          environment: {
               type: "remote",
               sources: [
                   {
@@ -746,7 +751,7 @@ API 會追蹤兩個彼此獨立的狀態面向：
           },
       });
 
-      console.log(`Saved agent: ${agent.id}`);
+      console.log(`Created agent: ${agent.id} (environment: ${agent.environment_id})`);
       ```
 
 === "Java"
@@ -756,7 +761,7 @@ API 會追蹤兩個彼此獨立的狀態面向：
       import com.google.genai.types.HttpOptions;
       import com.google.genai.gaos.models.agents.Agent;
       import com.google.genai.gaos.models.agents.AgentConfig;
-      import com.google.genai.gaos.models.agents.BaseEnvironment;
+      import com.google.genai.gaos.models.agents.AgentEnvironment;
       import com.google.genai.gaos.models.interactions.AntigravityAgentConfig;
       import com.google.genai.gaos.models.interactions.Environment;
       import com.google.genai.gaos.models.interactions.Source;
@@ -785,15 +790,16 @@ API 會追蹤兩個彼此獨立的狀態面向：
           .baseAgent("antigravity-preview-09-2026")
           .agentConfig(AgentConfig.of(
               AntigravityAgentConfig.builder()
-                  .model("gemini-4-hydrogen")
+                  .model("gemini-helium")
                   .build()
           ))
           .systemInstruction("You are a math analysis agent. Generate sequences, visualize them, and export results as PDF reports.")
-          .baseEnvironment(BaseEnvironment.of(env))
+          .environment(AgentEnvironment.of(env))
           .build();
 
       Agent agent = client.agents.create(agentParams).agent().get();
-      System.out.println("Saved agent: " + agent.id().orElse(""));
+      System.out.println("Created agent: " + agent.id().orElse("")
+          + " (environment: " + agent.environmentId().orElse("") + ")");
       ```
 
 === "Go"
@@ -839,17 +845,17 @@ API 會追蹤兩個彼此獨立的狀態面向：
                   ID:        genai.Ptr("fibonacci-analyst"),
                   BaseAgent: genai.Ptr("antigravity-preview-09-2026"),
                   AgentConfig: genai.Ptr(agents.NewAgentConfig(interactions.AntigravityAgentConfig{
-                      Model: genai.Ptr("gemini-4-hydrogen"),
+                      Model: genai.Ptr("gemini-helium"),
                   })),
                   SystemInstruction: genai.Ptr("You are a math analysis agent. Generate sequences, visualize them, and export results as PDF reports."),
-                  BaseEnvironment:   genai.Ptr(agents.NewBaseEnvironment(env)),
+                  Environment:       genai.Ptr(agents.NewAgentEnvironment(env)),
               },
           })
           if err != nil {
               log.Fatal(err)
           }
 
-          fmt.Printf("Saved agent: %s\n", *res.Agent.ID)
+          fmt.Printf("Created agent: %s (environment: %s)\n", *res.Agent.ID, *res.Agent.EnvironmentID)
       }
       ```
 
@@ -868,11 +874,11 @@ API 會追蹤兩個彼此獨立的狀態面向：
           BaseAgent = "antigravity-preview-09-2026",
           AgentConfig = new AntigravityAgentConfig
           {
-              Model = "gemini-4-hydrogen",
+              Model = "gemini-helium",
           },
           SystemInstruction =
               "You are a math analysis agent. Generate sequences, visualize them, and export results as PDF reports.",
-          BaseEnvironment = new EnvironmentConfig
+          Environment = new EnvironmentConfig
           {
               Sources = new List<Source>
               {
@@ -892,7 +898,7 @@ API 會追蹤兩個彼此獨立的狀態面向：
           },
       })).Agent!;
 
-      Console.WriteLine($"Saved agent: {agent.Id}");
+      Console.WriteLine($"Created agent: {agent.Id} (environment: {agent.EnvironmentId})");
       ```
 
 
@@ -907,10 +913,10 @@ API 會追蹤兩個彼此獨立的狀態面向：
           "base_agent": "antigravity-preview-09-2026",
           "agent_config": {
               "type": "antigravity",
-              "model": "gemini-4-hydrogen"
+              "model": "gemini-helium"
           },
           "system_instruction": "You are a math analysis agent. Generate sequences, visualize them, and export results as PDF reports.",
-          "base_environment": {
+          "environment": {
               "type": "remote",
               "sources": [
                   {
@@ -931,7 +937,7 @@ API 會追蹤兩個彼此獨立的狀態面向：
 
 ## 呼叫受管代理 {#invoke-managed-agent}
 
-儲存受管代理後，即可以 ID 呼叫它。每次呼叫都會從基礎環境分岔，因此每次執行都從乾淨的狀態開始：
+建立有狀態的受管代理後，即可以 ID 呼叫它，並省略 `environment`，讓它自動接續其綁定的沙箱：
 
 
 === "Python"
@@ -940,7 +946,6 @@ API 會追蹤兩個彼此獨立的狀態面向：
       result = client.interactions.create(
           agent="fibonacci-analyst",
           input="Generate the first 50 prime numbers, plot their distribution, and save a PDF report.",
-          environment="remote",
       )
 
       print(result.output_text)
@@ -952,7 +957,6 @@ API 會追蹤兩個彼此獨立的狀態面向：
       const result = await client.interactions.create({
           agent: "fibonacci-analyst",
           input: "Generate the first 50 prime numbers, plot their distribution, and save a PDF report.",
-          environment: "remote",
       }, {
           timeout: 300_000,
       });
@@ -967,7 +971,6 @@ API 會追蹤兩個彼此獨立的狀態面向：
       import com.google.genai.types.HttpOptions;
       import com.google.genai.gaos.models.interactions.AgentOption;
       import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
-      import com.google.genai.gaos.models.interactions.CreateAgentInteractionEnvironment;
       import com.google.genai.gaos.models.interactions.Interaction;
       import com.google.genai.gaos.models.interactions.InteractionsInput;
       import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
@@ -977,7 +980,6 @@ API 會追蹤兩個彼此獨立的狀態面向：
       CreateAgentInteraction params = CreateAgentInteraction.builder()
           .agent(AgentOption.of("fibonacci-analyst"))
           .input(InteractionsInput.of("Generate the first 50 prime numbers, plot their distribution, and save a PDF report."))
-          .environment(CreateAgentInteractionEnvironment.of("remote"))
           .build();
 
       Interaction result = client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
@@ -1008,9 +1010,8 @@ API 會追蹤兩個彼此獨立的狀態面向：
 
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateAgentInteraction{
-                  Agent:       interactions.AgentOption("fibonacci-analyst"),
-                  Input:       interactions.NewInteractionsInput("Generate the first 50 prime numbers, plot their distribution, and save a PDF report."),
-                  Environment: genai.Ptr(interactions.NewCreateAgentInteractionEnvironment("remote")),
+                  Agent: interactions.AgentOption("fibonacci-analyst"),
+                  Input: genai.Ptr(interactions.NewInteractionsInput("Generate the first 50 prime numbers, plot their distribution, and save a PDF report.")),
               }),
           })
           if err != nil {
@@ -1035,7 +1036,6 @@ API 會追蹤兩個彼此獨立的狀態面向：
           Agent = "fibonacci-analyst",
           Input = InteractionsInput.CreateStr(
               "Generate the first 50 prime numbers, plot their distribution, and save a PDF report."),
-          Environment = "remote",
       })).Interaction!;
 
       Console.WriteLine(result.OutputText);
@@ -1050,7 +1050,6 @@ API 會追蹤兩個彼此獨立的狀態面向：
       -H "x-goog-api-key: $GEMINI_API_KEY" \
       -d '{
           "agent": "fibonacci-analyst",
-          "environment": "remote",
           "input": "Generate the first 50 prime numbers, plot their distribution, and save a PDF report."
       }'
       ```

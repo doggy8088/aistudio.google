@@ -101,6 +101,7 @@ Gemini Helium 在 Google AI Studio 與 Gemini API 的免費層級與付費層級
 * **五種可設定的思考層級**：新增 `minimal`（近乎關閉思考），與 `low`、`medium`、`high`（預設）及 `xhigh` 並列，讓您能為簡單的輪次調低延遲，或為多步驟推理擴大規模。詳情請參閱[思考層級](/docs/whats-new-gemini-helium/#understanding-thinking-levels)一節。
 * **預設自動影片處理**：未指定處理方式的影片部分預設為 `"auto"`，短片段走靜態處理、長影片走代理式處理，無需在用戶端檢查時長。請參閱[自動影片處理](/docs/whats-new-gemini-helium/#auto-video-processing)。
 * **預設精簡的 PDF 處理**：僅在省略 `processing` 選項時傳送算繪的 288 DPI 頁面圖片（`page_image`），不再重複擷取的內嵌文字——Gemini 仍會從這些算繪的頁面圖片以視覺方式讀取文字。若要在頁面圖片之外一併包含擷取的 PDF 文字，請將 `content_layers` 設為 `["page_image", "page_text"]`（單獨傳入 `["page_text"]` 會省略算繪的頁面圖片，且明確要求 `page_text` 會就擷取的文字 token 收費；請參閱[文件處理](/docs/document-processing/#tokens-and-billing)）。
+* **Managed Agents 的預設模型**：Gemini Managed Agents 中的 [Antigravity 代理](/docs/antigravity-agent/) 預設使用 Gemini Helium（`gemini-helium`）。請參閱[更新後的 Antigravity 代理](/docs/whats-new-gemini-helium/#managed-agents)。
 
 ## 自動影片處理 {#auto-video-processing}
 
@@ -257,6 +258,66 @@ Gemini Helium 接替 [Gemini Hydrogen](/docs/whats-new-gemini-4-hydrogen/)，適
       ```
 
 
+## 更新後的 Antigravity 代理 {#managed-agents}
+
+Gemini Managed Agents 中的 [Antigravity 代理](/docs/antigravity-agent/) 預設使用 Gemini Helium（`gemini-helium`），為多步驟自主工作流程帶來更快的速度與更高的輸出效率。
+
+=== "Python"
+
+      ```python
+      from google import genai
+
+      client = genai.Client(http_options={"api_version": "v1beta"})
+
+      interaction = client.interactions.create(
+          agent="antigravity-preview-09-2026",
+          input=(
+              "Audit https://web.dev for performance, Core Web Vitals, and SEO. "
+              "Query Google's PageSpeed Insights API for both Mobile and Desktop strategies. "
+              "Check search indexing with Google Search for site:web.dev. "
+              "Format the output as a side-by-side scorecard table with prioritized fixes."
+          ),
+          environment="remote",
+      )
+
+      print(interaction.output_text)
+      ```
+
+=== "JavaScript"
+
+      ```javascript
+      import { GoogleGenAI } from "@google/genai";
+
+      const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+      const interaction = await client.interactions.create({
+        agent: "antigravity-preview-09-2026",
+        input:
+          "Audit https://web.dev for performance, Core Web Vitals, and SEO. " +
+          "Query Google's PageSpeed Insights API for both Mobile and Desktop strategies. " +
+          "Check search indexing with Google Search for site:web.dev. " +
+          "Format the output as a side-by-side scorecard table with prioritized fixes.",
+        environment: "remote",
+      }, { timeout: 300000 });
+
+      console.log(interaction.output_text);
+      ```
+
+=== "REST"
+
+      ```bash
+      curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+        -H "Content-Type: application/json" \
+        -H "x-goog-api-key: $GEMINI_API_KEY" \
+        -d '{
+          "agent": "antigravity-preview-09-2026",
+          "input": "Audit https://web.dev for performance, Core Web Vitals, and SEO. Query Google'\''s PageSpeed Insights API for both Mobile and Desktop strategies. Check search indexing with Google Search for site:web.dev. Format the output as a side-by-side scorecard table with prioritized fixes.",
+          "environment": "remote"
+        }'
+      ```
+
+若要使用其他模型，請在 `agent_config` 中設定底層的 Gemini 模型（請參閱[模型選擇](/docs/antigravity-agent/#model-selection)）。
+
 ## 遷移檢查清單 {#migration-checklist}
 
 
@@ -370,4 +431,5 @@ Gemini Helium 採用與 Gemini 4 模型相同的核心 API 設計。從 `gemini-
 * 閱讀[影片理解指南](/docs/video-understanding/#agentic-video-understanding)，了解 `"auto"` 處理的詳細資訊與 SDK 版本下限。
 * 在[思考指南](/docs/thinking/)中了解思考層級與思考摘要的運作方式。
 * 在[背景執行指南](/docs/background-execution/)中了解非同步工作。
+* 在 [Antigravity 代理指南](/docs/antigravity-agent/) 中設定受管程式設計工作流程。
 * 在 [Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-helium) 中測試並優化提示詞。

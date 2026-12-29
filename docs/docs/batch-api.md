@@ -14,6 +14,12 @@ Gemini Batch API 專為大量請求的非同步處理而設計，費用僅為
 Batch API 適合用於不需要即時回應的大規模、非急迫任務，
 例如資料預處理或執行評估。
 
+
+
+!!! note " "
+
+    如需高流量分類、多標籤標記、內容審核或評分準則評分，請使用 [Gemini Decision 2](/docs/models/gemini-decision-2/) 搭配 [Decisions API](/docs/decisions-api/)。該模型會針對每項輸入評估 1 到 1,000 個是／否、選擇或分數問題，並回傳經校準的機率。Decisions API 不支援 Batch API，但每個要求只處理一次共用輸入。由於輸出 token 為零，費用通常低於 Batch。現行費率請參閱 [Gemini Decision 2 定價](/docs/pricing/#gemini-decision-2)。
+
 ## 建立批次工作 {#create-batch-job}
 
 在 Batch API 中提交請求有兩種方式：

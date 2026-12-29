@@ -2,6 +2,13 @@
 
 本頁記錄 Gemini API 的更新內容。
 
+## 2026 年 12 月 22 日 {#12-22-2026}
+
+*   **代理範本、有狀態受管代理，以及 `base_environment` 淘汰（2027 年 1 月 15 日生效）**：推出具版本管理的[代理範本](/docs/custom-agents/#agent-templates)（`/v1beta/agents/templates`）、`PATCH /v1beta/agents/{id}`，以及代理擁有的持續性環境（`environment` 與 `environment_id`，位於 `Agent` 上），皆在 `v1beta` 上提供。以 `environment` 建立或由 `template` 建立的受管代理，會佈建一個持續性沙箱，在各次互動之間自動重複使用（省略 `environment`，亦即在 `interactions.create` 上不傳入該參數，即可接續使用；刪除代理時，其擁有的環境也會一併刪除）。
+
+    `Agent.base_environment` 現已淘汰，預定於 **2027 年 1 月 15 日**移除。在過渡期間，現有的 `base_environment` 呼叫仍可照常運作，但同一次建立呼叫不能同時使用 `environment` 或 `template`。切換前請先參閱[從 `base_environment` 遷移](/docs/custom-agents/#migrating-from-base-environment)：單一使用者的持續性代理可改用 `environment`；多使用者或多租戶代理則應改用代理範本，讓每位使用者都有各自隔離的環境。
+
+
 ## 2026 年 12 月 18 日 {#12-18-2026}
 
 *   **Gemini Helium（`gemini-helium`）正式推出（GA）**：在 Google AI Studio 與
