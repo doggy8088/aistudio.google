@@ -109,3 +109,29 @@ Gemini Carbon（`gemini-4-carbon`）是我們能力最強的推理模型，專�
 
 
       * 折扣與模型供應情況可能變更。
+
+## 效能 {#performance}
+
+下表將 Gemini Carbon 與其他模型在標準基準測試上的表現進行比較。粗體數值表示每一列的最高分。
+
+| 類別 | 基準測試 | Gemini Carbon | GPT-6 Astra | Claude Opus 5.5 | Claude Fable 5.1 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 一般能力 | AA Index v5.0 | **59** | 57 | 58 | 49 |
+| 一般能力 | Vals Index v2.2 | **70.4%** | 65.0% | 70.2% | - |
+| 代理程式設計 | SWE-sweep (mini-SWE) | **9.6%** | 9.5% | 3.6% | 2.9% |
+| 代理程式設計 | FrontierSWE 2 | 61.2% | **65.5%** | 62.3% | 56.3% |
+| 代理程式設計 | Terminal-Bench 4.0 (AA) | **65.2%** | 59.1% | 59.6% | 52.0% |
+| 電腦操作 | Agents' Last Exam v1.1 (score) | **77.4%** | 73.1% | 71.6% | - |
+| 電腦操作 | OSWorld-2.1 (offline subset) | 81.5% | 80.9% | **87.2%** | 76.8% |
+| 知識工作 | AutomationBench (Zapier) | **53.9%** | 41.4% | 42.5% | 31.4% |
+| 知識工作 | Vending-Bench 2 (bank balance, USD) | **$16,484** | $15,515 | $9,235 | $5,422 |
+| 多模態理解 | Chartography | **72.5%** | 71.0% | 66.3% | 46.2% |
+| 多模態理解 | Blueprint-Bench 2 (similarity score) | **58.6%** | 49.7% | 51.2% | 41.9% |
+| 長上下文 | GraphWalks (256k to 1M, BFS F1) | **96.2%** | 71.8% | 66.8% | 65.0% |
+| 科學與數學 | RiemannBench | **80.0%** | 72.0% | 69.6% | 65.6% |
+| 科學與數學 | Terminal-Bench-Science 0.1 (AA) | **64.8%** | 63.3% | 59.0% | 43.3% |
+| 網路安全 | CWE-bench | **71.0%** | 68.0% | 67.0% | 58.0% |
+| 網路安全 | ExploitGym | **54.8%** | 42.4% | 34.5% | - |
+| 網路安全 | SEC-bench Pro | **88.2%** | 85.4% | - | - |
+
+網路安全基準測試結果反映的是透過 [Fairwind Program](https://deepmind.google/fairwind-program/) 存取時的表現，而非標準公開端點。詳情請參閱 [Gemini Carbon 評估方法](https://deepmind.google/models/evals-methodology/gemini-4-carbon)。

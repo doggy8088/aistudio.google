@@ -455,6 +455,8 @@ Gemini API 的所有餘額管理與交易紀錄，都必須直接在 Google AI S
 
 請查看 [Cloud Console](https://console.cloud.google.com/billing/) 以了解你的計費帳戶狀態。一種不符合資格的類型可能是 *Free trial account*，在這種情況下，你可以在 AI Studio 中[啟用計費](/docs/billing/#setup-billing)以取得資格。一種非有效狀態可能是 *Closed*，在這種情況下，你可以[重新開啟帳戶](https://docs.cloud.google.com/billing/docs/how-to/close-or-reopen-billing-account)。
 
+僅限其他產品使用的計費帳戶（例如僅供 Google Maps Platform 使用的帳戶）無法支付 Gemini API 的費用。請改為[建立新的 Google Cloud Billing 帳戶](https://docs.cloud.google.com/billing/docs/how-to/create-billing-account#create-new-billing-account)，或[將你的專案連結至符合資格的 Cloud Billing 帳戶](https://docs.cloud.google.com/billing/docs/how-to/modify-project#change_the_billing_account_for_a_project)。
+
 ### 為什麼我無法在現有的計費帳戶上設定 Prepay？ {#cannot-setup-prepay}
 
 如果你在有效的 Cloud Billing 帳戶上看到 **"Can't set up prepay"** 或設定錯誤，可能是其幣別或設定不支援 Prepay。例如，巴西與印度的新自助註冊現在使用當地幣別（BRL 與 INR），這些國家較舊的 USD 帳戶無法啟用 Prepay。帳戶建立後無法變更幣別。

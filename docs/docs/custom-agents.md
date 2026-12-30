@@ -243,14 +243,14 @@ Gemini API 上的受管代理可讓你以自己的指令、技能與資料擴充
       Console.WriteLine(response.Interaction?.OutputText);
       ```
 
-### 工具與系統指令
+### 工具與系統指令 {#tools-and-system-instructions}
 
 你可以使用 `system_instruction` 與 `tools` 參數，為特定互動自訂代理的行為與能力。
 
 - **系統指令**：使用 `system_instruction` 參數傳入內嵌文字，以塑造代理的行為。這很適合你想在每次呼叫時調整的快速微調。`system_instruction` 與 `AGENTS.md` 具有加成效果；兩者同時存在時都會生效。
 - **工具**：預設情況下，Antigravity 代理可存取 `code_execution`、`google_search` 與 `url_context`。傳入非空的 `tools` 清單會覆寫這份預設清單；傳入空清單（`[]`）則會回復為預設工具，而非停用工具。對於受管代理與範本上的 `google_search`，僅支援 `web_search`。你也可以註冊[遠端 MCP 伺服器](/docs/antigravity-agent/#mcp-servers)，或定義[自訂函式（函式呼叫）](/docs/antigravity-agent/#function-calling)，將代理連接到你自己的 API 與資料庫。如需可用工具的完整詳細資訊，請參閱 [Antigravity Agent：支援的工具](/docs/antigravity-agent/#supported-tools)。
 
-### 以檔案為基礎的自訂方式
+### 以檔案為基礎的自訂方式 {#file-based-customization}
 
 #### 代理目錄結構
 
@@ -696,7 +696,7 @@ my-agent/
 
     平台會在閒置 7 天後刪除隨選（`ON_DEMAND`）代理環境，包括綁定至具狀態代理與範本代理的持久環境。由於代理的 `environment_id` 不可變更，且在到期時不會被清除或重新佈建，在不傳入 `environment` 的情況下呼叫已到期的代理會傳回 `404 NOT_FOUND`。如需復原，請刪除並重新建立代理。如需全新的即棄沙箱，請在範本代理上傳入 `environment="remote"`；在獨立代理上則請傳入明確的 `environment` 物件，以免遺失初始的 `network` 限制、`sources` 或 `env`。`environment`、`template` 與舊版 `base_environment` 無法在同一個 `agents.create` 要求中同時結合。
 
-### 來自來源
+### 來自來源 {#from-sources}
 
 指定 `id`、`base_agent`、`agent_config`、`system_instruction`，以及帶有來源的 `environment`。平台會佈建一個預先填入你的檔案的持久沙箱，並將其綁定至代理（`agent.environment_id`）。可用的來源類型（Git、GCS、inline）請參閱[環境](/docs/agent-environment/)。
 
@@ -979,7 +979,7 @@ my-agent/
       Console.WriteLine($"Created agent: {agent.Id} (environment: {agent.EnvironmentId})");
       ```
 
-### 來自既有環境（複製）
+### 來自既有環境（複製） {#from-existing-environment}
 
 先使用基礎 Antigravity 代理反覆調整，直到環境就緒（套件已安裝、檔案已就位），再將其 `environment_id` 傳入 `environment`。平台會將該就緒的隨選環境複製為一個由代理擁有的新持久環境（`agent.environment_id`）。來源環境必須是就緒的 `ON_DEMAND` 環境，且不含網路出口的 `credential` 或 `transform` 規則。複製帶有網路憑證或標頭轉換的環境會傳回 `400 INVALID_ARGUMENT`。
 
@@ -1582,11 +1582,11 @@ my-agent/
       Console.WriteLine(result.OutputText);
       ```
 
-## 在呼叫時覆寫設定
+## 在呼叫時覆寫設定 {#overriding-configuration}
 
 覆寫代理預設的 `system_instruction`、`tools` 或 `agent_config.model`，僅供單次執行使用，不會變更已儲存的代理定義。其他 `agent_config` 欄位無法覆寫。`system_instruction` 與 `tools` 的覆寫僅適用於新的回合；搭配 `previous_interaction_id` 變更這兩者會傳回 `400 INVALID_ARGUMENT`。你也可以更新所綁定環境的 `network` 規則，方式是傳入其 `environment_id`。在獨立的具狀態代理上，此更新會持續套用到後續回合。在範本代理上，後續省略 `environment` 的回合會重新套用範本的網路規則。
 
-### 覆寫系統指令與工具
+### 覆寫系統指令與工具 {#override-system-instruction}
 
 === "Python"
 
@@ -2896,7 +2896,7 @@ my-agent/
 
 你可以列出、取得、更新與刪除受管代理。
 
-### 列出代理
+### 列出代理 {#list-agents}
 
 傳入選用的 `template` 查詢參數，即可篩選從特定範本實例化的代理：不加後綴的 `<id>` 會比對任何版本，`<id>@vN` 會比對釘選至該版本的代理，`<id>@latest` 則會比對追蹤最新版本的代理。
 
@@ -3111,7 +3111,7 @@ my-agent/
       Console.WriteLine($"Updated agent: {updated.Id}");
       ```
 
-### 取得代理
+### 取得代理 {#get-agent}
 
 === "Python"
 
@@ -3191,7 +3191,7 @@ my-agent/
       Console.WriteLine(agent.Id);
       ```
 
-### 刪除代理
+### 刪除代理 {#delete-agent}
 
 刪除具狀態代理（以 `environment` 或 `template` 建立）會永久刪除該代理、其擁有的環境（`environment_id`），以及附加於其上的任何觸發條件。過去的互動記錄仍可存取。
 
@@ -3279,7 +3279,7 @@ my-agent/
 | 多位使用者或多個租戶共用的定義 | 將定義移至 `agents.templates.create`（使用 `environment`），並為每位使用者或每個租戶呼叫 `agents.create(id=..., template="<id>@v1")`。 | 呼叫 `interactions.create(agent=user_agent_id, ...)`，且不傳入 `environment`。每位使用者都會取得隔離的持久沙箱。 |
 | 需要在每個回合使用乾淨沙箱的無狀態一次性執行 | 將定義移至[代理範本](/docs/custom-agents/#agent-templates)，並傳入 `environment="remote"`（在 `interactions.create` 上）；或傳入內嵌的 `system_instruction` 與明確的內嵌 `environment`（包含 `sources` 與 `network` 規則），於每次 `interactions.create` 呼叫時。 | 在範本代理上傳入 `environment="remote"`，即可建立全新的沙箱，同時保留範本的 `sources`、`env` 與 `network` 規則。請注意，傳入 `environment="remote"` 至以 `environment` 建立的獨立代理，會建立空沙箱，並捨棄其初始的 `sources` 與 `network` 限制。 |
 
-## 代理定義參考文件
+## 代理定義參考文件 {#agent-definition-reference}
 
 | 欄位 | 類型 | 必填 | 說明 |
 | :--- | :--- | :--- | :--- |

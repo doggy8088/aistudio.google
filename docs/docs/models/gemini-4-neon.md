@@ -109,3 +109,31 @@ Gemini Neon（`gemini-4-neon`）帶來前沿級智慧，端到端任務完成速
 
 
       * 折扣與模型供應情況可能變更。
+
+## 效能 {#performance}
+
+下表將 Gemini Neon 與其他模型在標準基準測試上的表現進行比較。粗體數值表示每一列的最高分。
+
+| 類別 | 基準測試 | Gemini Neon | Claude Opus 5.5 | GPT-6.2 Sol |
+| :--- | :--- | :--- | :--- | :--- |
+| 能力指數 | AA Index v5.0.1 | **61** | 59 | 57 |
+| 能力指數 | Vals Index v2.2 | **70.9%** | 70.1% | 66.1% |
+| 代理程式設計 | CursorBench 4.1 (score) | **65.4%** | 58.1% | - |
+| 代理程式設計 | Terminal-Bench 4.1 (cheating-adjusted accuracy) | 65.2% | **65.8%** | 61.5% |
+| 代理程式設計 | FrontierCode 2.0 (main score) | 46.2% | **47.3%** | 43.8% |
+| 代理程式設計 | SWE-sweep (provider harness) | **39.0%** | 10.1% | 8.3% |
+| 代理程式設計 | SWE-sweep (Mini-SWE harness) | **12.8%** | 3.6% | 11.6% |
+| 知識工作 | AutomationBench | **56.3%** | 42.5% | 41.3% |
+| 知識工作 | Agents' Last Exam v1.1 | **75.8%** | 71.6% | 73.0% |
+| 科學與數學 | RiemannBench | **84.0%** | 80.0% | 80.0% |
+| 科學與數學 | Terminal-Bench-Science 0.1 | **70.5%** | 63.3% | 68.0% |
+| 推理 | HLE-Diamond | **71.3%** | 67.9% | 64.0% |
+| 多模態理解 | MKA (Climb WSR) | **56.5%** | 53.0% | 52.7% |
+| 多模態理解 | Chartography | 73.5% | 66.3% | **75.1%** |
+| 多模態理解 | LVBench | **89.0%** | 83.7% | 87.6% |
+| 長上下文 | GraphWalks (256k to 1M, BFS F1) | **95.2%** | 66.8% | 80.1% |
+| 網路安全 | CWE-Bench v2 | **70.7%** | 67.1% | 66.0% |
+| 網路安全 | SEC-bench Pro | **90.5%** | - | 88.3% |
+| 網路安全 | WebExploitBench v1.2 | **51.3%** | 37.1% | - |
+
+網路安全基準測試結果反映的是透過 [Fairwind Program](https://deepmind.google/fairwind-program/) 存取時的表現，而非標準公開端點。詳情請參閱 [Gemini Neon 評估方法](https://deepmind.google/models/evals-methodology/gemini-4-neon)。

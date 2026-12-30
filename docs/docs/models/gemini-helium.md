@@ -92,3 +92,22 @@ Gemini Helium（`gemini-helium`）以同級最佳的智慧結合速度與效率�
 
       * 客戶提交給 Gemini 的請求可能會產生一或多個 Google 搜尋查詢。每一次個別搜尋查詢都會向您收費。
 
+## 效能 {#performance}
+
+下表將 Gemini Helium 與其他模型在標準基準測試上的表現進行比較。粗體數值表示每一列的最高分。
+
+| 類別 | 基準測試 | Gemini Helium | Gemini Hydrogen | GPT-6.1 Terra | Claude Sonnet 5.5 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 一般能力 | AA Index v5.1 | **55** | 50 | 47 | 52 |
+| 代理程式設計 | SWE-sweep (mini-SWE) | **9.1%** | 5.3% | 6.2% | 6.1% |
+| 代理程式設計 | SWE-sweep (Antigravity CLI) | **18.9%** | 13.5% | - | - |
+| 代理程式設計 | Terminal-Bench 4.1 (cheating-adjusted, Antigravity CLI for Gemini) | 60.0% | 59.7% | 53.3% | **63.9%** |
+| 知識工作 | Agents' Last Exam v1.1 (ALE Claw) | **74.3%** | 67.3% | 65.0% | 68.8% |
+| 知識工作 | AutomationBench v1.5 (Pass^5) | **52.0%** | 44.0% | 24.0% | 35.0% |
+| 多模態理解 | MKA (Climb WSR) | **53.8%** | 53.4% | 43.8% | 52.0% |
+| 多模態理解 | Video-MME-v2 (group score) | **64.6%** | 64.1% | 56.7% | 49.0% |
+| 長上下文 | GraphWalks (256k to 1M, BFS F1) | **86.8%** | 58.5% | 76.0% | 77.9% |
+| 科學與推理 | Terminal-Bench-Science 0.1 (native harness) | **61.0%** | 52.9% | 58.3% | 59.9% |
+| 科學與推理 | HLE-Diamond | **64.7%** | 58.8% | 47.3% | 53.3% |
+
+詳情請參閱 [Gemini Helium 評估方法](https://deepmind.google/models/evals-methodology/gemini-helium)。

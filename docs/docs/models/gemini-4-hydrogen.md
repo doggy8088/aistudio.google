@@ -92,3 +92,21 @@ Gemini Hydrogen（`gemini-4-hydrogen`）讓每個人都能使用尖端智慧，�
 
       * 客戶提交給 Gemini 的請求可能會產生一或多個 Google 搜尋查詢。每一次個別搜尋查詢都會向您收費。
 
+## 效能 {#performance}
+
+下表將 Gemini Hydrogen 與其他模型在標準基準測試上的表現進行比較。粗體數值表示每一列的最高分。
+
+| 類別 | 基準測試 | Gemini Hydrogen | Claude Sonnet 5.5 | GPT-6.1 Terra |
+| :--- | :--- | :--- | :--- | :--- |
+| 代理程式設計 | SWE-sweep (Antigravity CLI for Gemini) | **13.5%** | 3.1% | 5.8% |
+| 代理程式設計 | Terminal-Bench 4.1 (cheating-adjusted, mini-SWE-agent vision for Gemini) | 57.0% | **63.9%** | - |
+| 知識工作 | Agents' Last Exam v1.1 (score, Antigravity CLI for Gemini) | **71.6%** | 60.4% | 69.8% |
+| 知識工作 | AutomationBench-AA | **76.1%** | 71.8% | 60.2% |
+| 知識工作 | Vending-Bench 2 (bank balance, USD) | **$14,549** | $11,165 | $9,107 |
+| 電腦操作 | OSWorld-2.1 (offline subset) | 77.6% | **83.9%** | 74.2% |
+| 多模態理解 | MKA (Climb WSR accuracy) | **53.4%** | 52.0% | 43.8% |
+| 多模態理解 | Chartography | **66.6%** | 61.6% | 63.2% |
+| 科學與數學 | Terminal-Bench-Science 0.1 (mini-SWE-agent vision for Gemini) | 51.4% | **59.9%** | 58.3% |
+| 推理 | HLE-Diamond | **58.8%** | 53.3% | 47.3% |
+
+詳情請參閱 [Gemini Hydrogen 評估方法](https://deepmind.google/models/evals-methodology/gemini-4-hydrogen)。

@@ -317,6 +317,7 @@ Interaction 資源。
     - `gemini-4-carbon`：Gemini 4 Carbon——我們能力最強的推理模型，專為持續的代理程式設計、多模態知識工作、科學發現與資安防禦打造。
     - `gemini-4-hydrogen`：Gemini 4 Hydrogen——具備前沿級智慧的模型，專為在程式設計、代理工作流程與多模態知識工作中快速、可靠地執行而打造。
     - `gemini-4-neon`： Gemini 4 Neon——具備前沿級智慧的模型，專為在複雜軟體工程、分析與科學工作流程中快速完成端到端任務而打造。
+    - `gemini-helium`：Gemini Helium——兼具頂尖智慧、速度與效率的模型，適合高量工作負載、平行子代理與複雜的日常任務。
     - `gemini-3.8-flash-tts`：Gemini 3.8 Flash TTS——旗艦 TTS 模型，支援 Voice Design 與雙講者劇本控制。可提示自訂聲音角色、逐行引導台詞呈現，並加入聲音爆發效果。
     - `gemini-3.8-flash-lite-tts`：Gemini 3.8 Flash Lite TTS——高速且具成本效益，適合快速配音、媒體在地化與高輸送量語音代理。是 gemini-3.1-flash-tts-preview 的直接替代品。
     - `gemini-3.5-transcribe`：Gemini 3.5 Transcribe——低延遲語音轉文字模型，具備依語句進行的語言偵測、講者分離、逐字時間戳記與自訂詞彙偏置。
@@ -610,6 +611,10 @@ Interaction 資源。
 
 ---
 
+
+  **prompt_cache_key**: `string`
+
+  僅供輸入。選用的路由鍵，可提高相關要求之間的前綴快取命中率。共用相同鍵的要求會被導向同一個服務副本；計費仍受快取 TTL 保證規範。長度上限為 64 個 Unicode 碼點（超過會回傳 `INVALID_ARGUMENT`）；空字串視為未設定。不會儲存，也不會跨 `previous_interaction_id` 輪次繼承。適用於 unary、SSE 串流與 `background = true` 模型互動。
 
   **system_instruction**: `string`
 
