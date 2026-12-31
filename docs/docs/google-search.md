@@ -501,9 +501,9 @@ Citations:
 
 ## 定價 {#pricing}
 
-使用 Gemini 3 與更新模型的 Google 搜尋接地時，系統會針對模型決定執行的**每一次**搜尋查詢向你的專案計費。這種依查詢計費的模式包含每月 5,000 次免費搜尋要求（由所有 Gemini 3 與更新模型共用），之後的費率為**每 1,000 次搜尋要求 $14**。
+使用 Gemini 3 與更新模型的 Google 搜尋接地時，系統會針對模型決定執行的**每一次**搜尋查詢向你的專案計費。這種依查詢計費的模式包含每月 5,000 次免費搜尋查詢（由所有 Gemini 3 與更新模型共用），之後的費率為**每 1,000 次搜尋查詢 $14**。
 
-舉例來說，如果模型決定執行多次搜尋查詢來回答單一提示詞（例如在同一次 API 呼叫中搜尋 `"UEFA Euro 2024 winner"` 與 `"Spain vs England Euro 2024 final score"`），該次要求就會計算為兩次工具的計費用量。基於計費目的，計算不重複查詢時會忽略空白的網路搜尋查詢。
+舉例來說，如果模型決定執行多次搜尋查詢來回答單一提示詞（例如在同一次 API 呼叫中搜尋 `"UEFA Euro 2024 winner"` 與 `"Spain vs England Euro 2024 final score"`），該次要求就會計算為兩次可計費的搜尋查詢。基於計費目的，計算不重複查詢時會忽略空白的網路搜尋查詢。
 
 使用 Gemini 2.5 或較舊模型的搜尋接地時，系統會依提示詞向你的專案計費。
 
@@ -512,7 +512,7 @@ Citations:
 
 !!! note " "
 
-      **注意**：在 Gemini Developer API 的付費級別中，Gemini 3 與更新模型的 Google 搜尋接地預設上限為**每個專案每天 1,500 次要求（RPD）**。如果你的應用程式需要更高的每日上限，請在 [Google AI Studio](https://aistudio.google.com/rate-limit) 中提出申請（在 `generate_content_search_request_paid` 上限旁選取 **Request more quota**）。
+      **注意**：使用 Google 搜尋接地的預設速率限制為**每個專案每天 1,500 次接地 API 請求（RPD）**，適用於 Gemini Developer API 付費級別的 Gemini 3 與更新模型（這與依查詢計費不同，因為單一次接地 API 請求可執行多次搜尋查詢）。如果你的應用程式需要更高的每日上限，請在 [Google AI Studio](https://aistudio.google.com/rate-limit) 中提出申請（在 `generate_content_search_request_paid` 上限旁選取 **Request more quota**）。
 
 
 ### 計算計費的搜尋查詢次數 {#counting-billed-search-queries}

@@ -16,7 +16,7 @@
 
 速率限制以專案為單位套用，而非以 API 金鑰為單位。每日要求數（**RPD**）配額於太平洋時間午夜重置。
 
-限制會因所使用的模型而異，有些限制只適用於特定模型。例如每分鐘圖片數（IPM）僅針對能生成圖片的模型（Nano Banana）計算，但概念上與 TPM 類似。其他模型可能設有每日 token 上限（TPD）。內建工具也有各自的速率限制，例如 Gemini 3 與更新模型的使用 Google 搜尋接地，在 Gemini Developer API 上預設每個專案每天上限 1,500 次要求（RPD）（詳見[使用 Google 搜尋接地](/docs/google-search/#pricing)）。
+限制會因所使用的模型而異，有些限制只適用於特定模型。例如每分鐘圖片數（IPM）僅針對能生成圖片的模型（Nano Banana）計算，但概念上與 TPM 類似。其他模型可能設有每日 token 上限（TPD）。內建工具也有各自的速率限制，例如 Gemini 3 與更新模型的使用 Google 搜尋接地，在 Gemini Developer API 上預設每個專案每天上限 1,500 次接地 API 請求（RPD），計費則依搜尋查詢計算（詳見[使用 Google 搜尋接地](/docs/google-search/#pricing)）。
 
 實驗版與預覽版模型的速率限制更為嚴格。
 

@@ -193,6 +193,10 @@ Gemini 4、Gemini 3.8 Flash 與 Gemini 3.6 Flash 在 Standard、Flex、Batch 與
 
 你可以事先在要求中加入 `cache_control`。它將自 2027 年 1 月 12 日快取寫入開始收費時生效。
 
+!!! note " "
+
+      **注意**：請勿在 [Batch API](/docs/batch-api/) 請求中傳入 `cache_control`。Batch API 會以 HTTP `400`（`INVALID_ARGUMENT`）拒絕 `cache_control`，因為它只支援自動隱含快取（以及透過 `generateContent` 在支援的 Gemini 3 與 Gemini 2.5 模型上使用明確的 `cached_content`）。
+
 在 Interactions API 上，`cache_control` 僅供輸入，不會儲存，也不會跨 `previous_interaction_id` 輪次繼承。每個想要停用快取寫入的輪次都必須傳入。
 
 

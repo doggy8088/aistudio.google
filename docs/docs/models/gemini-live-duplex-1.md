@@ -44,11 +44,13 @@ Gemini Live Duplex 1（`gemini-live-duplex-1`）是透過 [Live Interactions API
 | 思考輸入（文字） | 免費 | 每 100 萬 tokens $1.50 |
 | 思考輸出（含思考內容與函式呼叫） | 免費 | 每 100 萬 tokens $7.50 |
 | 上下文快取（思考輸入） | 免費 | 每 100 萬 tokens $0.075（僅隱含快取，95% 折扣） |
-| 使用 Google 搜尋接地 | 支援 | 每月 5,000 次免費搜尋請求（所有 Gemini 3 及更新模型共用），其後每 1,000 次請求 $14（受[每日上限](/docs/pricing/#pricing-for-tools)限制，每日 1,500 次請求）。 |
+| 使用 Google 搜尋接地** | 支援 | 每月 5,000 次免費搜尋查詢（所有 Gemini 3 及更新模型共用），其後每 1,000 次搜尋查詢 $14（受預設[每日上限](/docs/pricing/#pricing-for-tools)限制，每日 1,500 次接地 API 請求）。 |
 | 用於改善我們的產品 | [是](/docs/terms/) | [否](/docs/terms/) |
 
 
 * `gemini-live-duplex-1`（在 `v1beta` 上發佈）提供免費級與付費級，並非為常開型應用程式而設計。並行工作階段限制請參閱[速率限制](/docs/rate-limits/#gemini-live-duplex-1)。
+
+\*\* 客戶提交給 Gemini 的請求可能會產生一或多個 Google 搜尋查詢。每一次個別搜尋查詢都會向您收費。請參閱[計算計費的搜尋查詢次數](/docs/google-search/#counting-billed-search-queries)。
 
 ### 計費方式 {#duplex-billing}
 

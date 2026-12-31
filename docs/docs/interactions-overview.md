@@ -413,13 +413,13 @@ Interactions API 以一項核心資源為中心：[**`Interaction`**](/api-refer
       ```
 
 
-`previous_interaction_id` 參數只會透過 `previous_interaction_id` 保留對話歷程（輸入與輸出）。其他參數的作用範圍僅限於單次互動，只適用於你目前正在產生的那一次互動：
+`previous_interaction_id` 參數只會保留對話歷程（輸入與輸出）。其他參數是**專屬於單次請求**的，只適用於包含它們的那一次 `interactions.create` 請求：
 
 -   `tools`
 -   `system_instruction`
 -   `generation_config`（包括 `thinking_level`、`temperature` 等）
 
-這表示，如果你希望這些參數生效，就必須在每一次新的互動中重新指定。伺服器端狀態管理是可選功能；你也可以在每次要求中傳送完整的對話歷程，以無狀態模式運作。
+傳入 `previous_interaction_id` 時，這些參數不會被後續輪次繼承或沿用。你必須在每一次請求中都提供它們，才能維持一致的行為。伺服器端狀態管理是可選功能；你也可以在每次請求中傳送完整的對話歷程，以無狀態模式運作。
 
 ### 資料儲存與保留 {#data-storage-retention}
 
