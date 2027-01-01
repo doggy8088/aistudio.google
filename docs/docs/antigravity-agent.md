@@ -1684,7 +1684,7 @@ Antigravity 代理支援多模態輸入。目前僅支援 `text` 與 `image` 輸
 === "REST"
 
       ```shell
-      curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions/INTERACTION_ID:cancel" \
+      curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions/INTERACTION_ID/cancel" \
         -H "x-goog-api-key: $GEMINI_API_KEY"
       ```
 
